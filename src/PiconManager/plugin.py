@@ -38,7 +38,7 @@ import requests
 import enigma
 from enigma import (
 	eListboxPythonMultiContent, eServiceCenter, eServiceReference, getDesktop, gFont,
-	RT_HALIGN_LEFT, RT_VALIGN_CENTER
+	RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER
 )
 from Screens.ChannelSelection import SimpleChannelSelection, service_types_radio, service_types_tv
 from Screens.HelpMenu import HelpableScreen
@@ -123,6 +123,7 @@ config.plugins.piconmanager.skipped_bouquets = ConfigText(default="", fixed_size
 SCALE = getDesktop(0).size().width() / 1280.0
 LIST_ITEM_HEIGHT = int(30 * SCALE)
 LIST_FONT_SIZE = int(22 * SCALE)
+RT_ELLIPSIS = getattr(enigma, "RT_ELLIPSIS", 0)  # "..." at the end of a cut text (openATV), else just cut
 PLUGIN_PIC = resolveFilename(SCOPE_PLUGINS, "Extensions/PiconManager/pic/")
 
 
@@ -164,10 +165,20 @@ def ensure_str(s):
 def ListEntry(entry, installed=False):
 	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note)."""
 	x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
+	color = (INSTALLED_COLOR, INSTALLED_COLOR) if installed else ()
+	if len(entry) <= 8:  # a message line
+		return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, entry[0]) + color]
+	# a picon set: the name left (shortened with "..." where the image can), size / bit / date / uploader in
+	# a column of their own on the right, always visible
+	setName, setData = entry[8]
 	if installed:
-		text = f"{entry[0]}   (" + _("installed") + ")"
-		return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, text, INSTALLED_COLOR, INSTALLED_COLOR)]
-	return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, entry[0])]
+		setName = f"• {setName}"  # the bullet is in the usual skin fonts, the green colour says the rest
+	gap = int(10 * SCALE)
+	w -= gap  # room for the scrollbar
+	dataWidth = int(w * 0.36)
+	return [entry,
+		(eListboxPythonMultiContent.TYPE_TEXT, x, y, w - dataWidth - gap, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_ELLIPSIS, setName) + color,
+		(eListboxPythonMultiContent.TYPE_TEXT, x + w - dataWidth, y, dataWidth, h, 0, RT_HALIGN_RIGHT | RT_VALIGN_CENTER | RT_ELLIPSIS, setData) + color]
 
 
 def createPiconMenuList():
@@ -565,12 +576,18 @@ def loadPiconNames(listUrl, list_file, withReduced=False):
 	return nameList, reducedList
 
 
-def screenHeader(name, title):
-	return f'<screen name="{name}" title="{title}" position="center,center" size="1160,700" flags="wfNoBorder">'
+def screenHeader(name, title, showTitle=True):
+	"""Start of a borderless screen; showTitle: the screen title top right (a borderless window has no title bar,
+	so in every skin without its own layout of the screen the title was missing)."""
+	header = f'<screen name="{name}" title="{title}" position="center,center" size="1160,700" flags="wfNoBorder">'
+	if showTitle:
+		header += '\n\t\t<widget source="Title" render="Label" position="740,8" size="400,45" font="Regular;28" foregroundColor="#00fba207" halign="center" valign="center" transparent="1" zPosition="3" />'
+	return header
 
 
 class PiconManagerScreen(Screen, HelpableScreen):
-	skin = scaleSkin(screenHeader("PiconManager", "PiconManager") + """
+	# the title is set by showTitle() into the window title; the preview picon fills the top right corner
+	skin = scaleSkin(screenHeader("PiconManager", "PiconManager", showTitle=False) + """
 		<widget name="piconpath" position="20,10" size="190,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconpath2" position="210,10" size="500,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconspace" position="20,40" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
@@ -792,9 +809,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self["spicon"].setText(service_name)
 		with suppress(OSError):  # the cached previews show the old standard picon
 			rmtree(self.piconTempDir)
+		with suppress(OSError):
 			makedirs(self.piconTempDir, exist_ok=True)
-
-		self.getPiconList()
+		self.showPic()  # the preview of the selected set again; the list and the cursor stay
 
 	def sel_creator_next(self):
 		self.change_filter_mode(+1, 0)
@@ -996,12 +1013,15 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				if item not in target_list:
 					target_list.append(item)
 
-			p_name = f"{p_pos} | {p_creator} - {info_list[3]} | {p_size} | {p_bit} | {info_list[2]} | {info_list[8]}"
-			# entry: (text, folder URL, sample picon URL, filter values, id, picon list URL, date, mode)
+			setName = f"{p_pos} | {p_creator} - {info_list[3]}"
+			setData = f"{p_size} | {p_bit} | {info_list[2]} | {info_list[8]}"
+			# entry: (text, folder URL, sample picon URL, filter values, id, picon list URL, date, mode,
+			# (list columns: name, size / bit / date / uploader))
 			self.piconlist.append((
-				p_name, dirUrl, picUrl,
+				f"{setName} | {setData}", dirUrl, picUrl,
 				(p_creator, p_size, p_bit, p_pos),
-				str(uuid4()), listUrl, p_date, detectSetMode(p_pos, p_creator, info_list[0])
+				str(uuid4()), listUrl, p_date, detectSetMode(p_pos, p_creator, info_list[0]),
+				(setName, setData)
 			))
 
 		if not self.piconlist:
@@ -1573,7 +1593,7 @@ class PicRemoverScreen(Screen):
 		self.skinName = "PicRemoverScreen"
 		self.piconfolder = picon_path
 		self.unused_picons_list = []
-		self.setTitle(f"{pname}   {_('V')} {pversion}")
+		self.setTitle(_("Remove unused picons"))
 		self['list'] = createPiconMenuList()
 		self['list'].onSelectionChanged.append(self.showPic)
 		self["info"] = Label()
