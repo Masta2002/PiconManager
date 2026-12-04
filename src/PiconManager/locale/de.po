@@ -268,41 +268,45 @@ msgstr "Unbenutzte Picons entfernen"
 msgid "Save service name picons (SNP) as:"
 msgstr "Sendernamen-Picons (SNP) speichern als:"
 
-#: ../plugin.py:1873
+#: ../plugin.py:1884
 msgid "Exclude IPTV channels:"
 msgstr "IPTV-Sender ausschließen:"
 
-#: ../plugin.py:1874
+#: ../plugin.py:1885
 msgid "Include channels hidden by parental control:"
 msgstr "Durch Jugendschutz ausgeblendete Sender einbeziehen:"
 
-#: ../plugin.py:1517
+#: ../plugin.py:1528
 msgid "Delete all picons"
 msgstr "Alle Picons löschen"
 
-#: ../plugin.py:1617
+#: ../plugin.py:1628
 #, python-format
 msgid "Delete all %d picons in %s?"
 msgstr "Alle %d Picons in %s löschen?"
 
-#: ../plugin.py:1687
+#: ../plugin.py:1698
 msgid "New folder"
 msgstr "Neuer Ordner"
 
-#: ../plugin.py:1713
+#: ../plugin.py:1724
 msgid "Enter Picon Dir:"
 msgstr "Picon-Ordner eingeben:"
 
-#: ../plugin.py:1720
+#: ../plugin.py:1731
 msgid "Invalid folder name!"
 msgstr "Ungültiger Ordnername!"
 
-#: ../plugin.py:1596
+#: ../plugin.py:102
+msgid "VTi name"
+msgstr "VTi-Name"
+
+#: ../plugin.py:1607
 #, python-format
 msgid "Move %d unused picons to %s?"
 msgstr "%d unbenutzte Picons nach %s verschieben?"
 
-#: ../plugin.py:1617
+#: ../plugin.py:1628
 #, python-format
 msgid "Move all %d picons to %s?"
 msgstr "Alle %d Picons nach %s verschieben?"
@@ -311,67 +315,67 @@ msgstr "Alle %d Picons nach %s verschieben?"
 msgid "installed"
 msgstr "installiert"
 
-#: ../plugin.py:1179
+#: ../plugin.py:1180
 msgid "No channels found in the bouquets.\nCreate a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
 msgstr "Keine Sender in den Bouquets gefunden.\nLegen Sie ein Bouquet mit Ihren Sendern an oder prüfen Sie Bouquets, IPTV und Radio in den Einstellungen (MENU)."
 
 
-#: ../plugin.py:1773
+#: ../plugin.py:1784
 msgid "Choose the bouquets"
 msgstr "Bouquets auswählen"
 
-#: ../plugin.py:1872
+#: ../plugin.py:1883
 msgid "Bouquets:"
 msgstr "Bouquets:"
 
-#: ../plugin.py:1871
+#: ../plugin.py:1882
 #, python-format
 msgid "%d of %d"
 msgstr "%d von %d"
 
-#: ../plugin.py:1872
+#: ../plugin.py:1883
 msgid "yellow button"
 msgstr "gelbe Taste"
 
-#: ../plugin.py:1781
+#: ../plugin.py:1792
 msgid "Radio"
 msgstr "Radio"
 
-#: ../plugin.py:1786
+#: ../plugin.py:1797
 msgid "All / none"
 msgstr "Alle / keine"
 
-#: ../plugin.py:1012
+#: ../plugin.py:1022
 msgid "Last download:"
 msgstr "Letzter Download:"
 
-#: ../plugin.py:1876
+#: ../plugin.py:1887
 msgid "Download all picons of the set (not only the bouquet channels):"
 msgstr "Alle Picons des Sets laden (nicht nur die Bouquet-Sender):"
 
-#: ../plugin.py:1875
+#: ../plugin.py:1886
 msgid "Exclude radio channels:"
 msgstr "Radio-Sender ausschließen:"
 
-#: ../plugin.py:1877
+#: ../plugin.py:1888
 msgid "Download only new and changed picons:"
 msgstr "Nur neue und geänderte Picons laden:"
 
-#: ../plugin.py:1878
+#: ../plugin.py:1889
 msgid "Move removed picons to the subfolder \"removed\":"
 msgstr "Entfernte Picons in den Unterordner \"removed\" verschieben:"
 
-#: ../plugin.py:1352
+#: ../plugin.py:1353
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Unverändert: %d"
 
-#: ../plugin.py:1475
+#: ../plugin.py:1486
 #, python-format
 msgid "unchanged: %d"
 msgstr "unverändert: %d"
 
-#: ../plugin.py:1651
+#: ../plugin.py:1662
 #, python-format
 msgid "Moved to %s: %d"
 msgstr "Verschoben nach %s: %d"

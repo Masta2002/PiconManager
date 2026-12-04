@@ -64,7 +64,7 @@ from ServiceReference import ServiceReference
 from skin import parameters
 
 from . import _, __version__, PICON_PATHS, DEFAULT_PICON_PATH
-from .piconnames import correctedFileName, getInteroperableNames, interoperableName, reducedName, VTiName  # check for by-name-picons that dont fit with VTi Syntax (Picon Buddy Mode)
+from .piconnames import correctedFileName, getInteroperableNames, interoperableName, reducedName, VTiName
 
 
 # constants
@@ -99,7 +99,7 @@ config.plugins.piconmanager.saving = ConfigYesNo(default=True)
 config.plugins.piconmanager.selected = ConfigText(default="All", fixed_size=False)
 config.plugins.piconmanager.server = ConfigSelection(default=server_choices[0][0], choices=server_choices)
 config.plugins.piconmanager.spicon = ConfigText(default="", fixed_size=False)
-config.plugins.piconmanager.snpsave = ConfigSelection(default="ref", choices=[("ref", _("Service reference (all images)")), ("snp", _("Service name (SNP)"))])
+config.plugins.piconmanager.snpsave = ConfigSelection(default="ref", choices=[("ref", _("Service reference (all images)")), ("snp", _("Service name (SNP)")), ("vti", _("VTi name"))])
 config.plugins.piconmanager.exclude_iptv = ConfigYesNo(default=False)
 config.plugins.piconmanager.protected = ConfigYesNo(default=True)
 config.plugins.piconmanager.exclude_radio = ConfigYesNo(default=False)
@@ -319,6 +319,13 @@ def _snpNames(name):
 	return utf8Name, legacyName
 
 
+def snpFileName(name):
+	"""The service name picon file name (without .png) to save a picon with: the legacy name (a-z0-9) the picon
+	renderers look for, the utf8 name when no letter of it is left (e.g. a Cyrillic name)."""
+	utf8Name, legacyName = _snpNames(name)
+	return legacyName or utf8Name
+
+
 def stripQuality(name):
 	return sub(r"(fhd|uhd|hd|sd|4k)$", "", name).strip()
 
@@ -471,19 +478,22 @@ def detectSetMode(groupName, creator, folder):
 	return MODE_REF
 
 
-def uniqueIndex(pairs):
-	"""{key: name} of (key, name) pairs, keys several names share are left out (ambiguous)."""
+def nameIndex(pairs):
+	"""{key: [names]} of (key, name) pairs. Names with the same key are spellings of one logo ("SAT.1",
+	"Sat 1"). Keys without a letter are left out: "3" is all that is left of "БНТ 3"."""
 	index = {}
-	ambiguous = set()
 	for key, name in pairs:
-		if not key or key in ambiguous:
-			continue
-		if index.get(key, name) != name:
-			del index[key]
-			ambiguous.add(key)
-		else:
-			index[key] = name
+		if key and not key.isdigit():
+			index.setdefault(key, []).append(name)
 	return index
+
+
+def pickName(candidates, channelName):
+	"""The candidate spelled like the channel (case ignored), else the first; None without candidates."""
+	if not candidates:
+		return None
+	lower = channelName.lower()
+	return next((x for x in candidates if x.lower() == lower), candidates[0])
 
 
 def piconSetMode(item):
@@ -1140,27 +1150,18 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		"""Index the picon names of a set for comparableChannelName()."""
 		self.nameSet = set(nameList)
 		fullList = [interoperableName(x) for x in nameList]
-		self.fullNames = uniqueIndex(zip(fullList, nameList))
+		self.fullNames = nameIndex(zip(fullList, nameList))
 		# only base logos ("WDR", not "BBC One HD") stand in for the reduced name of another channel
-		self.reducedNames = uniqueIndex((reduced, name) for reduced, full, name in zip(reducedList, fullList, nameList) if reduced == full)
+		self.reducedNames = nameIndex((reduced, name) for reduced, full, name in zip(reducedList, fullList, nameList) if reduced == full)
 
 	def comparableChannelName(self, channelName: str):
 		"""The picon name of the set for a channel: the same name, else the same name in other spelling
-		("RTL Nitro HD" / "RTL NITRO HD"), else the base logo of the reduced name (regional variants:
-		"WDR Köln" -> "WDR") when it is unique. Without a match the channel name itself."""
+		("RTL Nitro HD" / "RTL NITRO HD", "SAT.1 HH/SH" / "SAT.1 HH_SH"), else the base logo of the reduced
+		name (regional variants: "WDR Köln" -> "WDR"). Without a match the channel name itself."""
 		if channelName in self.nameSet:
 			return channelName
-		return self.fullNames.get(interoperableName(channelName)) or self.reducedNames.get(reducedName(channelName)) or channelName
-
-	def primaryByName(self, channelName: str):
-		"""The by-name picon file name (without .png) of a channel: an existing file of this channel in other
-		spelling, else the VTi name. A reduced name ("RTL" for "RTL Nitro") belongs to another channel, its
-		picon must not be overwritten."""
-		fullName = interoperableName(channelName)
-		for variant in [channelName] + getInteroperableNames(channelName):
-			if "/" not in variant and interoperableName(variant) == fullName and exists(join(self.piconfolder, f"{variant}.png")):
-				return variant
-		return VTiName(channelName)[:-4]
+		return (pickName(self.fullNames.get(interoperableName(channelName)), channelName)
+			or pickName(self.reducedNames.get(reducedName(channelName)), channelName) or channelName)
 
 	def drivePresent(self):
 		"""False if the picon folder is on a drive (/media/xxx) that is not mounted."""
@@ -1273,9 +1274,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 		ds = defer.DeferredSemaphore(tokens=10)
 		downloads = []
-		for candidates, otherPath, label in jobs:
+		for candidates, otherPaths, label in jobs:
 			d = ds.run(threads.deferToThread, self.downloadJob, candidates)
-			d.addBoth(self.downloadDone, otherPath, label)
+			d.addBoth(self.downloadDone, otherPaths, label)
 			downloads.append(d)
 
 		defer.DeferredList(downloads).addCallback(self.downloadFinished)
@@ -1301,13 +1302,13 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				return path
 		return None
 
-	def downloadDone(self, result, otherPath, label):
+	def downloadDone(self, result, otherPaths, label):
 		if isinstance(result, str):
 			self.countload += 1
-			self.removeDouble(result, otherPath)
+			self.removeDouble(result, otherPaths)
 		elif isinstance(result, tuple):
 			self.countunchanged += 1
-			self.removeDouble(result[0], otherPath)
+			self.removeDouble(result[0], otherPaths)
 		elif result is False:
 			self.countskipped += 1
 		else:
@@ -1373,10 +1374,11 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		"""Download job of a channel: ([(url, path), ...] tried in order, picon to remove after a download, label).
 
 		MODE_REF: the service reference picon.
-		MODE_NAME: the VTi by-name picon, its service reference picon gets removed.
+		MODE_NAME: the by-name picon of the channel name (in other spelling or the base logo when the set has it so).
 		MODE_SNP: the service name picon (SNP) like the picon renderer looks it up, picked from the picon list of
-		the set (without list: the SNP name with and without HD suffix are tried); saved with the service
-		reference name or the SNP name (setting), with the SNP name the service reference picon gets removed.
+		the set (without list: the SNP name with and without HD suffix are tried).
+		Name picons are saved as the setting says: with the service reference name (every image finds it), the
+		SNP name or the VTi name; with a name the service reference picon gets removed, it is found first.
 		"""
 		try:
 			if not channel or len(channel) < 2 or not channel[1] or channel[1] == '<n/a>':
@@ -1390,33 +1392,42 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			if mode == MODE_REF:
 				return [(baseUrl + f"{refName}.png", refPath)], None, label
 
+			saveAs = config.plugins.piconmanager.snpsave.value
 			if mode == MODE_NAME:
-				namePath = join(self.piconfolder, f"{self.primaryByName(channelName)}.png")
-				url = baseUrl + quote(f"{self.comparableChannelName(channelName)}.png")
-				return [(url, namePath)], refPath, label
-
-			saveRef = config.plugins.piconmanager.snpsave.value == "ref"
-			if available:
+				names = [self.comparableChannelName(channelName)]
+				snpName = snpFileName(channelName)  # the set has VTi names, the renderers look for this one
+			elif available:
 				if refName in available:  # some SNP sets contain service reference picons too
 					return [(baseUrl + f"{refName}.png", refPath)], None, label
 				names = [x for x in piconSnpNames(channelName) if x in available][:1]
+				snpName = None  # the name of the set
 			else:
 				names = piconLegacyNames(channelName)
-			candidates = [(baseUrl + quote(f"{x}.png"), refPath if saveRef else join(self.piconfolder, f"{x}.png")) for x in names]
-			return candidates, None if saveRef else refPath, label
+				snpName = None
+			if saveAs == "ref":
+				return [(baseUrl + quote(f"{x}.png"), refPath) for x in names], None, label
+			# the picon of the channel in the other formats goes (a switch of the setting leaves no doubles)
+			vtiPath = join(self.piconfolder, VTiName(channelName))
+			snpPath = join(self.piconfolder, f"{snpFileName(channelName)}.png")
+			if saveAs == "vti":
+				return [(baseUrl + quote(f"{x}.png"), vtiPath) for x in names], (refPath, snpPath), label
+			if mode == MODE_NAME and not snpName:
+				return None  # no SNP name for this channel name
+			return [(baseUrl + quote(f"{x}.png"), join(self.piconfolder, f"{snpName or x}.png")) for x in names], (refPath, vtiPath), label
 
 		except Exception as e:
 			print(f"[PiconManager] Error in getDownloadPaths: {e}")
 			return None
 
-	def removeDouble(self, path, otherPath):
-		"""A service reference picon is found before a by-name / SNP one: remove it for a freshly downloaded
-		by-name / SNP picon, so the downloaded one gets shown."""
-		if otherPath and otherPath != path and (exists(otherPath) or islink(otherPath)):
-			try:
-				remove(otherPath)
-			except OSError as e:
-				print(f"[PiconManager] Error removing {otherPath}: {e}")
+	def removeDouble(self, path, otherPaths):
+		"""A service reference picon is found before a by-name / SNP one: remove it (and the picon of the channel
+		in the other name format) for a freshly downloaded by-name / SNP picon, so the downloaded one gets shown."""
+		for otherPath in otherPaths or ():
+			if otherPath != path and (exists(otherPath) or islink(otherPath)):
+				try:
+					remove(otherPath)
+				except OSError as e:
+					print(f"[PiconManager] Error removing {otherPath}: {e}")
 
 	def dataError2(self, error=None):
 		if self.closed:
