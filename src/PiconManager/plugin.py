@@ -104,6 +104,14 @@ if config.plugins.piconmanager.debug.value:  # the old switch on: the log goes t
 	config.plugins.piconmanager.debug.value = False
 	config.plugins.piconmanager.debug.save()
 config.plugins.piconmanager.savetopath = ConfigText(default=DEFAULT_PICON_PATH, fixed_size=False)
+# PiconManager 2.5 of VTi saved the drive ("/media/hdd/") and the folder name (piconname, "picon") apart; this
+# version saves the whole folder: without the update the drive itself would become the picon folder
+config.plugins.piconmanager.piconname = ConfigText(default="picon", fixed_size=False)
+if config.plugins.piconmanager.savetopath.value in ("/usr/share/enigma2/", "/media/usb/", "/media/hdd/"):
+	config.plugins.piconmanager.savetopath.value = config.plugins.piconmanager.savetopath.value + (config.plugins.piconmanager.piconname.value.strip("/") or "picon")
+	config.plugins.piconmanager.savetopath.save()
+	config.plugins.piconmanager.piconname.value = "picon"
+	config.plugins.piconmanager.piconname.save()
 config.plugins.piconmanager.saving = ConfigYesNo(default=True)
 config.plugins.piconmanager.selected = ConfigText(default="All", fixed_size=False)
 config.plugins.piconmanager.server = ConfigSelection(default=server_choices[0][0], choices=server_choices)
