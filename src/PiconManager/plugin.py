@@ -55,6 +55,7 @@ from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.Pixmap import Pixmap
 from Components.ProgressBar import ProgressBar
+from Components.SelectionList import SelectionEntryComponent, SelectionList
 from Plugins.Plugin import PluginDescriptor
 from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS
 
@@ -82,6 +83,7 @@ PROTECTED_PICONS = ("picon_default.png",)
 MODE_REF, MODE_NAME, MODE_SNP = "ref", "name", "snp"
 NOT_MODIFIED = "not modified"  # fetchFile(): the local picon is up to date
 SET_MARKER = ".piconmanager_set"  # picon folder: the set downloaded last (url), "only changed picons" needs the same set
+INSTALLED_COLOR = 0x0000d000  # list text color of the picon set the picon folder holds
 REMOVED_FOLDER = "removed"  # picon folder subfolder for removed picons ("move instead of delete")
 
 # http: the TLS handshake of the server often hangs ~10 s and gets reset (checked 2026-10), http answers at once
@@ -104,6 +106,9 @@ config.plugins.piconmanager.exclude_radio = ConfigYesNo(default=False)
 config.plugins.piconmanager.only_changed = ConfigYesNo(default=True)
 config.plugins.piconmanager.move_unused = ConfigYesNo(default=False)
 config.plugins.piconmanager.whole_set = ConfigYesNo(default=False)
+config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
+# bouquet files left out (| separated, e.g. userbouquet.iptv.tv): new bouquets are used without a change of the settings
+config.plugins.piconmanager.skipped_bouquets = ConfigText(default="", fixed_size=False)
 
 # the skins below are designed for 1280x720 and get scaled to the real desktop size
 SCALE = getDesktop(0).size().width() / 1280.0
@@ -147,8 +152,12 @@ def ensure_str(s):
 	return s
 
 
-def ListEntry(entry):
+def ListEntry(entry, installed=False):
+	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note)."""
 	x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
+	if installed:
+		text = f"{entry[0]}   (" + _("installed") + ")"
+		return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, text, INSTALLED_COLOR, INSTALLED_COLOR)]
 	return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, entry[0])]
 
 
@@ -382,18 +391,35 @@ def refKey(serviceref):
 	return ":".join(str(serviceref).strip().split(":")[:10]).upper()
 
 
-def bouquetFileRefs(extensions):
-	"""refKey() of every service a bouquet file (extensions: ".tv", ".radio") of the config folder holds (hidden ones included)."""
+def bouquetFile(bouquetRef):
+	"""The file name of a bouquet reference (... FROM BOUQUET "userbouquet.favourites.tv" ...)."""
+	match = search(r'FROM BOUQUET "([^"]+)"', str(bouquetRef))
+	return match.group(1) if match else ""
+
+
+def skippedBouquets():
+	"""The bouquet files the settings leave out."""
+	return {x for x in config.plugins.piconmanager.skipped_bouquets.value.split("|") if x}
+
+
+def allBouquets():
+	"""(bouquetref, name) of the TV bouquets and, unless the settings exclude radio, the radio bouquets."""
+	return getTVBouquets() + ([] if config.plugins.piconmanager.exclude_radio.value else getRadioBouquets())
+
+
+def bouquetFileRefs(extensions, skipped=()):
+	"""refKey() of every service a bouquet file (extensions: ".tv", ".radio") of the config folder holds (hidden
+	ones included), without the bouquet files skipped."""
 	folder = resolveFilename(SCOPE_CONFIG)
 	refs = set()
 	for name in listdir(folder):
-		if name.startswith(("userbouquet.", "subbouquet.")) and name.endswith(extensions):
+		if name.startswith(("userbouquet.", "subbouquet.")) and name.endswith(extensions) and name not in skipped:
 			with suppress(OSError), open(join(folder, name), encoding="utf-8", errors="replace") as f:
 				refs.update(refKey(line[9:]) for line in f if line.startswith("#SERVICE "))
 	return refs
 
 
-def protectedServices(extensions):
+def protectedServices(extensions, skipped=()):
 	"""(serviceref, servicename) of the parental control blacklist services a bouquet holds: with "hide
 	blacklisted services" the service lists leave them out, their picons are needed all the same."""
 	try:
@@ -403,25 +429,26 @@ def protectedServices(extensions):
 		return []
 	if not refs:
 		return []
-	inBouquets = bouquetFileRefs(extensions)
+	inBouquets = bouquetFileRefs(extensions, skipped)
 	return [(ref, cleanServiceName(ServiceReference(ref).getServiceName())) for ref in refs if refKey(ref) in inBouquets]
 
 
-def buildChannellist(allAlternatives=False):
-	"""(serviceref, servicename) of all bouquet services, without the IPTV / radio services when the settings exclude them."""
+def buildChannellist(allAlternatives=False, chosenBouquets=True):
+	"""(serviceref, servicename) of the services of the bouquets chosen in the settings (all bouquets with
+	chosenBouquets=False), without the IPTV / radio services when the settings exclude them."""
 	channellist = []
 	seen = set()
 	excludeIptv = config.plugins.piconmanager.exclude_iptv.value
 	withRadio = not config.plugins.piconmanager.exclude_radio.value
+	skipped = skippedBouquets() if chosenBouquets else set()
 	try:
-		allbouquets = getTVBouquets() + (getRadioBouquets() if withRadio else [])
-		print(f"[PiconManager] Found {len(allbouquets)} bouquets")
+		bouquets = [x for x in allBouquets() if x and x[0] and bouquetFile(x[0]) not in skipped]
+		print(f"[PiconManager] Using {len(bouquets)} bouquets")
 		services = []
-		for bouquet in allbouquets:
-			if bouquet and bouquet[0]:
-				services.extend(iterBouquetServices(bouquet[0], allAlternatives))
+		for bouquet in bouquets:
+			services.extend(iterBouquetServices(bouquet[0], allAlternatives))
 		if config.plugins.piconmanager.protected.value:
-			services.extend(protectedServices((".tv", ".radio") if withRadio else (".tv",)))
+			services.extend(protectedServices((".tv", ".radio") if withRadio else (".tv",), skipped))
 		for serviceref, servicename in services:
 			if excludeIptv and isIptvService(serviceref):
 				continue
@@ -464,6 +491,13 @@ def piconSetMode(item):
 	return item[7]
 
 
+def listPiconName(line):
+	"""The picon name (without .png) of a zz_picon_list.txt line, "" for other lines.
+	Some lists name the picons .txt, the server has them as .png."""
+	name = line.strip()
+	return name[:-4] if name.endswith((".png", ".txt")) else ""
+
+
 def loadPiconNames(listUrl, list_file, withReduced=False):
 	"""Picon names (without .png) of a picon set from its zz_picon_list.txt, a cached copy in
 	list_file first, and their reduced names (only by-name sets need them) (runs in a thread)."""
@@ -476,11 +510,10 @@ def loadPiconNames(listUrl, list_file, withReduced=False):
 		else:
 			content = ensure_str(fetchData(listUrl))
 		for line in content.splitlines():
-			name = line.strip()
-			if name.endswith('.png'):
-				nameList.append(name[:-4])
+			if name := listPiconName(line):
+				nameList.append(name)
 				if withReduced:
-					reducedList.append(reducedName(name[:-4]))
+					reducedList.append(reducedName(name))
 	except Exception as e:
 		print(f"[PiconManager] Error loading picon list: {e}")
 	return nameList, reducedList
@@ -551,6 +584,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.lastProgressUpdate = 0.0
 		self.cancelled = False
 		self.progressDialog = None
+		self.finishedMessage = None
 		self.nameSet = set()
 		self.fullNames = {}
 		self.reducedNames = {}
@@ -624,7 +658,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			-2
 		)
 		self.channelMenuList = createPiconMenuList()
-		self.setTitle(f"{pname}   {_('V')} {pversion}")
+		self.showTitle()
 		self['list'] = self.channelMenuList
 		self['list'].onSelectionChanged.append(self.showPic)
 		self.keyLocked = True
@@ -647,6 +681,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				makedirs(self.picondir, exist_ok=True)
 				self['piconpath2'].setText(self.piconfolder)
 				self.getFreeSpace()
+				self.refreshList()  # the set the new folder holds
 				print(f"[PiconManager] New Path: {self.piconfolder}")
 			except Exception as e:
 				print(f"[PiconManager] Path selection failed: {e}")
@@ -765,15 +800,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if config.plugins.piconmanager.saving.value:
 			config_entry.save()
 
-		self.makeList(
-			config.plugins.piconmanager.creator.value,
-			config.plugins.piconmanager.size.value,
-			config.plugins.piconmanager.bit.value,
-			config.plugins.piconmanager.server.value,
-			True,
-			False,
-			config.plugins.piconmanager.alter.value
-		)
+		self.refreshList()
 
 	def getFreeSpace(self):
 		path = self.picondir
@@ -936,35 +963,54 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self._update_config_selections()
 
 		self.keyLocked = False
-		self.makeList(
-			config.plugins.piconmanager.creator.value,
-			config.plugins.piconmanager.size.value,
-			config.plugins.piconmanager.bit.value,
-			self.server_url,
-			True,
-			False,
-			config.plugins.piconmanager.alter.value
-		)
+		self.refreshList()
 
 	def _update_config_selections(self):
 		"""Update configuration selections while preserving current values."""
-		if config.plugins.piconmanager.selected.value not in self.group_list:
-			config.plugins.piconmanager.selected.setValue("All")
-			self['selected'].setText(_("All"))
-
 		# ConfigSubsection raises KeyError (not AttributeError) on some images, so hasattr() can not be used
 		items = config.plugins.piconmanager.content.items
-		for attr, source_list in (('bit', self.bit_list), ('size', self.size_list), ('creator', self.creator_list)):
+		for attr, source_list, display in (('bit', self.bit_list, str), ('size', self.size_list, str), ('creator', self.creator_list, str), ('selected', self.group_list, formatGroup)):
 			prev_value = items[attr].value if attr in items else None
-			choices = [("All", _("All"))] + [(x, x) for x in source_list if x != "All"]
+			choices = [("All", _("All"))] + [(x, display(x)) for x in source_list if x != "All"]
 			# the new element gets its saved value from the settings file (ConfigSubsection.__setattr__)
 			setattr(config.plugins.piconmanager, attr, ConfigSelection(default="All", choices=choices))
 			if prev_value and prev_value in source_list:
 				getattr(config.plugins.piconmanager, attr).value = prev_value
+		self.showFilterTexts()
 
+	def showFilterTexts(self):
+		"""Show the filter values (group, creator, size, color depth, age) of the settings in the screen."""
 		for attr in ('creator', 'size', 'bit'):
 			value = getattr(config.plugins.piconmanager, attr).value
 			self[attr].setText(_("All") if value == "All" else str(value))
+		self['selected'].setText(formatGroup(config.plugins.piconmanager.selected.value))
+		self['alter'].setText(str(config.plugins.piconmanager.alter.value))
+
+	def installedSet(self):
+		"""The url of the picon set downloaded last into the picon folder ("" when unknown)."""
+		with suppress(OSError), open(join(self.piconfolder, SET_MARKER), encoding="utf-8") as f:
+			return f.read().strip()
+		return ""
+
+	def refreshList(self):
+		"""Filter the picon list again with the settings (keeps the server)."""
+		if self.piconlist:
+			self.makeList(
+				config.plugins.piconmanager.creator.value,
+				config.plugins.piconmanager.size.value,
+				config.plugins.piconmanager.bit.value,
+				self.server_url,
+				True,
+				False,
+				config.plugins.piconmanager.alter.value
+			)
+
+	def showTitle(self):
+		"""Plugin name and version, with the date of the last complete picon download."""
+		title = f"{pname}   {_('V')} {pversion}"
+		if config.plugins.piconmanager.lastdownload.value:
+			title += "   (" + _("Last download:") + f" {config.plugins.piconmanager.lastdownload.value})"
+		self.setTitle(title)
 
 	def makeList(self, creator="All", size="All", bit="All", server=None, update=True, reload_picons=False, alter=0):
 		"""
@@ -987,7 +1033,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if not update:
 			return
 
-		self['alter'].setText(str(alter))
+		self.showFilterTexts()
 		group = config.plugins.piconmanager.selected.value
 		new_list = []
 		today = date.today()
@@ -1005,7 +1051,11 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			new_list.append(item)
 
 		if new_list:
-			self.channelMenuList.setList(list(map(ListEntry, new_list)))
+			installed = self.installedSet()
+			index = next((i for i, x in enumerate(new_list) if f"{x[1]}/" == installed), None)
+			self.channelMenuList.setList([ListEntry(x, i == index) for i, x in enumerate(new_list)])
+			if index is not None:
+				self.channelMenuList.moveToIndex(index)
 		else:
 			no_results_msg = _("No search results, please change filter options...")
 			self.channelMenuList.setList(list(map(ListEntry, [(no_results_msg,)])))
@@ -1045,7 +1095,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if self.prev_sel != self.picon_list_file:
 			self.prev_sel = self.picon_list_file
 			with open(self.picon_list_file, encoding="utf-8", errors="replace") as f:
-				self.picon_files = [line.strip() for line in f if line.strip()]
+				self.picon_files = [f"{name}.png" for line in f if (name := listPiconName(line))]
 		if self.picon_files:
 			self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}.png"
 			self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(self.picon_files))}", self.downloadPiconPath)
@@ -1084,6 +1134,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self["piconpath2"].setText(self.piconfolder)
 		print(f"[PiconManager] set picon path to: {self.piconfolder}")
 		self.getFreeSpace()
+		self.refreshList()  # the set the new folder holds
 
 	def setPiconNames(self, nameList, reducedList):
 		"""Index the picon names of a set for comparableChannelName()."""
@@ -1122,7 +1173,10 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if self.keyLocked or self.downloading:
 			return
 		current_item = self['list'].getCurrent()
-		if not current_item or len(current_item[0]) < 6 or not (self.countchlist or config.plugins.piconmanager.whole_set.value):
+		if not current_item or len(current_item[0]) < 6:
+			return
+		if not (self.countchlist or config.plugins.piconmanager.whole_set.value):
+			self.session.open(MessageBox, _("No channels found in the bouquets.\nCreate a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."), MessageBox.TYPE_INFO)
 			return
 
 		if result is None:
@@ -1230,6 +1284,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.progressDialog = None
 		if cancelled and self.downloading:
 			self.cancelled = True
+		message, self.finishedMessage = self.finishedMessage, None
+		if message and not self.closed:
+			self.session.open(MessageBox, message, MessageBox.TYPE_INFO, timeout=10)
 
 	def downloadJob(self, candidates):
 		"""Try the (url, path) candidates of a channel: the path of the downloaded picon, (path,) when the local
@@ -1273,10 +1330,10 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 	def downloadFinished(self, result):
 		self.downloading = False
-		if self.progressDialog:
-			self.progressDialog.close()
-			self.progressDialog = None
+		dialog, self.progressDialog = self.progressDialog, None
 		if self.closed:
+			if dialog:
+				dialog.close()
 			return
 		self.keyLocked = False
 		self['piconslidername'].setText(_("Download cancelled") if self.cancelled else _("Download Completed"))
@@ -1285,13 +1342,22 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if not self.cancelled and self.total_downloads:
 			with suppress(OSError), open(join(self.piconfolder, SET_MARKER), "w", encoding="utf-8") as f:
 				f.write(self.setUrl)
+			config.plugins.piconmanager.lastdownload.value = date.today().strftime("%d.%m.%Y")  # the date format of the picon list
+			config.plugins.piconmanager.lastdownload.save()
+			self.showTitle()
+			self.refreshList()  # mark the set as installed
 		self.getFreeSpace()
 		message = (_("Download cancelled") if self.cancelled else _("Downloads completed")) + "\n" + _("Success: %d") % self.countload + "\n" + _("Errors: %d") % self.counterrors
 		if self.countunchanged:
 			message += "\n" + _("Unchanged: %d") % self.countunchanged
 		if self.countskipped:
 			message += "\n" + _("Skipped: %d") % self.countskipped
-		self.session.open(MessageBox, message, MessageBox.TYPE_INFO, timeout=10)
+		if dialog:
+			# no modal screen can be opened while the progress dialog closes: progressDialogClosed shows the result
+			self.finishedMessage = message
+			dialog.close()
+		else:
+			self.session.open(MessageBox, message, MessageBox.TYPE_INFO, timeout=10)
 
 	def downloadFailed(self, failure):
 		print(f"[PiconManager] Download error: {failure.getErrorMessage()}")
@@ -1465,7 +1531,8 @@ class PicRemoverScreen(Screen):
 			self['piconcount'].setText("")
 			return
 
-		channel_list = buildChannellist(allAlternatives=True)
+		# all bouquets: the bouquet choice only limits the downloads, a bouquet left out still needs its picons
+		channel_list = buildChannellist(allAlternatives=True, chosenBouquets=False)
 		self.channel_refs = self.generate_picon_refs(channel_list)
 		# without channels every picon would count as unused
 		self.unused_picons_list = self.find_unused(self.piconfolder, self.channel_refs) if channel_list else []
@@ -1525,10 +1592,14 @@ class PicRemoverScreen(Screen):
 	def askRemoval(self):
 		if not self.unused_picons_list:
 			return
+		if config.plugins.piconmanager.move_unused.value:
+			question = _("Move %d unused picons to %s?") % (len(self.unused_picons_list), join(self.piconfolder, REMOVED_FOLDER))
+		else:
+			question = _("Delete %d unused picons?") % len(self.unused_picons_list)
 		self.session.openWithCallback(
 			lambda answer: answer and self.executeRemoval(self.unused_picons_list),
 			MessageBox,
-			_("Delete %d unused picons?") % len(self.unused_picons_list),
+			question,
 			MessageBox.TYPE_YESNO,
 			default=False
 		)
@@ -1543,7 +1614,7 @@ class PicRemoverScreen(Screen):
 		self.session.openWithCallback(
 			lambda answer: answer and self.executeRemoval(allPicons),
 			MessageBox,
-			_("Delete all %d picons in %s?") % (len(allPicons), self.piconfolder),
+			_("Move all %d picons to %s?") % (len(allPicons), join(self.piconfolder, REMOVED_FOLDER)) if config.plugins.piconmanager.move_unused.value else _("Delete all %d picons in %s?") % (len(allPicons), self.piconfolder),
 			MessageBox.TYPE_YESNO,
 			default=False
 		)
@@ -1571,7 +1642,7 @@ class PicRemoverScreen(Screen):
 			except OSError as e:
 				print(f"[PiconManager] Error deleting {path}: {e}")
 				errors += 1
-		errorWrite(f"Valid References: {sorted(self.channel_refs)}\nRemoved Files: {picons}")
+		errorWrite(f"Removed files: {picons}")  # not the valid names: thousands of them made megabytes in /tmp
 		self._show_result(deleted, errors, movePath)
 
 	def _show_result(self, deleted, errors, movePath=None):
@@ -1689,11 +1760,63 @@ class PiconManagerFolderScreen(Screen):
 		self["media"].setText(selection[0] if selection and selection[0] else "")
 
 
+class PiconManagerBouquetScreen(Screen):
+	"""Choose the bouquets whose channels get picons (OK toggles a bouquet)."""
+	skin = scaleSkin(screenHeader("PiconManagerBouquetScreen", "Choose the bouquets") + """
+		<widget name="list" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
+		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+""" + colorButtons(652, ("red", "green", "yellow")) + """
+	</screen>""")
+
+	def __init__(self, session):
+		Screen.__init__(self, session)
+		self.setTitle(_("Choose the bouquets"))
+		# openATV loads the check icons when the SelectionList is created: create it before the entries
+		self["list"] = SelectionList([], enableWrapAround=True)
+		skipped = skippedBouquets()
+		entries = []
+		for index, (ref, name) in enumerate(x for x in allBouquets() if x and x[0]):
+			fileName = bouquetFile(ref)
+			if fileName.endswith(".radio") and "radio" not in name.lower():  # e.g. "Favourites (Radio)" already says it
+				name += " (" + _("Radio") + ")"
+			entries.append(SelectionEntryComponent(name, fileName, index, fileName not in skipped))
+		self["list"].setList(entries)
+		self["key_red"] = Label(_("Cancel"))
+		self["key_green"] = Label(_("OK"))
+		self["key_yellow"] = Label(_("All / none"))
+		self["actions"] = ActionMap(
+			["OkCancelActions", "ColorActions"],
+			{
+				"ok": self["list"].toggleSelection,
+				"cancel": self.close,
+				"red": self.close,
+				"green": self.save,
+				"yellow": self.toggleAll,
+			},
+			-1
+		)
+
+	def toggleAll(self):
+		self["list"].toggleAllSelection()
+
+	def save(self):
+		"""Keep the bouquets left out (new bouquets are used then); all left out is the same as none."""
+		entries = [x[0] for x in self["list"].list]
+		skipped = {x[1] for x in entries if not x[3]}
+		if len(skipped) == len(entries):
+			skipped = set()
+		# radio bouquets are not listed while radio is excluded: their choice stays
+		shown = {x[1] for x in entries}
+		skipped |= skippedBouquets() - shown
+		config.plugins.piconmanager.skipped_bouquets.value = "|".join(sorted(skipped))
+		self.close()
+
+
 class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 	skin = scaleSkin(screenHeader("pm_conf", "PiconManager - Settings") + """
 		<widget name="config" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
 		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
-""" + colorButtons(652, ("red", "green")) + """
+""" + colorButtons(652, ("red", "green", "yellow")) + """
 	</screen>""")
 
 	def __init__(self, session):
@@ -1709,6 +1832,7 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		self.setTitle(_("PiconManager - Settings"))
 		self["key_green"] = Label(_("OK"))
 		self["key_red"] = Label(_("Cancel"))
+		self["key_yellow"] = Label(_("Choose the bouquets"))
 
 		self["SetupActions"] = HelpableActionMap(
 			self, "SetupActions",
@@ -1724,6 +1848,7 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 			{
 				"green": (self.save, _("OK and exit")),
 				"red": (self.cancel, _("Cancel")),
+				"yellow": (self.selectBouquets, _("Choose the bouquets")),
 			},
 			-1
 		)
@@ -1735,11 +1860,16 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		if len(server_choices) > 1:
 			self.liste.append(getConfigListEntry(_("Select Server:"), config.plugins.piconmanager.server))
 		self.liste.append(getConfigListEntry(_("Set Filter:"),))
+		self.liste.append(getConfigListEntry(_("Show group: "), config.plugins.piconmanager.selected))
 		self.liste.append(getConfigListEntry(_("Size"), config.plugins.piconmanager.size))
 		self.liste.append(getConfigListEntry(_("Creator"), config.plugins.piconmanager.creator))
 		self.liste.append(getConfigListEntry(_("Color depth: "), config.plugins.piconmanager.bit))
 		self.liste.append(getConfigListEntry(_("Not older than X days:"), config.plugins.piconmanager.alter))
 		self.liste.append(getConfigListEntry(_("Save service name picons (SNP) as:"), config.plugins.piconmanager.snpsave))
+		files = [bouquetFile(x[0]) for x in allBouquets() if x and x[0]]  # the radio setting above changes them
+		used = len(set(files) - skippedBouquets())
+		bouquets = _("All") if used == len(files) else _("%d of %d") % (used, len(files))
+		self.liste.append(getConfigListEntry(_("Bouquets:") + f" {bouquets}   (" + _("yellow button") + ")",))
 		self.liste.append(getConfigListEntry(_("Exclude IPTV channels:"), config.plugins.piconmanager.exclude_iptv))
 		self.liste.append(getConfigListEntry(_("Include channels hidden by parental control:"), config.plugins.piconmanager.protected))
 		self.liste.append(getConfigListEntry(_("Exclude radio channels:"), config.plugins.piconmanager.exclude_radio))
@@ -1750,6 +1880,12 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		self.liste.append(getConfigListEntry(_("Remember permanently?"), config.plugins.piconmanager.saving))
 		self.liste.append(getConfigListEntry(_("Activate debug logging?"), config.plugins.piconmanager.debug))
 		self["config"].setList(self.liste)
+		if not hasattr(self, "initialValues"):  # for cancel(): the values of this session, not the saved ones
+			self.initialValues = [(x[1], x[1].value) for x in self.liste if len(x) >= 2]
+			self.initialValues.append((config.plugins.piconmanager.skipped_bouquets, config.plugins.piconmanager.skipped_bouquets.value))
+
+	def selectBouquets(self):
+		self.session.openWithCallback(lambda *args: self.load_list(), PiconManagerBouquetScreen)
 
 	def save(self):
 		try:
@@ -1765,16 +1901,14 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 
 			config.plugins.piconmanager.saving.save()
 
-			# "Remember permanently" is about the filters (they stay set for this session without it),
-			# the options are always saved, a cancel() would undo them at once
-			filters = (config.plugins.piconmanager.server, config.plugins.piconmanager.size, config.plugins.piconmanager.creator,
-				config.plugins.piconmanager.bit, config.plugins.piconmanager.alter)
+			# "Remember permanently" is about the filters: without it they stay set (not saved) for this session,
+			# the options are always saved
+			filters = (config.plugins.piconmanager.server, config.plugins.piconmanager.selected, config.plugins.piconmanager.size,
+				config.plugins.piconmanager.creator, config.plugins.piconmanager.bit, config.plugins.piconmanager.alter)
 			for x in self.liste:
-				if len(x) >= 2:
-					if config.plugins.piconmanager.saving.value or not any(x[1] is f for f in filters):
-						x[1].save()
-					else:
-						x[1].cancel()
+				if len(x) >= 2 and (config.plugins.piconmanager.saving.value or not any(x[1] is f for f in filters)):
+					x[1].save()
+			config.plugins.piconmanager.skipped_bouquets.save()
 
 			self.close(
 				self.creator,
@@ -1790,9 +1924,8 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 			print(f"[PiconManager] Error saving piconmanager configuration: {e}")
 
 	def cancel(self):
-		for x in self.liste:
-			if len(x) >= 2:
-				x[1].cancel()
+		for element, value in getattr(self, "initialValues", []):
+			element.value = value
 		self.close(self.creator, self.size, self.bit, self.server, False, False)
 
 
