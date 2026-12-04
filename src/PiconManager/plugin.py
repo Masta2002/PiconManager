@@ -710,10 +710,16 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			}
 		)
 
+		self["MenuActions"] = HelpableActionMap(
+			self, "MenuActions",  # VTi maps MENU in EPGSelectActions to "input_date_time", not to "menu"
+			{
+				"menu": (self.settings, _("More selections")),
+			},
+			-2
+		)
 		self["EPGSelectActions"] = HelpableActionMap(
 			self, "EPGSelectActions",
 			{
-				"menu": (self.settings, _("More selections")),
 				"nextService": (self.sel_satpos_next, _("Next Group")),
 				"prevService": (self.sel_satpos_back, _("Previous Group")),
 				"nextBouquet": (self.sel_satpos_next, _("Next Group")),
