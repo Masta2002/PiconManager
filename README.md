@@ -4,6 +4,41 @@
 
 **Picon Manager by VTi**
 
+Download picons (channel logos) for the channels of your bouquets directly on the receiver - no PC, FTP or manual copying needed.
+
+The plugin reads the picon sets offered on [picons.vuplus-support.org](http://picons.vuplus-support.org/), shows a preview of every set and loads exactly the picons your channel lists need into the picon folder of your choice (internal flash, USB stick, HDD, ...).
+
+## Features
+
+- **Many picon sets:** sets of different creators, sizes (e.g. 100x60, 220x132, 400x240) and colour depths (8 / 32 bit), for satellite, cable and terrestrial reception. Filter the list by group, creator, size, colour depth and age; the set your picon folder holds is marked as *installed*.
+- **Preview:** a picon of the selected set is shown before you download it - a random one (OK shows another one) or always the picon of a channel you choose (INFO), so the sets are easy to compare.
+- **Only what you need:** loads the picons of the channels in your bouquets - all bouquets or the ones you choose, with or without IPTV and radio channels, including channels hidden by parental control. Optionally the whole set (new channels of a later scan have their picon at once).
+- **Only new and changed picons:** a second download of the same set only fetches what changed on the server.
+- **All picon name formats:** service reference picons (`1_0_19_...png`, found by every image), service name picons (SNP, e.g. `daserste.png`) and VTi by-name picons (e.g. `Das Erste.png`). By-name sets are matched to your channel names even with other spelling, umlauts, accents or HD suffixes. How name picons are saved is your choice in the settings.
+- **Remove unused picons:** the picon remover lists the picons no channel of your bouquets uses and deletes them or moves them to the subfolder `removed`. You choose whether the picons of all bouquets are kept or only those of the channels the download uses.
+- **Free space and drive check:** shows the free space of the picon drive and warns when the drive is not mounted.
+
+## Usage
+
+Open *PiconManager* in the plugin browser. Select a set in the list and press GREEN to download it.
+
+| Key | Function |
+|---|---|
+| OK | Show another preview picon of the set |
+| GREEN | Download the picons of the selected set |
+| RED | Select the drive |
+| YELLOW | Select or create the picon folder |
+| BLUE | Open the picon remover |
+| MENU | Settings (filters, download, remover) |
+| INFO | Choose / clear the channel of the preview picon |
+| CH+ / CH- | Next / previous group |
+| 1 / 3 | Previous / next creator |
+| 4 / 6 | Previous / next size |
+| 7 / 9 | Previous / next colour depth |
+| HELP | All keys |
+
+The picons are shown by the picon renderers of your skin (infobar, channel list, EPG). After a download into a new folder, set the same folder as picon path of the image if it does not find it by itself (common paths: `/usr/share/enigma2/picon`, `/media/usb/picon`, `/media/hdd/picon`).
+
 
 ## Github status
 [![Build](https://github.com/oe-alliance-plugins/PiconManager/actions/workflows/buildbot.yml/badge.svg)](https://github.com/oe-alliance-plugins/PiconManager/actions/workflows/buildbot.yml)
