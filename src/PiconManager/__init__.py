@@ -1,4 +1,9 @@
+# -*- coding: utf-8 -*-
+from __future__ import absolute_import, division, print_function
+
 from gettext import bindtextdomain, dgettext, gettext
+from os import environ
+from sys import version_info
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
@@ -8,12 +13,15 @@ PluginLanguagePath = "Extensions/PiconManager/locale"
 
 
 def localeInit():
+	if version_info[0] == 2:  # VTi: gettext picks the language from LANGUAGE (the 2.5 of the image sets it too)
+		environ["LANGUAGE"] = language.getLanguage()[:2]
 	bindtextdomain(PluginLanguageDomain, resolveFilename(SCOPE_PLUGINS, PluginLanguagePath))
 
 
 def _(text):
 	# dgettext returns the text itself when the plugin has no translation, fall back to enigma2's then
-	if (translated := dgettext(PluginLanguageDomain, text)) != text:
+	translated = dgettext(PluginLanguageDomain, text)
+	if translated != text:
 		return translated
 	return gettext(text)
 
