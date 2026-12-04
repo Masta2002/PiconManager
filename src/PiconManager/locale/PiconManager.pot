@@ -17,10 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../plugin.py:1588
-msgid "Activate debug logging?"
-msgstr ""
-
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -196,10 +192,6 @@ msgstr ""
 msgid "Operation completed!"
 msgstr ""
 
-#: ../plugin.py:1586
-msgid "Option:"
-msgstr ""
-
 #: ../plugin.py:487 ../plugin.py:1338
 msgid "Picon folder: "
 msgstr ""
@@ -266,6 +258,159 @@ msgstr ""
 msgid "Save service name picons (SNP) as:"
 msgstr ""
 
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr ""
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr ""
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr ""
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr ""
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr ""
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr ""
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr ""
+
+#: ../plugin.py:97
+msgid "No"
+msgstr ""
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr ""
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr ""
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr ""
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr ""
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr ""
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr ""
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr ""
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr ""
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr ""
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr ""
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr ""
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr ""
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr ""
+
+#: ../plugin.py:1242
+msgid "No channels found in the bouquets.\nCreate a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr ""
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr ""
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr ""
+
+#: ../plugin.py:1977
+msgid "yellow button"
+msgstr ""
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr ""
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr ""
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr ""
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr ""
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr ""
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr ""
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr ""
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr ""
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr ""
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr ""
+
 #: ../plugin.py:1579
 msgid "Select Server:"
 msgstr ""
@@ -292,10 +437,6 @@ msgstr ""
 
 #: ../plugin.py:544
 msgid "Set / clear standard Picon"
-msgstr ""
-
-#: ../plugin.py:1580
-msgid "Set Filter:"
 msgstr ""
 
 #: ../plugin.py:494

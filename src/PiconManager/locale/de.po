@@ -19,10 +19,6 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
-#: ../plugin.py:1588
-msgid "Activate debug logging?"
-msgstr "Debug-Protokollierung aktivieren?"
-
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -198,10 +194,6 @@ msgstr "Öffne Picon Entferner"
 msgid "Operation completed!"
 msgstr "Vorgang abgeschlossen!"
 
-#: ../plugin.py:1586
-msgid "Option:"
-msgstr "Option:"
-
 #: ../plugin.py:487 ../plugin.py:1338
 msgid "Picon folder: "
 msgstr "Piconordner: "
@@ -268,6 +260,159 @@ msgstr "Unbenutzte Picons entfernen"
 msgid "Save service name picons (SNP) as:"
 msgstr "Sendernamen-Picons (SNP) speichern als:"
 
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "IPTV-Sender ausschließen:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Durch Jugendschutz ausgeblendete Sender einbeziehen:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Alle Picons löschen"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Alle %d Picons in %s löschen?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Picon-Ordner eingeben:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Ungültiger Ordnername!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Nein"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Ja, in das enigma2-Log"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Ja, in die Datei %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Debug-Protokoll:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Maximale Größe der Log-Datei"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "allen Bouquets"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "wie beim Download"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Filter der Picon-Liste"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Download"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Picons behalten für Sender aus:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Sonstiges"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "VTi-Name"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "%d unbenutzte Picons nach %s verschieben?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Alle %d Picons nach %s verschieben?"
+
+#: ../plugin.py:1242
+msgid "No channels found in the bouquets.\nCreate a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr "Keine Sender in den Bouquets gefunden.\nLegen Sie ein Bouquet mit Ihren Sendern an oder prüfen Sie Bouquets, IPTV und Radio in den Einstellungen (MENU)."
+
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Bouquets auswählen"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Bouquets:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d von %d"
+
+#: ../plugin.py:1977
+msgid "yellow button"
+msgstr "gelbe Taste"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Radio"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Alle / keine"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Letzter Download:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Alle Picons des Sets laden (nicht nur die Bouquet-Sender):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Radio-Sender ausschließen:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Nur neue und geänderte Picons laden:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Entfernte Picons in den Unterordner \"removed\" verschieben:"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Unverändert: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "unverändert: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Verschoben nach %s: %d"
+
 #: ../plugin.py:1579
 msgid "Select Server:"
 msgstr "Wähle Server:"
@@ -295,10 +440,6 @@ msgstr "Service-Referenz (alle Images)"
 #: ../plugin.py:544
 msgid "Set / clear standard Picon"
 msgstr "Setze / entferne Standardpicon"
-
-#: ../plugin.py:1580
-msgid "Set Filter:"
-msgstr "Setze Filter:"
 
 #: ../plugin.py:494
 msgid "Show group: "
