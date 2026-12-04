@@ -266,6 +266,66 @@ msgstr ""
 msgid "Save service name picons (SNP) as:"
 msgstr ""
 
+#: ../plugin.py:1743
+msgid "Exclude IPTV channels:"
+msgstr ""
+
+#: ../plugin.py:1744
+msgid "Include channels hidden by parental control:"
+msgstr ""
+
+#: ../plugin.py:1451
+msgid "Delete all picons"
+msgstr ""
+
+#: ../plugin.py:1546
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr ""
+
+#: ../plugin.py:1616
+msgid "New folder"
+msgstr ""
+
+#: ../plugin.py:1642
+msgid "Enter Picon Dir:"
+msgstr ""
+
+#: ../plugin.py:1649
+msgid "Invalid folder name!"
+msgstr ""
+
+#: ../plugin.py:1746
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr ""
+
+#: ../plugin.py:1745
+msgid "Exclude radio channels:"
+msgstr ""
+
+#: ../plugin.py:1747
+msgid "Download only new and changed picons:"
+msgstr ""
+
+#: ../plugin.py:1748
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr ""
+
+#: ../plugin.py:1291
+#, python-format
+msgid "Unchanged: %d"
+msgstr ""
+
+#: ../plugin.py:1409
+#, python-format
+msgid "unchanged: %d"
+msgstr ""
+
+#: ../plugin.py:1580
+#, python-format
+msgid "Moved to %s: %d"
+msgstr ""
+
 #: ../plugin.py:1579
 msgid "Select Server:"
 msgstr ""

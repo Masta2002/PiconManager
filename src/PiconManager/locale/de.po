@@ -268,6 +268,66 @@ msgstr "Unbenutzte Picons entfernen"
 msgid "Save service name picons (SNP) as:"
 msgstr "Sendernamen-Picons (SNP) speichern als:"
 
+#: ../plugin.py:1743
+msgid "Exclude IPTV channels:"
+msgstr "IPTV-Sender ausschließen:"
+
+#: ../plugin.py:1744
+msgid "Include channels hidden by parental control:"
+msgstr "Durch Jugendschutz ausgeblendete Sender einbeziehen:"
+
+#: ../plugin.py:1451
+msgid "Delete all picons"
+msgstr "Alle Picons löschen"
+
+#: ../plugin.py:1546
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Alle %d Picons in %s löschen?"
+
+#: ../plugin.py:1616
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+#: ../plugin.py:1642
+msgid "Enter Picon Dir:"
+msgstr "Picon-Ordner eingeben:"
+
+#: ../plugin.py:1649
+msgid "Invalid folder name!"
+msgstr "Ungültiger Ordnername!"
+
+#: ../plugin.py:1746
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Alle Picons des Sets laden (nicht nur die Bouquet-Sender):"
+
+#: ../plugin.py:1745
+msgid "Exclude radio channels:"
+msgstr "Radio-Sender ausschließen:"
+
+#: ../plugin.py:1747
+msgid "Download only new and changed picons:"
+msgstr "Nur neue und geänderte Picons laden:"
+
+#: ../plugin.py:1748
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Entfernte Picons in den Unterordner \"removed\" verschieben:"
+
+#: ../plugin.py:1291
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Unverändert: %d"
+
+#: ../plugin.py:1409
+#, python-format
+msgid "unchanged: %d"
+msgstr "unverändert: %d"
+
+#: ../plugin.py:1580
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Verschoben nach %s: %d"
+
 #: ../plugin.py:1579
 msgid "Select Server:"
 msgstr "Wähle Server:"
