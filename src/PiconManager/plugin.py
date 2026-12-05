@@ -2218,7 +2218,10 @@ class PiconOverviewScreen(Screen):
 		path = None
 		if row:
 			serviceref, name, bouquet, picon = row
-			lines += [name or "<n/a>", _("Bouquet:") + " {}".format(bouquet)]
+			lines += [name or "<n/a>", _("Bouquet:") + " {}".format(bouquet), ":".join(str(serviceref).split(":")[:10])]
+			relayed = streamrelayRef(serviceref)
+			if relayed:
+				lines.append("Streamrelay -> {}".format(relayed.rstrip(":")))
 			if picon:
 				path = join(self.folder, picon)
 				lines.append(_("Picon:") + " {}".format(picon))
