@@ -214,7 +214,7 @@ def ListEntry(entry, installed=False):
 	if installed:
 		setName = "• {}".format(setName)  # the bullet is in the usual skin fonts, the green colour says the rest
 	gap = int(10 * SCALE)
-	w -= gap  # room for the scrollbar
+	w -= int(30 * SCALE)  # room for the scrollbar (drawn inside the list, VTi too)
 	dataWidth = int(w * 0.36)
 	return [entry,
 		(eListboxPythonMultiContent.TYPE_TEXT, x, y, w - dataWidth - gap, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_ELLIPSIS, setName) + color,
@@ -759,8 +759,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="alter" position="615,255" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconslider" position="740,286" size="400,10" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" zPosition="5" />
 		<widget name="picon" position="740,10" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
-		<widget name="list" position="10,315" size="1130,320" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
-""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=217, widths=(180, 180, 180, 220), font=20) + """
+		<widget name="list" position="10,315" size="1130,330" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=200, widths=(170, 170, 170, 270), font=20) + """
 		<ePixmap position="916,650" size="60,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
 		<ePixmap position="977,650" size="60,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
 		<ePixmap position="1038,650" size="60,35" zPosition="3" pixmap="{pic}button_channel.png" transparent="1" alphatest="on" />
