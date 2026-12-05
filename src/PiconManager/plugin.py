@@ -758,6 +758,10 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="altername" position="20,255" size="590,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
 		<widget name="alter" position="615,255" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconslider" position="740,286" size="400,10" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" zPosition="5" />
+		<eLabel position="736,6" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="736,252" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="736,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="1142,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
 		<widget name="picon" position="740,10" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
 		<widget name="list" position="10,315" size="1130,330" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=200, widths=(170, 170, 170, 270), font=20) + """
