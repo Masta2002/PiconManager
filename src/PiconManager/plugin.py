@@ -773,7 +773,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="piconcount" position="20,70" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
 		<widget name="picondownload" position="20,100" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconerror" position="20,130" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="lastdownload" position="740,258" size="400,54" font="Regular;18" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" />
+		<widget name="lastdownload" position="740,258" size="400,54" font="Regular;18" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" noWrap="1" />
 		<widget name="selectedname" position="20,190" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
 		<widget name="selected" position="180,190" size="210,30" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="creatorname" position="20,220" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
@@ -1287,8 +1287,14 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if lastDate:
 			title += "   (" + _("Last download:") + " {})".format(lastDate)
 		self.setTitle(title)
-		lastSet = config.plugins.piconmanager.lastdownloadset.value
-		self["lastdownload"].setText("\n".join(x for x in (_("Last download:") + " {}".format(lastDate) if lastDate else "", lastSet.split(" | ", 1)[-1]) if x))
+		# the set: "satellites | creator - name | size | bit | date | uploader": the date of the download and the size
+		# on the first line, only the set name on the second (the whole entry needs three lines)
+		fields = config.plugins.piconmanager.lastdownloadset.value.split(" | ")
+		first = _("Last download:") + " {}".format(lastDate) if lastDate else ""
+		if first and len(fields) > 2:
+			first += " | {}".format(fields[2])
+		setName = fields[1] if len(fields) > 1 else fields[0]
+		self["lastdownload"].setText("\n".join(x for x in (first, setName) if x))
 
 	def makeList(self, creator="All", size="All", bit="All", server=None, update=True, reload_picons=False, alter=0):
 		"""
