@@ -202,9 +202,18 @@ def ensure_str(s):
 	return toNative(s)
 
 
-def ListEntry(entry, installed=False):
-	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note)."""
+def widgetWidth(widget):
+	"""The width of a shown widget, 0 before it exists."""
+	instance = getattr(widget, "instance", None)
+	return instance.size().width() if instance else 0
+
+
+def ListEntry(entry, installed=False, listWidth=0):
+	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note).
+	listWidth: the width of the list (a skin parameter for the screen of another skin must not reach beyond it)."""
 	x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
+	if listWidth:
+		w = min(w, listWidth - x)
 	color = (INSTALLED_COLOR, INSTALLED_COLOR) if installed else ()
 	if len(entry) <= 8:  # a message line
 		return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, entry[0]) + color]
@@ -1297,7 +1306,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if new_list:
 			installed = self.installedSet()
 			index = next((i for i, x in enumerate(new_list) if "{}/".format(x[1]) == installed), None)
-			self.channelMenuList.setList([ListEntry(x, i == index) for i, x in enumerate(new_list)])
+			listWidth = widgetWidth(self.channelMenuList)
+			self.channelMenuList.setList([ListEntry(x, i == index, listWidth) for i, x in enumerate(new_list)])
 			if index is not None:
 				self.channelMenuList.moveToIndex(index)
 		else:
