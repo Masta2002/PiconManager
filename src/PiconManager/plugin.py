@@ -1412,7 +1412,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 	def keyYellow(self):
 		if self.downloading:
 			return
-		self.session.openWithCallback(self.selectedMediaFile, PiconManagerFolderScreen, self.picondir)
+		setNames = dict(("{}/".format(x[1]), x[0]) for x in self.piconlist if len(x) > 1)  # the set marker holds the url of a set
+		self.session.openWithCallback(self.selectedMediaFile, PiconManagerFolderScreen, self.picondir, setNames)
 
 	def changeDrive(self):
 		if self.downloading:
@@ -2433,21 +2434,49 @@ class PiconOverviewScreen(Screen):
 		self.session.open(MessageBox, _("Picons saved: %d\nRemoved: %d\nErrors: %d") % (written, removed, errors), MessageBox.TYPE_INFO, timeout=10)
 
 
+def folderInfo(path, setNames):
+	"""Picons, symlinks, the set downloaded last and the free space of a folder (folder choice)."""
+	lines = []
+	try:
+		pngs = [x for x in listdir(path) if x.lower().endswith(".png")]
+	except OSError:
+		pngs = []
+	links = sum(1 for x in pngs if islink(join(path, x)))
+	lines.append(_("Picons found: {}").format(len(pngs)))
+	if links:
+		lines.append(_("Symlinks: %d") % links)
+	with suppress(EnvironmentError), openText(join(path, SET_MARKER)) as f:
+		name = setNames.get(f.read().strip(), "")
+		if name:  # "satellites | creator - name | size | ...": the set name and the size
+			fields = name.split(" | ")
+			lines += ["", _("Last download:"), fields[1] if len(fields) > 1 else fields[0]]
+			if len(fields) > 2:
+				lines.append(fields[2])
+	with suppress(EnvironmentError):
+		stat = statvfs(path)
+		free = stat.f_frsize * stat.f_bavail
+		size = "{:.1f} GB".format(free / 1024.0 ** 3) if free >= 1024 ** 3 else "{:.1f} MB".format(free / 1024.0 ** 2)
+		lines += ["", _("Free space:") + " " + size]
+	return "\n".join(lines)
+
+
 class PiconManagerFolderScreen(Screen):
 	skin = scaleSkin(screenHeader("PiconManagerFolderScreen", "Choose Picon folder") + """
 		<widget name="media" position="21,9" size="700,40" font="Regular;24" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="center" />
 		<widget name="folderlist" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+		<widget name="info" position="750,74" size="390,500" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow"), widths=(200, 200, 300), source=True) + """
 	</screen>""")
 
-	def __init__(self, session, initDir):
+	def __init__(self, session, initDir, setNames=None):
 		Screen.__init__(self, session)
 		if not initDir or not isdir(initDir):
 			initDir = "/usr/share/enigma2/"
+		self.setNames = setNames or {}  # set url (as in the set marker): name of the set
 		self.setTitle(_("Choose Picon folder"))
 		self["folderlist"] = FileList(initDir, inhibitMounts=False, inhibitDirs=False, showMountpoints=False, showFiles=False)
 		self["media"] = Label()
+		self["info"] = Label()
 		self["key_green"] = StaticText(_("OK"))
 		self["key_red"] = StaticText(_("Cancel"))
 		self["key_yellow"] = StaticText(_("New folder"))
@@ -2466,6 +2495,7 @@ class PiconManagerFolderScreen(Screen):
 			},
 			-1
 		)
+		self.onLayoutFinish.append(self.updateFile)
 
 	def cancel(self):
 		self.close(None)
@@ -2523,7 +2553,9 @@ class PiconManagerFolderScreen(Screen):
 
 	def updateFile(self):
 		selection = self["folderlist"].getSelection()
-		self["media"].setText(selection[0] if selection and selection[0] else "")
+		path = selection[0] if selection and selection[0] else ""
+		self["media"].setText(path)
+		self["info"].setText(folderInfo(path, self.setNames) if path and isdir(path) else "")
 
 
 class PiconManagerBouquetScreen(Screen):
@@ -2623,12 +2655,13 @@ class PiconManagerBouquetScreen(Screen):
 class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 	skin = scaleSkin(screenHeader("pm_conf", "PiconManager - Settings") + """
 		<widget name="config" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+		<widget name="settinghelp" position="750,74" size="390,500" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow")) + """
 	</screen>""")
 
 	def __init__(self, session):
 		self.liste = []
+		self.helps = []  # the explanation of each entry of self.liste
 		self.size = config.plugins.piconmanager.size.value
 		self.creator = config.plugins.piconmanager.creator.value
 		self.bit = config.plugins.piconmanager.bit.value
@@ -2641,6 +2674,7 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		self["key_green"] = Label(_("OK"))
 		self["key_red"] = Label(_("Cancel"))
 		self["key_yellow"] = Label(_("Choose the bouquets"))
+		self["settinghelp"] = Label()
 
 		self["SetupActions"] = HelpableActionMap(
 			self, "SetupActions",
@@ -2661,56 +2695,68 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 			-1
 		)
 
+		self["config"].onSelectionChanged.append(self.showDescription)
 		self.onLayoutFinish.append(self.load_list)
+
+	def showDescription(self):
+		"""The explanation of the entry under the cursor (right of the list)."""
+		index = self["config"].getCurrentIndex()
+		self["settinghelp"].setText(self.helps[index] if 0 <= index < len(self.helps) else "")
 
 	def load_list(self):
 		pm = config.plugins.piconmanager
 		self.liste = []
+		self.helps = []
 
 		def textLine(text):
 			# VTi's config list wants a config element in every line: an empty one that can not change
 			self.liste.append(getConfigListEntry(text, NoSave(ConfigNothing())) if PY2 else getConfigListEntry(text,))
+			self.helps.append("")
 
 		def header(text):
 			textLine("------  {}  ------".format(text))
 
-		def entry(text, element):
+		def entry(text, element, help=""):
 			self.liste.append(getConfigListEntry(text, element))
+			self.helps.append(help)
 
 		header(_("Filter of the picon list"))
 		if len(server_choices) > 1:
-			entry(_("Select Server:"), pm.server)
-		entry(_("Show group: "), pm.selected)
-		entry(_("Size"), pm.size)
-		entry(_("Creator"), pm.creator)
-		entry(_("Color depth: "), pm.bit)
-		entry(_("Not older than X days:"), pm.alter)
-		entry(_("Remember permanently?"), pm.saving)
+			entry(_("Select Server:"), pm.server, _("The server the list of the picon sets comes from."))
+		entry(_("Show group: "), pm.selected, _("Show only the picon sets of this group (satellite, cable, terrestrial)."))
+		entry(_("Size"), pm.size, _("Show only the picon sets of this picon size."))
+		entry(_("Creator"), pm.creator, _("Show only the picon sets of this creator."))
+		entry(_("Color depth: "), pm.bit, _("Show only the picon sets of this color depth."))
+		entry(_("Not older than X days:"), pm.alter, _("Show only the picon sets updated within the last X days (0: all)."))
+		entry(_("Remember permanently?"), pm.saving, _("Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."))
 
 		header(_("Download"))
 		files = [bouquetFile(x[0]) for x in allBouquets() if x and x[0]]  # the radio setting below changes them
 		used = len(set(files) - skippedBouquets())
 		bouquets = _("All") if used == len(files) else _("%d of %d") % (used, len(files))
 		textLine(_("Bouquets:") + " {}   (".format(bouquets) + _("yellow button") + ")")
-		entry(_("Exclude IPTV channels:"), pm.exclude_iptv)
-		entry(_("Exclude radio channels:"), pm.exclude_radio)
-		entry(_("Skip the bouquet \"Last Scanned\":"), pm.skip_lastscanned)
-		entry(_("Include channels hidden by parental control:"), pm.protected)
-		entry(_("Download all picons of the set (not only the bouquet channels):"), pm.whole_set)
-		entry(_("Download only new and changed picons:"), pm.only_changed)
-		entry(_("Save service name picons (SNP) as:"), pm.snpsave)
-		entry(_("Save a picon several channels share once (symlinks):"), pm.symlinks)
-		entry(_("Streamrelay channels: picon of the relayed channel:"), pm.streamrelay)
+		self.helps[-1] = _("The bouquets whose channels get picons. The yellow button chooses them.")
+		entry(_("Exclude IPTV channels:"), pm.exclude_iptv, _("Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."))
+		entry(_("Exclude radio channels:"), pm.exclude_radio, _("The radio bouquets get no picons."))
+		entry(_("Skip the bouquet \"Last Scanned\":"), pm.skip_lastscanned, _("The channels found by the last scan get no picons."))
+		entry(_("Include channels hidden by parental control:"), pm.protected, _("Channels the parental control hides in the channel list get picons too."))
+		entry(_("Download all picons of the set (not only the bouquet channels):"), pm.whole_set, _("Every picon of the set, also for channels that are in no bouquet."))
+		entry(_("Download only new and changed picons:"), pm.only_changed, _("When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."))
+		entry(_("Save service name picons (SNP) as:"), pm.snpsave, _("The file names picons of sets by channel name are saved under. The service reference works with every image."))
+		entry(_("Save a picon several channels share once (symlinks):"), pm.symlinks, _("Channels sharing a picon get a link to one file instead of a copy each."))
+		entry(_("Streamrelay channels: picon of the relayed channel:"), pm.streamrelay, _("Channels relayed by the stream relay get the picon of the channel they relay."))
 
 		header(_("Remove unused picons"))
-		entry(_("Keep the picons of the channels of:"), pm.unused_scope)
-		entry(_("Move removed picons to the subfolder \"removed\":"), pm.move_unused)
+		entry(_("Keep the picons of the channels of:"), pm.unused_scope, _("The picons of these channels count as used when removing unused picons."))
+		entry(_("Move removed picons to the subfolder \"removed\":"), pm.move_unused, _("Removed picons are moved to the subfolder \"removed\" of the picon folder instead of deleted."))
 
 		header(_("Other"))
-		entry(_("Debug log:"), pm.logfile)
+		entry(_("Debug log:"), pm.logfile, _("A log of the downloads with times: into the enigma2 log or into a file."))
 		if pm.logfile.value not in ("", CONSOLE):
-			entry("    " + _("Maximum log file size"), pm.logsize)  # bigger: the file becomes <file>.1
+			# bigger: the file becomes <file>.1
+			entry("    " + _("Maximum log file size"), pm.logsize, _("A bigger log file is renamed to <file>.1 and a new one is started."))
 		self["config"].setList(self.liste)
+		self.showDescription()
 		if not hasattr(self, "initialValues"):  # for cancel(): the values of this session, not the saved ones
 			self.initialValues = [(x[1], x[1].value) for x in self.liste if len(x) >= 2]
 			self.initialValues += [(x, x.value) for x in (pm.skipped_bouquets, pm.logsize)]

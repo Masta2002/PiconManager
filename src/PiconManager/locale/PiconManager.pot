@@ -628,3 +628,87 @@ msgstr ""
 #: ../plugin.py:2481
 msgid "For the download:"
 msgstr ""
+
+#: ../plugin.py:2725
+msgid "The server the list of the picon sets comes from."
+msgstr ""
+
+#: ../plugin.py:2726
+msgid "Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr ""
+
+#: ../plugin.py:2727
+msgid "Show only the picon sets of this picon size."
+msgstr ""
+
+#: ../plugin.py:2728
+msgid "Show only the picon sets of this creator."
+msgstr ""
+
+#: ../plugin.py:2729
+msgid "Show only the picon sets of this color depth."
+msgstr ""
+
+#: ../plugin.py:2730
+msgid "Show only the picon sets updated within the last X days (0: all)."
+msgstr ""
+
+#: ../plugin.py:2731
+msgid "Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."
+msgstr ""
+
+#: ../plugin.py:2738
+msgid "The bouquets whose channels get picons. The yellow button chooses them."
+msgstr ""
+
+#: ../plugin.py:2739
+msgid "Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."
+msgstr ""
+
+#: ../plugin.py:2740
+msgid "The radio bouquets get no picons."
+msgstr ""
+
+#: ../plugin.py:2741
+msgid "The channels found by the last scan get no picons."
+msgstr ""
+
+#: ../plugin.py:2742
+msgid "Channels the parental control hides in the channel list get picons too."
+msgstr ""
+
+#: ../plugin.py:2743
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr ""
+
+#: ../plugin.py:2744
+msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
+msgstr ""
+
+#: ../plugin.py:2745
+msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
+msgstr ""
+
+#: ../plugin.py:2746
+msgid "Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+
+#: ../plugin.py:2750
+msgid "The picons of these channels count as used when removing unused picons."
+msgstr ""
+
+#: ../plugin.py:2751
+msgid "Removed picons are moved to the subfolder \"removed\" of the picon folder instead of deleted."
+msgstr ""
+
+#: ../plugin.py:2754
+msgid "A log of the downloads with times: into the enigma2 log or into a file."
+msgstr ""
+
+#: ../plugin.py:2757
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr ""
+
+#: ../plugin.py:2747
+msgid "Channels relayed by the stream relay get the picon of the channel they relay."
+msgstr ""

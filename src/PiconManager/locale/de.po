@@ -635,3 +635,87 @@ msgstr "Fenster ausblenden"
 #: ../plugin.py:2481
 msgid "For the download:"
 msgstr "Für den Download:"
+
+#: ../plugin.py:2725
+msgid "The server the list of the picon sets comes from."
+msgstr "Der Server, von dem die Liste der Picon-Sets kommt."
+
+#: ../plugin.py:2726
+msgid "Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr "Nur die Picon-Sets dieser Gruppe anzeigen (Satellit, Kabel, Terrestrisch)."
+
+#: ../plugin.py:2727
+msgid "Show only the picon sets of this picon size."
+msgstr "Nur die Picon-Sets dieser Picon-Größe anzeigen."
+
+#: ../plugin.py:2728
+msgid "Show only the picon sets of this creator."
+msgstr "Nur die Picon-Sets dieses Erstellers anzeigen."
+
+#: ../plugin.py:2729
+msgid "Show only the picon sets of this color depth."
+msgstr "Nur die Picon-Sets dieser Farbtiefe anzeigen."
+
+#: ../plugin.py:2730
+msgid "Show only the picon sets updated within the last X days (0: all)."
+msgstr "Nur die Picon-Sets anzeigen, die in den letzten X Tagen aktualisiert wurden (0: alle)."
+
+#: ../plugin.py:2731
+msgid "Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."
+msgstr "Ja: die Filter oben bleiben für den nächsten Start erhalten. Nein: sie gelten, bis das Plugin geschlossen wird."
+
+#: ../plugin.py:2738
+msgid "The bouquets whose channels get picons. The yellow button chooses them."
+msgstr "Die Bouquets, deren Sender Picons bekommen. Die gelbe Taste wählt sie aus."
+
+#: ../plugin.py:2739
+msgid "Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."
+msgstr "Stream-Sender (IPTV) bekommen keine Picons, und beim Entfernen unbenutzter Picons bleiben ihre erhalten."
+
+#: ../plugin.py:2740
+msgid "The radio bouquets get no picons."
+msgstr "Die Radio-Bouquets bekommen keine Picons."
+
+#: ../plugin.py:2741
+msgid "The channels found by the last scan get no picons."
+msgstr "Die beim letzten Suchlauf gefundenen Sender bekommen keine Picons."
+
+#: ../plugin.py:2742
+msgid "Channels the parental control hides in the channel list get picons too."
+msgstr "Sender, die der Jugendschutz in der Kanalliste ausblendet, bekommen auch Picons."
+
+#: ../plugin.py:2743
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr "Jedes Picon des Sets, auch für Sender, die in keinem Bouquet sind."
+
+#: ../plugin.py:2744
+msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
+msgstr "Ist dasselbe Set schon im Ordner, werden unveränderte Picons nur mit dem Server abgeglichen und nicht neu geladen."
+
+#: ../plugin.py:2745
+msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
+msgstr "Die Dateinamen, unter denen Picons von Sets nach Sendernamen gespeichert werden. Die Service-Referenz funktioniert mit jedem Image."
+
+#: ../plugin.py:2746
+msgid "Channels sharing a picon get a link to one file instead of a copy each."
+msgstr "Sender mit demselben Picon bekommen einen Link auf eine Datei statt je einer Kopie."
+
+#: ../plugin.py:2750
+msgid "The picons of these channels count as used when removing unused picons."
+msgstr "Die Picons dieser Sender gelten beim Entfernen unbenutzter Picons als benutzt."
+
+#: ../plugin.py:2751
+msgid "Removed picons are moved to the subfolder \"removed\" of the picon folder instead of deleted."
+msgstr "Entfernte Picons werden in den Unterordner \"removed\" des Picon-Ordners verschoben statt gelöscht."
+
+#: ../plugin.py:2754
+msgid "A log of the downloads with times: into the enigma2 log or into a file."
+msgstr "Ein Protokoll der Downloads mit Zeiten: ins enigma2-Log oder in eine Datei."
+
+#: ../plugin.py:2757
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr "Eine größere Logdatei wird in <Datei>.1 umbenannt und eine neue begonnen."
+
+#: ../plugin.py:2747
+msgid "Channels relayed by the stream relay get the picon of the channel they relay."
+msgstr "Über das Streamrelay weitergeleitete Sender bekommen das Picon des Senders, den sie weiterleiten."
