@@ -623,3 +623,7 @@ msgstr "Bouquet \"Zuletzt gescannt\" überspringen:"
 #: ../plugin.py:2479
 msgid "Save a picon several channels share once (symlinks):"
 msgstr "Gemeinsame Picons mehrerer Sender nur einmal speichern (Symlinks):"
+
+#: ../plugin.py:2565
+msgid "Streamrelay channels: picon of the relayed channel:"
+msgstr "Streamrelay-Sender: Picon des Originalsenders:"

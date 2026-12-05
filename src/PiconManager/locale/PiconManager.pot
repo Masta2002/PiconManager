@@ -616,3 +616,7 @@ msgstr ""
 #: ../plugin.py:2479
 msgid "Save a picon several channels share once (symlinks):"
 msgstr ""
+
+#: ../plugin.py:2565
+msgid "Streamrelay channels: picon of the relayed channel:"
+msgstr ""

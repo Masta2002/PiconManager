@@ -147,6 +147,9 @@ config.plugins.piconmanager.whole_set = ConfigYesNo(default=False)
 config.plugins.piconmanager.skip_lastscanned = ConfigYesNo(default=False)  # download: leave out the bouquet "Last Scanned"
 # download / channel overview: a picon several channels share is saved once, the other channels get a symlink to it
 config.plugins.piconmanager.symlinks = ConfigYesNo(default=True)
+# OScam streamrelay channels (DVB reference with the relayed reference in the URL): the VTi picon renderer only looks
+# for the reference before the URL, it gets a symlink to the picon of the relayed channel
+config.plugins.piconmanager.streamrelay = ConfigYesNo(default=True)
 config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
 # bouquet files left out (| separated, e.g. userbouquet.iptv.tv): new bouquets are used without a change of the settings
 config.plugins.piconmanager.skipped_bouquets = ConfigText(default="", fixed_size=False)
@@ -443,6 +446,25 @@ def isIptvService(serviceref):
 	return fields[0] not in ("1", "8192") or (len(fields) > 10 and "%3a" in fields[10].lower())
 
 
+def streamrelayRef(serviceref):
+	"""The DVB reference an OScam streamrelay service relays, "" for other services (and with the setting off):
+	1:0:19:6E:D:85:21:0:0:0:http%3a//127.0.0.1%3a17999/1%3a0%3a19%3a6E%3aD%3a85%3aC00000%3a0%3a0%3a0%3a:Sky Atlantic
+	-> 1:0:19:6E:D:85:C00000:0:0:0:"""
+	if not config.plugins.piconmanager.streamrelay.value:
+		return ""
+	fields = str(serviceref).split(":", 10)
+	if len(fields) < 11 or fields[0] != "1":
+		return ""
+	match = search(r"^https?://[^/]+/((?:[0-9A-Fa-f]+:){10})", unquote(fields[10].split(":", 1)[0]))
+	return match.group(1) if match else ""
+
+
+def streamrelayPiconName(serviceref):
+	"""The picon file name the VTi picon renderer looks for: the fields before the URL as they are."""
+	fields = piconFields(serviceref)
+	return "{}.png".format("_".join(fields)) if fields else ""
+
+
 def refKey(serviceref):
 	"""The first 10 fields of a service reference in upper case, to compare references."""
 	return ":".join(str(serviceref).strip().split(":")[:10]).upper()
@@ -574,7 +596,7 @@ def protectedServices(extensions, skipped=()):
 
 
 LOGGED_SETTINGS = ("savetopath", "server", "selected", "creator", "size", "bit", "alter", "saving", "skipped_bouquets",
-	"exclude_iptv", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "unused_scope", "move_unused",
+	"exclude_iptv", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "streamrelay", "unused_scope", "move_unused",
 	"spicon", "lastdownload", "logsize")
 
 
@@ -608,7 +630,8 @@ def logStart(channels):
 
 def buildChannellist(allAlternatives=False, asDownload=True):
 	"""(serviceref, servicename) of the services of the bouquets chosen in the settings, without the IPTV / radio
-	services when the settings exclude them; with asDownload=False the services of every bouquet."""
+	services when the settings exclude them; with asDownload=False the services of every bouquet. A streamrelay
+	service is no IPTV service, the relayed DVB service follows it (its picon is the one the streamrelay one links to)."""
 	channellist = []
 	seen = set()
 	excludeIptv = asDownload and config.plugins.piconmanager.exclude_iptv.value
@@ -626,11 +649,13 @@ def buildChannellist(allAlternatives=False, asDownload=True):
 		if config.plugins.piconmanager.protected.value:
 			services.extend(protectedServices((".tv", ".radio") if withRadio else (".tv",), skipped))
 		for serviceref, servicename in services:
-			if excludeIptv and isIptvService(serviceref):
+			relayed = streamrelayRef(serviceref)
+			if excludeIptv and not relayed and isIptvService(serviceref):
 				continue
-			if refKey(serviceref) not in seen:
-				seen.add(refKey(serviceref))
-				channellist.append((serviceref, servicename))
+			for ref in (serviceref, relayed):
+				if ref and refKey(ref) not in seen:
+					seen.add(refKey(ref))
+					channellist.append((ref, servicename))
 		print("[PiconManager] Built channel list with", len(channellist), "entries")
 	except Exception as e:
 		print("[PiconManager] Critical error building channel list: {}".format(e))
@@ -1432,6 +1457,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		# job: [(url, path) candidates tried in order, picons to remove after a download, label, linked jobs]
 		jobs = []
 		linkedCount = 0
+		# streamrelay channels: no picon of their own on the server, linked to the relayed channel after the download
+		self.relays = [(channel[0], relayed, channel[1]) for channel in self.chlist for relayed in [streamrelayRef(channel[0])] if relayed]
 		if config.plugins.piconmanager.whole_set.value and available:
 			# every picon of the set with its own name, whatever the bouquets hold (new channels of a scan have
 			# their picon at once)
@@ -1445,7 +1472,10 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			# name picons several channels share ("WDR" for the regional WDR channels, a by-name picon saved with the
 			# service reference of each channel): loaded once, the other channels get a symlink to it
 			byUrls = {} if mode != MODE_REF and config.plugins.piconmanager.symlinks.value else None
+			relayRefs = {x[0] for x in self.relays}
 			for channel in self.chlist:
+				if channel[0] in relayRefs:
+					continue
 				job = self.getDownloadPaths(channel, mode, baseUrl, available)
 				if not job:
 					continue
@@ -1468,7 +1498,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.countlinked = 0
 		modeNames = {MODE_REF: "service reference", MODE_NAME: "by name", MODE_SNP: "SNP"}
 		log("set {}, {} picons, saved as {}, {} names in the set list, {} channels -> {} downloads into {}".format(baseUrl, modeNames.get(mode, mode), config.plugins.piconmanager.snpsave.value, len(available), len(self.chlist), len(jobs), self.piconfolder)
-			+ (" (+ {} channels with a symlink to one of them)".format(linkedCount) if linkedCount else ""))
+			+ (" (+ {} channels with a symlink to one of them)".format(linkedCount) if linkedCount else "")
+			+ (" (+ {} streamrelay channels)".format(len(self.relays)) if self.relays else ""))
 		if not jobs:
 			self.downloadFinished(None)
 			return
@@ -1552,6 +1583,25 @@ class PiconManagerScreen(Screen, HelpableScreen):
 					self.countlinked += 1
 				self.removeDouble(linkPath, linkOtherPaths)
 
+	def linkStreamrelay(self):
+		"""A streamrelay channel gets a symlink to the picon its relayed channel shows (a picon file of its own is kept)."""
+		relays = getattr(self, "relays", ())
+		if not relays:
+			return
+		with suppress(EnvironmentError):
+			files = set(listdir(self.piconfolder))
+			for serviceref, relayed, servicename in relays:
+				name = streamrelayPiconName(serviceref)
+				path = join(self.piconfolder, name)
+				if not name or (isfile(path) and not islink(path)):
+					continue
+				source = channelPicon(files, relayed, servicename)
+				if not source or source == name:
+					log("streamrelay {}: no picon of {}".format(cleanServiceName(servicename), relayed))
+					continue
+				if linkPicon(join(self.piconfolder, source), path):
+					self.countlinked += 1
+
 	def updateProgress(self, label=""):
 		done = self.countload + self.countunchanged + self.counterrors + self.countskipped
 		now = monotonic()
@@ -1578,6 +1628,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if not self.cancelled and self.total_downloads:
 			with suppress(EnvironmentError), openText(join(self.piconfolder, SET_MARKER), "w") as f:
 				f.write(self.setUrl)
+			self.linkStreamrelay()
 			self.writeMissing()
 			config.plugins.piconmanager.lastdownload.value = date.today().strftime("%d.%m.%Y")  # the date format of the picon list
 			config.plugins.piconmanager.lastdownload.save()
@@ -2511,6 +2562,7 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		entry(_("Download only new and changed picons:"), pm.only_changed)
 		entry(_("Save service name picons (SNP) as:"), pm.snpsave)
 		entry(_("Save a picon several channels share once (symlinks):"), pm.symlinks)
+		entry(_("Streamrelay channels: picon of the relayed channel:"), pm.streamrelay)
 
 		header(_("Remove unused picons"))
 		entry(_("Keep the picons of the channels of:"), pm.unused_scope)
