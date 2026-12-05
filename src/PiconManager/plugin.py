@@ -194,16 +194,19 @@ def scaleSkin(skin):
 	return sub(r'(font="[^;"]+;)(\d+)"', scaleNumbers, skin)
 
 
-def colorButtons(y, colors, x=20, step=245, widths=(200,), font=22, source=False):
+def colorButtons(y, colors, x=20, step=245, widths=(200,), font=22, source=False, gap=None):
 	"""Skin snippet of the color buttons: the round button picture (scaled with the skin) centered to its key_xxx label;
-	source: the key_xxx texts are StaticText sources (like the skins of VTi expect them in the folder screen)."""
+	source: the key_xxx texts are StaticText sources (like the skins of VTi expect them in the folder screen).
+	With gap the buttons follow each other (label width + gap) instead of a fixed step. The labels do not wrap: a
+	second line was cut off and moved the first one up."""
 	parts = []
+	left = x
 	for i, color in enumerate(colors):
-		left = x + i * step
 		width = widths[min(i, len(widths) - 1)]
 		parts.append('<ePixmap position="{},{}" size="25,25" zPosition="3" pixmap="{{pic}}button_{}.png" scale="1" transparent="1" alphatest="blend" />'.format(left, y + 3, color))
 		widget = 'source="key_{}" render="Label"' if source else 'name="key_{}"'
-		parts.append(('<widget ' + widget + ' position="{},{}" size="{},31" font="Regular;{}" transparent="1" zPosition="3" valign="center" />').format(color, left + 32, y, width, font))
+		parts.append(('<widget ' + widget + ' position="{},{}" size="{},31" font="Regular;{}" transparent="1" zPosition="3" valign="center" noWrap="1" />').format(color, left + 32, y, width, font))
+		left += 32 + width + gap if gap is not None else step
 	return "\n".join(parts)
 
 
@@ -765,34 +768,39 @@ def screenHeader(name, title, showTitle=True):
 
 
 class PiconManagerScreen(Screen, HelpableScreen):
-	# the title is set by showTitle() into the window title; the preview picon fills the top right corner
+	# the plugin name and version top left (showTitle(), also the window title); the preview picon fills the top right
+	# corner; the download progress below the filters (with the percent it reached, also of a cancelled download)
 	skin = scaleSkin(screenHeader("PiconManager", "PiconManager", showTitle=False) + """
-		<widget name="piconpath" position="20,10" size="190,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconpath2" position="210,10" size="500,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconspace" position="20,40" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconcount" position="20,70" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="picondownload" position="20,100" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconerror" position="20,130" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="pmtitle" position="20,4" size="690,36" font="Regular;26" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" valign="center" noWrap="1" />
+		<widget name="piconpath" position="20,44" size="190,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconpath2" position="210,44" size="500,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="piconspace" position="20,72" size="350,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconcount" position="380,72" size="335,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="picondownload" position="20,100" size="350,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconerror" position="380,100" size="335,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
 		<widget name="lastdownload" position="740,258" size="400,54" font="Regular;18" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" noWrap="1" />
-		<widget name="selectedname" position="20,190" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="selected" position="180,190" size="210,30" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="creatorname" position="20,220" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="creator" position="180,220" size="210,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="sizename" position="390,190" size="220,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="size" position="615,190" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="bitname" position="390,220" size="220,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="bit" position="615,220" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="spiconname" position="20,160" size="190,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="spicon" position="210,159" size="503,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="altername" position="20,255" size="590,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="alter" position="615,255" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="spiconname" position="20,128" size="190,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="spicon" position="210,128" size="503,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="selectedname" position="20,158" size="160,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="selected" position="180,158" size="210,28" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="sizename" position="390,158" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="size" position="615,158" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="creatorname" position="20,188" size="160,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="creator" position="180,188" size="210,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="bitname" position="390,188" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="bit" position="615,188" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconslider" position="20,224" size="330,24" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" transparent="1" zPosition="3" />
+		<widget name="piconpercent" position="20,224" size="330,24" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
+		<widget name="altername" position="360,220" size="250,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="alter" position="615,220" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconslidername" position="20,254" size="690,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
 		<eLabel position="736,6" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
 		<eLabel position="736,252" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
 		<eLabel position="736,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
 		<eLabel position="1142,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
 		<widget name="picon" position="740,10" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
 		<widget name="list" position="10,315" size="1130,330" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
-""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=200, widths=(170, 170, 170, 250), font=20) + """
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, widths=(165, 110, 165, 245), font=18, gap=8) + """
 		<ePixmap position="896,650" size="47,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
 		<ePixmap position="946,650" size="47,35" zPosition="3" pixmap="{pic}button_epg.png" transparent="1" alphatest="on" />
 		<ePixmap position="996,650" size="47,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
@@ -844,7 +852,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['piconcount'] = Label(_("Reading Channels..."))
 		self['picondownload'] = Label(_("Picons loaded: "))
 		self['piconerror'] = Label(_("Picons not found: "))
-		self['piconslidername'] = Label()  # progress bar and its label: only in image skins, the download has its own window
+		self['piconslidername'] = Label()  # state of the last download below its progress bar
+		self['piconpercent'] = Label()  # the percent in the progress bar
+		self['pmtitle'] = Label()
 		self['lastdownload'] = Label()
 		self['selectedname'] = Label(_("Show group: "))
 		self['selected'] = Label()
@@ -905,8 +915,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				"prevService": (self.sel_satpos_back, _("Previous Group")),
 				"nextBouquet": (self.sel_satpos_next, _("Next Group")),
 				"prevBouquet": (self.sel_satpos_back, _("Previous Group")),
-				"info": (self.set_picon, _("Set / clear standard Picon")),
-				"epg": (self.set_picon, _("Set / clear standard Picon")),  # remotes without INFO key (openATV: KEY_EPG)
+				"info": (self.set_picon, _("Set / clear standard Picon")),  # VTi: the EPG key of Vu+ remotes sends KEY_INFO
+				"epg": (self.set_picon, _("Set / clear standard Picon")),
 				"red": (self.changeDrive, _("Select drive")),
 				"timerAdd": (self.downloadPicons, _("Download picons")),
 				"yellow": (self.keyYellow, _("Select path")),
@@ -1288,6 +1298,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if lastDate:
 			title += "   (" + _("Last download:") + " {})".format(lastDate)
 		self.setTitle(title)
+		self["pmtitle"].setText("{}   {} {}".format(pname, _("V"), pversion))
 		# the set: "satellites | creator - name | size | bit | date | uploader": the date of the download and the size
 		# on the first line, only the set name on the second (the whole entry needs three lines)
 		fields = config.plugins.piconmanager.lastdownloadset.value.split(" | ")
@@ -1571,7 +1582,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				remove(markerPath)  # written again when the download of this set is complete
 		log("only new and changed picons (If-Modified-Since)" if self.conditional else "all picons (another set in the folder or setting off)")
 
-		self.activityslider.setValue(0)  # percent, see PiconDownloadScreen
+		self.setProgress(0)
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
 		self.setName = current_item[0][0]
@@ -1666,11 +1677,16 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if done < self.total_downloads and now - self.lastProgressUpdate < 0.2:  # at most 5 redraws a second
 			return
 		self.lastProgressUpdate = now
-		self.activityslider.setValue(percent(done, self.total_downloads))
+		self.setProgress(percent(done - self.countskipped, self.total_downloads))  # skipped: cancelled, not done
 		self['picondownload'].setText(_("Picons loaded: ") + " {}".format(self.countload))
 		self['piconerror'].setText(_("Picons not found: ") + " {}".format(self.counterrors))
 		if self.progressDialog:
 			self.progressDialog.update(done, self.countload, self.counterrors, label, self.countunchanged)
+
+	def setProgress(self, value):
+		"""The progress bar below the filters and its percent (percent, see PiconDownloadScreen)."""
+		self.activityslider.setValue(value)
+		self["piconpercent"].setText("{} %".format(value))
 
 	def downloadFinished(self, result):
 		self.downloading = False
@@ -1682,7 +1698,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.keyLocked = False
 		self['piconslidername'].setText(_("Download cancelled") if self.cancelled else _("Download Completed"))
 		self["piconpath2"].setText(self.piconfolder)
-		self.activityslider.setValue(100)
+		done = self.countload + self.countunchanged + self.counterrors
+		self.setProgress(percent(done, self.total_downloads) if self.cancelled else 100)  # how far a cancelled one came
 		if not self.cancelled and self.total_downloads:
 			with suppress(EnvironmentError), openText(join(self.piconfolder, SET_MARKER), "w") as f:
 				f.write(self.setUrl)
@@ -1832,6 +1849,7 @@ class PiconDownloadScreen(Screen):
 	skin = scaleSkin("""<screen name="PiconDownloadScreen" title="Download picons" position="center,center" size="760,280">
 		<widget name="setname" position="20,12" size="720,56" font="Regular;22" foregroundColor="#00fba207" transparent="1" valign="center" />
 		<widget name="progress" position="20,85" size="720,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" />
+		<widget name="percent" position="20,85" size="720,22" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
 		<widget name="status" position="20,120" size="720,30" font="Regular;22" transparent="1" />
 		<widget name="channel" position="20,155" size="720,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" noWrap="1" />
 """ + colorButtons(232, ("red", "green"), widths=(300, 300), step=370, font=20) + """
@@ -1846,6 +1864,7 @@ class PiconDownloadScreen(Screen):
 		# percent with the default range 0-100: VTi's ProgressBar.setRange() keeps no range before the widget
 		# exists (the bar was full after 100 picons)
 		self["progress"] = ProgressBar()
+		self["percent"] = Label()
 		self["status"] = Label()
 		self["channel"] = Label()
 		self["key_red"] = Label(_("Cancel download"))
@@ -1873,6 +1892,7 @@ class PiconDownloadScreen(Screen):
 
 	def update(self, done, loaded, notFound, label="", unchanged=0):
 		self["progress"].setValue(percent(done, self.total))
+		self["percent"].setText("{} %".format(percent(done, self.total)))
 		status = _("{done} of {total} - loaded: {loaded}, not found: {notfound}").format(done=done, total=self.total, loaded=loaded, notfound=notFound)
 		if unchanged:
 			status += ", " + _("unchanged: %d") % unchanged
