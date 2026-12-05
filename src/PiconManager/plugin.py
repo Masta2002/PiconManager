@@ -2050,7 +2050,7 @@ class PiconOverviewScreen(Screen):
 		self.folder = join(folder, "")
 		self.channels = []
 		self.rows = []  # (serviceref, servicename, bouquet, picon file or "")
-		self.shown = []
+		self.listedRows = []
 		self.onlyMissing = False
 		self.setTitle(_("Channel overview"))
 		self["list"] = createPiconMenuList()
@@ -2087,13 +2087,13 @@ class PiconOverviewScreen(Screen):
 
 	def showList(self):
 		current = self.currentRow()
-		oldIndex = self["list"].getSelectedIndex() if self.shown else 0
-		self.shown = [x for x in self.rows if not (self.onlyMissing and x[3])]
-		self["list"].setList([self.entry(x) for x in self.shown])
+		oldIndex = self["list"].getSelectedIndex() if self.listedRows else 0
+		self.listedRows = [x for x in self.rows if not (self.onlyMissing and x[3])]
+		self["list"].setList([self.entry(x) for x in self.listedRows])
 		# the same channel again; gone (it got a picon while only the channels without are shown): the next one
-		index = next((i for i, x in enumerate(self.shown) if current and x[0] == current[0]), None)
-		if self.shown:
-			self["list"].moveToIndex(index if index is not None else min(oldIndex, len(self.shown) - 1))
+		index = next((i for i, x in enumerate(self.listedRows) if current and x[0] == current[0]), None)
+		if self.listedRows:
+			self["list"].moveToIndex(index if index is not None else min(oldIndex, len(self.listedRows) - 1))
 		missing = sum(1 for x in self.rows if not x[3])
 		self["count"].setText(_("Channels: %d, without picon: %d") % (len(self.rows), missing))
 		self["key_yellow"].setText(_("All channels") if self.onlyMissing else _("Only without picon"))
@@ -2103,7 +2103,8 @@ class PiconOverviewScreen(Screen):
 		"""A list line: channel name left, the name format of its picon right (red without picon)."""
 		serviceref, name, bouquet, picon = row
 		x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
-		w = min(w, self["list"].instance.size().width() if self["list"].instance else w) - int(15 * SCALE)
+		# the list width without the scrollbar (VTi draws the lines narrower than the widget while it shows one)
+		w = min(w, self["list"].instance.size().width() if self["list"].instance else w) - x - int(30 * SCALE)
 		if picon:
 			status = piconKind(picon, name)
 			if islink(join(self.folder, picon)):
@@ -2118,8 +2119,8 @@ class PiconOverviewScreen(Screen):
 			(eListboxPythonMultiContent.TYPE_TEXT, x + w - statusWidth, y, statusWidth, h, 0, RT_HALIGN_RIGHT | RT_VALIGN_CENTER | RT_ELLIPSIS, status) + color]
 
 	def currentRow(self):
-		index = self["list"].getSelectedIndex() if self.shown else -1
-		return self.shown[index] if 0 <= index < len(self.shown) else None
+		index = self["list"].getSelectedIndex() if self.listedRows else -1
+		return self.listedRows[index] if 0 <= index < len(self.listedRows) else None
 
 	def showCurrent(self):
 		row = self.currentRow()
@@ -2146,11 +2147,11 @@ class PiconOverviewScreen(Screen):
 
 	def nextMissing(self):
 		"""OK: the next channel without picon."""
-		if not self.shown:
+		if not self.listedRows:
 			return
 		index = self["list"].getSelectedIndex()
-		order = list(range(index + 1, len(self.shown))) + list(range(index + 1))
-		nextIndex = next((i for i in order if not self.shown[i][3]), None)
+		order = list(range(index + 1, len(self.listedRows))) + list(range(index + 1))
+		nextIndex = next((i for i in order if not self.listedRows[i][3]), None)
 		if nextIndex is not None:
 			self["list"].moveToIndex(nextIndex)
 
