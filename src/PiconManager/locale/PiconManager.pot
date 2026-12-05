@@ -620,3 +620,7 @@ msgstr ""
 #: ../plugin.py:2565
 msgid "Streamrelay channels: picon of the relayed channel:"
 msgstr ""
+
+#: ../plugin.py:1845
+msgid "Hide window"
+msgstr ""

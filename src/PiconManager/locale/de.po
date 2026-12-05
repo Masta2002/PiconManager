@@ -627,3 +627,7 @@ msgstr "Gemeinsame Picons mehrerer Sender nur einmal speichern (Symlinks):"
 #: ../plugin.py:2565
 msgid "Streamrelay channels: picon of the relayed channel:"
 msgstr "Streamrelay-Sender: Picon des Originalsenders:"
+
+#: ../plugin.py:1845
+msgid "Hide window"
+msgstr "Fenster ausblenden"

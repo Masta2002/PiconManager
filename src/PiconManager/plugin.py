@@ -92,19 +92,37 @@ MISSING_FILE = "missing_picons.txt"  # picon folder: the channels the last compl
 MISSING_COLOR = 0x00ff6060  # list text color of a channel without picon
 
 
+def rendererPiconPath():
+	"""The picon folder the picon renderer shows the picons from when no path is set ("" when there is none or it
+	is not writable): openATV's renderer searches the picon folders with picons of the flash and the drives
+	(searchPaths, network shares not) and keeps the one it found a picon in (getDefaultPiconPath)."""
+	try:
+		from Components.Renderer import Picon as piconRenderer
+	except Exception:
+		return ""
+	paths = []
+	with suppress(Exception):
+		paths.append(piconRenderer.getDefaultPiconPath() or "")
+	paths += [x for x in getattr(piconRenderer, "searchPaths", None) or [] if not x.startswith("/media/net")]
+	return next((x.rstrip("/") for x in paths if x and isdir(x) and access(x, W_OK)), "")
+
+
 def imagePiconPath():
-	"""The picon folder of the image settings ("" when the image has none): the picon path of openATV's picon
-	settings (in the multi-path mode the one of the infobar), else config.usage.picon_dir (VTi and others)."""
+	"""The picon folder of the image ("" when there is none): openATV's multi-path mode uses the path set for the
+	infobar, its single-path mode none of the paths (the renderer searches the picon folders, see
+	rendererPiconPath); VTi and others config.usage.picon_dir."""
 	with suppress(Exception):
 		picon = config.picon
-		path = getattr(picon, "set{}".format(picon.infobar.value if picon.mode.value else 0)).path.value
-		if path and path.strip("/"):
-			return path.rstrip("/")
+		if picon.mode.value:
+			path = getattr(picon, "set{}".format(picon.infobar.value)).path.value
+			if path and path.strip("/"):
+				return path.rstrip("/")
+		return rendererPiconPath()
 	with suppress(Exception):
 		path = config.usage.picon_dir.value
 		if path and path.strip("/"):
 			return path.rstrip("/")
-	return ""
+	return rendererPiconPath()
 
 
 # http: the TLS handshake of the server often hangs ~10 s and gets reset (checked 2026-10), http answers at once
@@ -1550,7 +1568,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
 		self.setName = current_item[0][0]
-		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads)
+		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads, self)
 		self.updateProgress()
 
 		ds = defer.DeferredSemaphore(tokens=10)
@@ -1564,6 +1582,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 	def progressDialogClosed(self, cancelled=False):
 		self.progressDialog = None
+		if not self.closed:
+			self.show()  # hidden with the progress window
 		if cancelled and self.downloading:
 			self.cancelled = True
 		message, self.finishedMessage = self.finishedMessage, None
@@ -1798,19 +1818,22 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 
 class PiconDownloadScreen(Screen):
-	"""Progress of a picon download: bar, counters, last channel; RED / EXIT cancels the download."""
+	"""Progress of a picon download: bar, counters, last channel; RED / EXIT cancels the download, GREEN hides the
+	window and the screen behind it (the TV picture, the download goes on), any key shows them again."""
 
 	skin = scaleSkin("""<screen name="PiconDownloadScreen" title="Download picons" position="center,center" size="760,280">
 		<widget name="setname" position="20,12" size="720,56" font="Regular;22" foregroundColor="#00fba207" transparent="1" valign="center" />
 		<widget name="progress" position="20,85" size="720,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" />
 		<widget name="status" position="20,120" size="720,30" font="Regular;22" transparent="1" />
 		<widget name="channel" position="20,155" size="720,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" noWrap="1" />
-""" + colorButtons(232, ("red",), widths=(300,), font=20) + """
+""" + colorButtons(232, ("red", "green"), widths=(300, 300), step=370, font=20) + """
 	</screen>""")
 
-	def __init__(self, session, setName, total):
+	def __init__(self, session, setName, total, behind=None):
 		Screen.__init__(self, session)
 		self.total = total
+		self.behind = behind  # the screen that opened the download, hidden together with this one
+		self.hidden = False
 		self.setTitle(_("Download picons"))
 		self["setname"] = Label(setName)
 		# percent with the default range 0-100: VTi's ProgressBar.setRange() keeps no range before the widget
@@ -1819,11 +1842,28 @@ class PiconDownloadScreen(Screen):
 		self["status"] = Label()
 		self["channel"] = Label()
 		self["key_red"] = Label(_("Cancel download"))
+		self["key_green"] = Label(_("Hide window"))
 		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
 			"cancel": self.cancel,
 			"red": self.cancel,
+			"green": self.toggleHide,
+			"ok": self.unhide,
+			"yellow": self.unhide,
+			"blue": self.unhide,
 		}, -1)
 		self.update(0, 0, 0)
+
+	def toggleHide(self):
+		self.hidden = not self.hidden
+		for screen in (self, self.behind):
+			if screen and self.hidden:
+				screen.hide()
+			elif screen:
+				screen.show()
+
+	def unhide(self):
+		if self.hidden:
+			self.toggleHide()
 
 	def update(self, done, loaded, notFound, label="", unchanged=0):
 		self["progress"].setValue(percent(done, self.total))
@@ -1835,7 +1875,10 @@ class PiconDownloadScreen(Screen):
 			self["channel"].setText(label)
 
 	def cancel(self):
-		self.close(True)
+		if self.hidden:  # a hidden window only comes back, a key pressed blind must not cancel the download
+			self.toggleHide()
+		else:
+			self.close(True)
 
 
 class PicRemoverScreen(Screen):
