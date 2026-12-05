@@ -185,6 +185,11 @@ def colorButtons(y, colors, x=20, step=245, widths=(200,), font=22, source=False
 	return "\n".join(parts)
 
 
+def percent(done, total):
+	"""done of total in percent (0-100) for a progress bar."""
+	return min(100, int(done * 100 / total)) if total > 0 else 0
+
+
 def formatGroup(value):
 	"""The display text of a picon group ("All" translated, "+" / "_" of old group names as space / comma)."""
 	return _("All") if value == "All" else str(value).replace("_", ", ").replace("+", " ")
@@ -1480,8 +1485,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				remove(markerPath)  # written again when the download of this set is complete
 		log("only new and changed picons (If-Modified-Since)" if self.conditional else "all picons (another set in the folder or setting off)")
 
-		self.activityslider.setRange((0, self.total_downloads))
-		self.activityslider.setValue(0)
+		self.activityslider.setValue(0)  # percent, see PiconDownloadScreen
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
 		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads)
@@ -1554,7 +1558,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if done < self.total_downloads and now - self.lastProgressUpdate < 0.2:  # at most 5 redraws a second
 			return
 		self.lastProgressUpdate = now
-		self.activityslider.setValue(done)
+		self.activityslider.setValue(percent(done, self.total_downloads))
 		self['picondownload'].setText(_("Picons loaded: ") + " {}".format(self.countload))
 		self['piconerror'].setText(_("Picons not found: ") + " {}".format(self.counterrors))
 		if self.progressDialog:
@@ -1570,7 +1574,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.keyLocked = False
 		self['piconslidername'].setText(_("Download cancelled") if self.cancelled else _("Download Completed"))
 		self["piconpath2"].setText(self.piconfolder)
-		self.activityslider.setValue(self.total_downloads)
+		self.activityslider.setValue(100)
 		if not self.cancelled and self.total_downloads:
 			with suppress(EnvironmentError), openText(join(self.piconfolder, SET_MARKER), "w") as f:
 				f.write(self.setUrl)
@@ -1725,8 +1729,9 @@ class PiconDownloadScreen(Screen):
 		self.total = total
 		self.setTitle(_("Download picons"))
 		self["setname"] = Label(setName)
+		# percent with the default range 0-100: VTi's ProgressBar.setRange() keeps no range before the widget
+		# exists (the bar was full after 100 picons)
 		self["progress"] = ProgressBar()
-		self["progress"].setRange((0, total))
 		self["status"] = Label()
 		self["channel"] = Label()
 		self["key_red"] = Label(_("Cancel download"))
@@ -1737,7 +1742,7 @@ class PiconDownloadScreen(Screen):
 		self.update(0, 0, 0)
 
 	def update(self, done, loaded, notFound, label="", unchanged=0):
-		self["progress"].setValue(done)
+		self["progress"].setValue(percent(done, self.total))
 		status = _("{done} of {total} - loaded: {loaded}, not found: {notfound}").format(done=done, total=self.total, loaded=loaded, notfound=notFound)
 		if unchanged:
 			status += ", " + _("unchanged: %d") % unchanged
