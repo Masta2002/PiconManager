@@ -151,6 +151,7 @@ config.plugins.piconmanager.symlinks = ConfigYesNo(default=True)
 # for the reference before the URL, it gets a symlink to the picon of the relayed channel
 config.plugins.piconmanager.streamrelay = ConfigYesNo(default=True)
 config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
+config.plugins.piconmanager.lastdownloadset = ConfigText(default="", fixed_size=False)  # and the picon set it loaded
 # bouquet files left out (| separated, e.g. userbouquet.iptv.tv): new bouquets are used without a change of the settings
 config.plugins.piconmanager.skipped_bouquets = ConfigText(default="", fixed_size=False)
 
@@ -754,7 +755,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="piconcount" position="20,70" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
 		<widget name="picondownload" position="20,100" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconerror" position="20,130" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconslidername" position="816,254" size="240,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" />
+		<widget name="lastdownload" position="740,258" size="400,54" font="Regular;18" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" />
 		<widget name="selectedname" position="20,190" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
 		<widget name="selected" position="180,190" size="210,30" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="creatorname" position="20,220" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
@@ -767,7 +768,6 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="spicon" position="210,159" size="503,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="altername" position="20,255" size="590,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
 		<widget name="alter" position="615,255" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconslider" position="740,286" size="400,10" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" zPosition="5" />
 		<eLabel position="736,6" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
 		<eLabel position="736,252" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
 		<eLabel position="736,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
@@ -825,7 +825,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['piconcount'] = Label(_("Reading Channels..."))
 		self['picondownload'] = Label(_("Picons loaded: "))
 		self['piconerror'] = Label(_("Picons not found: "))
-		self['piconslidername'] = Label()
+		self['piconslidername'] = Label()  # progress bar and its label: only in image skins, the download has its own window
+		self['lastdownload'] = Label()
 		self['selectedname'] = Label(_("Show group: "))
 		self['selected'] = Label()
 		self['creatorname'] = Label(_("Creator: "))
@@ -1260,11 +1261,15 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			)
 
 	def showTitle(self):
-		"""Plugin name and version, with the date of the last complete picon download."""
+		"""Plugin name and version, with the date of the last complete picon download; the date and the set also
+		below the preview picon (the plugin skin has no title bar)."""
 		title = "{}   {} {}".format(pname, _('V'), pversion)
-		if config.plugins.piconmanager.lastdownload.value:
-			title += "   (" + _("Last download:") + " {})".format(config.plugins.piconmanager.lastdownload.value)
+		lastDate = config.plugins.piconmanager.lastdownload.value
+		if lastDate:
+			title += "   (" + _("Last download:") + " {})".format(lastDate)
 		self.setTitle(title)
+		lastSet = config.plugins.piconmanager.lastdownloadset.value
+		self["lastdownload"].setText("\n".join(x for x in (_("Last download:") + " {}".format(lastDate) if lastDate else "", lastSet.split(" | ", 1)[-1]) if x))
 
 	def makeList(self, creator="All", size="All", bit="All", server=None, update=True, reload_picons=False, alter=0):
 		"""
@@ -1543,6 +1548,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.activityslider.setValue(0)  # percent, see PiconDownloadScreen
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
+		self.setName = current_item[0][0]
 		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads)
 		self.updateProgress()
 
@@ -1656,6 +1662,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			self.writeMissing()
 			config.plugins.piconmanager.lastdownload.value = date.today().strftime("%d.%m.%Y")  # the date format of the picon list
 			config.plugins.piconmanager.lastdownload.save()
+			config.plugins.piconmanager.lastdownloadset.value = self.setName
+			config.plugins.piconmanager.lastdownloadset.save()
 			self.showTitle()
 			self.refreshList()  # mark the set as installed
 		self.getFreeSpace()
