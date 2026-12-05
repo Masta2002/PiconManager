@@ -1568,7 +1568,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
 		self.setName = current_item[0][0]
-		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads, self)
+		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads)
 		self.updateProgress()
 
 		ds = defer.DeferredSemaphore(tokens=10)
@@ -1819,7 +1819,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 class PiconDownloadScreen(Screen):
 	"""Progress of a picon download: bar, counters, last channel; RED / EXIT cancels the download, GREEN hides the
-	window and the screen behind it (the TV picture, the download goes on), any key shows them again."""
+	window (the TV picture, the download goes on; the session already hides the screen that opened it), any key
+	shows it again."""
 
 	skin = scaleSkin("""<screen name="PiconDownloadScreen" title="Download picons" position="center,center" size="760,280">
 		<widget name="setname" position="20,12" size="720,56" font="Regular;22" foregroundColor="#00fba207" transparent="1" valign="center" />
@@ -1829,10 +1830,9 @@ class PiconDownloadScreen(Screen):
 """ + colorButtons(232, ("red", "green"), widths=(300, 300), step=370, font=20) + """
 	</screen>""")
 
-	def __init__(self, session, setName, total, behind=None):
+	def __init__(self, session, setName, total):
 		Screen.__init__(self, session)
 		self.total = total
-		self.behind = behind  # the screen that opened the download, hidden together with this one
 		self.hidden = False
 		self.setTitle(_("Download picons"))
 		self["setname"] = Label(setName)
@@ -1855,11 +1855,10 @@ class PiconDownloadScreen(Screen):
 
 	def toggleHide(self):
 		self.hidden = not self.hidden
-		for screen in (self, self.behind):
-			if screen and self.hidden:
-				screen.hide()
-			elif screen:
-				screen.show()
+		if self.hidden:
+			self.hide()
+		else:
+			self.show()
 
 	def unhide(self):
 		if self.hidden:
