@@ -947,6 +947,15 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		else:
 			self.got_picon()
 
+	def showStandardPicon(self, serviceName):
+		"""The channel of the preview picon (INFO); without one its label is hidden too (a lone label, in skins
+		with the label beside the picon only half readable)."""
+		self["spicon"].setText(serviceName)
+		if serviceName:
+			self["spiconname"].show()
+		else:
+			self["spiconname"].hide()
+
 	def got_picon(self, service=""):
 		if service is None:  # channel selection cancelled
 			return
@@ -964,7 +973,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			config.plugins.piconmanager.spicon.value = ""
 
 		config.plugins.piconmanager.spicon.save()
-		self["spicon"].setText(service_name)
+		self.showStandardPicon(service_name)
 		with suppress(EnvironmentError):  # the cached previews show the old standard picon
 			rmtree(self.piconTempDir)
 		with suppress(EnvironmentError):
@@ -1115,7 +1124,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			display_text = parts[1] if len(parts) > 1 else parts[0]
 		else:
 			display_text = ""
-		self['spicon'].setText(display_text)
+		self.showStandardPicon(display_text)
 
 		url = "{}{}".format(self.server_url, picon_info_file)
 		print("[PiconManager] Server: {}".format(self.server_url))
