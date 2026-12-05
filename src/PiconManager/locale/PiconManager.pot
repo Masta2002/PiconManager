@@ -489,3 +489,130 @@ msgstr ""
 #, python-brace-format
 msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
 msgstr ""
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr ""
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr ""
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Channel overview"
+msgstr ""
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr ""
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr ""
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr ""
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr ""
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr ""
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr ""
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr ""
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr ""
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr ""
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr ""
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr ""
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr ""
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr ""
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr ""
+
+#: ../plugin.py:2172
+msgid "Copy a picon with the red button first."
+msgstr ""
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr ""
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr ""
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr ""
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr ""
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr ""
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr ""
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr ""
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr ""

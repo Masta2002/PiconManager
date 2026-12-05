@@ -16,6 +16,9 @@ The plugin reads the picon sets offered on [picons.vuplus-support.org](http://pi
 - **Only new and changed picons:** a second download of the same set only fetches what changed on the server.
 - **All picon name formats:** service reference picons (`1_0_19_...png`, found by every image), service name picons (SNP, e.g. `daserste.png`) and VTi by-name picons (e.g. `Das Erste.png`). By-name sets are matched to your channel names even with other spelling, umlauts, accents or HD suffixes. How name picons are saved is your choice in the settings.
 - **Remove unused picons:** the picon remover lists the picons no channel of your bouquets uses and deletes them or moves them to the subfolder `removed`. You choose whether the picons of all bouquets are kept or only those of the channels the download uses.
+- **Channel overview:** every channel of your bouquets with the picon your receiver shows for it, channels without picon in red (OK jumps to the next one). Copy the picon of one channel and save it for another one, also from another picon folder, or delete the picon of a channel. MENU saves the picons of all channels in another name format (service reference, SNP or VTi name).
+- **Symlinks:** a picon several channels share (a by-name picon saved with the service reference of each channel) is saved once, the other channels get a symlink to it. Drives without symlinks (FAT) get copies.
+- **Missing picons:** after a download the channels the set has no picon for are listed in `missing_picons.txt` in the picon folder.
 - **Free space and drive check:** shows the free space of the picon drive and warns when the drive is not mounted.
 
 ## Usage
@@ -28,7 +31,7 @@ Open *PiconManager* in the plugin browser. Select a set in the list and press GR
 | GREEN | Download the picons of the selected set |
 | RED | Select the drive |
 | YELLOW | Select or create the picon folder |
-| BLUE | Open the picon remover |
+| BLUE | Open the picon remover (there BLUE opens the channel overview) |
 | MENU | Settings (filters, download, remover) |
 | INFO | Choose / clear the channel of the preview picon |
 | CH+ / CH- | Next / previous group |
@@ -37,7 +40,7 @@ Open *PiconManager* in the plugin browser. Select a set in the list and press GR
 | 7 / 9 | Previous / next colour depth |
 | HELP | All keys |
 
-The picons are shown by the picon renderers of your skin (infobar, channel list, EPG). After a download into a new folder, set the same folder as picon path of the image if it does not find it by itself (common paths: `/usr/share/enigma2/picon`, `/media/usb/picon`, `/media/hdd/picon`).
+The picons are shown by the picon renderers of your skin (infobar, channel list, EPG). The plugin starts with the picon folder of the image settings. After a download into a new folder, set the same folder as picon path of the image if it does not find it by itself (common paths: `/usr/share/enigma2/picon`, `/media/usb/picon`, `/media/hdd/picon`).
 
 
 ## Github status
