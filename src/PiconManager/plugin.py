@@ -789,8 +789,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<widget name="creator" position="180,188" size="210,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
 		<widget name="bitname" position="390,188" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
 		<widget name="bit" position="615,188" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconslider" position="20,224" size="330,24" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" transparent="1" zPosition="3" />
-		<widget name="piconpercent" position="20,224" size="330,24" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
+		<widget name="piconslider" position="20,226" size="260,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" transparent="1" zPosition="3" />
+		<widget name="piconpercent" position="288,222" size="70,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" valign="center" />
 		<widget name="altername" position="360,220" size="250,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
 		<widget name="alter" position="615,220" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
 		<widget name="piconslidername" position="20,254" size="690,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
@@ -1848,8 +1848,8 @@ class PiconDownloadScreen(Screen):
 
 	skin = scaleSkin("""<screen name="PiconDownloadScreen" title="Download picons" position="center,center" size="760,280">
 		<widget name="setname" position="20,12" size="720,56" font="Regular;22" foregroundColor="#00fba207" transparent="1" valign="center" />
-		<widget name="progress" position="20,85" size="720,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" />
-		<widget name="percent" position="20,85" size="720,22" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
+		<widget name="progress" position="20,85" size="640,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" />
+		<widget name="percent" position="670,81" size="70,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" halign="right" valign="center" />
 		<widget name="status" position="20,120" size="720,30" font="Regular;22" transparent="1" />
 		<widget name="channel" position="20,155" size="720,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" noWrap="1" />
 """ + colorButtons(232, ("red", "green"), widths=(300, 300), step=370, font=20) + """
@@ -2550,7 +2550,12 @@ class PiconManagerBouquetScreen(Screen):
 			if skipLastScanned and isLastScanned((ref, name)):
 				self.channels[fileName] = set()  # the download leaves it out
 			else:
-				self.channels[fileName] = {refKey(x[0]) for x in iterBouquetServices(ref, False) if not (excludeIptv and isIptvService(x[0]))}
+				self.channels[fileName] = keys = set()
+				for serviceref, _name in iterBouquetServices(ref, False):  # as buildChannellist() counts them
+					relayed = streamrelayRef(serviceref)
+					if excludeIptv and not relayed and isIptvService(serviceref):
+						continue
+					keys.update(refKey(x) for x in (serviceref, relayed) if x)
 			if fileName.endswith(".radio") and "radio" not in name.lower():  # e.g. "Favourites (Radio)" already says it
 				name += " (" + _("Radio") + ")"
 			entries.append(SelectionEntryComponent(name, fileName, index, fileName not in skipped))
