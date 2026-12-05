@@ -624,3 +624,7 @@ msgstr ""
 #: ../plugin.py:1845
 msgid "Hide window"
 msgstr ""
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr ""

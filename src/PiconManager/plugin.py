@@ -906,6 +906,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				"nextBouquet": (self.sel_satpos_next, _("Next Group")),
 				"prevBouquet": (self.sel_satpos_back, _("Previous Group")),
 				"info": (self.set_picon, _("Set / clear standard Picon")),
+				"epg": (self.set_picon, _("Set / clear standard Picon")),  # remotes without INFO key (openATV: KEY_EPG)
 				"red": (self.changeDrive, _("Select drive")),
 				"timerAdd": (self.downloadPicons, _("Download picons")),
 				"yellow": (self.keyYellow, _("Select path")),
@@ -2509,19 +2510,27 @@ class PiconManagerBouquetScreen(Screen):
 	"""Choose the bouquets whose channels get picons (OK toggles a bouquet)."""
 	skin = scaleSkin(screenHeader("PiconManagerBouquetScreen", "Choose the bouquets") + """
 		<widget name="list" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+		<widget name="info" position="750,74" size="390,500" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow")) + """
 	</screen>""")
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.setTitle(_("Choose the bouquets"))
+		self["info"] = Label()
+		self.channels = {}  # bouquet file: refKey() of its channels, as the download counts them
 		# openATV loads the check icons when the SelectionList is created: create it before the entries
 		self["list"] = SelectionList([], enableWrapAround=True)
 		skipped = skippedBouquets()
+		excludeIptv = config.plugins.piconmanager.exclude_iptv.value
+		skipLastScanned = config.plugins.piconmanager.skip_lastscanned.value
 		entries = []
 		for index, (ref, name) in enumerate(x for x in allBouquets() if x and x[0]):
 			fileName = bouquetFile(ref)
+			if skipLastScanned and isLastScanned((ref, name)):
+				self.channels[fileName] = set()  # the download leaves it out
+			else:
+				self.channels[fileName] = {refKey(x[0]) for x in iterBouquetServices(ref, False) if not (excludeIptv and isIptvService(x[0]))}
 			if fileName.endswith(".radio") and "radio" not in name.lower():  # e.g. "Favourites (Radio)" already says it
 				name += " (" + _("Radio") + ")"
 			entries.append(SelectionEntryComponent(name, fileName, index, fileName not in skipped))
@@ -2532,7 +2541,7 @@ class PiconManagerBouquetScreen(Screen):
 		self["actions"] = ActionMap(
 			["OkCancelActions", "ColorActions"],
 			{
-				"ok": self["list"].toggleSelection,
+				"ok": self.toggle,
 				"cancel": self.close,
 				"red": self.close,
 				"green": self.save,
@@ -2540,18 +2549,38 @@ class PiconManagerBouquetScreen(Screen):
 			},
 			-1
 		)
+		self["list"].onSelectionChanged.append(self.showInfo)
+		self.onLayoutFinish.append(self.showInfo)
+
+	def showInfo(self):
+		"""Channels of the bouquet under the cursor and of all bouquets chosen (as the download counts them)."""
+		entries = [x[0] for x in self["list"].list]
+		current = self["list"].getCurrent()
+		chosen = [x for x in entries if x[3]] or entries  # none chosen is the same as all
+		total = set()
+		for x in chosen:
+			total |= self.channels.get(x[1], set())
+		lines = []
+		if current:
+			lines += [_("Bouquet:") + " " + current[0][0], _("Channels:") + " {}".format(len(self.channels.get(current[0][1], ()))), ""]
+		lines += [_("For the download:"), _("Bouquets:") + " {} / {}".format(len(chosen), len(entries)), _("Channels:") + " {}".format(len(total))]
+		self["info"].setText("\n".join(lines))
+
+	def toggle(self):
+		self["list"].toggleSelection()
+		self.showInfo()
 
 	def toggleAll(self):
 		selectionList = self["list"]
 		if hasattr(selectionList, "toggleAllSelection"):
 			selectionList.toggleAllSelection()
-			return
-		# VTi has no toggleAllSelection: all on, or all off when all are on
-		entries = [x[0] for x in selectionList.list]
-		state = not all(x[3] for x in entries)
-		index = selectionList.getSelectedIndex()
-		selectionList.setList([SelectionEntryComponent(x[0], x[1], x[2], state) for x in entries])
-		selectionList.moveToIndex(index)
+		else:  # VTi has no toggleAllSelection: all on, or all off when all are on
+			entries = [x[0] for x in selectionList.list]
+			state = not all(x[3] for x in entries)
+			index = selectionList.getSelectedIndex()
+			selectionList.setList([SelectionEntryComponent(x[0], x[1], x[2], state) for x in entries])
+			selectionList.moveToIndex(index)
+		self.showInfo()
 
 	def save(self):
 		"""Keep the bouquets left out (new bouquets are used then); all left out is the same as none."""

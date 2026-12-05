@@ -631,3 +631,7 @@ msgstr "Streamrelay-Sender: Picon des Originalsenders:"
 #: ../plugin.py:1845
 msgid "Hide window"
 msgstr "Fenster ausblenden"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Für den Download:"
