@@ -774,11 +774,12 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		<eLabel position="1142,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
 		<widget name="picon" position="740,10" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
 		<widget name="list" position="10,315" size="1130,330" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
-""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=200, widths=(170, 170, 170, 270), font=20) + """
-		<ePixmap position="916,650" size="60,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
-		<ePixmap position="977,650" size="60,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
-		<ePixmap position="1038,650" size="60,35" zPosition="3" pixmap="{pic}button_channel.png" transparent="1" alphatest="on" />
-		<ePixmap position="1095,650" size="60,35" zPosition="3" pixmap="{pic}button_help.png" transparent="1" alphatest="on" />
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=200, widths=(170, 170, 170, 250), font=20) + """
+		<ePixmap position="896,650" size="47,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
+		<ePixmap position="946,650" size="47,35" zPosition="3" pixmap="{pic}button_epg.png" transparent="1" alphatest="on" />
+		<ePixmap position="996,650" size="47,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
+		<ePixmap position="1046,650" size="47,35" zPosition="3" pixmap="{pic}button_channel.png" transparent="1" alphatest="on" />
+		<ePixmap position="1096,650" size="47,35" zPosition="3" pixmap="{pic}button_help.png" transparent="1" alphatest="on" />
 	</screen>""")
 
 	def __init__(self, session):
