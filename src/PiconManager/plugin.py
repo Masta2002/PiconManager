@@ -464,8 +464,9 @@ def streamrelayRef(serviceref):
 	fields = str(serviceref).split(":", 10)
 	if len(fields) < 11 or fields[0] != "1":
 		return ""
-	match = search(r"^https?://[^/]+/((?:[0-9A-Fa-f]+:){10})", unquote(fields[10].split(":", 1)[0]))
-	return match.group(1) if match else ""
+	# the relayed reference with or without the colon after its 10th field (bouquet editors write both)
+	match = search(r"^https?://[^/]+/((?:[0-9A-Fa-f]+:){9}[0-9A-Fa-f]+)", unquote(fields[10].split(":", 1)[0]))
+	return match.group(1) + ":" if match else ""
 
 
 def streamrelayPiconName(serviceref):
