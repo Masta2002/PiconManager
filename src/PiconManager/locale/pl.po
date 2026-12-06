@@ -842,6 +842,10 @@ msgstr "Foldery pikon zaktualizowane"
 msgid "Update available:"
 msgstr "Dostępna aktualizacja:"
 
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Dostępna aktualizacja: %d picon"
+
 #: ../plugin.py:1931
 msgid "The picon folders are being updated in the background. Please try again later."
 msgstr "Foldery pikon są aktualizowane w tle. Spróbuj ponownie później."
@@ -894,8 +898,8 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Każdy folder pikon, do którego wtyczka pobrała zestaw, dostaje nowe i zmienione pikony swojego zestawu, w swoim stylu (kilka folderów pikon openATV, każdy z własnym zestawem). Regularnie robi to Harmonogram (Menu > Timery > Harmonogram): funkcja \"PiconManager: aktualizuj foldery pikon\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
-msgstr "Każdy kanał z list kanałów z pikoną, którą odbiornik dla niego pokazuje, kanały bez pikony na czerwono. Kopiowanie pikony kanału i zapisywanie jej dla innego (także z innego folderu pikon), usuwanie pikony kanału, MENU zapisuje wszystkie pikony w innym formacie nazw."
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
+msgstr "Każdy kanał z list kanałów z pikoną, którą odbiornik dla niego pokazuje, kanały bez pikony na czerwono. Kopiowanie pikony kanału i zapisywanie jej dla innego (także z innego folderu pikon), usuwanie pikony kanału. MENU: wybór pikony z folderu, pobieranie logo kanałów IPTV, zapis wszystkich pikon w innym formacie nazw."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
@@ -908,3 +912,191 @@ msgstr "Pobieranie nieudane (sieć lub dysk): %d"
 #: ../plugin.py:3479
 msgid "skipped"
 msgstr "pominięto"
+
+msgid "Colour"
+msgstr "Kolor"
+
+msgid "Colour:"
+msgstr "Kolor:"
+
+msgid "Opacity:"
+msgstr "Krycie:"
+
+msgid "Glass effect:"
+msgstr "Efekt szkła:"
+
+msgid "Padding:"
+msgstr "Margines:"
+
+msgid "Logo up / down:"
+msgstr "Logo w górę / w dół:"
+
+msgid "Reflection strength:"
+msgstr "Siła odbicia:"
+
+msgid "Reflection height:"
+msgstr "Wysokość odbicia:"
+
+msgid "Rounded corners:"
+msgstr "Zaokrąglone rogi:"
+
+msgid "rounded corners"
+msgstr "zaokrąglone rogi"
+
+msgid "glass effect"
+msgstr "efekt szkła"
+
+msgid "as the background"
+msgstr "jak tło"
+
+msgid "own"
+msgstr "własne"
+
+msgid "weak"
+msgstr "słaba"
+
+msgid "medium"
+msgstr "średnia"
+
+msgid "strong"
+msgstr "mocna"
+
+msgid "Black"
+msgstr "Czarny"
+
+msgid "Dark grey"
+msgstr "Ciemnoszary"
+
+msgid "Grey"
+msgstr "Szary"
+
+msgid "Light grey"
+msgstr "Jasnoszary"
+
+msgid "White"
+msgstr "Biały"
+
+msgid "Midnight blue"
+msgstr "Nocny błękit"
+
+msgid "Navy"
+msgstr "Granatowy"
+
+msgid "Royal blue"
+msgstr "Królewski niebieski"
+
+msgid "Teal"
+msgstr "Morski"
+
+msgid "Green"
+msgstr "Zielony"
+
+msgid "Olive"
+msgstr "Oliwkowy"
+
+msgid "Red"
+msgstr "Czerwony"
+
+msgid "Wine red"
+msgstr "Bordowy"
+
+msgid "Orange"
+msgstr "Pomarańczowy"
+
+msgid "Yellow"
+msgstr "Żółty"
+
+msgid "Violet"
+msgstr "Fioletowy"
+
+msgid "Pink"
+msgstr "Różowy"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Kolor tła i stopień jego krycia."
+
+msgid "The picon the preview shows."
+msgstr "Picon pokazywany w podglądzie."
+
+msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
+msgstr "Kolor: tło w jednym kolorze. Własne grafiki: pliki PNG w /etc/enigma2/PiconManager/backgrounds (lub te z E2Piconizer), skalowane do rozmiaru picon."
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
+msgstr "Grafika szkła nad piconem; \"jak tło\" używa grafiki szablonu. Własne grafiki: pliki PNG w /etc/enigma2/PiconManager/glass (lub te z E2Piconizer)."
+
+msgid "How strong and how high the reflection below the logo is (of the logo height)."
+msgstr "Siła i wysokość odbicia pod logo (wysokości logo)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Przesuwa logo w górę (-) lub w dół (+), wysokości picon."
+
+msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
+msgstr "Zaokrąglone rogi, promień wysokości picon: dla picon na tle i dla picon z własnym tłem."
+
+msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
+msgstr "Margines wokół logo, rozmiaru picon; \"jak tło\" używa marginesu szablonu. Logo jest umieszczane bez przezroczystych krawędzi: każde logo zestawu wypełnia to samo miejsce."
+
+msgid "Remove a white background:"
+msgstr "Usuń białe tło:"
+
+msgid "Dark logo parts light:"
+msgstr "Rozjaśnij ciemne części:"
+
+msgid "without white background"
+msgstr "bez białego tła"
+
+msgid "dark parts light"
+msgstr "ciemne części jasne"
+
+msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
+msgstr "Logo na białym tle (często logo dostawców IPTV) otrzymują przezroczyste tło: potem otrzymują tło, odbicie i szkło stylu jak przezroczyste logo."
+
+msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
+msgstr "Czarny i ciemnoszary tekst oraz kontury logo stają się białe na ciemnym tle (lub bez tła na ciemnym skinie), kolorowe części pozostają bez zmian. Logo z własną białą powierzchnią pozostają bez zmian."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Wybierz pikonę dla %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr "Najpierw skopiuj pikonę czerwonym przyciskiem (lub wybierz ją przez MENU)."
+
+#, python-format
+msgid "IPTV logos loaded: %d\nWithout logo: %d\nErrors: %d"
+msgstr "Pobrane logo IPTV: %d\nBez logo: %d\nBłędy: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "Logo IPTV: %d z %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "LEWO / PRAWO: strona"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Pobierz logo tego kanału IPTV"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Pobierz logo kanałów IPTV bez pikony (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Brak kanału IPTV dostawcy Xtream Codes bez pikony."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Zapisz pikony wszystkich kanałów jako ..."
+
+#, python-format
+msgid "Load the logos of %d IPTV channels into %s?\nEXIT stops the download."
+msgstr "Pobrać logo %d kanałów IPTV do %s?\nEXIT przerywa pobieranie."
+
+msgid "Stopping..."
+msgstr "Zatrzymywanie ..."
+
+msgid "Other picon folder"
+msgstr "Inny folder pikon"
+
+msgid "Other folder ..."
+msgstr "Inny folder ..."
+
+msgid "Picon folder"
+msgstr "Folder pikon"

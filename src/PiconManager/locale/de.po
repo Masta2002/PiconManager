@@ -843,6 +843,10 @@ msgstr "Picon-Ordner aktualisiert"
 msgid "Update available:"
 msgstr "Update verfügbar:"
 
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Update verfügbar: %d Picons"
+
 #: ../plugin.py:1931
 msgid "The picon folders are being updated in the background. Please try again later."
 msgstr "Die Picon-Ordner werden im Hintergrund aktualisiert. Bitte später erneut versuchen."
@@ -892,8 +896,8 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Jeder Picon-Ordner, in den das Plugin ein Set geladen hat, bekommt die neuen und geänderten Picons seines Sets, in seinem Picon-Stil (mehrere Picon-Ordner von openATV, jeder mit eigenem Set). Regelmäßig macht das die Aufgabenplanung (Menü > Timer > Aufgabenplanung): Timerart \"PiconManager: Picon-Ordner aktualisieren\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
-msgstr "Jeder Sender der Bouquets mit dem Picon, das der Receiver für ihn zeigt, Sender ohne Picon in Rot. Das Picon eines Senders kopieren und für einen anderen speichern (auch aus einem anderen Picon-Ordner), das Picon eines Senders löschen, MENU speichert alle Picons in einem anderen Namensformat."
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
+msgstr "Jeder Sender der Bouquets mit dem Picon, das der Receiver für ihn zeigt, Sender ohne Picon in Rot. Das Picon eines Senders kopieren und für einen anderen speichern (auch aus einem anderen Picon-Ordner), das Picon eines Senders löschen. MENU: ein Picon des Ordners auswählen, die Logos von IPTV-Sendern laden, alle Picons in einem anderen Namensformat speichern."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
@@ -906,3 +910,191 @@ msgstr "Download fehlgeschlagen (Netzwerk oder Laufwerk): %d"
 #: ../plugin.py:3479
 msgid "skipped"
 msgstr "übersprungen"
+
+msgid "Colour"
+msgstr "Farbe"
+
+msgid "Colour:"
+msgstr "Farbe:"
+
+msgid "Opacity:"
+msgstr "Deckkraft:"
+
+msgid "Glass effect:"
+msgstr "Glaseffekt:"
+
+msgid "Padding:"
+msgstr "Rand:"
+
+msgid "Logo up / down:"
+msgstr "Logo hoch / runter:"
+
+msgid "Reflection strength:"
+msgstr "Stärke der Spiegelung:"
+
+msgid "Reflection height:"
+msgstr "Höhe der Spiegelung:"
+
+msgid "Rounded corners:"
+msgstr "Abgerundete Ecken:"
+
+msgid "rounded corners"
+msgstr "abgerundete Ecken"
+
+msgid "glass effect"
+msgstr "Glaseffekt"
+
+msgid "as the background"
+msgstr "wie der Hintergrund"
+
+msgid "own"
+msgstr "eigene"
+
+msgid "weak"
+msgstr "schwach"
+
+msgid "medium"
+msgstr "mittel"
+
+msgid "strong"
+msgstr "stark"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "Dark grey"
+msgstr "Dunkelgrau"
+
+msgid "Grey"
+msgstr "Grau"
+
+msgid "Light grey"
+msgstr "Hellgrau"
+
+msgid "White"
+msgstr "Weiß"
+
+msgid "Midnight blue"
+msgstr "Mitternachtsblau"
+
+msgid "Navy"
+msgstr "Marineblau"
+
+msgid "Royal blue"
+msgstr "Königsblau"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Olive"
+msgstr "Oliv"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Wine red"
+msgstr "Weinrot"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "Violet"
+msgstr "Violett"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Die Farbe des Hintergrunds und wie deckend sie ist."
+
+msgid "The picon the preview shows."
+msgstr "Das Picon, das die Vorschau zeigt."
+
+msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
+msgstr "Farbe: ein Hintergrund in einer Farbe. Eigene Grafiken: PNG-Dateien in /etc/enigma2/PiconManager/backgrounds (oder die von E2Piconizer), auf die Picon-Größe skaliert."
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
+msgstr "Eine Glas-Grafik über dem Picon; \"wie der Hintergrund\" nimmt die der Vorlage. Eigene Grafiken: PNG-Dateien in /etc/enigma2/PiconManager/glass (oder die von E2Piconizer)."
+
+msgid "How strong and how high the reflection below the logo is (of the logo height)."
+msgstr "Wie stark und wie hoch die Spiegelung unter dem Logo ist (von der Logo-Höhe)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Verschiebt das Logo nach oben (-) oder unten (+), von der Picon-Höhe."
+
+msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
+msgstr "Abgerundete Ecken, der Radius von der Picon-Höhe: für Picons auf einem Hintergrund und für Picons mit eigenem Hintergrund."
+
+msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
+msgstr "Der Rand um das Logo, von der Picon-Größe; \"wie der Hintergrund\" nimmt den Rand der Vorlage. Das Logo wird ohne seine transparenten Ränder platziert: jedes Logo des Sets füllt denselben Platz."
+
+msgid "Remove a white background:"
+msgstr "Weißen Hintergrund entfernen:"
+
+msgid "Dark logo parts light:"
+msgstr "Dunkle Logoteile aufhellen:"
+
+msgid "without white background"
+msgstr "ohne weißen Hintergrund"
+
+msgid "dark parts light"
+msgstr "dunkle Teile hell"
+
+msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
+msgstr "Logos auf weißem Hintergrund (oft Logos von IPTV-Anbietern) bekommen einen transparenten Hintergrund: dann bekommen sie Hintergrund, Spiegelung und Glas des Stils wie transparente Logos."
+
+msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
+msgstr "Schwarze und dunkelgraue Schrift und Umrisse eines Logos werden auf dunklem Hintergrund (oder ohne Hintergrund auf dem dunklen Skin) weiß, farbige Teile bleiben, wie sie sind. Logos mit eigener weißer Fläche bleiben, wie sie sind."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Picon für %s auswählen"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr "Zuerst mit der roten Taste ein Picon kopieren (oder mit MENU eines auswählen)."
+
+#, python-format
+msgid "IPTV logos loaded: %d\nWithout logo: %d\nErrors: %d"
+msgstr "IPTV-Logos geladen: %d\nOhne Logo: %d\nFehler: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "IPTV-Logos: %d von %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "LINKS / RECHTS: Seite"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Logo dieses IPTV-Senders laden"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Logos der IPTV-Sender ohne Picon laden (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Kein IPTV-Sender eines Xtream-Codes-Anbieters ohne Picon."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Picons aller Sender speichern als ..."
+
+#, python-format
+msgid "Load the logos of %d IPTV channels into %s?\nEXIT stops the download."
+msgstr "Die Logos von %d IPTV-Sendern nach %s laden?\nEXIT bricht den Download ab."
+
+msgid "Stopping..."
+msgstr "Wird abgebrochen ..."
+
+msgid "Other picon folder"
+msgstr "Anderer Picon-Ordner"
+
+msgid "Other folder ..."
+msgstr "Anderer Ordner ..."
+
+msgid "Picon folder"
+msgstr "Picon-Ordner"
