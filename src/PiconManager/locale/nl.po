@@ -962,8 +962,8 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Elke piconmap waarin de plugin een set heeft gedownload krijgt de nieuwe en gewijzigde picons van zijn set, in zijn piconstijl (meerdere piconmappen van openATV, elk met een eigen set). De PowerTimer (Menu > Timers > PowerTimers) doet dit regelmatig: functie \"PiconManager: piconmappen bijwerken\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
-msgstr "Elke zender van de favorietenlijsten met de picon die de ontvanger ervoor toont, zenders zonder picon in rood. De picon van een zender kopiëren en voor een andere opslaan (ook uit een andere piconmap), de picon van een zender verwijderen, MENU slaat alle picons op in een ander naamformaat."
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
+msgstr "Elke zender van de favorietenlijsten met de picon die de ontvanger ervoor toont, zenders zonder picon in rood. De picon van een zender kopiëren en voor een andere opslaan (ook uit een andere piconmap), de picon van een zender verwijderen. MENU: een picon uit de map kiezen, de logo's van IPTV-zenders laden, alle picons in een ander naamformaat opslaan."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
@@ -976,3 +976,191 @@ msgstr "Download mislukt (netwerk of schijf): %d"
 #: ../plugin.py:3479
 msgid "skipped"
 msgstr "overgeslagen"
+
+msgid "Colour"
+msgstr "Kleur"
+
+msgid "Colour:"
+msgstr "Kleur:"
+
+msgid "Opacity:"
+msgstr "Dekking:"
+
+msgid "Glass effect:"
+msgstr "Glaseffect:"
+
+msgid "Padding:"
+msgstr "Marge:"
+
+msgid "Logo up / down:"
+msgstr "Logo omhoog / omlaag:"
+
+msgid "Reflection strength:"
+msgstr "Sterkte van de reflectie:"
+
+msgid "Reflection height:"
+msgstr "Hoogte van de reflectie:"
+
+msgid "Rounded corners:"
+msgstr "Afgeronde hoeken:"
+
+msgid "rounded corners"
+msgstr "afgeronde hoeken"
+
+msgid "glass effect"
+msgstr "glaseffect"
+
+msgid "as the background"
+msgstr "zoals de achtergrond"
+
+msgid "own"
+msgstr "eigen"
+
+msgid "weak"
+msgstr "zwak"
+
+msgid "medium"
+msgstr "gemiddeld"
+
+msgid "strong"
+msgstr "sterk"
+
+msgid "Black"
+msgstr "Zwart"
+
+msgid "Dark grey"
+msgstr "Donkergrijs"
+
+msgid "Grey"
+msgstr "Grijs"
+
+msgid "Light grey"
+msgstr "Lichtgrijs"
+
+msgid "White"
+msgstr "Wit"
+
+msgid "Midnight blue"
+msgstr "Middernachtblauw"
+
+msgid "Navy"
+msgstr "Marineblauw"
+
+msgid "Royal blue"
+msgstr "Koningsblauw"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Green"
+msgstr "Groen"
+
+msgid "Olive"
+msgstr "Olijf"
+
+msgid "Red"
+msgstr "Rood"
+
+msgid "Wine red"
+msgstr "Wijnrood"
+
+msgid "Orange"
+msgstr "Oranje"
+
+msgid "Yellow"
+msgstr "Geel"
+
+msgid "Violet"
+msgstr "Violet"
+
+msgid "Pink"
+msgstr "Roze"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "De kleur van de achtergrond en hoe dekkend die is."
+
+msgid "The picon the preview shows."
+msgstr "Het picon dat de voorbeeldweergave toont."
+
+msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
+msgstr "Kleur: een achtergrond in één kleur. Eigen afbeeldingen: PNG-bestanden in /etc/enigma2/PiconManager/backgrounds (of die van E2Piconizer), geschaald naar de picongrootte."
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
+msgstr "Een glasafbeelding over het picon; \"zoals de achtergrond\" gebruikt die van de sjabloon. Eigen afbeeldingen: PNG-bestanden in /etc/enigma2/PiconManager/glass (of die van E2Piconizer)."
+
+msgid "How strong and how high the reflection below the logo is (of the logo height)."
+msgstr "Hoe sterk en hoe hoog de reflectie onder het logo is (van de logohoogte)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Verschuift het logo omhoog (-) of omlaag (+), van de piconhoogte."
+
+msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
+msgstr "Afgeronde hoeken, de straal van de piconhoogte: voor picons op een achtergrond en voor picons met een eigen achtergrond."
+
+msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
+msgstr "De marge rond het logo, van de piconafmeting; \"zoals de achtergrond\" gebruikt de marge van de sjabloon. Het logo wordt zonder zijn transparante randen geplaatst: elk logo van de set vult dezelfde ruimte."
+
+msgid "Remove a white background:"
+msgstr "Witte achtergrond verwijderen:"
+
+msgid "Dark logo parts light:"
+msgstr "Donkere logodelen licht:"
+
+msgid "without white background"
+msgstr "zonder witte achtergrond"
+
+msgid "dark parts light"
+msgstr "donkere delen licht"
+
+msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
+msgstr "Logo's op een witte achtergrond (vaak logo's van IPTV-aanbieders) krijgen een transparante achtergrond: dan krijgen ze achtergrond, reflectie en glas van de stijl zoals transparante logo's."
+
+msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
+msgstr "Zwarte en donkergrijze tekst en contouren van een logo worden wit op een donkere achtergrond (of zonder achtergrond op de donkere skin), gekleurde delen blijven zoals ze zijn. Logo's met een eigen wit vlak blijven zoals ze zijn."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Een picon kiezen voor %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr "Kopieer eerst een picon met de rode knop (of kies er een met MENU)."
+
+#, python-format
+msgid "IPTV logos loaded: %d\nWithout logo: %d\nErrors: %d"
+msgstr "IPTV-logo's geladen: %d\nZonder logo: %d\nFouten: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "IPTV-logo's: %d van %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "LINKS / RECHTS: pagina"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Het logo van deze IPTV-zender laden"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "De logo's van IPTV-zenders zonder picon laden (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Geen IPTV-zender van een Xtream Codes-aanbieder zonder picon."
+
+msgid "Save the picons of all channels as ..."
+msgstr "De picons van alle zenders opslaan als ..."
+
+#, python-format
+msgid "Load the logos of %d IPTV channels into %s?\nEXIT stops the download."
+msgstr "De logo's van %d IPTV-zenders naar %s laden?\nEXIT stopt de download."
+
+msgid "Stopping..."
+msgstr "Wordt gestopt ..."
+
+msgid "Other picon folder"
+msgstr "Andere piconmap"
+
+msgid "Other folder ..."
+msgstr "Andere map ..."
+
+msgid "Picon folder"
+msgstr "Piconmap"

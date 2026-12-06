@@ -889,7 +889,7 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr ""
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
 msgstr ""
 
 #: ../plugin.py:1369
@@ -902,4 +902,192 @@ msgstr ""
 
 #: ../plugin.py:3479
 msgid "skipped"
+msgstr ""
+
+msgid "Colour"
+msgstr ""
+
+msgid "Colour:"
+msgstr ""
+
+msgid "Opacity:"
+msgstr ""
+
+msgid "Glass effect:"
+msgstr ""
+
+msgid "Padding:"
+msgstr ""
+
+msgid "Logo up / down:"
+msgstr ""
+
+msgid "Reflection strength:"
+msgstr ""
+
+msgid "Reflection height:"
+msgstr ""
+
+msgid "Rounded corners:"
+msgstr ""
+
+msgid "rounded corners"
+msgstr ""
+
+msgid "glass effect"
+msgstr ""
+
+msgid "as the background"
+msgstr ""
+
+msgid "own"
+msgstr ""
+
+msgid "weak"
+msgstr ""
+
+msgid "medium"
+msgstr ""
+
+msgid "strong"
+msgstr ""
+
+msgid "Black"
+msgstr ""
+
+msgid "Dark grey"
+msgstr ""
+
+msgid "Grey"
+msgstr ""
+
+msgid "Light grey"
+msgstr ""
+
+msgid "White"
+msgstr ""
+
+msgid "Midnight blue"
+msgstr ""
+
+msgid "Navy"
+msgstr ""
+
+msgid "Royal blue"
+msgstr ""
+
+msgid "Teal"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Olive"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Wine red"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""
+
+msgid "Violet"
+msgstr ""
+
+msgid "Pink"
+msgstr ""
+
+msgid "The colour of the background and how opaque it is."
+msgstr ""
+
+msgid "The picon the preview shows."
+msgstr ""
+
+msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
+msgstr ""
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
+msgstr ""
+
+msgid "How strong and how high the reflection below the logo is (of the logo height)."
+msgstr ""
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr ""
+
+msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
+msgstr ""
+
+msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
+msgstr ""
+
+msgid "Remove a white background:"
+msgstr ""
+
+msgid "Dark logo parts light:"
+msgstr ""
+
+msgid "without white background"
+msgstr ""
+
+msgid "dark parts light"
+msgstr ""
+
+msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
+msgstr ""
+
+msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
+msgstr ""
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr ""
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr ""
+
+#, python-format
+msgid "IPTV logos loaded: %d\nWithout logo: %d\nErrors: %d"
+msgstr ""
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr ""
+
+msgid "LEFT / RIGHT: page"
+msgstr ""
+
+msgid "Load the logo of this IPTV channel"
+msgstr ""
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr ""
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr ""
+
+msgid "Save the picons of all channels as ..."
+msgstr ""
+
+#, python-format
+msgid "Load the logos of %d IPTV channels into %s?\nEXIT stops the download."
+msgstr ""
+
+msgid "Stopping..."
+msgstr ""
+
+msgid "Other picon folder"
+msgstr ""
+
+msgid "Other folder ..."
+msgstr ""
+
+msgid "Picon folder"
 msgstr ""

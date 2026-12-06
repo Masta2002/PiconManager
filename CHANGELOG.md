@@ -15,6 +15,9 @@ Fewer web requests
   file was changed.
 - Picons the set does not have are not requested any more (no "404" per channel without picon).
 - The lists of the PiconBrowser and the PiconsUpdater are loaded again only when they changed (ETag, "304").
+- New PiconBrowser sets show up without a plugin update: the plugin reads the list of the sets of the PiconBrowser
+  (sets.json, with title, size and date of every set), else the set repositories of the PiconBrowser on GitHub;
+  without either the 9 known sets. The 9 known sets stay until the list marks one as no longer active.
 
 Picon list of the set
 - Preview, by-name matching and "download all picons of the set" use the file listing of the set folder instead of
@@ -24,6 +27,39 @@ Picon list of the set
 Update available
 - The main screen says how many picons of the set of the folder changed on the server, also when the uploader did
   not change the date in the picon list.
+
+Picon style
+- The backgrounds and glass effects come from the `templates` folder of this repository: the templates of the
+  PiconsUpdater and the graphics of E2_Piconizer (credits in `templates/README.md`).
+  New: 14 backgrounds (black blue glow, black glass edge, blue, dark light beam, dark mesh, dark silver 3D, dark smoke,
+  grey, grey waves, lightgrey, mirror glass wave, petrol glow, reflection, white) and 6 glass effects (corner shine,
+  curve, slant, soft wave, straight, swoosh).
+- The logo is placed without its transparent edges: every logo of the set fills the same room on the background.
+  Folders with a background or mirror style of an older version get their picons again once.
+- Background in one colour (17 colours, opacity 10 ... 100 %) and backgrounds of your own: PNG files in
+  `/etc/enigma2/PiconManager/backgrounds` (the backgrounds of E2Piconizer in `/etc/enigma2/E2Piconizer/backgrounds`
+  are offered too).
+- Glass effect: the glass of the template, none, the glass graphics of the templates or your own
+  (`/etc/enigma2/PiconManager/glass`).
+- Rounded corners (radius 5 ... 50 % of the picon height), also for picons with a background of their own.
+- Padding around the logo, logo up / down, strength and height of the mirror effect.
+- Picon sizes 50x30, 70x53, 100x43, 220x88 (ZPicons), 300x130, 400x160 (ZZPicons), 400x170 and 417x250.
+- The options of a colour and of the mirror effect show only when they are used; every option has its own
+  description.
+- Remove a white background: logos on white (often the logos of IPTV providers) become transparent logos and get
+  the background, mirror and glass of the style.
+- Dark logo parts light: black and dark grey text and outlines of a logo turn white on a dark background (or on the
+  dark skin); coloured parts and logos with a white panel of their own stay as they are.
+
+Channel overview
+- MENU opens a menu: choose a picon for the channel (every picon of the folder with a preview, service reference
+  picons with the names of their channels, the list starts at the most alike name, YELLOW: another picon folder,
+  e.g. of another set), load the logos of IPTV channels, save all picons in another name format.
+- Logos for IPTV channels of Xtream Codes providers: the channel logo of the provider (one request per provider
+  account for all its channels), saved as the service reference picon in the picon style. Only for channels without
+  picon, or for the selected channel. The account is not written to the log. One logo may take at most 15 s and
+  2 MB; EXIT stops at once. Wikimedia logos in a size Wikimedia no longer serves are loaded in the next standard
+  size.
 
 Fixes
 - Only new and changed picons did not work with the picon server: the plugin asked with the time of the file plus

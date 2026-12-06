@@ -15,6 +15,9 @@ Weniger Web-Anfragen
   oder die Datei auf der Box geändert wurde.
 - Picons, die das Set nicht hat, werden nicht mehr angefragt (kein "404" pro Sender ohne Picon).
 - Die Listen von PiconBrowser und PiconsUpdater werden nur noch geladen, wenn sie sich geändert haben (ETag, "304").
+- Neue Sets des PiconBrowsers erscheinen ohne Plugin-Update: das Plugin liest die Liste der Sets des PiconBrowsers
+  (sets.json, mit Titel, Größe und Datum jedes Sets), sonst die Set-Repositories des PiconBrowsers auf GitHub; ohne
+  beides die 9 bekannten Sets. Die 9 bekannten Sets bleiben, bis die Liste eines als nicht mehr aktiv führt.
 
 Picon-Liste des Sets
 - Vorschau, Zuordnung nach Namen und "Alle Picons des Sets laden" nutzen das Verzeichnislisting des Set-Ordners
@@ -24,6 +27,40 @@ Picon-Liste des Sets
 Update verfügbar
 - Der Hauptbildschirm zeigt, wie viele Picons des Sets im Ordner sich auf dem Server geändert haben, auch wenn der
   Uploader das Datum in der Picon-Liste nicht geändert hat.
+
+Picon-Stil
+- Die Hintergründe und Glaseffekte kommen aus dem Ordner `templates` dieses Repositorys: die Vorlagen des
+  PiconsUpdaters und die Grafiken von E2_Piconizer (Credits in `templates/README.md`).
+  Neu: 14 Hintergründe (black blue glow, black glass edge, blue, dark light beam, dark mesh, dark silver 3D, dark smoke,
+  grey, grey waves, lightgrey, mirror glass wave, petrol glow, reflection, white) und 6 Glaseffekte (corner shine,
+  curve, slant, soft wave, straight, swoosh).
+- Das Logo wird ohne seine transparenten Ränder platziert: jedes Logo des Sets füllt denselben Platz auf dem
+  Hintergrund. Ordner mit einem Hintergrund- oder Spiegel-Stil einer älteren Version bekommen ihre Picons einmal neu.
+- Hintergrund in einer Farbe (17 Farben, Deckkraft 10 ... 100 %) und eigene Hintergründe: PNG-Dateien in
+  `/etc/enigma2/PiconManager/backgrounds` (die Hintergründe von E2Piconizer in `/etc/enigma2/E2Piconizer/backgrounds`
+  werden auch angeboten).
+- Glaseffekt: das Glas der Vorlage, keins, die Glas-Grafiken der Vorlagen oder eigene
+  (`/etc/enigma2/PiconManager/glass`).
+- Abgerundete Ecken (Radius 5 ... 50 % der Picon-Höhe), auch für Picons mit eigenem Hintergrund.
+- Rand um das Logo, Logo hoch / runter, Stärke und Höhe des Spiegeleffekts.
+- Picon-Größen 50x30, 70x53, 100x43, 220x88 (ZPicons), 300x130, 400x160 (ZZPicons), 400x170 und 417x250.
+- Die Optionen der Farbe und des Spiegeleffekts erscheinen nur, wenn sie genutzt werden; jede Option hat ihre eigene
+  Beschreibung.
+- Weißen Hintergrund entfernen: Logos auf Weiß (oft die Logos von IPTV-Anbietern) werden zu transparenten Logos und
+  bekommen Hintergrund, Spiegelung und Glas des Stils.
+- Dunkle Logoteile aufhellen: schwarze und dunkelgraue Schrift und Umrisse eines Logos werden auf dunklem Hintergrund
+  (oder auf dem dunklen Skin) weiß; farbige Teile und Logos mit eigener weißer Fläche bleiben, wie sie sind.
+
+Senderübersicht
+- MENU öffnet ein Menü: ein Picon für den Sender auswählen (alle Picons des Ordners mit Vorschau,
+  Service-Referenz-Picons mit den Namen ihrer Sender, die Liste startet beim ähnlichsten Namen, GELB: anderer
+  Picon-Ordner, z. B. eines anderen Sets), die Logos von IPTV-Sendern laden, alle Picons in einem anderen
+  Namensformat speichern.
+- Logos für IPTV-Sender von Xtream-Codes-Anbietern: das Senderlogo des Anbieters (eine Anfrage pro Anbieter-Konto
+  für alle seine Sender), als Service-Referenz-Picon im Picon-Stil gespeichert. Nur für Sender ohne Picon oder für
+  den gewählten Sender. Das Konto steht nicht im Log. Ein Logo darf höchstens 15 s und 2 MB brauchen; EXIT bricht
+  sofort ab. Wikimedia-Logos in einer Größe, die Wikimedia nicht mehr ausliefert, werden in der nächsten
+  Standardgröße geladen.
 
 Fehlerbehebungen
 - Nur neue und geänderte Picons funktionierte mit dem Picon-Server nicht: Das Plugin fragte mit der Dateizeit plus
