@@ -1,7 +1,3 @@
-#
-#   (c)2022 by Oberhesse (contact through www.vuplus-support.org)
-#   Creative Commons CC BY-NC-SA 3.0 License
-#
 from re import sub
 from unicodedata import combining, normalize
 

@@ -1,5 +1,6 @@
 #######################################################################
 # maintainer: einfall & schomi (schomi@vuplus-support.org)
+#######################################################################
 # This plugin is free software, you are allowed to
 # modify it (if you keep the license),
 # but you are not allowed to distribute/publish
@@ -8,30 +9,33 @@
 # source code of your modifications.
 #######################################################################
 # this version is complete modified by shadowrider and NaseDC
+# v2.5 Oberhesse - piconnames.py
 # python3 fix by jbleyel
+# v2.5-r4 MrServo
+# 20250328 recode by @lululla
 #######################################################################
 #  Thanks to vuplus-support.org for the webspace
-#######################################################################
-# 20250328 recode by @lululla
 #######################################################################
 
 # Built-in
 from contextlib import suppress
 from datetime import date
+from json import loads
 from platform import python_version
 from email.utils import formatdate, parsedate_to_datetime
-from os import access, listdir, makedirs, remove, replace, statvfs, utime, W_OK
-from os.path import basename, dirname, exists, getmtime, isdir, isfile, islink, ismount, join, realpath
+from os import access, listdir, makedirs, readlink, remove, replace, stat, statvfs, symlink, utime, W_OK
+from os.path import basename, dirname, exists, getmtime, getsize, isdir, isfile, islink, ismount, join, realpath
 from random import choice
 from re import search, sub
-from shutil import rmtree
+from shutil import copy2, rmtree
 from unicodedata import normalize
 from urllib.parse import quote, unquote
 from threading import get_ident, local
 from time import monotonic
 from uuid import uuid4
 
-from twisted.internet import defer, threads
+from twisted.internet import defer, reactor, threads
+from twisted.python.failure import Failure
 import requests
 
 # Enigma2
@@ -41,6 +45,7 @@ from enigma import (
 	RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER
 )
 from Screens.ChannelSelection import SimpleChannelSelection, service_types_radio, service_types_tv
+from Screens.ChoiceBox import ChoiceBox
 from Screens.HelpMenu import HelpableScreen
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
@@ -49,7 +54,7 @@ from Components.ActionMap import ActionMap, HelpableActionMap
 from Components.ConfigList import ConfigListScreen
 from Components.config import (
 	ConfigInteger, ConfigSelection, ConfigSubsection, ConfigText,
-	ConfigYesNo, config, getConfigListEntry
+	ConfigYesNo, NoSave, config, getConfigListEntry
 )
 from Components.FileList import FileList
 from Components.Label import Label
@@ -66,7 +71,9 @@ from skin import parameters
 
 from . import _, __version__, PICON_PATHS, DEFAULT_PICON_PATH
 from .log import CONSOLE, LOG_FILES, log, logError, logTarget
+from .logosources import PB_CREATOR, PB_GROUP, PB_SAMPLE, PU_COMMITS, PU_CREATOR, PU_GROUP, PU_SAMPLE, PU_URL, logoNames, pbIndexUrl, pbVariants
 from .piconnames import correctedFileName, getInteroperableNames, interoperableName, reducedName, VTiName
+from .piconstyle import BACKGROUNDS, SIZES, applyStyle, isTransparent, parseStyleTag, pixelSize, reduceTool, styleAvailable, styleFailed, styleTag
 
 
 # constants
@@ -80,11 +87,49 @@ picon_list_file = "zz_picon_list.txt"
 USER_DEFINED = "user_defined"  # old savetopath value of a folder chosen by the user
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 PROTECTED_PICONS = ("picon_default.png",)
-MODE_REF, MODE_NAME, MODE_SNP = "ref", "name", "snp"
+MODE_REF, MODE_NAME, MODE_SNP, MODE_LOGO = "ref", "name", "snp", "logo"  # logo: a set of logosources.py
 NOT_MODIFIED = "not modified"  # fetchFile(): the local picon is up to date
+FETCH_FAILED = None  # fetchFile(): no connection, a server error or the file could not be written (not "not found")
+DOWNLOAD_FAILED = "download failed"  # PiconDownloadEngine.downloadJob(): a download failed, see FETCH_FAILED
 SET_MARKER = ".piconmanager_set"  # picon folder: the set downloaded last (url), "only changed picons" needs the same set
 INSTALLED_COLOR = 0x0000d000  # list text color of the picon set the picon folder holds
 REMOVED_FOLDER = "removed"  # picon folder subfolder for removed picons ("move instead of delete")
+MISSING_FILE = "missing_picons.txt"  # picon folder: the channels the last complete download found no picon for
+MISSING_COLOR = 0x00ff6060  # list text color of a channel without picon
+
+
+def rendererPiconPath():
+	"""The picon folder the picon renderer shows the picons from when no path is set ("" when there is none or it
+	is not writable): openATV's renderer searches the picon folders with picons of the flash and the drives
+	(searchPaths, network shares not) and keeps the one it found a picon in (getDefaultPiconPath)."""
+	try:
+		from Components.Renderer import Picon as piconRenderer
+	except Exception:
+		return ""
+	paths = []
+	with suppress(Exception):
+		paths.append(piconRenderer.getDefaultPiconPath() or "")
+	paths += [x for x in getattr(piconRenderer, "searchPaths", None) or [] if not x.startswith("/media/net")]
+	return next((x.rstrip("/") for x in paths if x and isdir(x) and access(x, W_OK)), "")
+
+
+def imagePiconPath():
+	"""The picon folder of the image ("" when there is none): openATV's multi-path mode uses the path set for the
+	infobar, its single-path mode none of the paths (the renderer searches the picon folders, see
+	rendererPiconPath); VTi and others config.usage.picon_dir."""
+	with suppress(Exception):
+		picon = config.picon
+		if picon.mode.value:
+			path = getattr(picon, f"set{picon.infobar.value}").path.value
+			if path and path.strip("/"):
+				return path.rstrip("/")
+		return rendererPiconPath()
+	with suppress(Exception):
+		path = config.usage.picon_dir.value
+		if path and path.strip("/"):
+			return path.rstrip("/")
+	return rendererPiconPath()
+
 
 # http: the TLS handshake of the server often hangs ~10 s and gets reset (checked 2026-10), http answers at once
 server_choices = [("http://picons.vuplus-support.org/", "VTi: vuplus-support.org"), ]
@@ -101,7 +146,7 @@ if config.plugins.piconmanager.debug.value:  # the old switch on: the log goes t
 	config.plugins.piconmanager.logfile.save()
 	config.plugins.piconmanager.debug.value = False
 	config.plugins.piconmanager.debug.save()
-config.plugins.piconmanager.savetopath = ConfigText(default=DEFAULT_PICON_PATH, fixed_size=False)
+config.plugins.piconmanager.savetopath = ConfigText(default=imagePiconPath() or DEFAULT_PICON_PATH, fixed_size=False)
 config.plugins.piconmanager.saving = ConfigYesNo(default=True)
 config.plugins.piconmanager.selected = ConfigText(default="All", fixed_size=False)
 config.plugins.piconmanager.server = ConfigSelection(default=server_choices[0][0], choices=server_choices)
@@ -115,9 +160,19 @@ config.plugins.piconmanager.move_unused = ConfigYesNo(default=False)
 # unused picons: "all" counts the channels of every bouquet (IPTV and radio too), "download" those the download uses
 config.plugins.piconmanager.unused_scope = ConfigSelection(default="all", choices=[("all", _("all bouquets")), ("download", _("as for the download"))])
 config.plugins.piconmanager.whole_set = ConfigYesNo(default=False)
+config.plugins.piconmanager.skip_lastscanned = ConfigYesNo(default=False)  # download: leave out the bouquet "Last Scanned"
+# download / channel overview: a picon several channels share is saved once, the other channels get a symlink to it
+config.plugins.piconmanager.symlinks = ConfigYesNo(default=True)
 config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
+config.plugins.piconmanager.lastdownloadset = ConfigText(default="", fixed_size=False)  # and the picon set it loaded
 # bouquet files left out (| separated, e.g. userbouquet.iptv.tv): new bouquets are used without a change of the settings
 config.plugins.piconmanager.skipped_bouquets = ConfigText(default="", fixed_size=False)
+# picon style after the download (piconstyle.py): background, mirror effect, fewer colours
+config.plugins.piconmanager.style_enabled = ConfigYesNo(default=True)  # off: no style, the options keep their values
+config.plugins.piconmanager.background = ConfigSelection(default="", choices=[("", _("No"))] + [(x, x.replace("_", " ")) for x in BACKGROUNDS])
+config.plugins.piconmanager.mirror = ConfigYesNo(default=False)
+config.plugins.piconmanager.reduce_colors = ConfigYesNo(default=False)
+config.plugins.piconmanager.style_size = ConfigSelection(default="", choices=[("", _("as the set"))] + [(x, x) for x in SIZES])
 
 # the skins below are designed for 1280x720 and get scaled to the real desktop size
 SCALE = getDesktop(0).size().width() / 1280.0
@@ -140,15 +195,23 @@ def scaleSkin(skin):
 	return sub(r'(font="[^;"]+;)(\d+)"', scaleNumbers, skin)
 
 
-def colorButtons(y, colors, x=20, step=245, widths=(200,), font=22):
-	"""Skin snippet of the color buttons: the round button picture (scaled with the skin) centered to its key_xxx label."""
+def colorButtons(y, colors, x=20, step=245, widths=(200,), font=22, gap=None):
+	"""Skin snippet of the color buttons: the round button picture (scaled with the skin) centered to its key_xxx label.
+	With gap the buttons follow each other (label width + gap) instead of a fixed step. The labels do not wrap: a
+	second line was cut off and moved the first one up."""
 	parts = []
+	left = x
 	for i, color in enumerate(colors):
-		left = x + i * step
 		width = widths[min(i, len(widths) - 1)]
 		parts.append(f'<ePixmap position="{left},{y + 3}" size="25,25" zPosition="3" pixmap="{{pic}}button_{color}.png" scale="1" transparent="1" alphatest="blend" />')
-		parts.append(f'<widget name="key_{color}" position="{left + 32},{y}" size="{width},31" font="Regular;{font}" transparent="1" zPosition="3" valign="center" />')
+		parts.append(f'<widget name="key_{color}" position="{left + 32},{y}" size="{width},31" font="Regular;{font}" transparent="1" zPosition="3" valign="center" noWrap="1" />')
+		left += 32 + width + gap if gap is not None else step
 	return "\n".join(parts)
+
+
+def percent(done, total):
+	"""done of total in percent (0-100) for a progress bar."""
+	return min(100, int(done * 100 / total)) if total > 0 else 0
 
 
 def formatGroup(value):
@@ -162,9 +225,18 @@ def ensure_str(s):
 	return s
 
 
-def ListEntry(entry, installed=False):
-	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note)."""
+def widgetWidth(widget):
+	"""The width of a shown widget, 0 before it exists."""
+	instance = getattr(widget, "instance", None)
+	return instance.size().width() if instance else 0
+
+
+def ListEntry(entry, installed=False, listWidth=0):
+	"""A list line with the text entry[0]; installed: the picon set the picon folder holds (green, "installed" note).
+	listWidth: the width of the list (a skin parameter for the screen of another skin must not reach beyond it)."""
 	x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
+	if listWidth:
+		w = min(w, listWidth - x)
 	color = (INSTALLED_COLOR, INSTALLED_COLOR) if installed else ()
 	if len(entry) <= 8:  # a message line
 		return [entry, (eListboxPythonMultiContent.TYPE_TEXT, x, y, w, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, entry[0]) + color]
@@ -174,7 +246,7 @@ def ListEntry(entry, installed=False):
 	if installed:
 		setName = f"• {setName}"  # the bullet is in the usual skin fonts, the green colour says the rest
 	gap = int(10 * SCALE)
-	w -= gap  # room for the scrollbar
+	w -= int(30 * SCALE)  # room for the scrollbar (drawn inside the list, VTi too)
 	dataWidth = int(w * 0.36)
 	return [entry,
 		(eListboxPythonMultiContent.TYPE_TEXT, x, y, w - dataWidth - gap, h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_ELLIPSIS, setName) + color,
@@ -234,11 +306,14 @@ def fetchFile(url, path, png=False, conditional=False):
 	picon behind and an existing symlink gets replaced instead of overwriting the shared target.
 	With png=True everything that is not a PNG (error pages ...) is rejected. With conditional=True an
 	existing file is only replaced when the server has a newer one (If-Modified-Since), else
-	NOT_MODIFIED is returned. The file gets the Last-Modified time of the server. Returns True/False.
+	NOT_MODIFIED is returned. The file gets the Last-Modified time of the server. Returns True, False (the server
+	has no such PNG) or FETCH_FAILED (no connection, a server error, the file could not be written).
 	"""
 	headers = {}
 	if conditional and isfile(path) and not islink(path):
-		headers["If-Modified-Since"] = formatdate(getmtime(path), usegmt=True)
+		# + 1: FAT keeps the time in steps of 2 seconds, an odd server time is stored a second earlier (the picon
+		# would count as older than the server one and be loaded every time)
+		headers["If-Modified-Since"] = formatdate(int(getmtime(path)) + 1, usegmt=True)
 	tmp = f"{path}.{get_ident()}.part"  # per thread: two downloads of the same file never share it
 	# log: the file name (the download logs the set url and the folder once), the saved name when it differs
 	fileName, savedName = unquote(url.rsplit("/", 1)[-1]), basename(path)
@@ -254,7 +329,7 @@ def fetchFile(url, path, png=False, conditional=False):
 			lastModified = response.headers.get("Last-Modified")
 			if response.status_code != 200:
 				log(f"HTTP {response.status_code}   {url}")  # the whole url: it can be opened in a browser
-				return False
+				return FETCH_FAILED if response.status_code >= 500 or response.status_code == 429 else False
 			size = 0
 			with open(tmp, "wb") as f:
 				for chunk in response.iter_content(chunk_size=8192):
@@ -273,11 +348,108 @@ def fetchFile(url, path, png=False, conditional=False):
 			replace(tmp, path)
 			log(f"loaded     {name} ({size} B)")
 			return True
+		result = False
 	except Exception as e:
 		log(f"failed     {url}: {e}")
+		result = FETCH_FAILED
 	with suppress(OSError):
 		remove(tmp)
-	return False
+	return result
+
+
+def fetchLastModified(url):
+	"""The Last-Modified date of url, None when the server does not tell it or can not be reached (runs in a thread)."""
+	with suppress(Exception):
+		response = httpSession().head(url, timeout=(3.05, 10), allow_redirects=True)
+		if response.status_code == 200 and response.headers.get("Last-Modified"):
+			return parsedate_to_datetime(response.headers["Last-Modified"]).date()
+	return None
+
+
+def fetchGithubDate(url):
+	"""The date of the last commit of a GitHub API commits url, None on errors (runs in a thread)."""
+	with suppress(Exception):
+		return date.fromisoformat(loads(fetchData(url).decode("utf-8"))[0]["commit"]["committer"]["date"][:10])
+	return None
+
+
+def fetchPiconList(url, pbUrl):
+	"""The picon list of the server and the dates of the PiconBrowser and PiconsUpdater sets (runs in a thread)."""
+	return fetchData(url), fetchLastModified(pbUrl), fetchGithubDate(PU_COMMITS)
+
+
+def currentStyle():
+	"""(background, mirror, reduce, size) of the settings; background, mirror and size only with Pillow."""
+	pm = config.plugins.piconmanager
+	if not pm.style_enabled.value:
+		return ("", False, False, "")
+	styled = styleAvailable()
+	return (pm.background.value if styled else "", pm.mirror.value and styled, pm.reduce_colors.value and bool(reduceTool()),
+		pm.style_size.value if styled else "")
+
+
+def styleSummary(style=None):
+	"""The picon style in words ("carbon + mirror effect + 256 colors", "off")."""
+	background, mirror, reduce, size = style or currentStyle()
+	parts = [size] if size else []
+	if background:
+		parts.append(background.replace("_", " "))
+	if mirror:
+		parts.append(_("mirror effect"))
+	if reduce:
+		parts.append(_("256 colors"))
+	return " + ".join(parts) if parts else _("off")
+
+
+def previewJob(url, path, style):
+	"""Download a preview picon and give it the picon style: (ok, transparent before the style) (runs in a thread)."""
+	if not fetchFile(url, path, png=True):
+		return False, None
+	transparent = isTransparent(path)
+	if any(style):
+		applyStyle(path, *style, fetchData)
+	return True, transparent
+
+
+def askPngquant(session, callback):
+	"""Fewer colors need pngquant: offer to install it (openATV feed), then callback(); the setting goes off when
+	pngquant is still missing."""
+	pm = config.plugins.piconmanager
+	if not (pm.style_enabled.value and pm.reduce_colors.value) or reduceTool():
+		callback()
+		return
+
+	def answer(install):
+		if not install:
+			config.plugins.piconmanager.reduce_colors.value = False
+			callback()
+			return
+		from Screens.Console import Console
+
+		def done(*args):
+			if reduceTool():
+				log("pngquant installed")
+			else:  # the install failed
+				log("pngquant could not be installed, fewer colors off")
+				config.plugins.piconmanager.reduce_colors.value = False
+			callback()
+		session.openWithCallback(done, Console, title="opkg install pngquant", cmdlist=["opkg update; opkg install pngquant"], closeOnSuccess=True)
+	session.openWithCallback(answer, MessageBox, _("pngquant is needed to reduce the colors. Install it now?"), MessageBox.TYPE_YESNO)
+
+
+def fetchStyled(url, path, style, png=True, conditional=False):
+	"""fetchFile() and the picon style for a downloaded picon (runs in a thread). A picon that could not get the
+	style (template not loaded ...) gets the file time 0: the next "only changed picons" download loads it again
+	and gives it the style (the server time would keep it as it is)."""
+	result = fetchFile(url, path, png=png, conditional=conditional)
+	if result is True and any(style):
+		start = monotonic()
+		done = applyStyle(path, *style, fetchData)
+		log(f"style      {basename(path)}: {done or 'unchanged'} ({monotonic() - start:.1f} s)")
+		if styleFailed(done):
+			with suppress(OSError):
+				utime(path, (0, 0))
+	return result
 
 
 def piconFields(serviceref):
@@ -347,6 +519,33 @@ def piconSnpNames(name):
 	return list(dict.fromkeys(x for x in names if x))
 
 
+SNP_REGIONS = ("oesterreich", "osterreich", "austria", "deutschland", "germany", "schweiz")
+SNP_COUNTRIES = ("germany", "deutschland")  # sets for several countries name the German channel "comedycentralhdgermany"
+SNP_WORDS = (("zwei", "2"), ("eins", "1"), ("drei", "3"), ("pro7", "prosieben"))
+
+
+def snpFallbackNames(name):
+	"""Other SNP names a set may give the picon of a channel when it has none of piconSnpNames() (only names of the
+	set list are taken): with the country ("axnblackgermany"), with "hd" ("13thstreethd"), without the region
+	("servustvhdoesterreich" -> "servustvhd"), numbers as digits ("rtlzweihd" -> "rtl2hd", "pro7maxxhd" ->
+	"prosiebenmaxxhd")."""
+	legacyName = _snpNames(name)[1]
+	if not legacyName:
+		return []
+	bases = [legacyName]
+	for region in SNP_REGIONS:
+		if legacyName.endswith(region) and len(legacyName) > len(region):
+			bases.append(legacyName[:-len(region)])
+	for old, new in SNP_WORDS:
+		bases += [x.replace(old, new) for x in bases if old in x]
+	names = []
+	for base in bases:
+		core = stripQuality(base)
+		for x in (base, core, core + "hd"):
+			names += [x] + [x + country for country in SNP_COUNTRIES]
+	return list(dict.fromkeys(x for x in names if x))
+
+
 def piconLegacyNames(name):
 	"""The legacy SNP names (a-z0-9 only) of a service name, with and without HD/UHD/... suffix
 	("ZDF HD": zdfhd, zdf - and zd like the picon renderer strips "fhd" from "zdfhd")."""
@@ -398,9 +597,10 @@ def iterBouquetServices(ref, allAlternatives, depth=0):
 
 def isIptvService(serviceref):
 	"""True for a stream (IPTV) service: a service type other than DVB (4097, 5001, 5002 ...) or a URL in the path
-	field. IPTV bouquets often reuse the satellite reference of a channel, so the reference alone is no hint."""
+	field. IPTV bouquets often reuse the satellite reference of a channel, so the reference alone is no hint.
+	HDMI-IN (8192) is a local input, not a stream."""
 	fields = str(serviceref).split(":", 10)
-	return fields[0] != "1" or (len(fields) > 10 and "%3a" in fields[10].lower())
+	return fields[0] not in ("1", "8192") or (len(fields) > 10 and "%3a" in fields[10].lower())
 
 
 def refKey(serviceref):
@@ -417,6 +617,108 @@ def bouquetFile(bouquetRef):
 def skippedBouquets():
 	"""The bouquet files the settings leave out."""
 	return {x for x in config.plugins.piconmanager.skipped_bouquets.value.split("|") if x}
+
+
+def bouquetState():
+	"""The bouquets used for the download in words: "All" or "3 of 12"."""
+	files = [bouquetFile(x[0]) for x in allBouquets() if x and x[0]]
+	used = len(set(files) - skippedBouquets())
+	return _("All") if used == len(files) else _("%d of %d") % (used, len(files))
+
+
+def isLastScanned(bouquet):
+	"""True for the bouquet of the channels found by the last scan (userbouquet.LastScanned.tv, "Last Scanned" /
+	"Zuletzt gescannt")."""
+	name = str(bouquet[1] or "").lower().replace(" ", "")
+	return "lastscanned" in bouquetFile(bouquet[0]).lower() or name in ("lastscanned", "zuletztgescannt")
+
+
+def fileId(path):
+	"""(device, inode) of the file at path (a symlink: its target), None when there is none: two names of one file
+	(a symlink and its target, two spellings on a FAT drive that ignores the case) give the same id."""
+	try:
+		info = stat(path)
+	except OSError:
+		return None
+	return info.st_dev, info.st_ino
+
+
+def copyPicon(source, path):
+	"""Copy the picon file source to path (a symlink at path gets replaced, not its target). True when written."""
+	tmp = f"{path}.{get_ident()}.part"
+	try:
+		copy2(source, tmp)  # follows a symlink source, keeps the time (only changed picons)
+		replace(tmp, path)
+		return True
+	except OSError as e:
+		print(f"[PiconManager] Error copying {source} to {path}: {e}")
+		logError(f"copying {source} to {path}")
+		with suppress(OSError):
+			remove(tmp)
+	return False
+
+
+def linkPicon(target, path):
+	"""Make path a symlink to the picon file target of the same folder (relative link, the folder may be moved).
+	A file system without symlinks (FAT) gets a copy instead. True when path was changed."""
+	link = basename(target) if dirname(target) == dirname(path) else target
+	if islink(path) and readlink(path) == link:
+		return False
+	tmp = f"{path}.{get_ident()}.link"
+	with suppress(OSError):
+		remove(tmp)
+	try:
+		symlink(link, tmp)
+		replace(tmp, path)
+		log(f"linked     {basename(path)} -> {link}")
+		return True
+	except OSError:
+		with suppress(OSError):
+			remove(tmp)
+	if not islink(path) and isfile(path) and getsize(path) == getsize(target) and int(getmtime(path)) == int(getmtime(target)):
+		return False  # the copy of an earlier download
+	if copyPicon(target, path):
+		log(f"copied     {basename(path)} <- {basename(target)} (no symlinks on this drive)")
+		return True
+	return False
+
+
+def channelPiconNames(serviceref, servicename):
+	"""The picon file names (without .png) the picon renderers look for, in their order: service reference names
+	with the fallbacks, service name (SNP) names, the VTi by-name name."""
+	names = piconRefNames(serviceref)
+	name = cleanServiceName(servicename)
+	if name and name != "<n/a>":
+		names += piconSnpNames(name) + [VTiName(name)[:-4]]
+	return list(dict.fromkeys(x for x in names if x))
+
+
+def channelPicon(files, serviceref, servicename, nameFiles=True):
+	"""The file name of the picon a renderer shows for a channel ("" without picon); files: the names of the folder.
+	nameFiles=False: the folder has only service reference picons, the name lookups (slow for thousands of
+	channels on a receiver) are skipped."""
+	if not nameFiles:
+		return next((f"{x}.png" for x in piconRefNames(serviceref) if f"{x}.png" in files), "")
+	return next((f"{x}.png" for x in channelPiconNames(serviceref, servicename) if f"{x}.png" in files), "")
+
+
+def isRefPicon(fileName):
+	"""True for a service reference picon name (1_0_19_2B66_3F3_1_C00000_0_0_0.png)."""
+	return bool(search(r"^[0-9A-Fa-f]+(_[0-9A-Fa-f]+){9}", fileName))
+
+
+def piconTargetName(fmt, serviceref, servicename):
+	"""The picon file name of a channel in a name format ("ref", "snp", "vti"); "" when the channel has none."""
+	if fmt == "ref":
+		names = piconRefNames(serviceref)
+		return f"{names[0]}.png" if names else ""
+	name = cleanServiceName(servicename)
+	if not name or name == "<n/a>" or "SID 0x" in name:
+		return ""
+	if fmt == "vti":
+		return VTiName(name)
+	snpName = snpFileName(name)
+	return f"{snpName}.png" if snpName else ""
 
 
 def allBouquets(withRadio=None):
@@ -453,8 +755,8 @@ def protectedServices(extensions, skipped=()):
 
 
 LOGGED_SETTINGS = ("savetopath", "server", "selected", "creator", "size", "bit", "alter", "saving", "skipped_bouquets",
-	"exclude_iptv", "exclude_radio", "protected", "whole_set", "only_changed", "snpsave", "unused_scope", "move_unused",
-	"spicon", "lastdownload", "logsize")
+	"exclude_iptv", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "unused_scope", "move_unused",
+	"style_enabled", "background", "mirror", "reduce_colors", "style_size", "spicon", "lastdownload", "logsize")
 
 
 def imageInfo():
@@ -494,12 +796,17 @@ def buildChannellist(allAlternatives=False, asDownload=True):
 	withRadio = not (asDownload and config.plugins.piconmanager.exclude_radio.value)
 	skipped = skippedBouquets() if asDownload else set()
 	try:
-		bouquets = [x for x in allBouquets(withRadio) if x and x[0] and bouquetFile(x[0]) not in skipped]
+		bouquets = [x for x in allBouquets(withRadio) if x and x[0]]
+		if asDownload and config.plugins.piconmanager.skip_lastscanned.value:
+			skipped |= {bouquetFile(x[0]) for x in bouquets if isLastScanned(x)}
+		bouquets = [x for x in bouquets if bouquetFile(x[0]) not in skipped]
 		print(f"[PiconManager] Using {len(bouquets)} bouquets")
 		services = []
 		for bouquet in bouquets:
 			services.extend(iterBouquetServices(bouquet[0], allAlternatives))
-		if config.plugins.piconmanager.protected.value:
+		# the hidden channels of parental control: for the downloads by the setting, the picons of all bouquets
+		# (picon remover) always keep them (the bouquets list them only while they are not hidden)
+		if config.plugins.piconmanager.protected.value or not asDownload:
 			services.extend(protectedServices((".tv", ".radio") if withRadio else (".tv",), skipped))
 		for serviceref, servicename in services:
 			if excludeIptv and isIptvService(serviceref):
@@ -576,6 +883,95 @@ def loadPiconNames(listUrl, list_file, withReduced=False):
 	return nameList, reducedList
 
 
+def imagePiconPaths():
+	"""Every picon folder of the image: up to 4 in openATV's multi-path mode (config.picon.set0..3), else the one of
+	imagePiconPath()."""
+	paths = []
+	with suppress(Exception):
+		picon = config.picon
+		if picon.mode.value:
+			for index in range(4):
+				with suppress(Exception):
+					path = getattr(picon, f"set{index}").path.value.rstrip("/")
+					if path and path not in paths:
+						paths.append(path)
+	if not paths and (path := imagePiconPath()):
+		paths.append(path)
+	return paths
+
+
+def readMarker(folder):
+	"""The set marker of a picon folder: {"url": set url with the style, "loaded": date of the download, "mode", "list",
+	"id", "size", "name"}; {} without a marker (older versions wrote only the url: "loaded" is the date of the file)."""
+	path = join(folder, SET_MARKER)
+	try:
+		with open(path, encoding="utf-8", errors="replace") as f:  # a broken file is no marker, never an error
+			lines = f.read().splitlines()
+		mtime = getmtime(path)
+	except OSError:
+		return {}
+	if not lines or not lines[0].strip():
+		return {}
+	marker = {"url": lines[0].strip()}
+	for line in lines[1:]:
+		key, sep, value = line.partition("=")
+		if sep:
+			marker[key.strip()] = value.strip()
+	try:
+		marker["loaded"] = date.fromisoformat(marker.get("loaded", ""))
+	except ValueError:
+		marker["loaded"] = date.fromtimestamp(mtime)
+	return marker
+
+
+def writeMarker(folder, setUrl, mode, listUrl, setId, setSize, setName):
+	"""The set marker after a complete download: the set url with the style on the first line (as older versions
+	wrote it), then what the update without the plugin screen needs."""
+	with suppress(OSError), open(join(folder, SET_MARKER), "w", encoding="utf-8") as f:
+		f.write(f"{setUrl}\nloaded={date.today().isoformat()}\nmode={mode}\nlist={listUrl}\nid={setId}\nsize={setSize}\nname={setName}\n")
+
+
+def freeBytes(path):
+	"""The free space of the drive of path (a folder not created yet: of the drive it will be on), None on errors."""
+	while not exists(path):
+		parent = dirname(path)
+		if parent == path:
+			break
+		path = parent
+	try:
+		fs = statvfs(path)
+		return fs.f_frsize * fs.f_bavail
+	except OSError:
+		return None
+
+
+def neededBytes(jobs, setSize, style):
+	"""About the space the new picons of a download need (a replaced picon needs about the space it frees):
+	the pixels of the picon size, compressed to ~0.6 bytes a pixel (~0.25 with fewer colors), 1 MB to spare."""
+	width, height = pixelSize(style[3]) or pixelSize(setSize) or (220, 132)
+	perPicon = width * height * (0.25 if style[2] else 0.6)
+	new = sum(1 for job in jobs if job[0] and not exists(job[0][0][1]))
+	return int(new * perPicon) + 1024 ** 2
+
+
+def formatBytes(value):
+	return "{:.1f} GB".format(value / 1024.0 ** 3) if value >= 1024 ** 3 else "{:.1f} MB".format(value / 1024.0 ** 2)
+
+
+def updateFolders():
+	"""The picon folders the update loads into: the folders of the image, the folder of the plugin and the usual
+	folders, each once, when the plugin of this version downloaded a set into it (a set marker with the details)."""
+	pm = config.plugins.piconmanager
+	result = []
+	seen = set()
+	for path in imagePiconPaths() + [pm.savetopath.value.rstrip("/")] + list(PICON_PATHS):
+		real = realpath(path) if path else ""
+		if real and real not in seen and readMarker(path).get("mode"):
+			seen.add(real)
+			result.append(path)
+	return result
+
+
 def screenHeader(name, title, showTitle=True):
 	"""Start of a borderless screen; showTitle: the screen title top right (a borderless window has no title bar,
 	so in every skin without its own layout of the screen the title was missing)."""
@@ -585,45 +981,283 @@ def screenHeader(name, title, showTitle=True):
 	return header
 
 
-class PiconManagerScreen(Screen, HelpableScreen):
-	# the title is set by showTitle() into the window title; the preview picon fills the top right corner
-	skin = scaleSkin(screenHeader("PiconManager", "PiconManager", showTitle=False) + """
-		<widget name="piconpath" position="20,10" size="190,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconpath2" position="210,10" size="500,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconspace" position="20,40" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconcount" position="20,70" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="picondownload" position="20,100" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconerror" position="20,130" size="690,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconslidername" position="816,254" size="240,30" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" />
-		<widget name="selectedname" position="20,190" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="selected" position="180,190" size="210,30" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="creatorname" position="20,220" size="160,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="creator" position="180,220" size="210,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="sizename" position="390,190" size="220,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="size" position="615,190" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="bitname" position="390,220" size="220,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="bit" position="615,220" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="spiconname" position="20,160" size="190,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
-		<widget name="spicon" position="210,159" size="503,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="altername" position="20,255" size="590,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
-		<widget name="alter" position="615,255" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
-		<widget name="piconslider" position="740,286" size="400,10" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" zPosition="5" />
+class PiconDownloadEngine:
+	"""The download of a picon set into self.piconfolder, used by the main screen and by the update without a screen
+	(PiconFolderUpdate): the job list, the downloads in threads, the counters, removing doubles and the symlinks."""
+	closed = False
+	cancelled = False
+
+	def resetCounters(self):
+		self.countload = 0
+		self.counterrors = 0
+		self.countfailed = 0  # failed downloads (network, server, drive): the download is not complete
+		self.countskipped = 0
+		self.countunchanged = 0
+		self.countlinked = 0
+		self.notFound = []
+
+	def updateProgress(self, label=""):
+		"""The screen shows the progress (nothing without a screen)."""
+
+	def buildJobs(self, mode, baseUrl, available):
+		"""The downloads of a set for self.chlist: (jobs, channels linked to the picon of another job, the names of the set)."""
+		# job: [(url, path) candidates tried in order, picons to remove after a download, label, linked jobs]
+		jobs = []
+		linkedCount = 0
+		if mode == MODE_LOGO:
+			self.logoNames = logoNames(baseUrl.rstrip("/"))
+			available = self.logoNames.files
+		if config.plugins.piconmanager.whole_set.value and available:
+			# every picon of the set with its own name, whatever the bouquets hold (new channels of a scan have
+			# their picon at once)
+			for name in sorted(available):
+				if name and "/" not in name:
+					jobs.append(([(baseUrl + quote(f"{name}.png"), join(self.piconfolder, f"{name}.png"))], None, name, []))
+		else:
+			if config.plugins.piconmanager.whole_set.value:
+				print("[PiconManager] no picon list of the set, only the picons of the bouquets get loaded")
+			targets = set()
+			# name picons several channels share ("WDR" for the regional WDR channels, a by-name picon saved with the
+			# service reference of each channel): loaded once, the other channels get a symlink to it
+			byUrls = {} if mode != MODE_REF and config.plugins.piconmanager.symlinks.value else None
+			for channel in self.chlist:
+				job = self.getDownloadPaths(channel, mode, baseUrl, available)
+				if not job:
+					continue
+				# one download per target file (same name in two bouquets, IPTV and DVB with the same picon name ...)
+				target = tuple(job[0]) or (job[2],)  # without a candidate: the channel
+				if target in targets:
+					continue
+				targets.add(target)
+				job = (*job, [])
+				urls = tuple(url for url, path in job[0])
+				if byUrls is not None and urls and urls in byUrls:
+					byUrls[urls][3].append(job[:3])
+					linkedCount += 1
+					continue
+				if byUrls is not None and urls:
+					byUrls[urls] = job
+				jobs.append(job)
+
+		return jobs, linkedCount, available
+
+	def setPiconNames(self, nameList, reducedList):
+		"""Index the picon names of a set for comparableChannelName()."""
+		self.nameSet = set(nameList)
+		fullList = [interoperableName(x) for x in nameList]
+		self.fullNames = nameIndex(zip(fullList, nameList))
+		# only base logos ("WDR", not "BBC One HD") stand in for the reduced name of another channel
+		self.reducedNames = nameIndex((reduced, name) for reduced, full, name in zip(reducedList, fullList, nameList) if reduced == full)
+
+	def comparableChannelName(self, channelName: str):
+		"""The picon name of the set for a channel: the same name, else the same name in other spelling
+		("RTL Nitro HD" / "RTL NITRO HD", "SAT.1 HH/SH" / "SAT.1 HH_SH"), else the base logo of the reduced
+		name (regional variants: "WDR Köln" -> "WDR"). Without a match the channel name itself."""
+		if channelName in self.nameSet:
+			return channelName
+		return (pickName(self.fullNames.get(interoperableName(channelName)), channelName)
+			or pickName(self.reducedNames.get(reducedName(channelName)), channelName) or channelName)
+
+	def downloadJob(self, candidates):
+		"""Try the (url, path) candidates of a channel: the path of the downloaded picon, (path,) when the local
+		picon is up to date, None when the set has no picon for it, False when the download was cancelled,
+		DOWNLOAD_FAILED when a download failed (the other candidates are not tried: the server may have it)."""
+		for url, path in candidates:
+			if self.closed or self.cancelled:  # screen closed or download cancelled: skip the remaining downloads
+				return False
+			result = fetchStyled(url, path, self.style, conditional=self.conditional)
+			if result == NOT_MODIFIED:
+				return (path,)
+			if result is FETCH_FAILED:
+				return DOWNLOAD_FAILED
+			if result:
+				return path
+		return None
+
+	def downloadDone(self, result, otherPaths, label, candidates=(), linked=()):
+		if self.closed and "notFound" not in vars(self):  # a download that ended after the screen was destroyed
+			return
+		if isinstance(result, Failure) or result == DOWNLOAD_FAILED:
+			self.countfailed += 1
+			if isinstance(result, Failure):  # an error in the thread: its traceback, not a silent "not found"
+				log(f"ERROR download of {label}: {result.getTraceback()}")
+		elif isinstance(result, str):
+			self.countload += 1
+			self.removeDouble(result, otherPaths)
+			self.linkChannels(result, candidates, linked)
+		elif isinstance(result, tuple):
+			self.countunchanged += 1
+			self.removeDouble(result[0], otherPaths)
+			self.linkChannels(result[0], candidates, linked)
+		elif result is False:
+			self.countskipped += 1
+		else:
+			self.counterrors += 1
+			for x in [label] + [job[2] for job in linked]:
+				self.notFound.append(x)
+				log(f"not found  {x}")
+		if not self.closed:
+			self.updateProgress(label)
+
+	def linkChannels(self, path, candidates, linked):
+		"""The channels sharing the picon just loaded to path get a symlink to it (same candidate as the download)."""
+		index = next((i for i, x in enumerate(candidates) if x[1] == path), None)
+		if index is None:
+			return
+		for linkCandidates, linkOtherPaths, linkLabel in linked:
+			linkPath = linkCandidates[index][1]
+			if linkPath != path:
+				if linkPicon(path, linkPath):
+					self.countlinked += 1
+				self.removeDouble(linkPath, linkOtherPaths)
+
+	def writeMissing(self):
+		"""List the channels without picon of a complete download in missing_picons.txt of the picon folder
+		(one "channel (picon name)" a line), remove the list of an earlier download when nothing is missing."""
+		path = join(self.piconfolder, MISSING_FILE)
+		try:
+			if self.notFound:
+				with open(path, "w", encoding="utf-8") as f:
+					f.write("".join(f"{x}\n" for x in sorted(set(self.notFound), key=str.lower)))
+			elif exists(path):
+				remove(path)
+		except OSError as e:
+			print(f"[PiconManager] Error writing {path}: {e}")
+			logError(f"writing {path}")
+
+	def getDownloadPaths(self, channel, mode, baseUrl, available=None):
+		"""Download job of a channel: ([(url, path), ...] tried in order, picon to remove after a download, label).
+
+		MODE_REF: the service reference picon.
+		MODE_NAME: the by-name picon of the channel name (in other spelling or the base logo when the set has it so).
+		MODE_SNP: the service name picon (SNP) like the picon renderer looks it up, picked from the picon list of
+		the set (without list: the SNP name with and without HD suffix are tried).
+		Name picons are saved as the setting says: with the service reference name (every image finds it), the
+		SNP name or the VTi name; with a name the service reference picon gets removed, it is found first.
+		"""
+		try:
+			if not channel or len(channel) < 2 or not channel[1] or channel[1] == '<n/a>':
+				return None
+			refName = piconRefName(channel[0])
+			if not refName:
+				return None
+			refPath = join(self.piconfolder, f"{refName}.png")
+			channelName = cleanServiceName(channel[1])
+			label = f"{channelName} ({refName})"
+			if mode == MODE_REF:
+				return [(baseUrl + f"{refName}.png", refPath)], None, label
+
+			saveAs = config.plugins.piconmanager.snpsave.value
+			if mode == MODE_LOGO:  # a logo by service reference, else by name; the picon is saved as the setting says
+				logo = self.logoNames.byRef(refName) or self.logoNames.byName(piconSnpNames(channelName))
+				if not logo:
+					return [], None, label
+				url = baseUrl + quote(f"{logo}.png")
+				if saveAs == "ref":
+					return [(url, refPath)], None, label
+				vtiPath = join(self.piconfolder, VTiName(channelName))
+				snpPath = join(self.piconfolder, f"{snpFileName(channelName) or logo}.png")
+				if saveAs == "vti":
+					return [(url, vtiPath)], (refPath, snpPath), label
+				return [(url, snpPath)], (refPath, vtiPath), label
+			if mode == MODE_NAME:
+				names = [self.comparableChannelName(channelName)]
+				snpName = snpFileName(channelName)  # the set has VTi names, the renderers look for this one
+			elif available:
+				if refName in available:  # some SNP sets contain service reference picons too
+					return [(baseUrl + f"{refName}.png", refPath)], None, label
+				names = [x for x in piconSnpNames(channelName) if x in available][:1]
+				snpName = None  # the name of the set
+				if not names:  # another name in the set: saved with the SNP name of the channel, the renderers look for it
+					names = [x for x in snpFallbackNames(channelName) if x in available][:1]
+					snpName = snpFileName(channelName) if names else None
+			else:
+				names = piconLegacyNames(channelName)
+				snpName = None
+			if saveAs == "ref":
+				return [(baseUrl + quote(f"{x}.png"), refPath) for x in names], None, label
+			# the picon of the channel in the other formats goes (a switch of the setting leaves no doubles)
+			vtiPath = join(self.piconfolder, VTiName(channelName))
+			snpPath = join(self.piconfolder, f"{snpFileName(channelName)}.png")
+			if saveAs == "vti":
+				return [(baseUrl + quote(f"{x}.png"), vtiPath) for x in names], (refPath, snpPath), label
+			if mode == MODE_NAME and not snpName:
+				return None  # no SNP name for this channel name
+			return [(baseUrl + quote(f"{x}.png"), join(self.piconfolder, f"{snpName or x}.png")) for x in names], (refPath, vtiPath), label
+
+		except Exception as e:
+			print(f"[PiconManager] Error in getDownloadPaths: {e}")
+			logError(f"download paths of {channel}")
+			return None
+
+	def removeDouble(self, path, otherPaths):
+		"""A service reference picon is found before a by-name / SNP one: remove it (and the picon of the channel
+		in the other name format) for a freshly downloaded by-name / SNP picon, so the downloaded one gets shown."""
+		for otherPath in otherPaths or ():
+			# on FAT "ProSieben.png" (VTi) and "prosieben.png" (SNP) are one file: the downloaded picon stays
+			if otherPath != path and (islink(otherPath) or (exists(otherPath) and fileId(otherPath) != fileId(path))):
+				try:
+					remove(otherPath)
+					log(f"removed    {otherPath} (other name format)")
+				except OSError as e:
+					print(f"[PiconManager] Error removing {otherPath}: {e}")
+					logError(f"removing {otherPath}")
+
+
+class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
+	instance = None  # the open screen (the update without it waits for its download)
+	# closing clears the attributes of a screen (Screen.doClose): a late callback then finds this one
+	closed = True
+	# the plugin name and version top left (showTitle(), also the window title); the preview picon fills the top right
+	# corner; the download progress below the filters (with the percent it reached, also of a cancelled download)
+	skin = scaleSkin(screenHeader("PiconManagerMain", "PiconManager", showTitle=False) + """
+		<widget name="pmtitle" position="20,4" size="690,36" font="Regular;26" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" valign="center" noWrap="1" />
+		<widget name="piconpath" position="20,44" size="190,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconpath2" position="210,44" size="500,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="piconspace" position="20,72" size="350,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconcount" position="380,72" size="335,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="picondownload" position="20,100" size="350,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconerror" position="380,100" size="335,28" font="Regular;20" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="left" />
+		<widget name="lastdownload" position="740,258" size="400,54" font="Regular;18" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" noWrap="1" />
+		<widget name="spiconname" position="20,128" size="190,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="spicon" position="210,128" size="180,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="bouquetsname" position="390,128" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="bouquets" position="615,128" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="selectedname" position="20,158" size="160,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="selected" position="180,158" size="210,28" noWrap="1" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="sizename" position="390,158" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="size" position="615,158" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="creatorname" position="20,188" size="160,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="left" />
+		<widget name="creator" position="180,188" size="210,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="bitname" position="390,188" size="220,28" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="bit" position="615,188" size="100,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconslider" position="20,224" size="330,24" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" transparent="1" zPosition="3" />
+		<widget name="piconpercent" position="20,224" size="330,24" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
+		<widget name="altername" position="360,220" size="250,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="alter" position="615,220" size="100,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" />
+		<widget name="piconslidername" position="20,254" size="690,28" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<eLabel position="736,6" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="736,252" size="408,2" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="736,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
+		<eLabel position="1142,6" size="2,248" backgroundColor="#00f8f2e6" zPosition="4" />
 		<widget name="picon" position="740,10" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
-		<widget name="list" position="10,315" size="1130,320" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
-""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=217, widths=(180, 180, 180, 220), font=20) + """
-		<ePixmap position="916,650" size="60,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
-		<ePixmap position="977,650" size="60,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
-		<ePixmap position="1038,650" size="60,35" zPosition="3" pixmap="{pic}button_channel.png" transparent="1" alphatest="on" />
-		<ePixmap position="1095,650" size="60,35" zPosition="3" pixmap="{pic}button_help.png" transparent="1" alphatest="on" />
+		<widget name="list" position="10,315" size="1130,330" zPosition="3" foregroundColor="#00ffffff" foregroundColorSelected="#00fff000" scrollbarMode="showOnDemand" transparent="1" />
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, widths=(165, 110, 165, 245), font=18, gap=8) + """
+		<ePixmap position="896,650" size="47,35" zPosition="3" pixmap="{pic}button_epg.png" transparent="1" alphatest="on" />
+		<ePixmap position="946,650" size="47,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
+		<ePixmap position="996,650" size="47,35" zPosition="3" pixmap="{pic}button_channel.png" transparent="1" alphatest="on" />
+		<ePixmap position="1046,650" size="47,35" zPosition="3" pixmap="{pic}button_info.png" transparent="1" alphatest="on" />
+		<ePixmap position="1096,650" size="47,35" zPosition="3" pixmap="{pic}button_help.png" transparent="1" alphatest="on" />
 	</screen>""")
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.skinName = "PiconManagerMain"  # skins (MetrixHD) have a screen of the class name without the widgets of this version
 		HelpableScreen.__init__(self)
 		self.server_url = config.plugins.piconmanager.server.value
 		self.picondir = config.plugins.piconmanager.savetopath.value.rstrip("/")
 		if not self.picondir or self.picondir == USER_DEFINED:
-			self.picondir = DEFAULT_PICON_PATH
+			self.picondir = imagePiconPath() or DEFAULT_PICON_PATH
 		self.piconfolder = join(self.picondir, '')
 		self.piconlist = []
 		self.tried_mirrors = []
@@ -637,10 +1271,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.selectedDirUrl = ""
 		self.picon_list_file = ""
 		self.downloadPiconPath = ""
-		self.countload = 0
-		self.counterrors = 0
-		self.countskipped = 0
-		self.countunchanged = 0
+		self.resetCounters()
 		self.setUrl = ""
 		self.conditional = False
 		self.total_downloads = 0
@@ -653,13 +1284,18 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.reducedNames = {}
 		self.downloading = False
 		self.closed = False
+		PiconManagerScreen.instance = self
+		self.onClose.append(self.clearInstance)
 		self['piconpath'] = Label(_("Picon folder: "))
 		self['piconpath2'] = Label(self.piconfolder)
 		self['piconspace'] = Label("")
 		self['piconcount'] = Label(_("Reading Channels..."))
 		self['picondownload'] = Label(_("Picons loaded: "))
 		self['piconerror'] = Label(_("Picons not found: "))
-		self['piconslidername'] = Label()
+		self['piconslidername'] = Label()  # state of the last download below its progress bar
+		self['piconpercent'] = Label()  # the percent in the progress bar
+		self['pmtitle'] = Label()
+		self['lastdownload'] = Label()
 		self['selectedname'] = Label(_("Show group: "))
 		self['selected'] = Label()
 		self['creatorname'] = Label(_("Creator: "))
@@ -672,6 +1308,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['alter'] = Label(str(config.plugins.piconmanager.alter.value))
 		self['spiconname'] = Label(_("Standard picon: "))
 		self['spicon'] = Label()
+		self['bouquetsname'] = Label(_("Bouquets:"))
+		self['bouquets'] = Label(bouquetState())
 		self.chlist = buildChannellist()
 		logStart(len(self.chlist))
 		self.getFreeSpace()
@@ -682,7 +1320,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['key_red'] = Label(_("Select drive"))
 		self['key_green'] = Label(_("Download picons"))
 		self['key_yellow'] = Label(_("Select path"))
-		self['key_blue'] = Label(_("Remove unused picons"))
+		self['key_blue'] = Label(_("More"))
 		self['picon'] = Pixmap()
 		self["OkCancelActions"] = HelpableActionMap(
 			self, "OkCancelActions",
@@ -713,11 +1351,13 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				"prevService": (self.sel_satpos_back, _("Previous Group")),
 				"nextBouquet": (self.sel_satpos_next, _("Next Group")),
 				"prevBouquet": (self.sel_satpos_back, _("Previous Group")),
-				"info": (self.set_picon, _("Set / clear standard Picon")),
+				# Vu+ remotes on openATV: the HELP key sends KEY_INFO and the EPG key KEY_EPG
+				"info": (self.showHelp, _("Help")),
+				"epg": (self.set_picon, _("Set / clear standard Picon")),
 				"red": (self.changeDrive, _("Select drive")),
 				"timerAdd": (self.downloadPicons, _("Download picons")),
 				"yellow": (self.keyYellow, _("Select path")),
-				"blue": (self.showPiconRemover, _("Open picon remover")),
+				"blue": (self.moreMenu, _("More: remove unused picons, picon style, bouquets, update the picon folders")),
 			},
 			-2
 		)
@@ -727,6 +1367,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self['list'].onSelectionChanged.append(self.showPic)
 		self.keyLocked = True
 		self.piconTempDir = picon_tmp_dir
+		self.previewTransparent = {}  # preview file: its picon was transparent before the style (None: unknown)
 		try:
 			makedirs(self.piconTempDir, exist_ok=True)
 		except OSError as e:
@@ -737,6 +1378,10 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 	def __onClose(self):
 		self.closed = True
+
+	def clearInstance(self):
+		if PiconManagerScreen.instance is self:
+			PiconManagerScreen.instance = None
 
 	def selectedMediaFile(self, res):
 		if res is not None:
@@ -756,8 +1401,78 @@ class PiconManagerScreen(Screen, HelpableScreen):
 					MessageBox.TYPE_ERROR
 				)
 
+	def moreMenu(self):
+		if self.downloading or self.keyLocked:
+			return
+		choices = [
+			(_("Channel overview"), self.showOverview,
+				_("Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format.")),
+			(_("Remove unused picons"), self.showPiconRemover,
+				_("Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\".")),
+			(_("Picon style:") + " " + styleSummary(), self.showPiconStyle,
+				_("Background, mirror effect, picon size and fewer colors for the picons, with a before / after preview. The style is given to the picons while downloading.")),
+			(_("Bouquets:") + " " + bouquetState(), self.showBouquets,
+				_("The bouquets whose channels get picons: all or the ones you choose.")),
+			(_("Update the picon folders now"), self.updateFoldersNow,
+				_("Every picon folder the plugin downloaded a set into gets the new and changed picons of its set, in its picon style (several picon folders of openATV each with its own set). The Scheduler (Menu > Timers > Scheduler) does it regularly: function \"PiconManager: update the picon folders\".")),
+		]
+		self.session.openWithCallback(lambda function=None: function and function(), PiconMoreScreen, choices)
+
+	def showPiconStyle(self):
+		self.styleBefore = currentStyle()
+		self.session.openWithCallback(self.styleClosed, PiconStyleScreen, getattr(self, "previewUrls", None), self.piconTempDir)
+
+	def styleClosed(self, *args):
+		if currentStyle() != self.styleBefore:  # the cached previews show the old style
+			log("picon style saved: " + (styleTag(*currentStyle()) or "off"))
+			with suppress(OSError):
+				rmtree(self.piconTempDir)
+			with suppress(OSError):
+				makedirs(self.piconTempDir, exist_ok=True)
+			self.previewTransparent = {}
+			self.showPic()
+
+	def showBouquets(self):
+		self.session.openWithCallback(self.bouquetsClosed, PiconManagerBouquetScreen)
+
+	def bouquetsClosed(self, *args):
+		config.plugins.piconmanager.skipped_bouquets.save()
+		self.chlist = buildChannellist()
+		self.countchlist = len(self.chlist)
+		self['piconcount'].setText(f"{_('Channels:')} {self.countchlist}")
+		self['bouquets'].setText(bouquetState())
+		logSettings(self.countchlist)
+
+	def updateFoldersNow(self):
+		folders = updateFolders()
+		if not folders:
+			self.session.open(MessageBox, _("No picon folder holds a set downloaded with this version of the plugin."), MessageBox.TYPE_INFO)
+			return
+		d = PiconFolderUpdate().start()
+		if d is None:
+			self.session.open(MessageBox, _("A download runs already."), MessageBox.TYPE_INFO, timeout=5)
+			return
+		self['piconslidername'].setText(_("Updating the picon folders..."))
+
+		def done(results):
+			if self.closed:
+				return
+			text = "\n\n".join(f"{folder}\n{result}" for folder, result in results) if isinstance(results, list) else _("error")
+			self['piconslidername'].setText("")
+			self.getFreeSpace()
+			self.refreshList()
+			self.session.open(MessageBox, _("Picon folders updated") + "\n\n" + text, MessageBox.TYPE_INFO, timeout=15)
+		d.addBoth(done)
+
+	def folderUpdateRuns(self):
+		"""True (and a message) while the picon folders are updated in the background: no picon changes meanwhile."""
+		if PiconFolderUpdate.running:
+			self.session.open(MessageBox, _("The picon folders are being updated in the background. Please try again later."), MessageBox.TYPE_INFO, timeout=5)
+			return True
+		return False
+
 	def showPiconRemover(self):
-		if self.downloading:
+		if self.downloading or self.folderUpdateRuns():
 			return
 		self.session.openWithCallback(
 			self.afterRemoval,
@@ -768,6 +1483,14 @@ class PiconManagerScreen(Screen, HelpableScreen):
 	def afterRemoval(self, result=None):
 		self.getFreeSpace()
 
+	def showOverview(self):
+		if self.downloading or self.folderUpdateRuns():
+			return
+		if isdir(self.piconfolder):
+			self.session.openWithCallback(self.afterRemoval, PiconOverviewScreen, self.piconfolder)
+		else:
+			self.session.open(MessageBox, _("Drive not mounted"), MessageBox.TYPE_INFO, timeout=5)
+
 	def settings(self):
 		if self.piconlist and self.group_list and not self.keyLocked:
 			self.session.openWithCallback(self.settingsClosed, pm_conf)
@@ -777,9 +1500,14 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.chlist = buildChannellist()
 		self.countchlist = len(self.chlist)
 		self['piconcount'].setText(f"{_('Channels:')} {self.countchlist}")
+		self['bouquets'].setText(bouquetState())
 		if args and args[4]:  # saved
 			logSettings(self.countchlist)
 		self.makeList(*args)
+		self.showPic()
+
+	def raisePbError(self):
+		raise RuntimeError("no logo names in the lists of the logo set")
 
 	def set_picon(self):
 		if self.keyLocked:
@@ -870,6 +1598,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.refreshList()
 
 	def getFreeSpace(self):
+		if not self.drivePresent():  # /media/usb without a stick: not the space of /media (a small tmpfs)
+			self['piconspace'].setText(_("Drive not mounted"))
+			return
 		path = self.picondir
 		while not exists(path):  # not created yet: show the space of the drive it will be created on
 			parent = dirname(path)
@@ -881,8 +1612,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			return
 
 		try:
-			stat = statvfs(path)
-			free_bytes = stat.f_frsize * stat.f_bavail
+			fs = statvfs(path)
+			free_bytes = fs.f_frsize * fs.f_bavail
 
 			if free_bytes >= 1024**3:  # 1 GB
 				free_space = round(free_bytes / 1024**3, 1)
@@ -910,9 +1641,17 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		sampleUrl = current_item[0][2]
 		previewUrl = sampleUrl
 		parts = config.plugins.piconmanager.spicon.value.split('|')
+		mode = piconSetMode(current_item[0])
+		names = logoNames(current_item[0][1]) if mode == MODE_LOGO else None
+		if parts[0] and names and not names.loaded:
+			# the logo of the standard picon channel needs the name lists of the logo source (once a session)
+			threads.deferToThread(names.load, current_item[0][1], fetchData).addBoth(lambda _result: None if self.closed else self.showPic())
+			return
 		if parts[0]:  # standard picon set: show it instead of the sample picon of the set
-			mode = piconSetMode(current_item[0])
-			if mode == MODE_NAME and len(parts) > 1:
+			if names is not None:  # MODE_LOGO
+				logo = names.byRef(parts[0][:-4]) or names.byName(piconSnpNames(parts[1]) if len(parts) > 1 else [])
+				name = f"{logo}.png" if logo else ""
+			elif mode == MODE_NAME and len(parts) > 1:
 				name = VTiName(parts[1])
 			elif mode == MODE_SNP and len(parts) > 1:
 				legacyNames = piconLegacyNames(parts[1])
@@ -923,25 +1662,40 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				previewUrl = f"{current_item[0][1]}/{quote(name)}"
 
 		self.downloadPiconPath = join(self.piconTempDir, f"{current_item[0][4]}.png")
+		self.previewUrls = (previewUrl, sampleUrl, current_item[0][8][0] if len(current_item[0]) > 8 else "")
 		if exists(self.downloadPiconPath):
 			self.showPiconFile(self.downloadPiconPath)
+			self.showStyleStatus()
 		else:
 			self.downloadPreview(previewUrl, self.downloadPiconPath, sampleUrl if previewUrl != sampleUrl else None)
 
 	def downloadPreview(self, url, path, fallbackUrl=None):
 		"""Download and show a preview picon, fallbackUrl (the sample picon) when the set does not have url."""
-		def done(ok):
+		def done(result):
 			# the selection may have changed while downloading
 			if self.closed or path != self.downloadPiconPath:
 				return
+			ok, transparent = result
 			if ok:
+				self.previewTransparent[path] = transparent
 				self.showPiconFile(path)
+				self.showStyleStatus()
 			elif fallbackUrl:
 				self.downloadPreview(fallbackUrl, path)
 			else:
 				self.dataError(url)
 
-		threads.deferToThread(fetchFile, url, path, True).addCallback(done)
+		threads.deferToThread(previewJob, url, path, currentStyle()).addCallback(done)
+
+	def showStyleStatus(self):
+		"""The picon style below the progress bar (not while downloading): whether the selected set gets it."""
+		if self.downloading:
+			return
+		style = currentStyle()
+		text = _("Picon style:") + " " + styleSummary(style)
+		if (style[0] or style[1]) and self.previewTransparent.get(self.downloadPiconPath) is False:
+			text += " - " + _("not for this set (background of its own)")
+		self["piconslidername"].setText(text + "   (" + _("blue button") + ")")
 
 	def getPiconList(self):
 		print("[PiconManager] Started fetching picon list...")
@@ -967,13 +1721,14 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		loading_entry = ListEntry((_("Loading, please wait..."),))
 		self.channelMenuList.setList([loading_entry])
 
-		d = threads.deferToThread(fetchData, url)
+		d = threads.deferToThread(fetchPiconList, url, pbIndexUrl(pbVariants()[0][1]))
 		d.addCallback(self.parsePiconList)
 		d.addErrback(self.dataError2)
 
-	def parsePiconList(self, data):
+	def parsePiconList(self, result):
 		if self.closed:
 			return
+		data, pbDate, puDate = result
 		print("[PiconManager] Parsing picon list...")
 
 		self.size_list = ["All"]
@@ -1024,6 +1779,24 @@ class PiconManagerScreen(Screen, HelpableScreen):
 				(setName, setData)
 			))
 
+		# the sets of the PiconBrowser (built daily from picons/picons), a group of their own
+		# and the logos of the PiconsUpdater (transparent, for the picon style)
+		logoSets = [(PB_GROUP, PB_CREATOR, name, dirUrl, f"{dirUrl}/{PB_SAMPLE}", size, pbDate, "github.io") for name, dirUrl, size in pbVariants()]
+		logoSets.append((PU_GROUP, PU_CREATOR, "220 transparent", PU_URL, f"{PU_URL}/{PU_SAMPLE}", "220x132", puDate, "github.com"))
+		for group, creator, name, dirUrl, sampleUrl, p_size, p_date, host in logoSets:
+			p_bit = "32 bit"
+			for item, target_list in ((p_size, self.size_list), (p_bit, self.bit_list), (creator, self.creator_list), (group, self.group_list)):
+				if item not in target_list:
+					target_list.append(item)
+			setName = f"{group} | {creator} - {name}"
+			setData = f"{p_size} | {p_bit} | {p_date.strftime('%d.%m.%Y') if p_date else ''} | {host}"
+			self.piconlist.append((
+				f"{setName} | {setData}", dirUrl, sampleUrl,
+				(creator, p_size, p_bit, group),
+				str(uuid4()), dirUrl, p_date, MODE_LOGO,
+				(setName, setData)
+			))
+
 		if not self.piconlist:
 			self.dataError2(None)
 			return
@@ -1061,9 +1834,7 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 	def installedSet(self):
 		"""The url of the picon set downloaded last into the picon folder ("" when unknown)."""
-		with suppress(OSError), open(join(self.piconfolder, SET_MARKER), encoding="utf-8") as f:
-			return f.read().strip()
-		return ""
+		return readMarker(self.piconfolder).get("url", "").split("#")[0]  # without the style
 
 	def refreshList(self):
 		"""Filter the picon list again with the settings (keeps the server)."""
@@ -1079,11 +1850,30 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			)
 
 	def showTitle(self):
-		"""Plugin name and version, with the date of the last complete picon download."""
+		"""Plugin name and version, with the date of the last complete picon download; the date and the set also
+		below the preview picon (the plugin skin has no title bar)."""
 		title = f"{pname}   {_('V')} {pversion}"
-		if config.plugins.piconmanager.lastdownload.value:
-			title += "   (" + _("Last download:") + f" {config.plugins.piconmanager.lastdownload.value})"
+		lastDate = config.plugins.piconmanager.lastdownload.value
+		if lastDate:
+			title += "   (" + _("Last download:") + f" {lastDate})"
 		self.setTitle(title)
+		self["pmtitle"].setText("{}   {} {}".format(pname, _("V"), pversion))
+		# the set: "satellites | creator - name | size | bit | date | uploader": the date of the download and the size
+		# on the first line, only the set name on the second (the whole entry needs three lines)
+		marker = readMarker(self.piconfolder)
+		if marker.get("name"):  # the set of this picon folder (older versions: the last download of any folder)
+			fields = marker["name"].split(" | ")
+			lastDate = marker["loaded"].strftime("%d.%m.%Y")
+		else:
+			fields = config.plugins.piconmanager.lastdownloadset.value.split(" | ")
+		first = _("Last download:") + " {}".format(lastDate) if lastDate else ""
+		if first and len(fields) > 2:
+			first += " | {}".format(fields[2])
+		setName = fields[1] if len(fields) > 1 else fields[0]
+		updateDate = getattr(self, "updateDate", None)
+		if updateDate:  # the set of the picon folder has a newer version in the list
+			first = _("Update available:") + " " + updateDate.strftime("%d.%m.%Y")
+		self["lastdownload"].setText("\n".join(x for x in (first, setName) if x))
 
 	def makeList(self, creator="All", size="All", bit="All", server=None, update=True, reload_picons=False, alter=0):
 		"""
@@ -1123,10 +1913,18 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 			new_list.append(item)
 
+		self.updateDate = None
+		marker = readMarker(self.piconfolder)
+		installed = marker.get("url", "").split("#")[0]
+		for item in self.piconlist:  # the set of the folder got a new version since the download
+			if len(item) > 6 and f"{item[1]}/" == installed and item[6] and item[6] > marker["loaded"]:
+				self.updateDate = item[6]
+				log(f"update available: {item[0]} of {item[6]}, downloaded {marker['loaded']}")
+		self.showTitle()
 		if new_list:
-			installed = self.installedSet()
 			index = next((i for i, x in enumerate(new_list) if f"{x[1]}/" == installed), None)
-			self.channelMenuList.setList([ListEntry(x, i == index) for i, x in enumerate(new_list)])
+			listWidth = widgetWidth(self.channelMenuList)
+			self.channelMenuList.setList([ListEntry(x, i == index, listWidth) for i, x in enumerate(new_list)])
 			if index is not None:
 				self.channelMenuList.moveToIndex(index)
 		else:
@@ -1142,7 +1940,15 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.selectedSetId = current[0][4]
 		self.selectedDirUrl = current[0][1]
 		self.picon_list_file = self.listFilePath(current[0])
-		if exists(self.picon_list_file):
+		if piconSetMode(current[0]) == MODE_LOGO:
+			names = logoNames(current[0][1])
+
+			def loaded(_result):
+				if not self.closed and self.selectedDirUrl == current[0][1] and names.files:
+					self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}_random.png"
+					self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(sorted(names.files)))}.png", self.downloadPiconPath)
+			threads.deferToThread(names.load, current[0][1], fetchData).addBoth(loaded)
+		elif exists(self.picon_list_file):
 			self.getPiconFiles()
 		else:
 			url = current[0][5]
@@ -1170,7 +1976,8 @@ class PiconManagerScreen(Screen, HelpableScreen):
 			with open(self.picon_list_file, encoding="utf-8", errors="replace") as f:
 				self.picon_files = [f"{name}.png" for line in f if (name := listPiconName(line))]
 		if self.picon_files:
-			self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}.png"
+			# its own file: the preview of the set (of the chosen channel) stays for the next time the set is selected
+			self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}_random.png"
 			self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(self.picon_files))}", self.downloadPiconPath)
 		else:
 			print("[PiconManager] Empty picon list file")
@@ -1188,12 +1995,14 @@ class PiconManagerScreen(Screen, HelpableScreen):
 	def keyYellow(self):
 		if self.downloading:
 			return
-		self.session.openWithCallback(self.selectedMediaFile, PiconManagerFolderScreen, self.picondir)
+		setNames = {f"{x[1]}/": x[0] for x in self.piconlist if len(x) > 1}  # the set marker holds the url of a set
+		self.session.openWithCallback(self.selectedMediaFile, PiconManagerFolderScreen, self.picondir, setNames)
 
 	def changeDrive(self):
 		if self.downloading:
 			return
-		paths = PICON_PATHS
+		paths = imagePiconPaths()
+		paths += [x for x in PICON_PATHS if x not in paths]
 		current = self.picondir.rstrip("/")
 		if current in paths:
 			idx = paths.index(current) + 1
@@ -1209,23 +2018,6 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.getFreeSpace()
 		self.refreshList()  # the set the new folder holds
 
-	def setPiconNames(self, nameList, reducedList):
-		"""Index the picon names of a set for comparableChannelName()."""
-		self.nameSet = set(nameList)
-		fullList = [interoperableName(x) for x in nameList]
-		self.fullNames = nameIndex(zip(fullList, nameList))
-		# only base logos ("WDR", not "BBC One HD") stand in for the reduced name of another channel
-		self.reducedNames = nameIndex((reduced, name) for reduced, full, name in zip(reducedList, fullList, nameList) if reduced == full)
-
-	def comparableChannelName(self, channelName: str):
-		"""The picon name of the set for a channel: the same name, else the same name in other spelling
-		("RTL Nitro HD" / "RTL NITRO HD", "SAT.1 HH/SH" / "SAT.1 HH_SH"), else the base logo of the reduced
-		name (regional variants: "WDR Köln" -> "WDR"). Without a match the channel name itself."""
-		if channelName in self.nameSet:
-			return channelName
-		return (pickName(self.fullNames.get(interoperableName(channelName)), channelName)
-			or pickName(self.reducedNames.get(reducedName(channelName)), channelName) or channelName)
-
 	def drivePresent(self):
 		"""False if the picon folder is on a drive (/media/xxx) that is not mounted."""
 		parts = self.picondir.split("/")
@@ -1235,6 +2027,9 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 	def downloadPicons(self, result=None):
 		if self.keyLocked or self.downloading:
+			return
+		if PiconFolderUpdate.running:
+			self.session.open(MessageBox, _("The picon folders are being updated in the background. Please try again later."), MessageBox.TYPE_INFO, timeout=5)
 			return
 		current_item = self['list'].getCurrent()
 		if not current_item or len(current_item[0]) < 6:
@@ -1269,17 +2064,16 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.downloading = True
 		self.keyLocked = True
 		self.cancelled = False
-		self.countload = 0
-		self.counterrors = 0
-		self.countskipped = 0
-		self.countunchanged = 0
+		self.resetCounters()
 		self['piconslidername'].setText("")
 		self['piconpath2'].setText(_("loading"))
-		self.notFound = []
 		self.downloadStart = monotonic()
 		log(f"----- download: {current_item[0][0]}")
 
-		if piconSetMode(current_item[0]) != MODE_REF or config.plugins.piconmanager.whole_set.value:
+		if piconSetMode(current_item[0]) == MODE_LOGO:
+			d = threads.deferToThread(logoNames(current_item[0][1]).load, current_item[0][1], fetchData)
+			d.addCallback(lambda ok: ([], []) if ok else self.raisePbError())
+		elif piconSetMode(current_item[0]) != MODE_REF or config.plugins.piconmanager.whole_set.value:
 			d = threads.deferToThread(loadPiconNames, current_item[0][5], self.listFilePath(current_item[0]), piconSetMode(current_item[0]) == MODE_NAME)
 		else:
 			d = defer.succeed(([], []))
@@ -1294,114 +2088,95 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		mode = piconSetMode(current_item[0])
 		baseUrl = f"{current_item[0][1]}/"
 		available = self.nameSet
-
-		jobs = []
-		if config.plugins.piconmanager.whole_set.value and available:
-			# every picon of the set with its own name, whatever the bouquets hold (new channels of a scan have
-			# their picon at once)
-			for name in sorted(available):
-				if name and "/" not in name:
-					jobs.append(([(baseUrl + quote(f"{name}.png"), join(self.piconfolder, f"{name}.png"))], None, name))
-		else:
-			if config.plugins.piconmanager.whole_set.value:
-				print("[PiconManager] no picon list of the set, only the picons of the bouquets get loaded")
-			targets = set()
-			for channel in self.chlist:
-				job = self.getDownloadPaths(channel, mode, baseUrl, available)
-				# one download per target file (same name in two bouquets, IPTV and DVB with the same picon name ...)
-				target = tuple(job[0]) if job else None
-				if job and (not target or target not in targets):
-					targets.add(target)
-					jobs.append(job)
+		jobs, linkedCount, available = self.buildJobs(mode, baseUrl, available)
 
 		self.total_downloads = len(jobs)
-		modeNames = {MODE_REF: "service reference", MODE_NAME: "by name", MODE_SNP: "SNP"}
+		modeNames = {MODE_REF: "service reference", MODE_NAME: "by name", MODE_SNP: "SNP", MODE_LOGO: "logo set"}
 		log(f"set {baseUrl}, {modeNames.get(mode, mode)} picons, saved as {config.plugins.piconmanager.snpsave.value}, "
-			f"{len(available)} names in the set list, {len(self.chlist)} channels -> {len(jobs)} downloads into {self.piconfolder}")
+			f"{len(available)} names in the set list, {len(self.chlist)} channels -> {len(jobs)} downloads into {self.piconfolder}"
+			+ (f" (+ {linkedCount} channels with a symlink to one of them)" if linkedCount else ""))
 		if not jobs:
 			self.downloadFinished(None)
 			return
 
 		# only changed picons: the files of the folder must come from this set, a file of another set may be newer
-		markerPath = join(self.piconfolder, SET_MARKER)
-		self.setUrl = baseUrl
+		self.style = currentStyle()
+		self.setUrl = baseUrl + styleTag(*self.style)  # another style: every picon again
 		self.conditional = False
 		if config.plugins.piconmanager.only_changed.value:
-			with suppress(OSError), open(markerPath, encoding="utf-8") as f:
-				self.conditional = f.read().strip() == baseUrl
+			self.conditional = readMarker(self.piconfolder).get("url") == self.setUrl
+		log("only new and changed picons (If-Modified-Since)" if self.conditional else "all picons (another set or style in the folder or setting off)")
+		if any(self.style):
+			log(f"picon style: background {self.style[0] or '-'}, mirror {self.style[1]}, fewer colours {self.style[2] and reduceTool()}, size {self.style[3] or '-'}")
+
+		needed = neededBytes(jobs, current_item[0][3][1], self.style)
+		free = freeBytes(self.picondir)
+		if free is not None and free < needed:
+			log(f"not enough space: {formatBytes(free)} free, about {formatBytes(needed)} needed")
+
+			def answer(start):
+				if start and not self.closed:
+					self.runDownloads(jobs, current_item)
+				else:
+					self.cancelled = True
+					self.downloadFinished(None)
+			self.session.openWithCallback(answer, MessageBox, _("Only %s free in the picon folder, the picons need about %s.\nDownload anyway?")
+				% (formatBytes(free), formatBytes(needed)), MessageBox.TYPE_YESNO, default=False)
+			return
+		self.runDownloads(jobs, current_item)
+
+	def runDownloads(self, jobs, current_item):
 		if not self.conditional:
 			with suppress(OSError):
-				remove(markerPath)  # written again when the download of this set is complete
-		log("only new and changed picons (If-Modified-Since)" if self.conditional else "all picons (another set in the folder or setting off)")
-
-		self.activityslider.setRange((0, self.total_downloads))
-		self.activityslider.setValue(0)
+				remove(join(self.piconfolder, SET_MARKER))  # written again when the download of this set is complete
+		self.setProgress(0)
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
+		self.setName = current_item[0][0]
+		self.setEntry = current_item[0]
 		self.progressDialog = self.session.openWithCallback(self.progressDialogClosed, PiconDownloadScreen, current_item[0][0], self.total_downloads)
 		self.updateProgress()
 
 		ds = defer.DeferredSemaphore(tokens=10)
 		downloads = []
-		for candidates, otherPaths, label in jobs:
+		for candidates, otherPaths, label, linked in jobs:
 			d = ds.run(threads.deferToThread, self.downloadJob, candidates)
-			d.addBoth(self.downloadDone, otherPaths, label)
+			d.addBoth(self.downloadDone, otherPaths, label, candidates, linked)
 			downloads.append(d)
 
 		defer.DeferredList(downloads).addCallback(self.downloadFinished)
 
 	def progressDialogClosed(self, cancelled=False):
 		self.progressDialog = None
+		if not self.closed:
+			self.show()  # hidden with the progress window
 		if cancelled and self.downloading:
 			self.cancelled = True
 		message, self.finishedMessage = self.finishedMessage, None
 		if message and not self.closed:
 			self.session.open(MessageBox, message, MessageBox.TYPE_INFO, timeout=10)
 
-	def downloadJob(self, candidates):
-		"""Try the (url, path) candidates of a channel: the path of the downloaded picon, (path,) when the local
-		picon is up to date, None when the set has no picon for it, False when the download was cancelled."""
-		for url, path in candidates:
-			if self.closed or self.cancelled:  # screen closed or download cancelled: skip the remaining downloads
-				return False
-			result = fetchFile(url, path, png=True, conditional=self.conditional)
-			if result == NOT_MODIFIED:
-				return (path,)
-			if result:
-				return path
-		return None
-
-	def downloadDone(self, result, otherPaths, label):
-		if isinstance(result, str):
-			self.countload += 1
-			self.removeDouble(result, otherPaths)
-		elif isinstance(result, tuple):
-			self.countunchanged += 1
-			self.removeDouble(result[0], otherPaths)
-		elif result is False:
-			self.countskipped += 1
-		else:
-			self.counterrors += 1
-			self.notFound.append(label)
-			log(f"not found  {label}")
-		if not self.closed:
-			self.updateProgress(label)
-
 	def updateProgress(self, label=""):
-		done = self.countload + self.countunchanged + self.counterrors + self.countskipped
+		done = self.countload + self.countunchanged + self.counterrors + self.countfailed + self.countskipped
 		now = monotonic()
 		if done < self.total_downloads and now - self.lastProgressUpdate < 0.2:  # at most 5 redraws a second
 			return
 		self.lastProgressUpdate = now
-		self.activityslider.setValue(done)
+		self.setProgress(percent(done - self.countskipped, self.total_downloads))  # skipped: cancelled, not done
 		self['picondownload'].setText(_("Picons loaded: ") + f" {self.countload}")
 		self['piconerror'].setText(_("Picons not found: ") + f" {self.counterrors}")
 		if self.progressDialog:
 			self.progressDialog.update(done, self.countload, self.counterrors, label, self.countunchanged)
 
+	def setProgress(self, value):
+		"""The progress bar below the filters and its percent (percent, see PiconDownloadScreen)."""
+		self.activityslider.setValue(value)
+		self["piconpercent"].setText("{} %".format(value))
+
 	def downloadFinished(self, result):
+		dialog = getattr(self, "progressDialog", None)  # the attributes of a destroyed screen are gone
 		self.downloading = False
-		dialog, self.progressDialog = self.progressDialog, None
+		self.progressDialog = None
 		if self.closed:
 			if dialog:
 				dialog.close()
@@ -1409,22 +2184,34 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		self.keyLocked = False
 		self['piconslidername'].setText(_("Download cancelled") if self.cancelled else _("Download Completed"))
 		self["piconpath2"].setText(self.piconfolder)
-		self.activityslider.setValue(self.total_downloads)
-		if not self.cancelled and self.total_downloads:
-			with suppress(OSError), open(join(self.piconfolder, SET_MARKER), "w", encoding="utf-8") as f:
-				f.write(self.setUrl)
+		done = self.countload + self.countunchanged + self.counterrors + self.countfailed
+		self.setProgress(percent(done, self.total_downloads) if self.cancelled else 100)  # how far a cancelled one came
+		# failed downloads: not complete, no marker (the update hint stays, the next download loads them again)
+		if not self.cancelled and self.total_downloads and not self.countfailed:
+			entry = self.setEntry
+			writeMarker(self.piconfolder, self.setUrl, piconSetMode(entry), entry[5], entry[4], entry[3][1], entry[0])
+			self.writeMissing()
 			config.plugins.piconmanager.lastdownload.value = date.today().strftime("%d.%m.%Y")  # the date format of the picon list
 			config.plugins.piconmanager.lastdownload.save()
+			config.plugins.piconmanager.lastdownloadset.value = self.setName
+			config.plugins.piconmanager.lastdownloadset.save()
 			self.showTitle()
 			self.refreshList()  # mark the set as installed
 		self.getFreeSpace()
 		message = (_("Download cancelled") if self.cancelled else _("Downloads completed")) + "\n" + _("Success: %d") % self.countload + "\n" + _("Errors: %d") % self.counterrors
 		if self.countunchanged:
 			message += "\n" + _("Unchanged: %d") % self.countunchanged
+		if self.countfailed:
+			message += "\n" + _("Download failed (network or drive): %d") % self.countfailed
 		if self.countskipped:
 			message += "\n" + _("Skipped: %d") % self.countskipped
+		if self.countlinked:
+			message += "\n" + _("Symlinks: %d") % self.countlinked
+		if self.notFound and not self.cancelled:
+			message += "\n\n" + _("The channels without picon are listed in %s") % join(self.piconfolder, MISSING_FILE)
 		log(f"----- download {'cancelled' if self.cancelled else 'done'} in {monotonic() - self.downloadStart:.1f} s: "
-			f"loaded {self.countload}, unchanged {self.countunchanged}, not found {self.counterrors}, skipped {self.countskipped}")
+			f"loaded {self.countload}, unchanged {self.countunchanged}, not found {self.counterrors}, failed {self.countfailed}, "
+			f"skipped {self.countskipped}, new symlinks {self.countlinked}" + (" - not complete, no set marker" if self.countfailed else ""))
 		if self.notFound:
 			log(f"not found ({len(self.notFound)}):\n" + "\n".join(f"  {x}" for x in sorted(self.notFound, key=str.lower)))
 		if dialog:
@@ -1444,68 +2231,6 @@ class PiconManagerScreen(Screen, HelpableScreen):
 		if not self.closed:
 			self.keyLocked = False
 			self["piconpath2"].setText(self.piconfolder)
-
-	def getDownloadPaths(self, channel, mode, baseUrl, available=None):
-		"""Download job of a channel: ([(url, path), ...] tried in order, picon to remove after a download, label).
-
-		MODE_REF: the service reference picon.
-		MODE_NAME: the by-name picon of the channel name (in other spelling or the base logo when the set has it so).
-		MODE_SNP: the service name picon (SNP) like the picon renderer looks it up, picked from the picon list of
-		the set (without list: the SNP name with and without HD suffix are tried).
-		Name picons are saved as the setting says: with the service reference name (every image finds it), the
-		SNP name or the VTi name; with a name the service reference picon gets removed, it is found first.
-		"""
-		try:
-			if not channel or len(channel) < 2 or not channel[1] or channel[1] == '<n/a>':
-				return None
-			refName = piconRefName(channel[0])
-			if not refName:
-				return None
-			refPath = join(self.piconfolder, f"{refName}.png")
-			channelName = cleanServiceName(channel[1])
-			label = f"{channelName} ({refName})"
-			if mode == MODE_REF:
-				return [(baseUrl + f"{refName}.png", refPath)], None, label
-
-			saveAs = config.plugins.piconmanager.snpsave.value
-			if mode == MODE_NAME:
-				names = [self.comparableChannelName(channelName)]
-				snpName = snpFileName(channelName)  # the set has VTi names, the renderers look for this one
-			elif available:
-				if refName in available:  # some SNP sets contain service reference picons too
-					return [(baseUrl + f"{refName}.png", refPath)], None, label
-				names = [x for x in piconSnpNames(channelName) if x in available][:1]
-				snpName = None  # the name of the set
-			else:
-				names = piconLegacyNames(channelName)
-				snpName = None
-			if saveAs == "ref":
-				return [(baseUrl + quote(f"{x}.png"), refPath) for x in names], None, label
-			# the picon of the channel in the other formats goes (a switch of the setting leaves no doubles)
-			vtiPath = join(self.piconfolder, VTiName(channelName))
-			snpPath = join(self.piconfolder, f"{snpFileName(channelName)}.png")
-			if saveAs == "vti":
-				return [(baseUrl + quote(f"{x}.png"), vtiPath) for x in names], (refPath, snpPath), label
-			if mode == MODE_NAME and not snpName:
-				return None  # no SNP name for this channel name
-			return [(baseUrl + quote(f"{x}.png"), join(self.piconfolder, f"{snpName or x}.png")) for x in names], (refPath, vtiPath), label
-
-		except Exception as e:
-			print(f"[PiconManager] Error in getDownloadPaths: {e}")
-			logError(f"download paths of {channel}")
-			return None
-
-	def removeDouble(self, path, otherPaths):
-		"""A service reference picon is found before a by-name / SNP one: remove it (and the picon of the channel
-		in the other name format) for a freshly downloaded by-name / SNP picon, so the downloaded one gets shown."""
-		for otherPath in otherPaths or ():
-			if otherPath != path and (exists(otherPath) or islink(otherPath)):
-				try:
-					remove(otherPath)
-					log(f"removed    {otherPath} (other name format)")
-				except OSError as e:
-					print(f"[PiconManager] Error removing {otherPath}: {e}")
-					logError(f"removing {otherPath}")
 
 	def dataError2(self, error=None):
 		if self.closed:
@@ -1531,34 +2256,57 @@ class PiconManagerScreen(Screen, HelpableScreen):
 
 
 class PiconDownloadScreen(Screen):
-	"""Progress of a picon download: bar, counters, last channel; RED / EXIT cancels the download."""
+	"""Progress of a picon download: bar, counters, last channel; RED / EXIT cancels the download, GREEN hides the
+	window (the TV picture, the download goes on; the session already hides the screen that opened it), any key
+	shows it again."""
 
 	skin = scaleSkin("""<screen name="PiconDownloadScreen" title="Download picons" position="center,center" size="760,280">
 		<widget name="setname" position="20,12" size="720,56" font="Regular;22" foregroundColor="#00fba207" transparent="1" valign="center" />
 		<widget name="progress" position="20,85" size="720,22" borderWidth="1" borderColor="#00f8f2e6" foregroundColor="#00fba207" />
+		<widget name="percent" position="20,85" size="720,22" font="Regular;18" foregroundColor="#00ffffff" transparent="1" zPosition="5" halign="center" valign="center" />
 		<widget name="status" position="20,120" size="720,30" font="Regular;22" transparent="1" />
 		<widget name="channel" position="20,155" size="720,30" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" noWrap="1" />
-""" + colorButtons(232, ("red",), widths=(300,), font=20) + """
+""" + colorButtons(232, ("red", "green"), widths=(300, 300), step=370, font=20) + """
 	</screen>""")
 
 	def __init__(self, session, setName, total):
 		Screen.__init__(self, session)
 		self.total = total
+		self.hidden = False
 		self.setTitle(_("Download picons"))
 		self["setname"] = Label(setName)
+		# percent with the default range 0-100: VTi's ProgressBar.setRange() keeps no range before the widget
+		# exists (the bar was full after 100 picons)
 		self["progress"] = ProgressBar()
-		self["progress"].setRange((0, total))
+		self["percent"] = Label()
 		self["status"] = Label()
 		self["channel"] = Label()
 		self["key_red"] = Label(_("Cancel download"))
+		self["key_green"] = Label(_("Hide window"))
 		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
 			"cancel": self.cancel,
 			"red": self.cancel,
+			"green": self.toggleHide,
+			"ok": self.unhide,
+			"yellow": self.unhide,
+			"blue": self.unhide,
 		}, -1)
 		self.update(0, 0, 0)
 
+	def toggleHide(self):
+		self.hidden = not self.hidden
+		if self.hidden:
+			self.hide()
+		else:
+			self.show()
+
+	def unhide(self):
+		if self.hidden:
+			self.toggleHide()
+
 	def update(self, done, loaded, notFound, label="", unchanged=0):
-		self["progress"].setValue(done)
+		self["progress"].setValue(percent(done, self.total))
+		self["percent"].setText("{} %".format(percent(done, self.total)))
 		status = _("{done} of {total} - loaded: {loaded}, not found: {notfound}").format(done=done, total=self.total, loaded=loaded, notfound=notFound)
 		if unchanged:
 			status += ", " + _("unchanged: %d") % unchanged
@@ -1567,7 +2315,10 @@ class PiconDownloadScreen(Screen):
 			self["channel"].setText(label)
 
 	def cancel(self):
-		self.close(True)
+		if self.hidden:  # a hidden window only comes back, a key pressed blind must not cancel the download
+			self.toggleHide()
+		else:
+			self.close(True)
 
 
 class PicRemoverScreen(Screen):
@@ -1585,7 +2336,7 @@ class PicRemoverScreen(Screen):
 		<widget name="picon" position="740,67" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
 		<widget name="list" position="20,54" size="700,520" transparent="1" scrollbarMode="showOnDemand" />
 		<widget name="info" position="745,356" size="400,30" font="Regular;24" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" />
-""" + colorButtons(652, ("red", "green", "yellow"), widths=(200, 200, 300)) + """
+""" + colorButtons(652, ("red", "green", "yellow"), widths=(200, 200, 200)) + """
 	</screen>""")
 
 	def __init__(self, session, picon_path):
@@ -1763,21 +2514,448 @@ class PicRemoverScreen(Screen):
 		showPiconPixmap(self["picon"], path)
 
 
+def overviewChannels():
+	"""(serviceref, servicename, bouquet name) of the channels of all TV and radio bouquets, each once."""
+	channels = []
+	seen = set()
+	for bouquet in allBouquets(withRadio=True):
+		if not bouquet or not bouquet[0]:
+			continue
+		for serviceref, servicename in iterBouquetServices(bouquet[0], False):
+			key = refKey(serviceref)
+			if key not in seen:
+				seen.add(key)
+				channels.append((serviceref, cleanServiceName(servicename), bouquet[1]))
+	return channels
+
+
+def piconKind(fileName, servicename):
+	"""The name format of a picon file for the channel overview."""
+	if isRefPicon(fileName):
+		return _("Service reference")
+	if fileName == VTiName(cleanServiceName(servicename)):
+		return _("VTi name")
+	return _("Service name (SNP)")
+
+
+def convertPicons(folder, rows, fmt, useLinks):
+	"""Save the picon every channel shows in the name format fmt ("ref", "snp", "vti") and remove the picon
+	files that are not needed any more: the old names and, for a name format, the service reference picons of
+	the channels (the renderers look for them first). rows: (serviceref, servicename, bouquet, picon file).
+	With useLinks a picon several channels share is copied once, the other channels get a symlink to it.
+	Returns (picons written, files removed, errors) (runs in a thread)."""
+	keep = set()  # picon files the channels show afterwards
+	noop = set()  # files a channel already shows with the right name: never overwritten
+	plan = []
+	removeNames = set()
+	for serviceref, servicename, bouquet, picon in rows:
+		if not picon:
+			continue
+		target = piconTargetName(fmt, serviceref, servicename)
+		if not target:  # no name of that format (no service name): the channel keeps its picon
+			keep.add(picon)
+			continue
+		keep.add(target)
+		if target == picon:
+			noop.add(target)
+			continue
+		plan.append((picon, target))
+		removeNames.add(picon)
+		if fmt != "ref":
+			removeNames.update(f"{x}.png" for x in piconRefNames(serviceref))
+	count = errors = 0
+	# a source that is the target of another channel too ("zdf.png" of ZDF HD, the new name of ZDF) would be
+	# overwritten before it is copied: those are copied away first and read from there
+	targets = {target for _source, target in plan}
+	targetIds = {x for x in (fileId(join(folder, x)) for x in targets) if x}
+	snapshotDir = join(picon_tmp_dir, "convert")
+	snapshots = {}
+	for source in sorted({source for source, _target in plan}):
+		if source in targets or fileId(join(folder, source)) in targetIds:
+			try:
+				makedirs(snapshotDir, exist_ok=True)
+				snapshots[source] = copy2(join(folder, source), join(snapshotDir, source))
+			except OSError:
+				logError(f"copying {source} away before the conversion")
+				plan = [x for x in plan if x[0] != source]  # not converted, the picon stays
+				keep.add(source)
+				errors += 1
+	written = {}  # source file -> the first file written from it
+	done = set()
+	for source, target in plan:
+		if target in done or target in noop:
+			continue
+		done.add(target)
+		sourcePath, targetPath = snapshots.get(source, join(folder, source)), join(folder, target)
+		if useLinks and source in written:
+			ok = linkPicon(join(folder, written[source]), targetPath) or islink(targetPath)
+		else:
+			ok = copyPicon(sourcePath, targetPath)
+			if ok:
+				written.setdefault(source, target)
+				log(f"copied     {source} -> {target}")
+		if ok:
+			count += 1
+		else:
+			errors += 1
+	# the files the kept names are (a kept symlink: its target): also the same file under another case on FAT
+	keepIds = {x for x in (fileId(join(folder, name)) for name in keep) if x}
+	removed = 0
+	for name in sorted(removeNames - keep):
+		path = join(folder, name)
+		if not (exists(path) or islink(path)):
+			continue
+		if not islink(path) and fileId(path) in keepIds:  # a kept picon itself or the target of a kept symlink
+			continue
+		try:
+			remove(path)
+			removed += 1
+			log(f"removed    {name} (renamed)")
+		except OSError as e:
+			print(f"[PiconManager] Error removing {path}: {e}")
+			logError(f"removing {path}")
+			errors += 1
+	if snapshots:
+		rmtree(snapshotDir, ignore_errors=True)
+	log(f"----- picons saved as {fmt}: {count} written, {removed} removed, {errors} errors")
+	return count, removed, errors
+
+
+PNG_CHANNELS = {0: 1, 2: 3, 3: 0, 4: 2, 6: 4}  # PNG color type: channels (0: palette, 8 bit)
+
+
+def piconFileInfo(path):
+	"""Size, color depth and file size of a PNG picon from its header ("220x132, 32 bit, 12.3 KB"), "" when it is no PNG."""
+	try:
+		with open(path, "rb") as f:
+			header = f.read(26)
+		size = getsize(path)
+	except OSError:
+		return ""
+	if len(header) < 26 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+		return ""
+	width, height = int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+	channels = PNG_CHANNELS.get(header[25])
+	depth = "" if channels is None else f"{header[24] * channels if channels else 8} bit"
+	return ", ".join(x for x in (f"{width}x{height}", depth, f"{size / 1024:.1f} KB") if x)
+
+
+piconClipboard = {}  # the picon the channel overview copied (RED): path, channel name; kept while enigma2 runs
+
+
+class PiconOverviewScreen(Screen):
+	"""The channels of all bouquets with the picon a picon renderer shows for them (service reference names with
+	their fallbacks, service name / SNP names, VTi names), channels without picon in red. A picon can be copied
+	(RED) and saved for another channel (GREEN), also from another picon folder; BLUE deletes the picon of a
+	channel, MENU saves the picons of all channels in another name format."""
+	closed = True  # see PiconManagerScreen.closed
+
+	skin = scaleSkin(screenHeader("PiconOverviewScreen", "Channel overview") + """
+		<widget name="piconpath" position="21,14" size="220,30" font="Regular;24" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="right" />
+		<widget name="piconpath2" position="244,14" size="480,30" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" halign="left" noWrap="1" />
+		<widget name="list" position="20,54" size="700,580" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="picon" position="740,67" size="400,240" zPosition="3" transparent="1" borderWidth="0" borderColor="#0000000" alphatest="blend" />
+		<widget name="info" position="745,320" size="400,250" font="Regular;22" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" />
+		<widget name="count" position="745,575" size="400,60" font="Regular;22" foregroundColor="#00fff000" transparent="1" zPosition="3" halign="center" valign="center" />
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), x=10, step=217, widths=(180, 180, 180, 200), font=20) + """
+		<ePixmap position="1038,650" size="60,35" zPosition="3" pixmap="{pic}button_menu.png" transparent="1" alphatest="on" />
+	</screen>""")
+
+	def __init__(self, session, folder):
+		Screen.__init__(self, session)
+		self.closed = False
+		self.onClose.append(self.setClosed)
+		self.folder = join(folder, "")
+		self.channels = []
+		self.rows = []  # (serviceref, servicename, bouquet, picon file or "")
+		self.listedRows = []
+		self.onlyMissing = False
+		self.setTitle(_("Channel overview"))
+		self["list"] = createPiconMenuList()
+		self["list"].onSelectionChanged.append(self.showCurrent)
+		self["piconpath"] = Label(_("Picon folder: "))
+		self["piconpath2"] = Label(self.folder)
+		self["picon"] = Pixmap()
+		self["info"] = Label()
+		self["count"] = Label(_("Reading Channels..."))
+		self["key_red"] = Label(_("Copy picon"))
+		self["key_green"] = Label(_("Insert picon"))
+		self["key_yellow"] = Label(_("Only without picon"))
+		self["key_blue"] = Label(_("Delete picon"))
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "MenuActions"], {
+			"ok": self.nextMissing,
+			"cancel": self.close,
+			"red": self.copyPicon,
+			"green": self.insertPicon,
+			"yellow": self.toggleFilter,
+			"blue": self.deletePicon,
+			"menu": self.askConvert,
+		}, -1)
+		self.onLayoutFinish.append(self.load)
+
+	def load(self):
+		start = monotonic()
+		self.channels = overviewChannels()
+		log(f"----- overview: {self.folder}, {len(self.channels)} channels of all bouquets read in {monotonic() - start:.1f} s")
+		self.scan()
+
+	def scan(self):
+		"""Look up the picon of every channel in the folder again and show the list (the cursor stays)."""
+		start = monotonic()
+		files = set(listdir(self.folder)) if isdir(self.folder) else set()
+		listed = monotonic()
+		nameFiles = any(x.endswith(".png") and not isRefPicon(x) for x in files)
+		self.rows = [(serviceref, name, bouquet, channelPicon(files, serviceref, name, nameFiles)) for serviceref, name, bouquet in self.channels]
+		found = monotonic()
+		self.showList()
+		log(f"overview: {len(files)} files listed in {listed - start:.1f} s, picons of the channels looked up in {found - listed:.1f} s"
+			f"{'' if nameFiles else ' (only service reference picons)'}, list shown in {monotonic() - found:.1f} s")
+
+	def showList(self):
+		current = self.currentRow()
+		oldIndex = self["list"].getSelectedIndex() if self.listedRows else 0
+		self.listedRows = [x for x in self.rows if not (self.onlyMissing and x[3])]
+		layout = self.entryLayout()
+		self["list"].setList([self.entry(x, layout) for x in self.listedRows])
+		# the same channel again; gone (it got a picon while only the channels without are shown): the next one
+		index = next((i for i, x in enumerate(self.listedRows) if current and x[0] == current[0]), None)
+		if self.listedRows:
+			self["list"].moveToIndex(index if index is not None else min(oldIndex, len(self.listedRows) - 1))
+		missing = sum(1 for x in self.rows if not x[3])
+		self["count"].setText(_("Channels: %d, without picon: %d") % (len(self.rows), missing))
+		self["key_yellow"].setText(_("All channels") if self.onlyMissing else _("Only without picon"))
+		self.showCurrent()
+
+	def entryLayout(self):
+		"""The parts of the list lines that are the same for every channel (computed once: thousands of lines)."""
+		x, y, w, h = parameters.get("PiconManagerList", (int(5 * SCALE), 0, int(1120 * SCALE), LIST_ITEM_HEIGHT))
+		# the list width without the scrollbar (VTi draws the lines narrower than the widget while it shows one)
+		w = min(w, self["list"].instance.size().width() if self["list"].instance else w) - x - int(30 * SCALE)
+		statusWidth = int(w * 0.42)
+		name = (eListboxPythonMultiContent.TYPE_TEXT, x, y, w - statusWidth - int(10 * SCALE), h, 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_ELLIPSIS)
+		status = (eListboxPythonMultiContent.TYPE_TEXT, x + w - statusWidth, y, statusWidth, h, 0, RT_HALIGN_RIGHT | RT_VALIGN_CENTER | RT_ELLIPSIS)
+		return name, status, _("no picon"), " (" + _("symlink") + ")"
+
+	def entry(self, row, layout=None):
+		"""A list line: channel name left, the name format of its picon right (red without picon)."""
+		nameText, statusText, noPicon, symlink = layout or self.entryLayout()
+		name, picon = row[1], row[3]
+		if not picon:
+			return [row, nameText + (name or "<n/a>", MISSING_COLOR, MISSING_COLOR), statusText + (noPicon, MISSING_COLOR, MISSING_COLOR)]
+		status = piconKind(picon, name)
+		if islink(join(self.folder, picon)):
+			status += symlink
+		return [row, nameText + (name or "<n/a>",), statusText + (status,)]
+
+	def currentRow(self):
+		index = self["list"].getSelectedIndex() if self.listedRows else -1
+		return self.listedRows[index] if 0 <= index < len(self.listedRows) else None
+
+	def showCurrent(self):
+		row = self.currentRow()
+		lines = []
+		path = None
+		if row:
+			serviceref, name, bouquet, picon = row
+			lines += [name or "<n/a>", _("Bouquet:") + f" {bouquet}", ":".join(str(serviceref).split(":")[:10])]
+			if picon:
+				path = join(self.folder, picon)
+				lines.append(_("Picon:") + f" {picon}")
+				size = piconFileInfo(path)
+				if size:
+					lines.append(_("Size: ") + size)
+				if islink(path):
+					with suppress(OSError):
+						lines.append(f"  -> {readlink(path)}")
+				users = sum(1 for x in self.rows if x[3] == picon)
+				if users > 1:
+					lines.append(_("%d channels use this picon") % users)
+			else:
+				lines.append(_("no picon"))
+		if piconClipboard:
+			lines += ["", _("Copied:") + f" {piconClipboard['name']}"]
+		self["info"].setText("\n".join(lines))
+		showPiconPixmap(self["picon"], path)
+
+	def nextMissing(self):
+		"""OK: the next channel without picon."""
+		if not self.listedRows:
+			return
+		index = self["list"].getSelectedIndex()
+		order = list(range(index + 1, len(self.listedRows))) + list(range(index + 1))
+		nextIndex = next((i for i in order if not self.listedRows[i][3]), None)
+		if nextIndex is not None:
+			self["list"].moveToIndex(nextIndex)
+
+	def toggleFilter(self):
+		self.onlyMissing = not self.onlyMissing
+		self.showList()
+
+	def copyPicon(self):
+		row = self.currentRow()
+		if not row:
+			return
+		if not row[3]:
+			self.session.open(MessageBox, _("This channel has no picon."), MessageBox.TYPE_INFO, timeout=5)
+			return
+		piconClipboard.clear()
+		piconClipboard.update(path=realpath(join(self.folder, row[3])), name=row[1] or row[3])
+		self.showCurrent()
+
+	def insertPicon(self):
+		row = self.currentRow()
+		if not row:
+			return
+		if not piconClipboard or not exists(piconClipboard["path"]):
+			self.session.open(MessageBox, _("Copy a picon with the red button first."), MessageBox.TYPE_INFO, timeout=5)
+			return
+		target = piconTargetName("ref", row[0], row[1])
+		if not target or realpath(join(self.folder, target)) == piconClipboard["path"]:
+			return
+		question = _("Save the picon of %s for %s?") % (piconClipboard["name"], row[1] or target) + f"\n\n{join(self.folder, target)}"
+		targetPath = join(self.folder, target)
+		if exists(targetPath) and not islink(targetPath):  # other channels may have a symlink to this file: they change too
+			real = realpath(targetPath)
+			users = sum(1 for x in self.rows if x[3] and realpath(join(self.folder, x[3])) == real)
+			if users > 1:
+				question += "\n" + _("%d channels use this picon") % users
+		self.session.openWithCallback(lambda answer: answer and self.doInsert(row, target), MessageBox, question, MessageBox.TYPE_YESNO)
+
+	def doInsert(self, row, target):
+		"""Save the copied picon with the service reference name of the channel (the renderers look for it first):
+		a symlink when it is a picon of this folder and the settings say so, else a copy."""
+		source = piconClipboard["path"]
+		path = join(self.folder, target)
+		if config.plugins.piconmanager.symlinks.value and dirname(source) == realpath(self.folder.rstrip("/")):
+			ok = linkPicon(source, path) or islink(path)
+		else:
+			ok = copyPicon(source, path)
+		log(f"overview: {source} -> {path} ({row[1]}): {'ok' if ok else 'failed'}")
+		if not ok:
+			self.session.open(MessageBox, _("Error saving %s") % path, MessageBox.TYPE_ERROR)
+		self.scan()
+
+	def deletePicon(self):
+		row = self.currentRow()
+		if not row or not row[3]:
+			return
+		path = join(self.folder, row[3])
+		users = [x for x in self.rows if x[3] and (x[3] == row[3] or (not islink(path) and realpath(join(self.folder, x[3])) == realpath(path)))]
+		question = _("Delete the picon %s?") % row[3]
+		if len(users) > 1:
+			question += "\n" + _("%d channels use this picon") % len(users)
+		self.session.openWithCallback(lambda answer: answer and self.doDelete(path), MessageBox, question, MessageBox.TYPE_YESNO, default=False)
+
+	def doDelete(self, path):
+		"""Delete a picon (a symlink itself, not its target); the symlinks to a deleted picon file go with it."""
+		try:
+			wasLink = islink(path)
+			real = realpath(path)
+			# the symlinks to this picon, found before it is gone (dangling links into another drive stay)
+			links = [] if wasLink else [x for x in (join(self.folder, name) for name in listdir(self.folder)) if islink(x) and realpath(x) == real]
+			remove(path)
+			log(f"overview: deleted {path}")
+			for linkPath in links:
+				remove(linkPath)
+				log(f"overview: deleted {linkPath} (symlink to the deleted picon)")
+		except OSError as e:
+			self.session.open(MessageBox, _("Error deleting %s") % path + f"\n{e}", MessageBox.TYPE_ERROR)
+		self.scan()
+
+	def askConvert(self):
+		if not any(x[3] for x in self.rows):
+			return
+		choices = [
+			(_("Service reference (all images)"), "ref"),
+			(_("Service name (SNP)"), "snp"),
+			(_("VTi name"), "vti"),
+		]
+		self.session.openWithCallback(self.convertChosen, ChoiceBox, title=_("Save the picons of all channels as:"), list=choices)
+
+	def convertChosen(self, answer):
+		if not answer:
+			return
+		count = sum(1 for x in self.rows if x[3])
+		self.session.openWithCallback(
+			lambda ok: ok and self.convert(answer[1]),
+			MessageBox,
+			_("Save the picons of %d channels as \"%s\"?\nPicon files no channel needs afterwards are deleted.") % (count, answer[0]),
+			MessageBox.TYPE_YESNO,
+			default=False
+		)
+
+	def setClosed(self):
+		self.closed = True
+
+	def convert(self, fmt):
+		self["count"].setText(_("Please wait..."))
+		self["actions"].setEnabled(False)  # no second conversion, no picon changes while it runs
+		log(f"----- overview: save the picons of {self.folder} as {fmt}")
+		d = threads.deferToThread(convertPicons, self.folder, list(self.rows), fmt, config.plugins.piconmanager.symlinks.value)
+		d.addCallbacks(self.converted, self.convertFailed)
+
+	def convertFailed(self, failure):
+		log(f"ERROR overview: saving the picons: {failure.getTraceback()}")
+		if self.closed:
+			return
+		self["actions"].setEnabled(True)
+		self.scan()
+		self.session.open(MessageBox, _("Errors: %d") % 1, MessageBox.TYPE_ERROR, timeout=10)
+
+	def converted(self, result):
+		if self.closed:
+			return
+		self["actions"].setEnabled(True)
+		written, removed, errors = result
+		self.scan()
+		self.session.open(MessageBox, _("Picons saved: %d\nRemoved: %d\nErrors: %d") % (written, removed, errors), MessageBox.TYPE_INFO, timeout=10)
+
+
+def folderInfo(path, setNames):
+	"""Picons, symlinks, the set downloaded last and the free space of a folder (folder choice)."""
+	lines = []
+	try:
+		pngs = [x for x in listdir(path) if x.lower().endswith(".png")]
+	except OSError:
+		pngs = []
+	links = sum(1 for x in pngs if islink(join(path, x)))
+	lines.append(_("Picons found: {}").format(len(pngs)))
+	if links:
+		lines.append(_("Symlinks: %d") % links)
+	marker = readMarker(path)
+	if marker:
+		name = setNames.get(marker["url"].split("#")[0], "") or marker.get("name", "")
+		if name:  # "satellites | creator - name | size | ...": the set name and the size
+			fields = name.split(" | ")
+			lines += ["", _("Last download:"), fields[1] if len(fields) > 1 else fields[0]]
+			if len(fields) > 2:
+				lines.append(fields[2])
+	with suppress(OSError):
+		fs = statvfs(path)
+		free = fs.f_frsize * fs.f_bavail
+		size = "{:.1f} GB".format(free / 1024.0 ** 3) if free >= 1024 ** 3 else "{:.1f} MB".format(free / 1024.0 ** 2)
+		lines += ["", _("Free space:") + " " + size]
+	return "\n".join(lines)
+
+
 class PiconManagerFolderScreen(Screen):
-	skin = scaleSkin(screenHeader("PiconManagerFolderScreen", "Choose Picon folder") + """
+	skin = scaleSkin(screenHeader("PiconManagerFolders", "Choose Picon folder") + """
 		<widget name="media" position="21,9" size="700,40" font="Regular;24" foregroundColor="#00fba207" transparent="1" zPosition="3" halign="center" />
-		<widget name="folderlist" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+		<widget name="folderlist" position="20,54" size="700,520" itemHeight="32" font="Regular;24" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="info" position="750,74" size="390,500" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow"), widths=(200, 200, 300)) + """
 	</screen>""")
 
-	def __init__(self, session, initDir):
+	def __init__(self, session, initDir, setNames=None):
 		Screen.__init__(self, session)
+		self.skinName = "PiconManagerFolders"  # skins (MetrixHD) have a screen of the class name without the widgets of this version
 		if not initDir or not isdir(initDir):
 			initDir = "/usr/share/enigma2/"
+		self.setNames = setNames or {}  # set url (as in the set marker): name of the set
 		self.setTitle(_("Choose Picon folder"))
 		self["folderlist"] = FileList(initDir, inhibitMounts=False, inhibitDirs=False, showMountpoints=False, showFiles=False)
 		self["media"] = Label()
+		self["info"] = Label()
 		self["key_green"] = Label(_("OK"))
 		self["key_red"] = Label(_("Cancel"))
 		self["key_yellow"] = Label(_("New folder"))
@@ -1796,6 +2974,7 @@ class PiconManagerFolderScreen(Screen):
 			},
 			-1
 		)
+		self.onLayoutFinish.append(self.updateFile)
 
 	def cancel(self):
 		self.close(None)
@@ -1853,26 +3032,72 @@ class PiconManagerFolderScreen(Screen):
 
 	def updateFile(self):
 		selection = self["folderlist"].getSelection()
-		self["media"].setText(selection[0] if selection and selection[0] else "")
+		path = selection[0] if selection and selection[0] else ""
+		self["media"].setText(path)
+		self["info"].setText(folderInfo(path, self.setNames) if path and isdir(path) else "")
+
+
+class PiconMoreScreen(Screen):
+	"""The BLUE "More" menu like the settings: the functions on the left, the explanation of the selected one on the
+	right; closes with the function to run."""
+	skin = scaleSkin(screenHeader("PiconManagerMore", "More") + """
+		<widget name="list" position="20,54" size="790,544" itemHeight="32" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="help" position="830,74" size="310,520" font="Regular;22" foregroundColor="#00f8f2e6" transparent="1" />
+""" + colorButtons(652, ("red", "green")) + """
+	</screen>""")
+
+	def __init__(self, session, choices):
+		Screen.__init__(self, session)
+		self.choices = choices  # (text, function, explanation)
+		self.setTitle(_("More"))
+		self["list"] = MenuList([x[0] for x in choices])
+		self["help"] = Label()
+		self["key_red"] = Label(_("Cancel"))
+		self["key_green"] = Label(_("OK"))
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
+			"ok": self.select,
+			"green": self.select,
+			"cancel": self.close,
+			"red": self.close,
+		}, -1)
+		self["list"].onSelectionChanged.append(self.showDescription)
+		self.onLayoutFinish.append(self.showDescription)
+
+	def showDescription(self):
+		index = self["list"].getSelectedIndex()
+		self["help"].setText(self.choices[index][2] if 0 <= index < len(self.choices) else "")
+
+	def select(self):
+		index = self["list"].getSelectedIndex()
+		if 0 <= index < len(self.choices):
+			self.close(self.choices[index][1])
 
 
 class PiconManagerBouquetScreen(Screen):
 	"""Choose the bouquets whose channels get picons (OK toggles a bouquet)."""
 	skin = scaleSkin(screenHeader("PiconManagerBouquetScreen", "Choose the bouquets") + """
-		<widget name="list" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
+		<widget name="list" position="20,54" size="700,520" itemHeight="32" font="Regular;24" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="info" position="750,74" size="390,500" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green", "yellow")) + """
 	</screen>""")
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.setTitle(_("Choose the bouquets"))
+		self["info"] = Label()
+		self.channels = {}  # bouquet file: refKey() of its channels, as the download counts them
 		# openATV loads the check icons when the SelectionList is created: create it before the entries
 		self["list"] = SelectionList([], enableWrapAround=True)
 		skipped = skippedBouquets()
+		excludeIptv = config.plugins.piconmanager.exclude_iptv.value
+		skipLastScanned = config.plugins.piconmanager.skip_lastscanned.value
 		entries = []
 		for index, (ref, name) in enumerate(x for x in allBouquets() if x and x[0]):
 			fileName = bouquetFile(ref)
+			if skipLastScanned and isLastScanned((ref, name)):
+				self.channels[fileName] = set()  # the download leaves it out
+			else:
+				self.channels[fileName] = {refKey(x[0]) for x in iterBouquetServices(ref, False) if not (excludeIptv and isIptvService(x[0]))}
 			if fileName.endswith(".radio") and "radio" not in name.lower():  # e.g. "Favourites (Radio)" already says it
 				name += " (" + _("Radio") + ")"
 			entries.append(SelectionEntryComponent(name, fileName, index, fileName not in skipped))
@@ -1883,7 +3108,7 @@ class PiconManagerBouquetScreen(Screen):
 		self["actions"] = ActionMap(
 			["OkCancelActions", "ColorActions"],
 			{
-				"ok": self["list"].toggleSelection,
+				"ok": self.toggle,
 				"cancel": self.close,
 				"red": self.close,
 				"green": self.save,
@@ -1891,9 +3116,30 @@ class PiconManagerBouquetScreen(Screen):
 			},
 			-1
 		)
+		self["list"].onSelectionChanged.append(self.showInfo)
+		self.onLayoutFinish.append(self.showInfo)
+
+	def showInfo(self):
+		"""Channels of the bouquet under the cursor and of all bouquets chosen (as the download counts them)."""
+		entries = [x[0] for x in self["list"].list]
+		current = self["list"].getCurrent()
+		chosen = [x for x in entries if x[3]] or entries  # none chosen is the same as all
+		total = set()
+		for x in chosen:
+			total |= self.channels.get(x[1], set())
+		lines = []
+		if current:
+			lines += [_("Bouquet:") + " " + current[0][0], _("Channels:") + " {}".format(len(self.channels.get(current[0][1], ()))), ""]
+		lines += [_("For the download:"), _("Bouquets:") + " {} / {}".format(len(chosen), len(entries)), _("Channels:") + " {}".format(len(total))]
+		self["info"].setText("\n".join(lines))
+
+	def toggle(self):
+		self["list"].toggleSelection()
+		self.showInfo()
 
 	def toggleAll(self):
 		self["list"].toggleAllSelection()
+		self.showInfo()
 
 	def save(self):
 		"""Keep the bouquets left out (new bouquets are used then); all left out is the same as none."""
@@ -1908,27 +3154,173 @@ class PiconManagerBouquetScreen(Screen):
 		self.close()
 
 
+class PiconStyleScreen(ConfigListScreen, Screen):
+	"""The picon style with a live preview: the picon of the selected set before and after, and whether the set gets
+	the style (background and mirror effect only for transparent picons)."""
+	closed = True  # see PiconManagerScreen.closed
+	skin = scaleSkin(screenHeader("PiconStyleScreen", "Picon style") + """
+		<widget name="config" position="20,54" size="560,192" itemHeight="32" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="description" position="20,262" size="560,378" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" />
+		<widget name="beforename" position="600,60" size="260,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" halign="center" />
+		<widget name="aftername" position="880,60" size="260,30" font="Regular;20" foregroundColor="#00fba207" transparent="1" halign="center" />
+		<eLabel position="598,92" size="264,160" backgroundColor="#00f8f2e6" zPosition="1" />
+		<eLabel position="600,94" size="260,156" backgroundColor="#00202020" zPosition="2" />
+		<eLabel position="878,92" size="264,160" backgroundColor="#00f8f2e6" zPosition="1" />
+		<eLabel position="880,94" size="260,156" backgroundColor="#00202020" zPosition="2" />
+		<widget name="before" position="600,94" size="260,156" zPosition="3" transparent="1" alphatest="blend" />
+		<widget name="after" position="880,94" size="260,156" zPosition="3" transparent="1" alphatest="blend" />
+		<widget name="setinfo" position="600,270" size="540,370" font="Regular;22" foregroundColor="#00fff000" transparent="1" />
+""" + colorButtons(652, ("red", "green")) + """
+	</screen>""")
+
+	def __init__(self, session, previewUrls=None, tempDir=picon_tmp_dir):
+		Screen.__init__(self, session)
+		self.closed = False  # see PiconManagerScreen.closed
+		pm = config.plugins.piconmanager
+		self.previewUrls = previewUrls or (None, None, "")
+		previewUrl, sampleUrl, _setName = self.previewUrls
+		# the picon the preview shows: of the selected channel, the sample of the set or a transparent logo
+		sources = [("channel", _("Picon of the channel"))] if previewUrl else []
+		if sampleUrl and sampleUrl != previewUrl:
+			sources.append(("sample", _("Sample picon of the set")))
+		sources.append(("demo", _("Transparent logo")))
+		self.source = NoSave(ConfigSelection(default=sources[0][0], choices=sources))
+		# not self.items: a Screen is a dict, closing it calls self.items()
+		self.styleItems = [getConfigListEntry(_("Picon style:"), pm.style_enabled)]
+		if styleAvailable():
+			self.styleItems += [getConfigListEntry(_("Background:"), pm.background), getConfigListEntry(_("Mirror effect:"), pm.mirror),
+				getConfigListEntry(_("Picon size:"), pm.style_size)]
+		self.styleItems.append(getConfigListEntry(_("Reduce colors (smaller files):"), pm.reduce_colors))
+		self.enabledBefore = pm.style_enabled.value
+		ConfigListScreen.__init__(self, self.configItems(), session=session, on_change=self.sourceChanged)
+		self.initialValues = [(x[1], x[1].value) for x in self.styleItems]
+		self.setTitle(_("Picon style"))
+		self.tempDir = tempDir
+		self.files = {x: join(tempDir, f"style_{x}.png") for x in ("channel", "sample", "demo")}
+		self.transparent = {}  # source: transparent (None: not loaded)
+		self.setTransparent = None  # the picons of the set: transparent
+		self.lastSource = self.source.value
+		self.counter = 0
+		self["before"] = Pixmap()
+		self["after"] = Pixmap()
+		self["beforename"] = Label(_("Picon of the channel"))
+		self["aftername"] = Label(_("With the style"))
+		self["description"] = Label(
+			_("Background and mirror effect: only for transparent picons (logos without a background of their own, e.g. the transparent sets of picons/picons and the PiconsUpdater). Picons with a background of their own stay as they are.")
+			+ "\n\n" + _("Picon size: the picons are scaled to this size (e.g. smaller picons for a small skin).")
+			+ "\n\n" + _("Fewer colors: for every set, the picons need much less space (pngquant, it gets installed when needed).")
+			+ "\n\n" + _("The style is given to the picons when they are downloaded. Another style loads all picons of the set again."))
+		self["setinfo"] = Label(_("Please wait..."))
+		self["key_red"] = Label(_("Cancel"))
+		self["key_green"] = Label(_("Save"))
+		self["actions"] = ActionMap(["SetupActions", "ColorActions"], {
+			"cancel": self.cancel,
+			"red": self.cancel,
+			"ok": self.save,
+			"green": self.save,
+		}, -2)
+		self.onLayoutFinish.append(self.loadSamples)
+
+	def loadSamples(self):
+		previewUrl, sampleUrl, setName = self.previewUrls
+		urls = {"channel": previewUrl, "sample": sampleUrl, "demo": f"{PU_URL}/{PU_SAMPLE}"}
+
+		def load():
+			with suppress(OSError):
+				makedirs(self.tempDir, exist_ok=True)
+			return {x: isTransparent(self.files[x]) if url and fetchFile(url, self.files[x], png=True) else None for x, url in urls.items()}
+
+		def loaded(result):
+			if self.closed:
+				return
+			self.transparent = result
+			self.setTransparent = result["channel"] if result["channel"] is not None else result["sample"]
+			if self.setTransparent is False:
+				state = _("The picons of this set have a background of their own: they get no background and no mirror effect (fewer colors works).")
+				if self.source.value != "demo" and "demo" in dict(self.source.choices.choices):
+					self.source.value = "demo"  # the style is shown on a transparent logo
+			elif self.setTransparent:
+				state = _("The picons of this set are transparent: they get the style.")
+			else:
+				state = _("No preview picon of this set.")
+			self["setinfo"].setText(_("Set:") + f" {setName}\n\n{state}" if setName else state)
+			self.sourceChanged()
+		threads.deferToThread(load).addCallback(loaded)
+
+	def configItems(self):
+		"""The preview picon, style on / off and, while it is on, the options."""
+		items = [getConfigListEntry(_("Preview picon:"), self.source)]
+		return items + (self.styleItems if config.plugins.piconmanager.style_enabled.value else self.styleItems[:1])
+
+	def sourceChanged(self, *args):
+		"""Show the chosen preview picon (before) and the style on it (after)."""
+		if config.plugins.piconmanager.style_enabled.value != self.enabledBefore:  # options shown / hidden
+			self.enabledBefore = config.plugins.piconmanager.style_enabled.value
+			index = self["config"].getCurrentIndex()
+			self["config"].list = self.configItems()
+			self["config"].setCurrentIndex(index)
+		source = self.source.value
+		self["beforename"].setText(dict(self.source.choices.choices).get(source, ""))
+		if exists(self.files[source]):
+			showPiconPixmap(self["before"], self.files[source])
+		self.lastSource = source
+		self.updatePreview()
+
+	def updatePreview(self, *args):
+		source = self.files[self.source.value]
+		if not exists(source):
+			return
+		self.counter += 1
+		counter = self.counter
+		target = join(self.tempDir, f"style_after{counter % 2}.png")  # another file name: the pixmap is read again
+		style = currentStyle()
+
+		def make():
+			copy2(source, target)
+			applyStyle(target, *style, fetchData)
+
+		def made(_result):
+			if not self.closed and counter == self.counter:
+				showPiconPixmap(self["after"], target)
+		threads.deferToThread(make).addBoth(made)
+
+	def save(self):
+		askPngquant(self.session, self.saved)
+
+	def saved(self):
+		for x in self.styleItems:
+			x[1].save()
+		self.close(True)
+
+	def cancel(self):
+		for element, value in self.initialValues:
+			element.value = value
+		self.close(False)
+
+
 class pm_conf(ConfigListScreen, Screen, HelpableScreen):
-	skin = scaleSkin(screenHeader("pm_conf", "PiconManager - Settings") + """
-		<widget name="config" position="20,54" size="700,520" itemHeight="35" font="Regular;28" transparent="1" scrollbarMode="showOnDemand" />
-		<ePixmap position="767,104" size="350,210" pixmap="{pic}pmanager.png" alphatest="on" />
-""" + colorButtons(652, ("red", "green", "yellow")) + """
+	skin = scaleSkin(screenHeader("PiconManagerSetup", "PiconManager - Settings") + """
+		<widget name="config" position="20,54" size="790,544" itemHeight="32" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="settinghelp" position="830,74" size="310,520" font="Regular;22" foregroundColor="#00f8f2e6" transparent="1" />
+""" + colorButtons(652, ("red", "green")) + """
 	</screen>""")
 
 	def __init__(self, session):
 		self.liste = []
+		self.helps = []  # the explanation of each entry of self.liste
 		self.size = config.plugins.piconmanager.size.value
 		self.creator = config.plugins.piconmanager.creator.value
 		self.bit = config.plugins.piconmanager.bit.value
 		self.server = config.plugins.piconmanager.server.value
 		self.alter = config.plugins.piconmanager.alter.value
 		Screen.__init__(self, session)
+		self.skinName = "PiconManagerSetup"  # skins (MetrixHD) have a screen of the class name without the widgets of this version
 		HelpableScreen.__init__(self)
 		ConfigListScreen.__init__(self, self.liste, on_change=self.load_list)
 		self.setTitle(_("PiconManager - Settings"))
 		self["key_green"] = Label(_("OK"))
 		self["key_red"] = Label(_("Cancel"))
-		self["key_yellow"] = Label(_("Choose the bouquets"))
+		self["settinghelp"] = Label()
 
 		self["SetupActions"] = HelpableActionMap(
 			self, "SetupActions",
@@ -1944,60 +3336,65 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 			{
 				"green": (self.save, _("OK and exit")),
 				"red": (self.cancel, _("Cancel")),
-				"yellow": (self.selectBouquets, _("Choose the bouquets")),
 			},
 			-1
 		)
 
+		self["config"].onSelectionChanged.append(self.showDescription)
 		self.onLayoutFinish.append(self.load_list)
+
+	def showDescription(self):
+		"""The explanation of the entry under the cursor (right of the list)."""
+		index = self["config"].getCurrentIndex()
+		self["settinghelp"].setText(self.helps[index] if 0 <= index < len(self.helps) else "")
 
 	def load_list(self):
 		pm = config.plugins.piconmanager
 		self.liste = []
+		self.helps = []
 
 		def header(text):
 			self.liste.append(getConfigListEntry(f"------  {text}  ------",))
+			self.helps.append("")
 
-		def entry(text, element):
+		def entry(text, element, help=""):
 			self.liste.append(getConfigListEntry(text, element))
+			self.helps.append(help)
 
 		header(_("Filter of the picon list"))
 		if len(server_choices) > 1:
-			entry(_("Select Server:"), pm.server)
-		entry(_("Show group: "), pm.selected)
-		entry(_("Size"), pm.size)
-		entry(_("Creator"), pm.creator)
-		entry(_("Color depth: "), pm.bit)
-		entry(_("Not older than X days:"), pm.alter)
-		entry(_("Remember permanently?"), pm.saving)
+			entry(_("Select Server:"), pm.server, _("The server the list of the picon sets comes from."))
+		entry(_("Show group: "), pm.selected, _("Show only the picon sets of this group (satellite, cable, terrestrial)."))
+		entry(_("Size"), pm.size, _("Show only the picon sets of this picon size."))
+		entry(_("Creator"), pm.creator, _("Show only the picon sets of this creator."))
+		entry(_("Color depth: "), pm.bit, _("Show only the picon sets of this color depth."))
+		entry(_("Not older than X days:"), pm.alter, _("Show only the picon sets updated within the last X days (0: all)."))
+		entry(_("Remember permanently?"), pm.saving, _("Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."))
 
 		header(_("Download"))
-		files = [bouquetFile(x[0]) for x in allBouquets() if x and x[0]]  # the radio setting below changes them
-		used = len(set(files) - skippedBouquets())
-		bouquets = _("All") if used == len(files) else _("%d of %d") % (used, len(files))
-		self.liste.append(getConfigListEntry(_("Bouquets:") + f" {bouquets}   (" + _("yellow button") + ")",))
-		entry(_("Exclude IPTV channels:"), pm.exclude_iptv)
-		entry(_("Exclude radio channels:"), pm.exclude_radio)
-		entry(_("Include channels hidden by parental control:"), pm.protected)
-		entry(_("Download all picons of the set (not only the bouquet channels):"), pm.whole_set)
-		entry(_("Download only new and changed picons:"), pm.only_changed)
-		entry(_("Save service name picons (SNP) as:"), pm.snpsave)
+		entry(_("Exclude IPTV channels:"), pm.exclude_iptv, _("Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."))
+		entry(_("Exclude radio channels:"), pm.exclude_radio, _("The radio bouquets get no picons."))
+		entry(_("Skip the bouquet \"Last Scanned\":"), pm.skip_lastscanned, _("The channels found by the last scan get no picons."))
+		entry(_("Include channels hidden by parental control:"), pm.protected, _("Channels the parental control hides in the channel list get picons too."))
+		entry(_("Download all picons of the set (not only the bouquet channels):"), pm.whole_set, _("Every picon of the set, also for channels that are in no bouquet."))
+		entry(_("Download only new and changed picons:"), pm.only_changed, _("When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."))
+		entry(_("Save service name picons (SNP) as:"), pm.snpsave, _("The file names picons of sets by channel name are saved under. The service reference works with every image."))
+		entry(_("Save a picon several channels share once (symlinks):"), pm.symlinks, _("Channels sharing a picon get a link to one file instead of a copy each."))
 
 		header(_("Remove unused picons"))
-		entry(_("Keep the picons of the channels of:"), pm.unused_scope)
-		entry(_("Move removed picons to the subfolder \"removed\":"), pm.move_unused)
+		entry(_("Keep the picons of the channels of:"), pm.unused_scope, _("The picons of these channels count as used when removing unused picons."))
+		entry(_("Move removed picons to the subfolder \"removed\":"), pm.move_unused, _("Removed picons are moved to the subfolder \"removed\" of the picon folder instead of deleted."))
 
 		header(_("Other"))
-		entry(_("Debug log:"), pm.logfile)
+		entry(_("Debug log:"), pm.logfile, _("A log of the downloads with times: into the enigma2 log or into a file."))
 		if pm.logfile.value not in ("", CONSOLE):
-			entry("    " + _("Maximum log file size"), pm.logsize)  # bigger: the file becomes <file>.1
+			# bigger: the file becomes <file>.1
+			entry("    " + _("Maximum log file size"), pm.logsize, _("A bigger log file is renamed to <file>.1 and a new one is started."))
 		self["config"].setList(self.liste)
+		self.showDescription()
 		if not hasattr(self, "initialValues"):  # for cancel(): the values of this session, not the saved ones
 			self.initialValues = [(x[1], x[1].value) for x in self.liste if len(x) >= 2]
-			self.initialValues += [(x, x.value) for x in (pm.skipped_bouquets, pm.logsize)]
-
-	def selectBouquets(self):
-		self.session.openWithCallback(lambda *args: self.load_list(), PiconManagerBouquetScreen)
+			self.initialValues.append((pm.logsize, pm.logsize.value))
 
 	def save(self):
 		try:
@@ -2020,8 +3417,6 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 			for x in self.liste:
 				if len(x) >= 2 and (config.plugins.piconmanager.saving.value or not any(x[1] is f for f in filters)):
 					x[1].save()
-			config.plugins.piconmanager.skipped_bouquets.save()
-
 			self.close(
 				self.creator,
 				self.size,
@@ -2042,9 +3437,163 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		self.close(self.creator, self.size, self.bit, self.server, False, False)
 
 
+class PiconFolderUpdate(PiconDownloadEngine):
+	"""Update the picon folders without the plugin screen (Scheduler function timer, settings): every folder the
+	plugin downloaded a set into gets the new and changed picons of that set, in the style it was downloaded with."""
+	running = None  # the update that runs
+
+	def __init__(self):
+		self.cancelled = False
+		self.failed = False  # a folder failed: the Scheduler retries
+		self.results = []  # (folder, text)
+		self.logoNames = None
+		self.nameSet = set()
+		self.fullNames = {}
+		self.reducedNames = {}
+		self.resetCounters()
+
+	def start(self):
+		"""Deferred with the results; None when the screen of the plugin downloads or an update runs."""
+		screen = PiconManagerScreen.instance
+		if PiconFolderUpdate.running or (screen and screen.downloading):
+			log("update of the picon folders: a download runs, not started")
+			return None
+		PiconFolderUpdate.running = self
+		try:
+			self.chlist = buildChannellist()
+			folders = updateFolders()
+		except Exception:
+			PiconFolderUpdate.running = None  # else every later download would wait for it
+			raise
+		log(f"----- update of the picon folders: {', '.join(folders) or 'none with a set of this version'}")
+		d = defer.succeed(None)
+		for folder in folders:
+			d.addCallback(lambda _result, folder=folder: self.updateFolder(folder))
+		d.addBoth(self.finished)
+		return d
+
+	def finished(self, result):
+		PiconFolderUpdate.running = None
+		if isinstance(result, Failure):
+			log(f"ERROR update of the picon folders: {result.getTraceback()}")
+			return result
+		log("----- update of the picon folders done: " + "; ".join(f"{folder}: {text}" for folder, text in self.results))
+		return self.results
+
+	def cancel(self):
+		self.cancelled = True
+
+	def updateFolder(self, folder):
+		if self.cancelled:
+			return None
+		marker = readMarker(folder)
+		if not marker.get("mode"):  # removed or broken since the update started (a new download into the folder ...)
+			log(f"update {folder}: no set marker any more, skipped")
+			self.results.append((folder, _("skipped")))
+			return None
+		self.piconfolder = join(folder, "")
+		self.setUrl = marker["url"]
+		baseUrl, self.style = parseStyleTag(marker["url"])
+		mode = marker["mode"]
+		dirUrl = baseUrl.rstrip("/")
+		self.conditional = True  # the same set in the folder: only new and changed picons
+		self.resetCounters()
+		self.start_time = monotonic()
+		log(f"update {folder}: {marker.get('name', dirUrl)}, style {styleSummary(self.style)}")
+		if mode == MODE_LOGO:
+			self.logoNames = logoNames(dirUrl)
+			d = threads.deferToThread(self.logoNames.load, dirUrl, fetchData)
+			d.addCallback(lambda ok: ([], []) if ok else self.raiseLogoError())
+		elif mode != MODE_REF or config.plugins.piconmanager.whole_set.value:
+			d = threads.deferToThread(loadPiconNames, marker.get("list", ""), "", mode == MODE_NAME)  # no cached list: the current one
+		else:
+			d = defer.succeed(([], []))
+		d.addCallback(self.downloadFolder, folder, marker, baseUrl, mode)
+		d.addErrback(self.folderFailed, folder)
+		return d
+
+	def raiseLogoError(self):
+		raise RuntimeError("no logo names in the lists of the logo set")
+
+	def downloadFolder(self, nameLists, folder, marker, baseUrl, mode):
+		self.setPiconNames(*nameLists)
+		jobs, linkedCount, available = self.buildJobs(mode, baseUrl, self.nameSet)
+		if not jobs:
+			self.results.append((folder, _("no picons to load")))
+			return None
+		needed = neededBytes(jobs, marker.get("size", ""), self.style)
+		free = freeBytes(folder)
+		if free is not None and free < needed:
+			log(f"update {folder}: not enough space, {formatBytes(free)} free, about {formatBytes(needed)} needed")
+			self.results.append((folder, _("not enough space")))
+			return None
+		self.total_downloads = len(jobs)
+		semaphore = defer.DeferredSemaphore(tokens=4)  # gentle in the background
+		downloads = []
+		for candidates, otherPaths, label, linked in jobs:
+			d = semaphore.run(threads.deferToThread, self.downloadJob, candidates)
+			d.addBoth(self.downloadDone, otherPaths, label, candidates, linked)
+			downloads.append(d)
+		return defer.DeferredList(downloads).addCallback(self.folderDone, folder, marker, mode)
+
+	def folderDone(self, _result, folder, marker, mode):
+		if self.cancelled:
+			self.results.append((folder, _("cancelled")))
+			return
+		if self.countfailed:  # no marker and missing list: the folder keeps its old state and gets it next time
+			self.failed = True
+			log(f"update {folder}: {self.countfailed} downloads failed, loaded {self.countload}, unchanged {self.countunchanged}, "
+				f"not found {self.counterrors} - not complete")
+			self.results.append((folder, _("Download failed (network or drive): %d") % self.countfailed))
+			return
+		writeMarker(folder, self.setUrl, mode, marker.get("list", ""), marker.get("id", ""), marker.get("size", ""), marker.get("name", ""))
+		self.writeMissing()
+		log(f"update {folder} done in {monotonic() - self.start_time:.1f} s: loaded {self.countload}, unchanged {self.countunchanged}, "
+			f"not found {self.counterrors}, new symlinks {self.countlinked}")
+		self.results.append((folder, _("%d loaded, %d unchanged, %d not found") % (self.countload, self.countunchanged, self.counterrors)))
+
+	def folderFailed(self, failure, folder):
+		self.failed = True
+		log(f"ERROR update {folder}: {failure.getTraceback()}")
+		self.results.append((folder, _("error")))
+
+
+SCHEDULER_KEY = "PiconManagerUpdate"
+
+
+def schedulerRun(callback, timerEntry):
+	"""The function timer of the Scheduler: callback(success) when the update is done."""
+	update = PiconFolderUpdate()
+	d = update.start()
+	if d is None:
+		return False
+	# never from within this call (nothing to load: the Deferred has fired already): the Scheduler moves the timer
+	# on after this function returns, a callback before that moved it a second time (a done run became "failed")
+	d.addCallbacks(lambda results: reactor.callLater(0, callback, not update.failed), lambda failure: reactor.callLater(0, callback, False))
+	return True
+
+
+def schedulerCancel():
+	if PiconFolderUpdate.running:
+		PiconFolderUpdate.running.cancel()
+
+
+def autostart(reason, **kwargs):
+	"""The Scheduler of openATV (Menu > Timers > Scheduler) gets the function "update the picon folders"."""
+	with suppress(Exception):
+		if reason == 0:
+			from Scheduler import addFunctionTimer  # openATV 7.4+
+			addFunctionTimer(SCHEDULER_KEY, _("PiconManager: update the picon folders"), schedulerRun, schedulerCancel, useOwnThread=True)
+		else:
+			schedulerCancel()
+			from Scheduler import functionTimers
+			functionTimers.remove(SCHEDULER_KEY)
+
+
 def main(session, **kwargs):
 	session.open(PiconManagerScreen)
 
 
 def Plugins(**kwargs):
-	return PluginDescriptor(name=pname, description=pdesc, where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", fnc=main)
+	return [PluginDescriptor(name=pname, description=pdesc, where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", fnc=main),
+		PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=autostart)]

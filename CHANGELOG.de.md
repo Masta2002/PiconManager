@@ -1,0 +1,176 @@
+# Änderungen
+
+PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets aus den Picon-Sets von
+[picons.vuplus-support.org](http://picons.vuplus-support.org/) und anderen Quellen.
+
+English: [CHANGELOG.md](CHANGELOG.md).
+
+## 2.7.4 - 2026-12-06
+
+Picon-Quellen
+- Gruppe *picons/picons*: die 9 Sets des PiconBrowsers (100 / 220 / 400 px, hell oder dunkel transparent, dunkelblau).
+- Gruppe *PiconsUpdater*: dessen transparente 220x132-Logos. Logos werden über Service-Referenz und Sendername
+  gefunden.
+- SNP-Sets für mehrere Länder: ein Sender, den das Set anders nennt (`comedycentralhdgermany`, `rtl2hd` für
+  RTLZWEI HD, `13thstreethd`), bekommt sein Picon, gespeichert unter dem Namen, den der Receiver sucht.
+
+Picon-Stil (eigener Screen mit Vorher-/Nachher-Vorschau, Vorschau-Picon wählbar, Ein-/Aus-Schalter)
+- Hintergrund-Vorlagen des PiconsUpdaters und Spiegeleffekt, nur für transparente Picons.
+- Picon-Größe: Picons auf 100x60 ... 500x300 skalieren.
+- Weniger Farben mit pngquant (viel kleinere Dateien, wird auf Nachfrage installiert).
+- Größe und Stil in einem Durchgang, etwa 5-mal schneller; das Log zeigt für jedes Picon, was gemacht wurde und wie
+  lange es gedauert hat.
+
+Aktualisierung der Picon-Ordner
+- Jeder Picon-Ordner, in den das Plugin ein Set geladen hat (auch die Picon-Pfade von openATV, jeder mit eigenem Set
+  und Stil), bekommt die neuen und geänderten Picons seines Sets: BLAU / *Picon-Ordner jetzt aktualisieren* oder
+  regelmäßig mit dem Zeitplaner von openATV (Funktion *PiconManager: Picon-Ordner aktualisieren*).
+- Der Hauptscreen zeigt an, wenn das Set des Ordners in der Liste eine neuere Version hat.
+- Prüfung des freien Speichers vor einem Download.
+
+Screens
+- BLAU *Mehr*: Senderübersicht, unbenutzte Picons entfernen, Picon-Stil, Bouquets, Aktualisierung der Picon-Ordner,
+  jeweils mit Erklärung.
+- Senderübersicht: Größe, Farbtiefe und Dateigröße des Picons; öffnet viel schneller.
+- Der Bouquet-Filter wird im Hauptscreen angezeigt; ROT geht durch alle Picon-Pfade des Images.
+- Eigene Skin-Namen, damit Skins mit Screens der alten Klassennamen (MetrixHD) die neuen Widgets nicht verdecken.
+
+Korrekturen (Code-Review)
+- FAT-/exFAT-Laufwerke: ein Picon wird nie unter einer anderen Schreibweise seines Namens entfernt
+  (`ProSieben.png` / `prosieben.png`).
+- Picon-Entferner: die Picons der vom Jugendschutz ausgeblendeten Sender bleiben.
+- Umwandlung in der Senderübersicht: ein Picon, das ein anderer Sender kopiert, wird nicht vorher überschrieben; die
+  Tasten sind währenddessen aus.
+- Fehlgeschlagene Downloads (keine Verbindung, Serverfehler, Laufwerk voll) zählen nicht mehr als "nicht gefunden":
+  der Download ist dann nicht vollständig, und der Zeitplaner versucht es erneut.
+- Logo-Namenslisten werden nach einem fehlgeschlagenen Laden und nach 6 Stunden neu geladen.
+- Ein Picon, das den Stil nicht bekommen konnte, wird beim nächsten Mal neu geladen; ein Picon mit eigenem
+  Hintergrund behält ihn beim Skalieren; es bleiben keine temporären Dateien zurück.
+- Die Ordner-Aktualisierung bleibt nach einem Fehler nie auf "läuft"; Callbacks nach dem Schließen eines Screens
+  tun nichts.
+- Logo-Namen mit Pfad werden ignoriert; nur die Symlinks eines gelöschten Picons werden entfernt; If-Modified-Since
+  auf FAT.
+
+Übersetzungen: Polnisch, Niederländisch und Französisch neu, Italienisch vervollständigt.
+
+## 2.7.3 - 2026-12-05
+
+- Senderübersicht: jeder Sender mit seinem Picon, der Service-Referenz und dem Picon-Set; Picons kopieren, einfügen
+  und löschen, alle Picons in einem anderen Namensformat speichern (Service-Referenz, SNP, VTi-Name).
+- Sender mit gemeinsamem Picon bekommen einen Symlink statt einer Kopie; Sender ohne Picon stehen in
+  `missing_picons.txt`.
+- Das Download-Fenster lässt sich ausblenden (GRÜN), die Fortschrittsbalken zeigen die Prozente.
+- Picon-Ordner im Einzelpfad-Modus von openATV: der Ordner, den der Picon-Renderer verwendet.
+- Hauptscreen: Plugin-Name und Version, gerahmtes Vorschau-Picon, letzter Download darunter, Fortschritt unter den
+  Filtern.
+- EPG setzt / löscht das Standard-Picon, INFO / HELP zeigt alle Tasten.
+
+## 2.7.2 - 2026-12-04
+
+- Einstellungen: IPTV-Sender ausschließen, Radiosender ausschließen, vom Jugendschutz ausgeblendete Sender
+  einbeziehen, alle Picons des Sets laden, nur neue und geänderte Picons laden (If-Modified-Since, Set-Markierung
+  `.piconmanager_set`).
+- Auswahl der Bouquets, deren Sender Picons bekommen.
+- Das Picon-Set, das im Ordner liegt, wird als installiert markiert; Datum des letzten Downloads.
+- Picon-Entferner: alle Picons löschen oder entfernte Picons in den Unterordner `removed` verschieben.
+- Ordnerauswahl: neuen Ordner anlegen.
+- Debug-Log, Farbtasten mit dem Skin skaliert.
+
+## 2.7.1 - 2026-10-07
+
+- PiconManager.pot neu erzeugt und die deutsche Übersetzung vervollständigt; englische Texte korrigiert.
+
+## 2.7.0 - 2026-10-07
+
+- Service-Name-Picon-Sets (SNP): Picons werden wie beim Picon-Renderer über den SNP-Namen gesucht; neue Einstellung,
+  wie SNP-Picons gespeichert werden (Service-Referenz oder SNP-Name).
+- Download-Fenster mit Fortschrittsbalken und Abbruch; eine Verbindung pro Download-Thread (etwa 3,5-mal schneller);
+  temporäre Dateien und PNG-Prüfung, keine kaputten Picons nach Fehlern.
+- Sets nach Namen: die Namensliste wird neu geladen, bessere Namenszuordnung, keine Logos verwandter Sender.
+- Picon-Entferner: Symlinks richtig behandelt, benutzte Picons wie beim Picon-Renderer gefunden, Rückfrage vor dem
+  Löschen.
+- Mehrere Abstürze behoben (Senderauswahl abgebrochen, Zifferntasten vor dem Laden der Liste, Filter mit
+  "Nicht älter als X Tage").
+
+## 2.6.0 - 2025 / 2026
+
+Recode von Lululla (Belfagor2005), Versionsangabe 2.6-r0 (2025-05); erster Tag v2.6.0, als das Plugin sein eigenes
+Repository bekam (oe-alliance-plugins/PiconManager, 2026-04-01).
+- Fortschrittsbalken beim Download, Download und Zähler korrigiert.
+- Picons mit OK anzeigen, Picon-Pfad gesetzt und gespeichert.
+- Unbenutzte Picons entfernen.
+- Skin-Korrekturen, Prüfungen ohne Groß-/Kleinschreibung.
+- Ohne das Modul `six` (nur Python 3), Absturzkorrekturen (2025-10).
+
+## 2.5 - 2022-06-21 ... 2025-05
+
+- 2.5-r0 (2022-06-21, Oberhesse, Build 2022-06-17): `piconnames.py` -
+  Picons nach Namen, die nicht der VTi-Schreibweise folgen, werden gefunden (Umlaute, `+` / `&`, ohne HD- /
+  Regionszusatz, Grundlogo regionaler Sender wie WDR oder NDR); die Namensliste wird einmal vor dem Download gelesen.
+  IPTV-Sender (4097:1...) werden als 1:1... gesucht, Referenzen mit Namen (`#SERVICE 1:0:19:...::ZDF`) funktionieren;
+  ein lokales Picon unter dem kurzen Namen (`zdf.png` für `ZDF HD.png`) behält seinen Namen. Von jbleyel in
+  oe-alliance-plugins übernommen (Python 3).
+- 2.5-r1 (2022-08-16, MrServo): Imports aufgeräumt, die veralteten `twisted.web.client.downloadPage` / `getPage`
+  ersetzt.
+- 2.5-r2 (2023-01-04, MrServo): Absturz bei OK behoben, die Zahl der nicht gefundenen Picons wird nach dem
+  Download angezeigt (0 ohne Fehler); Absturz bei ungültigem Ordner behoben (2023-01-15).
+- 2.5-r3 (2023-08, MrServo): Code-Verbesserungen, falscher Pfadaufbau zurückgenommen.
+- 2.5-r4 (2024-04-05, MrServo): Timeout für den Internetzugriff; deutsche Übersetzung aktualisiert (2025-05).
+
+## 2.4 - 2016-11-29
+
+V2.4-r0 (Code-Datum 2016-11-03), bis 2022 die Version im VTi-Image. openATV 6.5 (Python 3, 2020) hatte im
+3rd-Party-Feed nur das alte 2.2-Paket, das dort nicht läuft; ab 2022 lief 2.4-r0 wieder auf openATV 7.1 (dort
+Absturz bei OK).
+- Filter "Nicht älter als X Tage" für die Picon-Sets.
+- Standard-Picon auch für Sets nach Namen.
+- IPTV-Dienste: der Picon-Name ohne die Stream-URL.
+- Liste der nicht gefundenen Picons (`/tmp/picon_dl_err`, Debug-Einstellung).
+- Der zweite Picon-Server (piconmanager.de) entfernt.
+- 2022-01-07: in oe-alliance-plugins aufgenommen, mit einer Python-3-Korrektur von jbleyel; 2022-01-08
+  Absturzkorrekturen von MrServo; Einstellungen mit MENU geöffnet.
+
+## 2.3 - 2016-10-18
+
+- Sets mit Picons nach Namen (Picon-Name = Sendername) können geladen werden.
+- 2016-07-23: Einstellung für den Abgleich mit dem zweiten Server.
+
+## 2.2 - 2015-03-29
+
+V2.2-r0, ab 2015-04-03 Teil des VTi-Images.
+- Picon-Sets von picons.vuplus-support.org (und piconmanager.de) mit Gruppen, Filter nach Ersteller, Größe und
+  Farbtiefe.
+- Vorschau: zufälliges Picon des Sets (OK) oder das Standard-Picon eines gewählten Senders (INFO).
+- Download der Picons der Bouquet-Sender in einen Picon-Ordner des gewählten Laufwerks; Ordner wählen oder anlegen.
+- Tasten 1 / 3, 4 / 6, 7 / 9 für Ersteller, Größe und Farbtiefe, CH+ / CH- für die Gruppe.
+
+## Vor 2.2
+
+Das Plugin von einfall, ab 12/2014 von NaseDC, shadowrider und plnick als "PiconManager by VTi" weitergeführt; in
+den Feeds von VTi und openATV.
+
+- V2.1-r0 ... r2 (2015-02-15 / 16, maßgeblich plnick): Ersteller, Größe und Farbtiefe auch mit den Zifferntasten,
+  Standard-Picon über die Kanalliste wählbar, neue Paketlisten, sichererer Picon-Upload für die Uploader; Fehler der
+  Sendertaste behoben. Skins mit eigenem Screen für das Plugin brauchen die neuen Widgets
+  `creatorname` / `creator`, `sizename` / `size`, `bitname` / `bit`.
+- V2.0-r0 (2015-02-08, shadowrider und plnick): zwei Picon-Server (vuplus-support.org und piconmanager.de von
+  Tekram3456, synchronisiert): ist der gewählte nicht erreichbar, wird der andere genommen; Server auch mit OK
+  wählbar (Pakete ohne Neustart geladen), Debug-Log ein / aus, Filter bleiben bei CH+ / CH- erhalten.
+- V1.1-r0 (2015-01-20): Serverumzug.
+- V1.0-r0 / r1 (2015-01-14 / 17): Einstellungen (MENU) mit Filtern für Größe, Farbtiefe und Ersteller, mit
+  "dauerhaft merken" gespeichert; Standard-Picon (EPG / INFO) ohne Neustart, wird angezeigt, wenn das Set es hat, OK
+  zeigt weitere zufällige Picons; Meldung "Server temporarily unavailable", mehr Übersetzungen; Absturz bei leeren
+  Listen und bei GRÜN behoben.
+- V0.2-r2 ... r4 (2015-01-06 ... 12): neue Picon-Pakete (Kabel BW), Versionsanzeige, bessere Suche in
+  "Gruppe anzeigen", Update-Fehler behoben.
+- 2015-01-04: wieder online mit neuem Webspace (gesponsert von logos2), neue URL.
+- 2014-12-26, r2 ... r4 (shadowrider): Picon-Sets auf eine Sat-Position / einen Provider einschränkbar (CH+ / CH-),
+  Standard-Picon (INFO / EPG) zum Vergleich der Sets, Hilfe; Picon-Ordner wird gespeichert, die neue Version ersetzt
+  die alte.
+- 2014-12-24 / 25: der HTTP-Zugriff auf den alten Picon-Server war gesperrt (2014-12-21); mit Zustimmung von einfall
+  bauten NaseDC und shadowrider das Plugin für einen neuen Server um: erstes IPK "PiconManager by VTi" (0.1),
+  Vorschau immer angezeigt, Liste zwischengespeichert; Absturz auf DMM-Receivern beim Beenden behoben. Ab 2014-12-26
+  im openATV-Feed.
+- 2014-08-19: einfalls PiconManager (2014-08-20 Slider im Skin angepasst): lädt die Picons der Sender aus
+  Picon-Paketen, die freiwillige Helfer aktuell halten (Sets von Stefanbenno6, Linuxlover2012 und anderen); ROT
+  Laufwerk, GRÜN Download, GELB / BLAU Ordner wählen / anlegen, OK Vorschau, CH+ / CH- Gruppe, HELP.

@@ -1,0 +1,974 @@
+# Dutch translations for PiconManager package
+# Nederlandse vertalingen voor het pakket PiconManager.
+# Copyright (C) 2026 THE PiconManager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-07 20:14+0200\n"
+"PO-Revision-Date: 2026-10-07 20:14+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Alle"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "Download annuleren"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Zenders:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Kies piconmap"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Kleurdiepte: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Maker"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Maker: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "%d ongebruikte picons verwijderen?"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Verwijderd: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "Wilt u de geselecteerde picons downloaden?"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "Download voltooid"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "Downloadvoortgang"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "Download geannuleerd"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Picons downloaden"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "Downloads voltooid"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Fout bij aanmaken van de map:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Fout bij kiezen van het pad:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Fouten: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Fouten: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Afsluiten"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Vrije ruimte:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Vrije ruimte: fout - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "Ongeldig pad!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Laden, even geduld..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Beheer uw picons"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Meer filters"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Volgende groep"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Volgende kleurdiepte"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Volgende piconmaker"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Volgende picongrootte"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "Geen schrijfrechten!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "Geen picons beschikbaar in de geselecteerde lijst"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "Geen picons om te verwijderen"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Geen zoekresultaten, wijzig a.u.b. de filteropties..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "Niet ouder dan X dagen:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "Niet ouder dan X dagen: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK en afsluiten"
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "Bewerking voltooid!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Piconmap: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Instellingen"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Picons gevonden: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Picons geladen: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Picons niet gevonden: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Te verwijderen picons: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Vorige groep"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Vorige kleurdiepte"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Vorige piconmaker"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Vorige picongrootte"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Zenders lezen..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Picons lezen..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "Blijvend onthouden?"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Ongebruikte picons verwijderen"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Zendernaam-picons (SNP) opslaan als:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "IPTV-zenders uitsluiten:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Door kinderslot verborgen zenders meenemen:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Alle picons verwijderen"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Alle %d picons in %s verwijderen?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Nieuwe map"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Piconmap invoeren:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Ongeldige mapnaam!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Nee"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Ja, naar het enigma2-log"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Ja, naar bestand %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Debuglog:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Maximale grootte logbestand"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "alle favorietenlijsten"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "zoals bij de download"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Filter van de piconlijst"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Download"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Picons behouden van zenders uit:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Overig"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "VTi-naam"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "%d ongebruikte picons naar %s verplaatsen?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Alle %d picons naar %s verplaatsen?"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"Geen zenders gevonden in de favorietenlijsten.\n"
+"Maak een favorietenlijst met uw zenders aan of controleer favorietenlijsten, IPTV en radio in de instellingen (MENU)."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Favorietenlijsten kiezen"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Favorieten:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d van %d"
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Radio"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Alle / geen"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Laatste download:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Alle picons van de set laden (niet alleen favorietenzenders):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Radiozenders uitsluiten:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Alleen nieuwe en gewijzigde picons laden:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Verwijderde picons naar submap \"removed\" verplaatsen:"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Ongewijzigd: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "ongewijzigd: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Verplaatst naar %s: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Kies server:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Kies schijf"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Kies pad"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Kies zender voor de picon"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Zendernaam (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Zenderreferentie (alle images)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Standaardpicon instellen / wissen"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Toon groep: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Toon willekeurige picon"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Grootte"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Grootte: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Overgeslagen: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Server tijdelijk niet bereikbaar"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Standaardpicon: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Geslaagd: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "is niet geïnstalleerd."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Picons downloaden"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} van {total} - geladen: {loaded}, niet gevonden: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlinks: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "De zenders zonder picon staan in %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Channel overview"
+msgstr "Zenderoverzicht"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Zenderreferentie"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Picon kopiëren"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Picon invoegen"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Alleen zonder picon"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Picon verwijderen"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Zenders: %d, zonder picon: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Alle zenders"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "Symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "geen picon"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Favorietenlijst:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "%d zenders gebruiken deze picon"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Gekopieerd:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Deze zender heeft geen picon."
+
+#: ../plugin.py:2172
+msgid "Copy a picon with the red button first."
+msgstr "Kopieer eerst een picon met de rode knop."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "De picon van %s voor %s opslaan?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Fout bij opslaan van %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "De picon %s verwijderen?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Fout bij verwijderen van %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Picons van alle zenders opslaan als:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"De picons van %d zenders opslaan als \"%s\"?\n"
+"Piconbestanden die daarna geen zender meer nodig heeft, worden verwijderd."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Even geduld..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Picons opgeslagen: %d\n"
+"Verwijderd: %d\n"
+"Fouten: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Favorietenlijst \"Last Scanned\" overslaan:"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Gedeelde picons van meerdere zenders één keer opslaan (symlinks):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Venster verbergen"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Voor de download:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Help"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "De server waar de lijst met piconsets vandaan komt."
+
+#: ../plugin.py:2631
+msgid "Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr "Alleen de piconsets van deze groep tonen (satelliet, kabel, DVB-T)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Alleen de piconsets met deze picongrootte tonen."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Alleen de piconsets van deze maker tonen."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Alleen de piconsets met deze kleurdiepte tonen."
+
+#: ../plugin.py:2635
+msgid "Show only the picon sets updated within the last X days (0: all)."
+msgstr ""
+"Alleen de piconsets tonen die in de laatste X dagen zijn bijgewerkt (0: "
+"alle)."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the "
+"plugin is closed."
+msgstr ""
+"Ja: de filters hierboven blijven bewaard voor de volgende start. Nee: ze "
+"gelden tot de plugin wordt gesloten."
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Streamzenders (IPTV) krijgen geen picons, en bij het verwijderen van "
+"ongebruikte picons blijven die van hen behouden."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "De radio-favorietenlijsten krijgen geen picons."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr ""
+"De zenders die bij de laatste zoekactie zijn gevonden, krijgen geen picons."
+
+#: ../plugin.py:2647
+msgid "Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Zenders die het kinderslot in de zenderlijst verbergt, krijgen ook picons."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr ""
+"Elke picon van de set, ook voor zenders die in geen enkele favorietenlijst "
+"staan."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only checked"
+" with the server, not loaded again."
+msgstr ""
+"Staat dezelfde set al in de map, dan worden ongewijzigde picons alleen met de"
+" server vergeleken en niet opnieuw geladen."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"De bestandsnamen waaronder picons van sets op zendernaam worden opgeslagen. "
+"De zenderreferentie werkt met elk image."
+
+#: ../plugin.py:2651
+msgid "Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Zenders met dezelfde picon krijgen een link naar één bestand in plaats van "
+"elk een kopie."
+
+#: ../plugin.py:2654
+msgid "The picons of these channels count as used when removing unused picons."
+msgstr ""
+"De picons van deze zenders gelden als gebruikt bij het verwijderen van "
+"ongebruikte picons."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Verwijderde picons worden naar de submap \"removed\" van de piconmap "
+"verplaatst in plaats van gewist."
+
+#: ../plugin.py:2658
+msgid "A log of the downloads with times: into the enigma2 log or into a file."
+msgstr ""
+"Een log van de downloads met tijden: in het enigma2-log of in een bestand."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr ""
+"Een groter logbestand wordt hernoemd naar <bestand>.1 en er wordt een nieuw "
+"begonnen."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Piconstijl"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Achtergrond:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Spiegeleffect:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Kleuren reduceren (kleinere bestanden):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Voor het reduceren van de kleuren is pngquant nodig. Nu installeren?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "spiegeleffect"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 kleuren"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "uit"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Piconstijl:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "niet bij deze set (eigen achtergrond)"
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Met stijl"
+
+#: ../plugin.py:2772
+msgid ""
+"Background and mirror effect: only for transparent picons (logos without a "
+"background of their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own stay as they are."
+msgstr ""
+"Achtergrond en spiegeleffect: alleen voor transparante picons (logo's zonder "
+"eigen achtergrond, bijv. de transparante sets van picons/picons en de "
+"PiconsUpdater). Picons met een eigen achtergrond blijven zoals ze zijn."
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Minder kleuren: voor elke set, de picons nemen veel minder ruimte in "
+"(pngquant, wordt indien nodig geïnstalleerd)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"De stijl wordt bij het downloaden op de picons toegepast. Een andere stijl "
+"laadt alle picons van de set opnieuw."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Opslaan"
+
+#: ../plugin.py:2804
+msgid ""
+"The picons of this set have a background of their own: they get no background"
+" and no mirror effect (fewer colors works)."
+msgstr ""
+"De picons van deze set hebben een eigen achtergrond: ze krijgen geen "
+"achtergrond en geen spiegeleffect (minder kleuren werkt wel)."
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "De picons van deze set zijn transparant: ze krijgen de stijl."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Geen voorbeeldpicon van deze set."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Set:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "zoals de set"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Picon van de zender"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Voorbeeldpicon van de set"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Transparant logo"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Picongrootte:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Voorbeeldpicon:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Picongrootte: de picons worden naar deze grootte geschaald (bijv. kleinere "
+"picons voor een kleine skin)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Meer"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Meer: ongebruikte picons verwijderen, piconstijl, favorietenlijsten, "
+"piconmappen bijwerken"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Piconmappen nu bijwerken"
+
+#: ../plugin.py:1365
+msgid "No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Geen enkele piconmap bevat een set die met deze versie van de plugin is "
+"geladen."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Er loopt al een download."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Piconmappen worden bijgewerkt..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "fout"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Piconmappen bijgewerkt"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Update beschikbaar:"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr ""
+"De piconmappen worden op de achtergrond bijgewerkt. Probeer het later "
+"opnieuw."
+
+#: ../plugin.py:2022
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"Slechts %s vrij in de piconmap, de picons hebben ongeveer %s nodig.\n"
+"Toch downloaden?"
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "geen picons om te laden"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "niet genoeg ruimte"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "geannuleerd"
+
+#: ../plugin.py:3365
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d geladen, %d ongewijzigd, %d niet gevonden"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: piconmappen bijwerken"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "blauwe knop"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Schijf niet gekoppeld"
+
+#: ../plugin.py:1364
+msgid "Background, mirror effect, picon size and fewer colors for the picons, with a before / after preview. The style is given to the picons while downloading."
+msgstr "Achtergrond, spiegeleffect, picongrootte en minder kleuren voor de picons, met een voorbeeld vooraf / achteraf. De stijl wordt bij het downloaden toegepast."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "De favorietenlijsten waarvan de zenders picons krijgen: alle of de gekozen."
+
+#: ../plugin.py:1368
+msgid "Every picon folder the plugin downloaded a set into gets the new and changed picons of its set, in its picon style (several picon folders of openATV each with its own set). The Scheduler (Menu > Timers > Scheduler) does it regularly: function \"PiconManager: update the picon folders\"."
+msgstr "Elke piconmap waarin de plugin een set heeft gedownload krijgt de nieuwe en gewijzigde picons van zijn set, in zijn piconstijl (meerdere piconmappen van openATV, elk met een eigen set). De PowerTimer (Menu > Timers > PowerTimers) doet dit regelmatig: functie \"PiconManager: piconmappen bijwerken\"."
+
+#: ../plugin.py:1367
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
+msgstr "Elke zender van de favorietenlijsten met de picon die de ontvanger ervoor toont, zenders zonder picon in rood. De picon van een zender kopiëren en voor een andere opslaan (ook uit een andere piconmap), de picon van een zender verwijderen, MENU slaat alle picons op in een ander naamformaat."
+
+#: ../plugin.py:1369
+msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
+msgstr "Toont de picons in de piconmap die geen zender gebruikt en verwijdert ze of verplaatst ze naar de submap \"removed\"."
+
+#: ../plugin.py:2184
+msgid "Download failed (network or drive): %d"
+msgstr "Download mislukt (netwerk of schijf): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "overgeslagen"

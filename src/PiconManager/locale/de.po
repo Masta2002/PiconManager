@@ -186,10 +186,6 @@ msgstr "OK"
 msgid "OK and exit"
 msgstr "OK und Beenden"
 
-#: ../plugin.py:548
-msgid "Open picon remover"
-msgstr "Öffne Picon Entferner"
-
 #: ../plugin.py:1444
 msgid "Operation completed!"
 msgstr "Vorgang abgeschlossen!"
@@ -352,7 +348,6 @@ msgstr "Alle %d Picons nach %s verschieben?"
 msgid "No channels found in the bouquets.\nCreate a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
 msgstr "Keine Sender in den Bouquets gefunden.\nLegen Sie ein Bouquet mit Ihren Sendern an oder prüfen Sie Bouquets, IPTV und Radio in den Einstellungen (MENU)."
 
-
 #: ../plugin.py:1868
 msgid "Choose the bouquets"
 msgstr "Bouquets auswählen"
@@ -365,10 +360,6 @@ msgstr "Bouquets:"
 #, python-format
 msgid "%d of %d"
 msgstr "%d von %d"
-
-#: ../plugin.py:1977
-msgid "yellow button"
-msgstr "gelbe Taste"
 
 #: ../plugin.py:1876
 msgid "Radio"
@@ -491,3 +482,427 @@ msgstr "Herunterladen der Picons"
 #, python-brace-format
 msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
 msgstr "{done} von {total} - geladen: {loaded}, nicht gefunden: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlinks: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Die Sender ohne Picon stehen in %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Channel overview"
+msgstr "Senderübersicht"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Service-Referenz"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Picon kopieren"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Picon einfügen"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Nur ohne Picon"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Picon löschen"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Sender: %d, ohne Picon: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Alle Sender"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "Symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "kein Picon"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Bouquet:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "%d Sender nutzen dieses Picon"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Kopiert:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Dieser Sender hat kein Picon."
+
+#: ../plugin.py:2172
+msgid "Copy a picon with the red button first."
+msgstr "Zuerst mit der roten Taste ein Picon kopieren."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "Das Picon von %s für %s speichern?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Fehler beim Speichern von %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "Das Picon %s löschen?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Fehler beim Löschen von %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Picons aller Sender speichern als:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"Die Picons von %d Sendern als \"%s\" speichern?\n"
+"Picon-Dateien, die danach kein Sender mehr braucht, werden gelöscht."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Bitte warten..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Picons gespeichert: %d\n"
+"Entfernt: %d\n"
+"Fehler: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Bouquet \"Zuletzt gescannt\" überspringen:"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Gemeinsame Picons mehrerer Sender nur einmal speichern (Symlinks):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Fenster ausblenden"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Für den Download:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Hilfe"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "Der Server, von dem die Liste der Picon-Sets kommt."
+
+#: ../plugin.py:2631
+msgid "Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr "Nur die Picon-Sets dieser Gruppe anzeigen (Satellit, Kabel, Terrestrisch)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Nur die Picon-Sets dieser Picon-Größe anzeigen."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Nur die Picon-Sets dieses Erstellers anzeigen."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Nur die Picon-Sets dieser Farbtiefe anzeigen."
+
+#: ../plugin.py:2635
+msgid "Show only the picon sets updated within the last X days (0: all)."
+msgstr "Nur die Picon-Sets anzeigen, die in den letzten X Tagen aktualisiert wurden (0: alle)."
+
+#: ../plugin.py:2636
+msgid "Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."
+msgstr "Ja: die Filter oben bleiben für den nächsten Start erhalten. Nein: sie gelten, bis das Plugin geschlossen wird."
+
+#: ../plugin.py:2644
+msgid "Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."
+msgstr "Stream-Sender (IPTV) bekommen keine Picons, und beim Entfernen unbenutzter Picons bleiben ihre erhalten."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Die Radio-Bouquets bekommen keine Picons."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Die beim letzten Suchlauf gefundenen Sender bekommen keine Picons."
+
+#: ../plugin.py:2647
+msgid "Channels the parental control hides in the channel list get picons too."
+msgstr "Sender, die der Jugendschutz in der Kanalliste ausblendet, bekommen auch Picons."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr "Jedes Picon des Sets, auch für Sender, die in keinem Bouquet sind."
+
+#: ../plugin.py:2649
+msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
+msgstr "Ist dasselbe Set schon im Ordner, werden unveränderte Picons nur mit dem Server abgeglichen und nicht neu geladen."
+
+#: ../plugin.py:2650
+msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
+msgstr "Die Dateinamen, unter denen Picons von Sets nach Sendernamen gespeichert werden. Die Service-Referenz funktioniert mit jedem Image."
+
+#: ../plugin.py:2651
+msgid "Channels sharing a picon get a link to one file instead of a copy each."
+msgstr "Sender mit demselben Picon bekommen einen Link auf eine Datei statt je einer Kopie."
+
+#: ../plugin.py:2654
+msgid "The picons of these channels count as used when removing unused picons."
+msgstr "Die Picons dieser Sender gelten beim Entfernen unbenutzter Picons als benutzt."
+
+#: ../plugin.py:2655
+msgid "Removed picons are moved to the subfolder \"removed\" of the picon folder instead of deleted."
+msgstr "Entfernte Picons werden in den Unterordner \"removed\" des Picon-Ordners verschoben statt gelöscht."
+
+#: ../plugin.py:2658
+msgid "A log of the downloads with times: into the enigma2 log or into a file."
+msgstr "Ein Protokoll der Downloads mit Zeiten: ins enigma2-Log oder in eine Datei."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr "Eine größere Logdatei wird in <Datei>.1 umbenannt und eine neue begonnen."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Picon-Stil"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Hintergrund:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Spiegeleffekt:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Farben reduzieren (kleinere Dateien):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Zum Reduzieren der Farben wird pngquant benötigt. Jetzt installieren?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "Spiegeleffekt"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 Farben"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "aus"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Picon-Stil:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "nicht bei diesem Set (eigener Hintergrund)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Mit Stil"
+
+#: ../plugin.py:2772
+msgid "Background and mirror effect: only for transparent picons (logos without a background of their own, e.g. the transparent sets of picons/picons and the PiconsUpdater). Picons with a background of their own stay as they are."
+msgstr "Hintergrund und Spiegeleffekt: nur für transparente Picons (Logos ohne eigenen Hintergrund, z. B. die transparenten Sets von picons/picons und der PiconsUpdater). Picons mit eigenem Hintergrund bleiben, wie sie sind."
+
+#: ../plugin.py:2773
+msgid "Fewer colors: for every set, the picons need much less space (pngquant, it gets installed when needed)."
+msgstr "Weniger Farben: für jedes Set, die Picons brauchen viel weniger Platz (pngquant, wird bei Bedarf installiert)."
+
+#: ../plugin.py:2774
+msgid "The style is given to the picons when they are downloaded. Another style loads all picons of the set again."
+msgstr "Der Stil wird den Picons beim Download gegeben. Ein anderer Stil lädt alle Picons des Sets neu."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Speichern"
+
+#: ../plugin.py:2804
+msgid "The picons of this set have a background of their own: they get no background and no mirror effect (fewer colors works)."
+msgstr "Die Picons dieses Sets haben einen eigenen Hintergrund: sie bekommen keinen Hintergrund und keinen Spiegeleffekt (weniger Farben geht)."
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Die Picons dieses Sets sind transparent: sie bekommen den Stil."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Kein Vorschau-Picon dieses Sets."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Set:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "wie das Set"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Picon des Kanals"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Beispiel-Picon des Sets"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Transparentes Logo"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Picon-Größe:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Vorschau-Picon:"
+
+#: ../plugin.py:2788
+msgid "Picon size: the picons are scaled to this size (e.g. smaller picons for a small skin)."
+msgstr "Picon-Größe: die Picons werden auf diese Größe skaliert (z. B. kleinere Picons für einen kleinen Skin)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Mehr"
+
+#: ../plugin.py:1283
+msgid "More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr "Mehr: unbenutzte Picons entfernen, Picon-Stil, Bouquets, Picon-Ordner aktualisieren"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Picon-Ordner jetzt aktualisieren"
+
+#: ../plugin.py:1365
+msgid "No picon folder holds a set downloaded with this version of the plugin."
+msgstr "Kein Picon-Ordner enthält ein Set, das mit dieser Version des Plugins geladen wurde."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Es läuft bereits ein Download."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Picon-Ordner werden aktualisiert..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "Fehler"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Picon-Ordner aktualisiert"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Update verfügbar:"
+
+#: ../plugin.py:1931
+msgid "The picon folders are being updated in the background. Please try again later."
+msgstr "Die Picon-Ordner werden im Hintergrund aktualisiert. Bitte später erneut versuchen."
+
+#: ../plugin.py:2022
+msgid "Only %s free in the picon folder, the picons need about %s.\nDownload anyway?"
+msgstr "Nur %s frei im Picon-Ordner, die Picons brauchen etwa %s.\nTrotzdem laden?"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "keine Picons zu laden"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "nicht genug Speicherplatz"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "abgebrochen"
+
+#: ../plugin.py:3365
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d geladen, %d unverändert, %d nicht gefunden"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: Picon-Ordner aktualisieren"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "blaue Taste"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Laufwerk nicht eingehängt"
+
+#: ../plugin.py:1364
+msgid "Background, mirror effect, picon size and fewer colors for the picons, with a before / after preview. The style is given to the picons while downloading."
+msgstr "Hintergrund, Spiegeleffekt, Picon-Größe und weniger Farben für die Picons, mit Vorher/Nachher-Vorschau. Der Stil wird den Picons beim Download gegeben."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "Die Bouquets, deren Sender Picons bekommen: alle oder die ausgewählten."
+
+#: ../plugin.py:1368
+msgid "Every picon folder the plugin downloaded a set into gets the new and changed picons of its set, in its picon style (several picon folders of openATV each with its own set). The Scheduler (Menu > Timers > Scheduler) does it regularly: function \"PiconManager: update the picon folders\"."
+msgstr "Jeder Picon-Ordner, in den das Plugin ein Set geladen hat, bekommt die neuen und geänderten Picons seines Sets, in seinem Picon-Stil (mehrere Picon-Ordner von openATV, jeder mit eigenem Set). Regelmäßig macht das die Aufgabenplanung (Menü > Timer > Aufgabenplanung): Timerart \"PiconManager: Picon-Ordner aktualisieren\"."
+
+#: ../plugin.py:1367
+msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel, MENU saves all picons in another name format."
+msgstr "Jeder Sender der Bouquets mit dem Picon, das der Receiver für ihn zeigt, Sender ohne Picon in Rot. Das Picon eines Senders kopieren und für einen anderen speichern (auch aus einem anderen Picon-Ordner), das Picon eines Senders löschen, MENU speichert alle Picons in einem anderen Namensformat."
+
+#: ../plugin.py:1369
+msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
+msgstr "Listet die Picons im Picon-Ordner, die kein Sender nutzt, und löscht sie oder verschiebt sie in den Unterordner \"removed\"."
+
+#: ../plugin.py:2184
+msgid "Download failed (network or drive): %d"
+msgstr "Download fehlgeschlagen (Netzwerk oder Laufwerk): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "übersprungen"

@@ -1,0 +1,164 @@
+# Changelog
+
+PiconManager ("Picon Manager by VTi") downloads picons for the channels of the bouquets from the picon sets of
+[picons.vuplus-support.org](http://picons.vuplus-support.org/) and other sources.
+
+German: [CHANGELOG.de.md](CHANGELOG.de.md).
+
+## 2.7.4 - 2026-12-06
+
+Picon sources
+- Group *picons/picons*: the 9 PiconBrowser sets (100 / 220 / 400 px, light or dark transparent, dark blue).
+- Group *PiconsUpdater*: its 220x132 transparent logos. Logos are found by service reference and channel name.
+- SNP sets for several countries: a channel the set names otherwise (`comedycentralhdgermany`, `rtl2hd` for
+  RTLZWEI HD, `13thstreethd`) gets its picon, saved with the name the receiver looks for.
+
+Picon style (own screen with a before / after preview, the preview picon can be chosen, on / off switch)
+- Background templates of the PiconsUpdater and a mirror effect, only for transparent picons.
+- Picon size: scale the picons to 100x60 ... 500x300.
+- Fewer colors with pngquant (much smaller files, installed on request).
+- Size and style in one pass, about 5 times faster; the log shows what was done for every picon and how long it took.
+
+Update of the picon folders
+- Every picon folder the plugin downloaded a set into (also the picon paths of openATV, each with its own set and
+  style) gets the new and changed picons of its set: BLUE / *Update the picon folders now* or regularly with the
+  Scheduler of openATV (function *PiconManager: update the picon folders*).
+- The main screen says when the set of the folder has a newer version in the list.
+- Free space check before a download.
+
+Screens
+- BLUE *More*: channel overview, remove unused picons, picon style, bouquets, update of the picon folders, each with
+  an explanation.
+- Channel overview: size, color depth and file size of the picon; opens much faster.
+- The bouquet filter is shown in the main screen; RED goes through every picon path of the image.
+- Own skin names, so skins with screens of the old class names (MetrixHD) do not hide the new widgets.
+
+Fixes (code review)
+- FAT / exFAT drives: a picon is never removed under another spelling of its name (`ProSieben.png` / `prosieben.png`).
+- Picon remover: the picons of channels hidden by parental control stay.
+- Channel overview conversion: a picon another channel copies is not overwritten first; keys are off while it runs.
+- Failed downloads (no connection, server error, drive full) are no "not found" any more: the download is not
+  complete then, and the Scheduler tries again.
+- Logo name lists are loaded again after a failed load and after 6 hours.
+- A picon that could not get the style is loaded again next time; a picon with a background of its own keeps it
+  when it is scaled; no temp files are left behind.
+- The folder update never stays "running" after an error; callbacks after a screen was closed do nothing.
+- Logo names with a path are ignored; only the symlinks of a deleted picon are removed; If-Modified-Since on FAT.
+
+Translations: Polish, Dutch and French new, Italian completed.
+
+## 2.7.3 - 2026-12-05
+
+- Channel overview: every channel with its picon, the service reference and the picon set; copy, paste and delete
+  picons, save all picons in another name format (service reference, SNP, VTi name).
+- Channels sharing a picon get a symlink instead of a copy; channels without picon are listed in
+  `missing_picons.txt`.
+- The download window can be hidden (GREEN), the progress bars show the percent.
+- Picon folder of openATV's single-path mode: the folder the picon renderer uses.
+- Main screen: plugin name and version, framed preview picon, last download below it, progress below the filters.
+- EPG sets / clears the standard picon, INFO / HELP shows all keys.
+
+## 2.7.2 - 2026-12-04
+
+- Settings: exclude IPTV channels, exclude radio channels, include channels hidden by parental control, download
+  all picons of the set, download only new and changed picons (If-Modified-Since, set marker `.piconmanager_set`).
+- Choice of the bouquets whose channels get picons.
+- The picon set the folder holds is marked as installed; date of the last download.
+- Picon remover: delete all picons, or move removed picons to the subfolder `removed`.
+- Folder selection: create a new folder.
+- Debug log, color buttons scaled with the skin.
+
+## 2.7.1 - 2026-10-07
+
+- PiconManager.pot regenerated and the German translation completed; English texts corrected.
+
+## 2.7.0 - 2026-10-07
+
+- Service name picon sets (SNP): picons are looked up by SNP name like the picon renderer does; new setting how
+  SNP picons are saved (service reference or SNP name).
+- Download window with progress bar and cancel; one connection per download thread (about 3.5 times faster);
+  temporary files and PNG check, no broken picons after errors.
+- By-name sets: the name list is loaded again, better name matching, no sibling logos.
+- Picon remover: symlinks handled correctly, used picons found like the picon renderer does, question before
+  deleting.
+- Several crashes fixed (channel selection cancelled, number keys before the list was loaded, filters with
+  "Not older than X days").
+
+## 2.6.0 - 2025 / 2026
+
+Recode by Lululla (Belfagor2005), version string 2.6-r0 (2025-05); first tag v2.6.0 when the plugin got its own
+repository (oe-alliance-plugins/PiconManager, 2026-04-01).
+- Progress bar on download, download and counter fixed.
+- Show picons on OK, picon path set and saved.
+- Remove unused picons.
+- Skin fixes, case-insensitive checks.
+- Without the `six` module (Python 3 only), crash fixes (2025-10).
+
+## 2.5 - 2022-06-21 ... 2025-05
+
+- 2.5-r0 (2022-06-21, Oberhesse, build 2022-06-17): `piconnames.py` -
+  by-name picons that do not follow the VTi spelling are found (umlauts, `+` / `&`, without HD / region suffix, base
+  logo of regional channels such as WDR or NDR); the name list is read once before the download. IPTV channels
+  (4097:1...) are looked up as 1:1..., references with a name (`#SERVICE 1:0:19:...::ZDF`) work; a local picon
+  under the short name (`zdf.png` for `ZDF HD.png`) keeps its name. Added to oe-alliance-plugins by jbleyel
+  (Python 3).
+- 2.5-r1 (2022-08-16, MrServo): imports cleaned up, the deprecated `twisted.web.client.downloadPage` / `getPage`
+  replaced.
+- 2.5-r2 (2023-01-04, MrServo): crash on OK fixed, the count of the picons not found is shown after the download
+  (0 without errors); crash on an invalid folder fixed (2023-01-15).
+- 2.5-r3 (2023-08, MrServo): code improvements, wrong path building reverted.
+- 2.5-r4 (2024-04-05, MrServo): timeout for the internet access; German translation updated (2025-05).
+
+## 2.4 - 2016-11-29
+
+V2.4-r0 (code date 2016-11-03), the version in the VTi image until 2022. openATV 6.5 (Python 3, 2020) had only the
+old 2.2 package in its 3rd-party feed, which does not run there; from 2022 on 2.4-r0 ran on openATV 7.1 again (crash
+on OK there).
+- Filter "Not older than X days" for the picon sets.
+- Standard picon also for by-name sets.
+- IPTV services: the picon name without the stream URL.
+- List of the picons not found (`/tmp/picon_dl_err`, debug setting).
+- The second picon server (piconmanager.de) removed.
+- 2022-01-07: added to oe-alliance-plugins with a Python 3 fix by jbleyel; 2022-01-08 crash fixes by MrServo;
+  settings opened with MENU.
+
+## 2.3 - 2016-10-18
+
+- Sets of by-name picons (picon name = channel name) can be downloaded.
+- 2016-07-23: setting for the synchronisation with the second server.
+
+## 2.2 - 2015-03-29
+
+V2.2-r0, part of the VTi image from 2015-04-03 on.
+- Picon sets of picons.vuplus-support.org (and piconmanager.de) with groups, filters by creator, size and color depth.
+- Preview: random picon of the set (OK) or the standard picon of a chosen channel (INFO).
+- Download of the picons of the bouquet channels into a picon folder of the chosen drive; select or create the folder.
+- Keys 1 / 3, 4 / 6, 7 / 9 for creator, size and color depth, CH+ / CH- for the group.
+
+## Before 2.2
+
+The plugin by einfall, from 12/2014 on continued by NaseDC, shadowrider and plnick as "PiconManager by VTi"; in the
+feeds of VTi and openATV.
+
+- V2.1-r0 ... r2 (2015-02-15 / 16, mostly plnick): creator, size and color depth also with the number keys,
+  standard picon chosen from the channel list, new package lists, safer picon upload for the uploaders; error of the
+  channel key fixed. Skins with a screen of their own for the plugin need the new widgets `creatorname` / `creator`,
+  `sizename` / `size`, `bitname` / `bit`.
+- V2.0-r0 (2015-02-08, shadowrider and plnick): two picon servers (vuplus-support.org and piconmanager.de of
+  Tekram3456, kept in sync): when the chosen one is not reachable, the other one is used; server also chosen with OK
+  (packages loaded without a restart), debug log on / off, filters stay on CH+ / CH-.
+- V1.1-r0 (2015-01-20): server move.
+- V1.0-r0 / r1 (2015-01-14 / 17): settings (MENU) with filters for size, color depth and creator, kept with
+  "remember"; standard picon (EPG / INFO) without a restart, shown when the set has it, OK shows more random picons;
+  message "Server temporarily unavailable", more translations; crash with empty lists and on GREEN fixed.
+- V0.2-r2 ... r4 (2015-01-06 ... 12): new picon packages (Kabel BW), version shown, better search in "show group",
+  update error fixed.
+- 2015-01-04: online again with new web space (sponsored by logos2), new URL.
+- 2014-12-26, r2 ... r4 (shadowrider): picon sets limited to a satellite position / provider (CH+ / CH-), standard
+  picon (INFO / EPG) to compare the sets, help; picon folder saved, the new version replaces the old one.
+- 2014-12-24 / 25: the HTTP access to the old picon server was blocked (2014-12-21); with the consent of einfall,
+  NaseDC and shadowrider rebuilt the plugin for a new server: first IPK "PiconManager by VTi" (0.1), preview always
+  shown, list cached; crash on DMM receivers on exit fixed. In the openATV feed from 2014-12-26.
+- 2014-08-19: einfall's PiconManager (2014-08-20 slider of the skin adapted): downloads the picons of the channels
+  from picon packages that volunteers keep up to date (sets of Stefanbenno6, Linuxlover2012 and others); RED drive,
+  GREEN download, YELLOW / BLUE choose / create the folder, OK preview, CH+ / CH- group, HELP.

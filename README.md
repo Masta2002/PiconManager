@@ -6,7 +6,7 @@
 
 Download picons (channel logos) for the channels of your bouquets directly on the receiver - no PC, FTP or manual copying needed.
 
-The plugin reads the picon sets offered on [picons.vuplus-support.org](http://picons.vuplus-support.org/), shows a preview of every set and loads exactly the picons your channel lists need into the picon folder of your choice (internal flash, USB stick, HDD, ...).
+The plugin reads the picon sets offered on [picons.vuplus-support.org](http://picons.vuplus-support.org/), the logo sets of [picons/picons](https://github.com/picons/picons) (as the PiconBrowser builds them) and the logos of the PiconsUpdater, shows a preview of every set and loads exactly the picons your channel lists need into the picon folder of your choice (internal flash, USB stick, HDD, ...).
 
 ## Features
 
@@ -16,7 +16,16 @@ The plugin reads the picon sets offered on [picons.vuplus-support.org](http://pi
 - **Only new and changed picons:** a second download of the same set only fetches what changed on the server.
 - **All picon name formats:** service reference picons (`1_0_19_...png`, found by every image), service name picons (SNP, e.g. `daserste.png`) and VTi by-name picons (e.g. `Das Erste.png`). By-name sets are matched to your channel names even with other spelling, umlauts, accents or HD suffixes. How name picons are saved is your choice in the settings.
 - **Remove unused picons:** the picon remover lists the picons no channel of your bouquets uses and deletes them or moves them to the subfolder `removed`. You choose whether the picons of all bouquets are kept or only those of the channels the download uses.
-- **Free space and drive check:** shows the free space of the picon drive and warns when the drive is not mounted.
+- **Channel overview** (BLUE / More): every channel of your bouquets with the picon your receiver shows for it (size, colour depth, file size), channels without picon in red (OK jumps to the next one). Copy the picon of one channel and save it for another one, also from another picon folder, or delete the picon of a channel. MENU saves the picons of all channels in another name format (service reference, SNP or VTi name).
+- **Symlinks:** a picon several channels share (a by-name picon saved with the service reference of each channel) is saved once, the other channels get a symlink to it. Drives without symlinks (FAT) get copies.
+- **Missing picons:** after a download the channels the set has no picon for are listed in `missing_picons.txt` in the picon folder.
+- **Logo sets:** group *picons/picons* with the 9 sets of the PiconBrowser (100 / 220 / 400, light or dark transparent, dark blue) and group *PiconsUpdater* with its 220x132 transparent logos. Logos are found by service reference and by channel name, so they work for every image.
+- **Picon style:** a screen with a before / after preview gives the picons a background (the templates of the PiconsUpdater) and a mirror effect (only transparent picons; picons with a background of their own stay as they are), scales them to another picon size (100x60 ... 500x300) and saves them with fewer colors (pngquant, much smaller files). The style is given while downloading.
+- **Update available:** when the set of the picon folder has a newer version in the list, the main screen says so.
+- **Update all picon folders:** every picon folder the plugin downloaded a set into (also the several picon paths of openATV, each with its own set) gets the new and changed picons of its set in its style - with BLUE / *Update the picon folders now* or regularly with the Scheduler of openATV (*Menu > Timers > Scheduler*, function *PiconManager: update the picon folders*).
+- **SNP sets for several countries:** a channel the set names otherwise (`comedycentralhdgermany`, `rtl2hd` for RTLZWEI HD, `13thstreethd`) still gets its picon, saved with the name your receiver looks for.
+- **Free space and drive check:** shows the free space of the picon drive, warns when the drive is not mounted and asks before a download that does not fit.
+- **Languages:** English, German, French, Italian, Dutch and Polish.
 
 ## Usage
 
@@ -26,19 +35,21 @@ Open *PiconManager* in the plugin browser. Select a set in the list and press GR
 |---|---|
 | OK | Show another preview picon of the set |
 | GREEN | Download the picons of the selected set |
-| RED | Select the drive |
+| RED | Next picon folder (the picon paths of the image, then the usual drives) |
 | YELLOW | Select or create the picon folder |
-| BLUE | Open the picon remover |
-| MENU | Settings (filters, download, remover) |
-| INFO | Choose / clear the channel of the preview picon |
+| BLUE | More: channel overview, remove unused picons, picon style, bouquets, update the picon folders |
+| MENU | Settings (filters, download, remover, log) |
+| EPG | Choose / clear the channel of the preview picon |
 | CH+ / CH- | Next / previous group |
 | 1 / 3 | Previous / next creator |
 | 4 / 6 | Previous / next size |
 | 7 / 9 | Previous / next colour depth |
-| HELP | All keys |
+| INFO / HELP | All keys |
 
-The picons are shown by the picon renderers of your skin (infobar, channel list, EPG). After a download into a new folder, set the same folder as picon path of the image if it does not find it by itself (common paths: `/usr/share/enigma2/picon`, `/media/usb/picon`, `/media/hdd/picon`).
+The picons are shown by the picon renderers of your skin (infobar, channel list, EPG). The plugin starts with the picon folder of the image settings. After a download into a new folder, set the same folder as picon path of the image if it does not find it by itself (common paths: `/usr/share/enigma2/picon`, `/media/usb/picon`, `/media/hdd/picon`).
 
+## Changelog
+All versions since the first one in 2014: [CHANGELOG.md](CHANGELOG.md) (German: [CHANGELOG.de.md](CHANGELOG.de.md)).
 
 ## Github status
 [![Build](https://github.com/oe-alliance-plugins/PiconManager/actions/workflows/buildbot.yml/badge.svg)](https://github.com/oe-alliance-plugins/PiconManager/actions/workflows/buildbot.yml)
