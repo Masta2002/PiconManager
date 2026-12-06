@@ -5,6 +5,33 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.5 - 2026-12-06
+
+Fewer web requests
+- Only new and changed picons with one request for the whole set instead of one request per picon: the file listing
+  of the set folder on the picon server (date and size of every file), the md5 of the PiconBrowser
+  (`info/files.md5`), the file sha of the PiconsUpdater (GitHub tree). The picon folder keeps the version of every
+  picon it got (`.piconmanager_files`); a picon is loaded again when the set has a new version of it or the local
+  file was changed.
+- Picons the set does not have are not requested any more (no "404" per channel without picon).
+- The lists of the PiconBrowser and the PiconsUpdater are loaded again only when they changed (ETag, "304").
+
+Picon list of the set
+- Preview, by-name matching and "download all picons of the set" use the file listing of the set folder instead of
+  `zz_picon_list.txt`, which the uploader has to write by hand (Astra 19.2E XPicons: 1206 picons on the server,
+  1095 in the list). Without a listing the plugin uses the list as before.
+
+Update available
+- The main screen says how many picons of the set of the folder changed on the server, also when the uploader did
+  not change the date in the picon list.
+
+Fixes
+- Only new and changed picons did not work with the picon server: the plugin asked with the time of the file plus
+  one second (If-Modified-Since), the server (nginx) answers "not modified" only for the exact time, so every
+  picon was loaded again on every download.
+- Picon remover *Delete all picons*: the set marker, the version list and `missing_picons.txt` go too; before, the
+  update of the picon folders loaded the whole set into the emptied folder again.
+
 ## 2.7.4 - 2026-12-06
 
 Picon sources

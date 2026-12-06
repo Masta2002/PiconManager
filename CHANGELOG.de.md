@@ -5,6 +5,33 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.5 - 2026-12-06
+
+Weniger Web-Anfragen
+- Nur neue und geänderte Picons mit einer Anfrage für das ganze Set statt einer Anfrage pro Picon: das
+  Verzeichnislisting des Set-Ordners auf dem Picon-Server (Datum und Größe jeder Datei), die md5 des PiconBrowsers
+  (`info/files.md5`), die Datei-sha des PiconsUpdaters (GitHub-Tree). Der Picon-Ordner merkt sich die Version jedes
+  geladenen Picons (`.piconmanager_files`); ein Picon wird neu geladen, wenn das Set eine neue Version davon hat
+  oder die Datei auf der Box geändert wurde.
+- Picons, die das Set nicht hat, werden nicht mehr angefragt (kein "404" pro Sender ohne Picon).
+- Die Listen von PiconBrowser und PiconsUpdater werden nur noch geladen, wenn sie sich geändert haben (ETag, "304").
+
+Picon-Liste des Sets
+- Vorschau, Zuordnung nach Namen und "Alle Picons des Sets laden" nutzen das Verzeichnislisting des Set-Ordners
+  statt der `zz_picon_list.txt`, die der Uploader von Hand schreiben muss (Astra 19.2E XPicons: 1206 Picons auf dem
+  Server, 1095 in der Liste). Ohne Listing nutzt das Plugin die Liste wie bisher.
+
+Update verfügbar
+- Der Hauptbildschirm zeigt, wie viele Picons des Sets im Ordner sich auf dem Server geändert haben, auch wenn der
+  Uploader das Datum in der Picon-Liste nicht geändert hat.
+
+Fehlerbehebungen
+- Nur neue und geänderte Picons funktionierte mit dem Picon-Server nicht: Das Plugin fragte mit der Dateizeit plus
+  einer Sekunde an (If-Modified-Since), der Server (nginx) antwortet aber nur bei genau gleicher Zeit mit "nicht
+  geändert", so wurde bei jedem Download jedes Picon neu geladen.
+- Picon-Entferner *Alle Picons löschen*: Set-Markierung, Versionsliste und `missing_picons.txt` werden mit gelöscht;
+  vorher lud die Aktualisierung der Picon-Ordner das ganze Set wieder in den geleerten Ordner.
+
 ## 2.7.4 - 2026-12-06
 
 Picon-Quellen

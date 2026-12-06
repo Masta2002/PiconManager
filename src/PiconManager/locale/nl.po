@@ -902,6 +902,10 @@ msgstr "Piconmappen bijgewerkt"
 msgid "Update available:"
 msgstr "Update beschikbaar:"
 
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Update beschikbaar: %d picons"
+
 #: ../plugin.py:1931
 msgid ""
 "The picon folders are being updated in the background. Please try again "

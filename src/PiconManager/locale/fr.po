@@ -842,6 +842,10 @@ msgstr "Dossiers des picons mis à jour"
 msgid "Update available:"
 msgstr "Mise à jour disponible :"
 
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Mise à jour disponible : %d picons"
+
 #: ../plugin.py:1931
 msgid "The picon folders are being updated in the background. Please try again later."
 msgstr "Les dossiers des picons sont en cours de mise à jour en arrière-plan. Veuillez réessayer plus tard."

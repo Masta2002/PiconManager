@@ -73,6 +73,7 @@ from . import _, __version__, PICON_PATHS, DEFAULT_PICON_PATH
 from .log import CONSOLE, LOG_FILES, log, logError, logTarget
 from .logosources import PB_CREATOR, PB_GROUP, PB_SAMPLE, PU_COMMITS, PU_CREATOR, PU_GROUP, PU_SAMPLE, PU_URL, logoNames, pbIndexUrl, pbVariants
 from .piconnames import correctedFileName, getInteroperableNames, interoperableName, reducedName, VTiName
+from .setindex import MANIFEST_FILE, Manifest, listingDate, parseListing, removeManifest
 from .piconstyle import BACKGROUNDS, SIZES, applyStyle, isTransparent, parseStyleTag, pixelSize, reduceTool, styleAvailable, styleFailed, styleTag
 
 
@@ -91,6 +92,7 @@ MODE_REF, MODE_NAME, MODE_SNP, MODE_LOGO = "ref", "name", "snp", "logo"  # logo:
 NOT_MODIFIED = "not modified"  # fetchFile(): the local picon is up to date
 FETCH_FAILED = None  # fetchFile(): no connection, a server error or the file could not be written (not "not found")
 DOWNLOAD_FAILED = "download failed"  # PiconDownloadEngine.downloadJob(): a download failed, see FETCH_FAILED
+SET_FILES_MAX_AGE = 600  # seconds the preview uses the picon names of a set it loaded
 SET_MARKER = ".piconmanager_set"  # picon folder: the set downloaded last (url), "only changed picons" needs the same set
 INSTALLED_COLOR = 0x0000d000  # list text color of the picon set the picon folder holds
 REMOVED_FOLDER = "removed"  # picon folder subfolder for removed picons ("move instead of delete")
@@ -299,6 +301,46 @@ def fetchData(url):
 	return response.content
 
 
+_revalidated = {}  # url: (ETag, content) of the lists fetchRevalidated() loaded
+
+
+def fetchRevalidated(url):
+	"""fetchData() for lists that are loaded again and again (logo lists, GitHub tree): with the ETag of the last
+	load the server answers 304 when the list did not change, only a changed list is transferred (runs in a thread)."""
+	cached = _revalidated.get(url)
+	headers = {"If-None-Match": cached[0]} if cached else {}
+	response = httpSession().get(url, timeout=(3.05, 10), headers=headers)
+	if response.status_code == 304 and cached:
+		log(f"unchanged  {url} (304)")
+		return cached[1]
+	response.raise_for_status()
+	if etag := response.headers.get("ETag"):
+		_revalidated[url] = (etag, response.content)
+	return response.content
+
+
+def loadSetFiles(mode, dirUrl, listUrl, listFile="", withReduced=False):
+	"""The picon names of a set, their reduced names and the file index of the set (see setindex) with one request:
+	(names, reduced names, index); index None when the server gives none (the picon list and one request per
+	picon then) (runs in a thread). Logo sets: ([], [], index), their names are in logoNames()."""
+	if mode == MODE_LOGO:
+		names = logoNames(dirUrl)
+		if not names.load(dirUrl, fetchRevalidated, maxAge=0):
+			raise RuntimeError("no logo names in the lists of the logo set")
+		return [], [], dict(names.versions)
+	try:
+		index = parseListing(fetchData(f"{dirUrl}/").decode("utf-8", "replace"))
+	except Exception as e:
+		log(f"no file listing of {dirUrl}/: {e}")
+		index = {}
+	if not index:
+		nameList, reducedList = loadPiconNames(listUrl, listFile, withReduced)
+		return nameList, reducedList, None
+	nameList = sorted(x[:-4] for x in index)
+	log(f"file listing {dirUrl}/: {len(index)} picons")
+	return nameList, [reducedName(x) for x in nameList] if withReduced else [], index
+
+
 def fetchFile(url, path, png=False, conditional=False):
 	"""Download url to path (runs in a thread).
 
@@ -311,9 +353,11 @@ def fetchFile(url, path, png=False, conditional=False):
 	"""
 	headers = {}
 	if conditional and isfile(path) and not islink(path):
-		# + 1: FAT keeps the time in steps of 2 seconds, an odd server time is stored a second earlier (the picon
-		# would count as older than the server one and be loaded every time)
-		headers["If-Modified-Since"] = formatdate(int(getmtime(path)) + 1, usegmt=True)
+		# the exact time of the file (it got the Last-Modified time of the server): nginx (picon server) answers 304
+		# only for exactly that time ("if_modified_since exact"), a second more was a 200 for every picon. On FAT
+		# (2 second steps) an odd server time does not match: the picon is loaded again, the manifest (setindex)
+		# keeps it from then on.
+		headers["If-Modified-Since"] = formatdate(int(getmtime(path)), usegmt=True)
 	tmp = f"{path}.{get_ident()}.part"  # per thread: two downloads of the same file never share it
 	# log: the file name (the download logs the set url and the folder once), the saved name when it differs
 	fileName, savedName = unquote(url.rsplit("/", 1)[-1]), basename(path)
@@ -958,6 +1002,14 @@ def formatBytes(value):
 	return "{:.1f} GB".format(value / 1024.0 ** 3) if value >= 1024 ** 3 else "{:.1f} MB".format(value / 1024.0 ** 2)
 
 
+def manifestTime(folder):
+	"""The time of the manifest of a picon folder, 0 without one."""
+	try:
+		return getmtime(join(folder, MANIFEST_FILE))
+	except OSError:
+		return 0
+
+
 def updateFolders():
 	"""The picon folders the update loads into: the folders of the image, the folder of the plugin and the usual
 	folders, each once, when the plugin of this version downloaded a set into it (a set marker with the details)."""
@@ -986,6 +1038,8 @@ class PiconDownloadEngine:
 	(PiconFolderUpdate): the job list, the downloads in threads, the counters, removing doubles and the symlinks."""
 	closed = False
 	cancelled = False
+	index = None  # the file index of the set (setindex), None: one request per picon
+	manifest = None
 
 	def resetCounters(self):
 		self.countload = 0
@@ -1065,14 +1119,50 @@ class PiconDownloadEngine:
 		for url, path in candidates:
 			if self.closed or self.cancelled:  # screen closed or download cancelled: skip the remaining downloads
 				return False
-			result = fetchStyled(url, path, self.style, conditional=self.conditional)
-			if result == NOT_MODIFIED:
-				return (path,)
+			name = version = None
+			if self.index is not None:  # the file index of the set: no request for missing and unchanged picons
+				name = unquote(url.rsplit("/", 1)[-1])
+				version = self.index.get(name)
+				if version is None:
+					continue  # the set has no such file
+				if self.conditional and self.manifest.unchanged(path, name, version):
+					return (path,)
+			# If-Modified-Since only for a picon without manifest entry (downloaded by an older version or without
+			# file index): a picon with an entry whose version differs is loaded at once
+			conditional = self.conditional and not (self.manifest is not None and version is not None and self.manifest.known(path))
+			result = fetchStyled(url, path, self.style, conditional=conditional)
 			if result is FETCH_FAILED:
 				return DOWNLOAD_FAILED
+			if result and version is not None:
+				if int(getmtime(path)) == 0:  # the style failed (fetchStyled): loaded and styled again next time
+					self.manifest.forget(path)
+				else:
+					self.manifest.record(path, name, version)
+			if result == NOT_MODIFIED:
+				return (path,)
 			if result:
 				return path
 		return None
+
+	def startManifest(self, index):
+		"""The file index of the set and the manifest of the folder for downloadJob(); without "only changed picons"
+		(another set or style) the manifest starts empty."""
+		self.index = index
+		if index is None:
+			self.manifest = None
+			return
+		self.manifest = Manifest(self.piconfolder, load=self.conditional)
+		log(f"file index: {len(index)} picons in the set, {len(self.manifest)} picons in the manifest of the folder")
+
+	def saveManifest(self, complete):
+		if self.manifest is None:
+			if complete:
+				removeManifest(self.piconfolder)  # downloaded without index: the old versions are no longer true
+			return
+		try:
+			self.manifest.save(complete)
+		except OSError as e:
+			log(f"ERROR writing the manifest of {self.piconfolder}: {e}")
 
 	def downloadDone(self, result, otherPaths, label, candidates=(), linked=()):
 		if self.closed and "notFound" not in vars(self):  # a download that ended after the screen was destroyed
@@ -1265,11 +1355,12 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		self.creator_list = []
 		self.size_list = []
 		self.bit_list = []
-		self.picon_files = []
-		self.prev_sel = None
+		self.setFilesCache = {}  # folder url of a set: (picon names, monotonic() of the load) for the preview
+		self.setUpdate = None  # see checkSetUpdate()
+		self.setUpdateKey = None
+		self.setUpdateAt = 0
 		self.selectedSetId = ""
 		self.selectedDirUrl = ""
-		self.picon_list_file = ""
 		self.downloadPiconPath = ""
 		self.resetCounters()
 		self.setUrl = ""
@@ -1506,9 +1597,6 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		self.makeList(*args)
 		self.showPic()
 
-	def raisePbError(self):
-		raise RuntimeError("no logo names in the lists of the logo set")
-
 	def set_picon(self):
 		if self.keyLocked:
 			return
@@ -1645,7 +1733,7 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		names = logoNames(current_item[0][1]) if mode == MODE_LOGO else None
 		if parts[0] and names and not names.loaded:
 			# the logo of the standard picon channel needs the name lists of the logo source (once a session)
-			threads.deferToThread(names.load, current_item[0][1], fetchData).addBoth(lambda _result: None if self.closed else self.showPic())
+			threads.deferToThread(names.load, current_item[0][1], fetchRevalidated).addBoth(lambda _result: None if self.closed else self.showPic())
 			return
 		if parts[0]:  # standard picon set: show it instead of the sample picon of the set
 			if names is not None:  # MODE_LOGO
@@ -1849,6 +1937,41 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 				config.plugins.piconmanager.alter.value
 			)
 
+	def checkSetUpdate(self, marker, installed):
+		"""Did the set of the picon folder change since the download? The file index of the set against the manifest
+		of the folder: one request, again when the folder, its set or its manifest changed or after SET_FILES_MAX_AGE.
+		self.setUpdate: None unknown (no manifest or index), else (changed picons, date of the newest one or None)."""
+		key = (self.piconfolder, marker.get("url"), manifestTime(self.piconfolder))
+		if key == self.setUpdateKey and monotonic() - self.setUpdateAt < SET_FILES_MAX_AGE:
+			return
+		self.setUpdateKey, self.setUpdateAt = key, monotonic()
+		self.setUpdate = None
+		entry = next((x for x in self.piconlist if len(x) > 7 and f"{x[1]}/" == installed), None)
+		if not entry or not key[2]:
+			return
+		folder = self.piconfolder
+
+		def check():
+			index = loadSetFiles(piconSetMode(entry), entry[1], entry[5])[2]
+			if index is None:
+				return None
+			manifest = Manifest(folder)
+			changed = manifest.changed(index)
+			dates = [x for x in (listingDate(index[manifest.entries[saved][0]]) for saved in changed) if x]
+			return len(changed), max(dates) if dates else None
+
+		def done(result):
+			if isinstance(result, Failure):
+				log(f"update check of {installed} failed: {result.getErrorMessage()}")
+				return
+			if self.closed or self.setUpdateKey != key:
+				return
+			self.setUpdate = result
+			if result and result[0]:
+				log(f"update available: {result[0]} picons of {installed} changed on the server" + (f", newest {result[1]}" if result[1] else ""))
+			self.showTitle()
+		threads.deferToThread(check).addBoth(done)
+
 	def showTitle(self):
 		"""Plugin name and version, with the date of the last complete picon download; the date and the set also
 		below the preview picon (the plugin skin has no title bar)."""
@@ -1871,7 +1994,10 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 			first += " | {}".format(fields[2])
 		setName = fields[1] if len(fields) > 1 else fields[0]
 		updateDate = getattr(self, "updateDate", None)
-		if updateDate:  # the set of the picon folder has a newer version in the list
+		setUpdate = getattr(self, "setUpdate", None)
+		if setUpdate and setUpdate[0]:  # picons of the set of the folder changed on the server
+			first = _("Update available: %d picons") % setUpdate[0] + (setUpdate[1].strftime(" (%d.%m.%Y)") if setUpdate[1] else "")
+		elif updateDate:  # the set of the picon folder has a newer version in the list
 			first = _("Update available:") + " " + updateDate.strftime("%d.%m.%Y")
 		self["lastdownload"].setText("\n".join(x for x in (first, setName) if x))
 
@@ -1913,10 +2039,12 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 
 			new_list.append(item)
 
-		self.updateDate = None
 		marker = readMarker(self.piconfolder)
 		installed = marker.get("url", "").split("#")[0]
-		for item in self.piconlist:  # the set of the folder got a new version since the download
+		self.checkSetUpdate(marker, installed)
+		self.updateDate = None
+		# without manifest (downloaded by an older version, no file index): the date the uploader wrote into the list
+		for item in self.piconlist if self.setUpdate is None else ():
 			if len(item) > 6 and f"{item[1]}/" == installed and item[6] and item[6] > marker["loaded"]:
 				self.updateDate = item[6]
 				log(f"update available: {item[0]} of {item[6]}, downloaded {marker['loaded']}")
@@ -1939,46 +2067,37 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 			return
 		self.selectedSetId = current[0][4]
 		self.selectedDirUrl = current[0][1]
-		self.picon_list_file = self.listFilePath(current[0])
 		if piconSetMode(current[0]) == MODE_LOGO:
 			names = logoNames(current[0][1])
 
 			def loaded(_result):
 				if not self.closed and self.selectedDirUrl == current[0][1] and names.files:
-					self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}_random.png"
-					self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(sorted(names.files)))}.png", self.downloadPiconPath)
-			threads.deferToThread(names.load, current[0][1], fetchData).addBoth(loaded)
-		elif exists(self.picon_list_file):
-			self.getPiconFiles()
-		else:
-			url = current[0][5]
-			list_file = self.picon_list_file
-
-			def done(ok):
-				if self.closed or list_file != self.picon_list_file:
-					return
-				if ok:
-					self.getPiconFiles()
-				else:
-					self.dataError(url)
-
-			threads.deferToThread(fetchFile, url, list_file).addCallback(done)
-
-	def listFilePath(self, entry):
-		"""Local copy of the picon list of a picon list entry."""
-		return f"{self.piconTempDir}{entry[4]}_list"
-
-	def getPiconFiles(self):
-		if not exists(self.picon_list_file):
+					self.showRandomPicon(sorted(names.files))
+			threads.deferToThread(names.load, current[0][1], fetchRevalidated).addBoth(loaded)
 			return
-		if self.prev_sel != self.picon_list_file:
-			self.prev_sel = self.picon_list_file
-			with open(self.picon_list_file, encoding="utf-8", errors="replace") as f:
-				self.picon_files = [f"{name}.png" for line in f if (name := listPiconName(line))]
-		if self.picon_files:
+		dirUrl = current[0][1]
+		cached = self.setFilesCache.get(dirUrl)
+		if cached and monotonic() - cached[1] < SET_FILES_MAX_AGE:
+			self.showRandomPicon(cached[0])
+			return
+
+		def done(result):
+			if isinstance(result, Failure):
+				if not self.closed and self.selectedDirUrl == dirUrl:
+					self.dataError(dirUrl)
+				return
+			self.setFilesCache[dirUrl] = (result[0], monotonic())
+			if not self.closed and self.selectedDirUrl == dirUrl:
+				self.showRandomPicon(result[0])
+		# the file listing of the set (all picons of the server, not only those of the picon list the uploader writes)
+		threads.deferToThread(loadSetFiles, piconSetMode(current[0]), dirUrl, current[0][5]).addBoth(done)
+
+	def showRandomPicon(self, names):
+		"""A random picon of the names of the set as preview."""
+		if names:
 			# its own file: the preview of the set (of the chosen channel) stays for the next time the set is selected
 			self.downloadPiconPath = f"{self.piconTempDir}{self.selectedSetId}_random.png"
-			self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(self.picon_files))}", self.downloadPiconPath)
+			self.downloadPreview(f"{self.selectedDirUrl}/{quote(choice(names))}.png", self.downloadPiconPath)
 		else:
 			print("[PiconManager] Empty picon list file")
 			self['piconerror'].setText(_("No picons available in selected list"))
@@ -2070,21 +2189,19 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		self.downloadStart = monotonic()
 		log(f"----- download: {current_item[0][0]}")
 
-		if piconSetMode(current_item[0]) == MODE_LOGO:
-			d = threads.deferToThread(logoNames(current_item[0][1]).load, current_item[0][1], fetchData)
-			d.addCallback(lambda ok: ([], []) if ok else self.raisePbError())
-		elif piconSetMode(current_item[0]) != MODE_REF or config.plugins.piconmanager.whole_set.value:
-			d = threads.deferToThread(loadPiconNames, current_item[0][5], self.listFilePath(current_item[0]), piconSetMode(current_item[0]) == MODE_NAME)
-		else:
-			d = defer.succeed(([], []))
+		# the names and the file index of the set: always the current ones (not the cached list of the preview)
+		mode = piconSetMode(current_item[0])
+		d = threads.deferToThread(loadSetFiles, mode, current_item[0][1], current_item[0][5], "", mode == MODE_NAME)
 		d.addCallback(self.startDownloads, current_item)
 		d.addErrback(self.downloadFailed)
 
-	def startDownloads(self, nameLists, current_item):
+	def startDownloads(self, setFiles, current_item):
 		if self.closed:
 			self.downloading = False
 			return
-		self.setPiconNames(*nameLists)
+		nameList, reducedList, index = setFiles
+		self.setPiconNames(nameList, reducedList)
+		self.setFilesCache[current_item[0][1]] = (nameList, monotonic())
 		mode = piconSetMode(current_item[0])
 		baseUrl = f"{current_item[0][1]}/"
 		available = self.nameSet
@@ -2105,7 +2222,9 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		self.conditional = False
 		if config.plugins.piconmanager.only_changed.value:
 			self.conditional = readMarker(self.piconfolder).get("url") == self.setUrl
-		log("only new and changed picons (If-Modified-Since)" if self.conditional else "all picons (another set or style in the folder or setting off)")
+		log(("only new and changed picons (" + ("file index of the set)" if index is not None else "If-Modified-Since)")) if self.conditional
+			else "all picons (another set or style in the folder or setting off)")
+		self.startManifest(index)
 		if any(self.style):
 			log(f"picon style: background {self.style[0] or '-'}, mirror {self.style[1]}, fewer colours {self.style[2] and reduceTool()}, size {self.style[3] or '-'}")
 
@@ -2129,6 +2248,7 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		if not self.conditional:
 			with suppress(OSError):
 				remove(join(self.piconfolder, SET_MARKER))  # written again when the download of this set is complete
+			removeManifest(self.piconfolder)
 		self.setProgress(0)
 		self['piconslidername'].setText(_("Download Progress"))
 		self["piconslider"].show()
@@ -2186,11 +2306,17 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		self["piconpath2"].setText(self.piconfolder)
 		done = self.countload + self.countunchanged + self.counterrors + self.countfailed
 		self.setProgress(percent(done, self.total_downloads) if self.cancelled else 100)  # how far a cancelled one came
+		if self.total_downloads:
+			self.saveManifest(not self.cancelled and not self.countfailed)
 		# failed downloads: not complete, no marker (the update hint stays, the next download loads them again)
 		if not self.cancelled and self.total_downloads and not self.countfailed:
 			entry = self.setEntry
 			writeMarker(self.piconfolder, self.setUrl, piconSetMode(entry), entry[5], entry[4], entry[3][1], entry[0])
 			self.writeMissing()
+			if self.manifest is not None:  # just loaded: up to date, no update check request for it
+				self.setUpdateKey = (self.piconfolder, self.setUrl, manifestTime(self.piconfolder))
+				self.setUpdateAt = monotonic()
+				self.setUpdate = (0, None)
 			config.plugins.piconmanager.lastdownload.value = date.today().strftime("%d.%m.%Y")  # the date format of the picon list
 			config.plugins.piconmanager.lastdownload.save()
 			config.plugins.piconmanager.lastdownloadset.value = self.setName
@@ -2456,16 +2582,17 @@ class PicRemoverScreen(Screen):
 		if not allPicons:
 			return
 		self.session.openWithCallback(
-			lambda answer: answer and self.executeRemoval(allPicons),
+			lambda answer: answer and self.executeRemoval(allPicons, wholeFolder=True),
 			MessageBox,
 			_("Move all %d picons to %s?") % (len(allPicons), join(self.piconfolder, REMOVED_FOLDER)) if config.plugins.piconmanager.move_unused.value else _("Delete all %d picons in %s?") % (len(allPicons), self.piconfolder),
 			MessageBox.TYPE_YESNO,
 			default=False
 		)
 
-	def executeRemoval(self, picons):
+	def executeRemoval(self, picons, wholeFolder=False):
 		"""Delete the picons, or move them to the subfolder "removed" ("move instead of delete"; the picon
-		renderers do not look into subfolders, and a move on the same drive is only a rename)."""
+		renderers do not look into subfolders, and a move on the same drive is only a rename). wholeFolder: all
+		picons, the folder holds no set any more (the update of the picon folders would load it again else)."""
 		deleted = 0
 		errors = 0
 		movePath = join(self.piconfolder, REMOVED_FOLDER) if config.plugins.piconmanager.move_unused.value else None
@@ -2489,6 +2616,11 @@ class PicRemoverScreen(Screen):
 				print(f"[PiconManager] Error deleting {path}: {e}")
 				logError(f"removing {path}")
 				errors += 1
+		if wholeFolder and not errors:
+			for name in (SET_MARKER, MANIFEST_FILE, MISSING_FILE):
+				with suppress(OSError):
+					remove(join(self.piconfolder, name))
+					log(f"deleted    {join(self.piconfolder, name)} (no set in the folder any more)")
 		log(f"----- picon remover done: {deleted} {'moved' if movePath else 'deleted'}, {errors} errors")
 		self._show_result(deleted, errors, movePath)
 
@@ -3500,24 +3632,16 @@ class PiconFolderUpdate(PiconDownloadEngine):
 		self.resetCounters()
 		self.start_time = monotonic()
 		log(f"update {folder}: {marker.get('name', dirUrl)}, style {styleSummary(self.style)}")
-		if mode == MODE_LOGO:
-			self.logoNames = logoNames(dirUrl)
-			d = threads.deferToThread(self.logoNames.load, dirUrl, fetchData)
-			d.addCallback(lambda ok: ([], []) if ok else self.raiseLogoError())
-		elif mode != MODE_REF or config.plugins.piconmanager.whole_set.value:
-			d = threads.deferToThread(loadPiconNames, marker.get("list", ""), "", mode == MODE_NAME)  # no cached list: the current one
-		else:
-			d = defer.succeed(([], []))
+		d = threads.deferToThread(loadSetFiles, mode, dirUrl, marker.get("list", ""), "", mode == MODE_NAME)
 		d.addCallback(self.downloadFolder, folder, marker, baseUrl, mode)
 		d.addErrback(self.folderFailed, folder)
 		return d
 
-	def raiseLogoError(self):
-		raise RuntimeError("no logo names in the lists of the logo set")
-
-	def downloadFolder(self, nameLists, folder, marker, baseUrl, mode):
-		self.setPiconNames(*nameLists)
+	def downloadFolder(self, setFiles, folder, marker, baseUrl, mode):
+		nameList, reducedList, index = setFiles
+		self.setPiconNames(nameList, reducedList)
 		jobs, linkedCount, available = self.buildJobs(mode, baseUrl, self.nameSet)
+		self.startManifest(index)
 		if not jobs:
 			self.results.append((folder, _("no picons to load")))
 			return None
@@ -3537,6 +3661,7 @@ class PiconFolderUpdate(PiconDownloadEngine):
 		return defer.DeferredList(downloads).addCallback(self.folderDone, folder, marker, mode)
 
 	def folderDone(self, _result, folder, marker, mode):
+		self.saveManifest(not self.cancelled and not self.countfailed)
 		if self.cancelled:
 			self.results.append((folder, _("cancelled")))
 			return

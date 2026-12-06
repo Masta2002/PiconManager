@@ -836,6 +836,10 @@ msgstr ""
 msgid "Update available:"
 msgstr ""
 
+#, python-format
+msgid "Update available: %d picons"
+msgstr ""
+
 #: ../plugin.py:1931
 msgid "The picon folders are being updated in the background. Please try again later."
 msgstr ""

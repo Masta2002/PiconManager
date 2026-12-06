@@ -63,18 +63,21 @@ class LogoNames:
 		self.aliases = {}  # other spelling: logo name
 		self.srefs = {}  # SERVICE_REFERENCE (upper case, "_" separated, also shorter prefixes): logo name
 		self.prefixes = []
+		self.versions = {}  # file name (with .png): md5 / git sha, changes with the file (see setindex)
+		self.dirUrl = None  # the set the lists belong to (the variants of the PiconBrowser have other md5)
 
-	def load(self, dirUrl, fetch):
-		"""Load the lists with fetch(url) -> bytes (runs in a thread); True when there are logos. A failed load
-		keeps the lists of an earlier one (raises without them) and is tried again next time."""
+	def load(self, dirUrl, fetch, maxAge=MAX_AGE):
+		"""Load the lists of the set dirUrl with fetch(url) -> bytes (runs in a thread); True when there are logos.
+		maxAge 0: load again (a download needs the current versions; fetch revalidates with the ETag). A failed
+		load keeps the lists of an earlier one of the same set (raises without them) and is tried again next time."""
 		with self.lock:
-			if self.loadedAt is not None and monotonic() - self.loadedAt < MAX_AGE:
+			if self.dirUrl == dirUrl and self.loadedAt is not None and monotonic() - self.loadedAt < maxAge:
 				return bool(self.files)
 			fresh = type(self)()  # filled apart: a download may read the current lists meanwhile
 			try:
 				fresh.read(dirUrl, fetch)
 			except Exception:
-				if self.files:
+				if self.files and self.dirUrl == dirUrl:
 					return True
 				raise
 			# a logo name is a file name: names with a path ("../x", "sub/x") would be saved outside the picon folder
@@ -82,6 +85,8 @@ class LogoNames:
 			self.aliases = {k: v for k, v in fresh.aliases.items() if v in self.files}
 			self.srefs = {k: v for k, v in fresh.srefs.items() if v in self.files}
 			self.prefixes = sorted((x for x in self.srefs if x.count("_") < 9), key=len, reverse=True)
+			self.versions = {k: v for k, v in fresh.versions.items() if k[:-4] in self.files}
+			self.dirUrl = dirUrl
 			self.loadedAt = monotonic()
 			return bool(self.files)
 
@@ -123,7 +128,9 @@ class PiconBrowserNames(LogoNames):
 		for line in fetch(pbIndexUrl(dirUrl)).decode("utf-8", "replace").splitlines():
 			parts = line.split(None, 1)
 			if len(parts) == 2 and parts[1].lstrip("*").endswith(".png"):
-				self.files.add(parts[1].lstrip("*")[:-4])
+				name = parts[1].lstrip("*")
+				self.files.add(name[:-4])
+				self.versions[name] = parts[0]
 		for line in fetch(f"{dirUrl}/info/files.map").decode("utf-8", "replace").splitlines():
 			alias, sep, name = line.partition("=")
 			if sep and name in self.files:
@@ -141,7 +148,8 @@ class PiconsUpdaterNames(LogoNames):
 	def read(self, dirUrl, fetch):
 		tree = loads(fetch(PU_TREE).decode("utf-8")).get("tree", [])
 		prefix = "picon_all/"
-		self.files = {x["path"][len(prefix):-4] for x in tree if x.get("path", "").startswith(prefix) and x["path"].endswith(".png")}
+		self.versions = {x["path"][len(prefix):]: x.get("sha", "") for x in tree if x.get("path", "").startswith(prefix) and x["path"].endswith(".png")}
+		self.files = {x[:-4] for x in self.versions}
 		for name in sorted(self.files, key=len, reverse=True):  # the shortest slug wins a legacy name
 			self.aliases[legacyName(name)] = name
 
