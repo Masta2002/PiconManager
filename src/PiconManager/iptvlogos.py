@@ -58,7 +58,6 @@ def wikimediaThumb(url):
 	return f"{match.group(1)}{width}{match.group(3)}"
 
 
-
 def accountLabel(account):
 	"""The server of an account for the log, without user and password."""
 	return account[0]
