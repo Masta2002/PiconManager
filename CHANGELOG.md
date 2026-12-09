@@ -5,6 +5,14 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.6 - 2026-12-09
+
+- Picon style: four new backgrounds in satin metal with two soft light spots: gold spotlight, silver spotlight,
+  copper spotlight (for dark logos) and anthracite spotlight (dark, for white logos).
+- Picon style: the backgrounds of the GioppyGio picon sets Egami (dark wood aurora), Silver (brushed steel) and
+  Elegant-Nero (black shine).
+- Picon style: background espresso glow (dark brown with a soft glow in the middle, from a PiconsUpdater design).
+
 ## 2.7.5 - 2026-12-06
 
 Fewer web requests
