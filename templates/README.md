@@ -26,6 +26,7 @@ From [gigablue-support-org/templates_PiconsUpdater](https://github.com/gigablue-
 | backgrounds/carbon_2.png | carbon_2 |
 | backgrounds/dark.png | dark_silver_3D |
 | backgrounds/darkgrey.png | darkgrey |
+| backgrounds/espresso_glow.png | espresso_glow (from psd/black.psd, 500x300) |
 | backgrounds/glossy.png | glossy |
 | backgrounds/grey.png | grey |
 | backgrounds/h900.png | petrol_glow |
@@ -62,3 +63,24 @@ the original file names (gioppygio, huminator, mmark) renamed to say what they s
 | glass/corner_shine.png | glass/q-shine.png |
 | glass/straight.png | glass/straight.png |
 | glass/swoosh.png | glass/swoosh.png |
+
+### PiconManager backgrounds
+
+Made for the PiconManager (computed, no photo or graphic of others in them), same license as the plugin.
+
+| File | Key in the plugin |
+|---|---|
+| backgrounds/anthracite_spotlight.png | anthracite_spotlight |
+| backgrounds/copper_spotlight.png | copper_spotlight |
+| backgrounds/gold_spotlight.png | gold_spotlight |
+| backgrounds/silver_spotlight.png | silver_spotlight |
+
+### GioppyGio picon sets
+
+The backgrounds of the picon sets of GioppyGio, renamed to say what they show.
+
+| File | Picon set |
+|---|---|
+| backgrounds/black_shine.png | Elegant-Nero |
+| backgrounds/brushed_steel.png | Silver |
+| backgrounds/dark_wood_aurora.png | Egami |

@@ -5,6 +5,15 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.6 - 2026-12-09
+
+- Picon-Stil: vier neue Hintergründe in satiniertem Metall mit zwei weichen Lichtflecken: gold spotlight, silver
+  spotlight, copper spotlight (für dunkle Logos) und anthracite spotlight (dunkel, für weiße Logos).
+- Picon-Stil: die Hintergründe der GioppyGio-Picon-Sets Egami (dark wood aurora), Silver (brushed steel) und
+  Elegant-Nero (black shine).
+- Picon-Stil: Hintergrund espresso glow (dunkelbraun mit weichem Lichtschein in der Mitte, nach einem
+  PiconsUpdater-Design).
+
 ## 2.7.5 - 2026-12-06
 
 Weniger Web-Anfragen
