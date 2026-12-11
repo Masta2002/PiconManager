@@ -893,8 +893,8 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Każdy folder pikon, do którego wtyczka pobrała zestaw, dostaje nowe i zmienione pikony swojego zestawu, w swoim stylu (kilka folderów pikon openATV, każdy z własnym zestawem). Regularnie robi to Harmonogram (Menu > Timery > Harmonogram): funkcja \"PiconManager: aktualizuj foldery pikon\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, IPTV logos, go to bouquet, search channel, other name format."
-msgstr "Każdy kanał z list kanałów z jego pikoną: bez pikony na czerwono, własne pikony na niebiesko (pobieranie je zachowa). Kopiowanie, wstawianie i usuwanie pikon, cofanie ostatnich zmian. EPG: pogrupowane według list kanałów, CH+ / CH-: następna lista. 0: widok siatki. Żółty: tylko bez pikony lub tylko nietypowe pikony. OK: następny kanał bez pikony. MENU: szukanie pikony we wszystkich źródłach, styl pikony dla jednej pikony, własny obraz, oznaczenie jako własna, logo IPTV, przejście do listy kanałów, szukanie kanału, inny format nazw."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel, other name format."
+msgstr "Każdy kanał z list kanałów z jego pikoną: bez pikony na czerwono, własne pikony na niebiesko (pobieranie je zachowa). Kopiowanie, wstawianie i usuwanie pikon, cofanie ostatnich zmian. EPG: pogrupowane według list kanałów, CH+ / CH-: następna lista. 0: widok siatki. Żółty: tylko bez pikony lub tylko nietypowe pikony. OK: następny kanał bez pikony. MENU: szukanie pikony we wszystkich źródłach, styl pikony dla jednej pikony, własny obraz, oznaczenie jako własna, pikony tekstowe, logo IPTV, przejście do listy kanałów, szukanie kanału, inny format nazw."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
@@ -1777,3 +1777,209 @@ msgstr "Zapisano styl \"%s\"."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Folder pikon zawiera pikony kilku zestawów, każdy dla swoich list kanałów (pobieranie dla niektórych list zachowuje zestaw i styl pozostałych). Aktualizacja folderów pikon wczytuje każdy zestaw dla jego list; kanał występujący w kilku z nich dostaje pikonę z najnowszego zestawu."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s jest teraz pikoną kanału %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Linia pod każdym wierszem nazwy."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Długa nazwa kanału jest dzielona na co najwyżej tyle wierszy."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Miękki cień w prawo w dół od liter."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Cienki kontur wokół liter (ciemny wokół jasnego tekstu, jasny wokół ciemnego): czytelny na każdej części tła."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Po pobraniu kanały bez żadnej pikony w folderze pikon dostają swoją nazwę jako pikonę, w stylu pikon. Późniejsze pobranie zastępuje pikonę tekstową, gdy zestaw ma pikonę dla kanału."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Przypisz pikonę"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Przypisz do kanału"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automatycznie: biały tekst na ciemnym tle, ciemny tekst na jasnym."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Tło z pikon folderu..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Tło pikon: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Tło pikon: proszę czekać..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Pogrubienie i kursywa dla każdej czcionki (pogrubienie: grubsze litery, kursywa: pochylone litery)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Folder z pikonami zestawu (dla jego tła)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Styl czcionki:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Czcionka:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Litery:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Najwyżej wierszy:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Nie znaleziono tła: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Kontur:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Zastąpić pikonę kanału %s przez %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Zapisz %s dla kanału:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Cień:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Kolor tekstu:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Pikona tekstowa"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Pikona tekstowa dla %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Pikony tekstowe"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Pikony tekstowe dla kanałów bez pikony:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Pikony tekstowe dla kanałów bez pikony (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Pikony tekstowe: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Pikony tekstowe: %d z %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Najwyżej rozmiar tekstu:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Nazwa kanału jak na liście kanałów lub wielkimi literami."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Czcionka pikon tekstowych: automatycznie bierze pogrubioną czcionkę obrazu. Własne czcionki (.ttf, .otf) należy umieścić w /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Największe litery, względem wysokości pikony: krótka nazwa nie jest pokazywana jako ogromny blok."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Podkreślenie:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "jak na liście kanałów"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "pogrubiona"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "pogrubiona kursywa"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "ma pikonę"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "kursywa"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normalna"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "wielkie litery"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "Tło %s utworzone z %d z %d pikon i wybrane jako własna grafika.\nTam, gdzie zakrywają je loga zestawu, zostało uzupełnione z otoczenia (%d %%). Może być potrzebna zmiana marginesu."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Pikony tekstowe (nazwa kanału w stylu pikon) dla %d kanałów bez pikony w %s?\nPobranie zastępuje pikonę tekstową, gdy zestaw ma pikonę dla kanału."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Utworzone pikony tekstowe: %d\nBłędy: %d"
+
+msgid "Create text picons:"
+msgstr "Twórz pikony tekstowe:"
+
+msgid "only for missing picons"
+msgstr "tylko dla brakujących pikon"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Tak: pobieranie tworzy zestaw pikon tekstowych (nazwy kanałów w stylu pikon) dla wszystkich kanałów zamiast pobierać pikony zestawu; własne pikony zostają. Tylko dla brakujących pikon: po pobieraniu kanały bez pikony dostają jedną."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Pikony tekstowe (nazwa kanału w stylu pikon) dla %d kanałów list w %s?\nPikony zestawu nie są pobierane (styl pikon: twórz pikony tekstowe)."
