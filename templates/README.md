@@ -75,6 +75,19 @@ Made for the PiconManager (computed, no photo or graphic of others in them), sam
 | backgrounds/gold_spotlight.png | gold_spotlight |
 | backgrounds/silver_spotlight.png | silver_spotlight |
 
+### Free picon sets
+
+The backgrounds of free picon sets, taken from their picons with the background extraction of the picon style
+(MENU "Background from the picons of a folder...", `src/PiconManager/setbackground.py`) and scaled to 500x300.
+
+| File | Key in the plugin |
+|---|---|
+| backgrounds/blue_waves.png | blue_waves |
+| backgrounds/dark_stone_frame.png | dark_stone_frame |
+| backgrounds/film_strip_light.png | film_strip_light |
+| backgrounds/film_strip_stars.png | film_strip_stars |
+| backgrounds/neon_frame.png | neon_frame |
+
 ### GioppyGio picon sets
 
 The backgrounds of the picon sets of GioppyGio, renamed to say what they show.
