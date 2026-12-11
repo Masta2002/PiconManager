@@ -578,17 +578,13 @@ msgid "Error deleting %s"
 msgstr "Chyba pri mazaní %s"
 
 #: ../plugin.py:2233
-msgid "Save the picons of all channels as:"
-msgstr "Uložiť picony všetkých kanálov ako:"
+msgid "Rename the picons into the name format:"
+msgstr "Premenovať picony do formátu názvov:"
 
 #: ../plugin.py:2242
 #, python-format
-msgid ""
-"Save the picons of %d channels as \"%s\"?\n"
-"Picon files no channel needs afterwards are deleted."
-msgstr ""
-"Uložiť picony %d kanálov ako \"%s\"?\n"
-"Súbory piconov, ktoré potom žiadny kanál nepotrebuje, sa zmažú."
+msgid "Rename the picons of %d channels into \"%s\"?\nPicon files no channel needs afterwards are deleted."
+msgstr "Premenovať picony %d kanálov do \"%s\"?\nSúbory piconov, ktoré potom už žiadny kanál nepotrebuje, sa vymažú."
 
 #: ../plugin.py:2248
 msgid "Please wait..."
@@ -964,22 +960,8 @@ msgstr ""
 "piconov\"."
 
 #: ../plugin.py:1367
-msgid ""
-"Every channel of the bouquets with its picon: without picon in red, own "
-"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
-"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
-"view. Yellow: only without picon or only odd picons. OK: next channel "
-"without picon. MENU: search the picon in all sources, picon style for one "
-"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
-"channel, other name format."
-msgstr ""
-"Každý kanál buketov so svojím piconom: bez piconu červenou, vlastné picony "
-"modrou (sťahovanie ich zachová). Kopírovanie, vkladanie a mazanie piconov, "
-"vrátenie posledných zmien. EPG: zoskupené podľa buketov, CH+ / CH-: ďalší "
-"buket. 0: mriežka. Žltá: iba bez piconu alebo iba neštandardné picony. OK: "
-"ďalší kanál bez piconu. MENU: hľadať picon vo všetkých zdrojoch, štýl piconu "
-"pre jeden picon, vlastný obrázok, označenie ako vlastný, logá IPTV, prejsť "
-"na buket, hľadať kanál, iný formát názvov."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
+msgstr "Každý kanál buketov so svojím piconom: bez piconu červenou, vlastné picony modrou (sťahovanie ich zachová). Kopírovanie, vkladanie a mazanie piconov, vrátenie posledných zmien. EPG: zoskupené podľa buketov, CH+ / CH-: ďalší buket. 0: mriežka. Žltá: iba bez piconu alebo iba neštandardné picony. OK: ďalší kanál bez piconu. MENU: hľadať picon vo všetkých zdrojoch, štýl piconu pre jeden picon, vlastný obrázok, označenie ako vlastný, textové picony, logá IPTV, prejsť na buket, hľadať kanál."
 
 #: ../plugin.py:1369
 msgid ""
@@ -1241,8 +1223,8 @@ msgstr "Stiahnuť logá IPTV kanálov bez piconu (%d)"
 msgid "No IPTV channel of an Xtream Codes provider without picon."
 msgstr "Žiadny IPTV kanál poskytovateľa Xtream Codes bez piconu."
 
-msgid "Save the picons of all channels as ..."
-msgstr "Uložiť picony všetkých kanálov ako ..."
+msgid "Rename the picons into another name format ..."
+msgstr "Premenovať picony do iného formátu názvov ..."
 
 #, python-format
 msgid ""
@@ -1991,3 +1973,355 @@ msgstr "Štýl \"%s\" uložený."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Priečinok piconov obsahuje picony viacerých sád, každú pre jej bukety (sťahovanie pre niektoré bukety ponechá sadu a štýl ostatných). Aktualizácia priečinkov piconov načíta každú sadu pre jej bukety; kanál vo viacerých z nich dostane picon najnovšej sady."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s je teraz picon kanála %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Čiara pod každým riadkom názvu."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Dlhý názov kanála sa zalomí najviac do toľkých riadkov."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Mäkký tieň vpravo dole od písmen."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Tenký obrys okolo písmen (tmavý okolo svetlého textu, svetlý okolo tmavého): čitateľné na každej časti pozadia."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Po stiahnutí dostanú kanály úplne bez piconu v priečinku piconov svoj názov ako picon, v štýle piconov. Neskoršie stiahnutie nahradí textový picon, keď sada má picon pre kanál."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Priradiť picon"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Priradiť kanálu"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automaticky: biely text na tmavom pozadí, tmavý text na svetlom."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Pozadie z piconov priečinka..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Pozadie piconov: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Pozadie piconov: čakajte, prosím..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Tučné a kurzíva pre každé písmo (tučné: hrubšie písmená, kurzíva: šikmé písmená)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Priečinok s piconmi sady (pre jej pozadie)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Rez písma:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Písmo:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Písmená:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Najviac riadkov:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Pozadie sa nenašlo: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Obrys:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Nahradiť picon kanála %s súborom %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Uložiť %s pre kanál:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Tieň:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Farba textu:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Textový picon"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Textový picon pre %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Textové picony"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Textové picony pre kanály bez piconu:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Textové picony pre kanály bez piconu (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Textové picony: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Textové picony: %d z %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Najviac veľkosť textu:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Názov kanála ako v zozname kanálov alebo veľkými písmenami."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Písmo textových piconov: automaticky vezme tučné písmo image. Vlastné písma (.ttf, .otf) patria do /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Najväčšie písmená, z výšky piconu: krátky názov sa nezobrazí ako obrovský blok."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Podčiarknutie:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "ako v zozname kanálov"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "tučné"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "tučná kurzíva"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "má picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "kurzíva"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normálne"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "veľké písmená"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "Pozadie %s vytvorené z %d z %d piconov a vybrané ako vlastná grafika.\nKde ho zakrývajú logá sady, je doplnené z okolia (%d %%). Možno bude treba upraviť okraj."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Textové picony (názov kanála v štýle piconov) pre %d kanálov bez piconu v %s?\nStiahnutie nahradí textový picon, keď sada má picon pre kanál."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Vytvorené textové picony: %d\nChyby: %d"
+
+msgid "Create text picons:"
+msgstr "Vytvoriť textové picony:"
+
+msgid "only for missing picons"
+msgstr "len pre chýbajúce picony"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Áno: sťahovanie vytvorí sadu textových piconov (názvy kanálov v štýle piconov) pre všetky kanály namiesto stiahnutia piconov sady; vlastné picony zostanú. Len pre chýbajúce picony: po sťahovaní dostanú kanály bez piconu jeden."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Textové picony (názov kanála v štýle piconov) pre %d kanálov buketov v %s?\nPicony sady sa nesťahujú (štýl piconov: vytvoriť textové picony)."
+
+msgid "Channel list menu"
+msgstr "Menu zoznamu kanálov"
+
+msgid "Extensions menu"
+msgstr "Menu rozšírení"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Menu zoznamu kanálov a menu rozšírení"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Editor piconov buketov aj v:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "Editor piconov buketov sa otvorí aj z menu zoznamu kanálov (pri kanáli tam označenom) alebo z menu rozšírení (pri kanáli, ktorý beží)."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Editor piconov buketov: prepnúť na kanál:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "Kanál pod kurzorom sa prehrá (po sekunde); pri ukončení sa vráti kanál, ktorý bežal predtým."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Súbor ZIP (jeden súbor, aj pre PC) alebo priečinok s piconmi."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Ako v priečinku piconov, alebo picon každého kanála buketov pod jeho názvom vo formáte názvov: napr. pre iný image alebo sadu podľa názvu kanála. Viac kanálov s rovnakým názvom: picon prvého z nich."
+
+msgid "Back up"
+msgstr "Zálohovať"
+
+msgid "Back up as:"
+msgstr "Zálohovať ako:"
+
+msgid "Back up the picons"
+msgstr "Zálohovať picony"
+
+msgid "Back up to:"
+msgstr "Zálohovať do:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "Všetky picony v priečinku piconov, alebo len picony, ktoré ukazujú kanály buketov."
+
+msgid "File names:"
+msgstr "Názvy súborov:"
+
+msgid "Folder"
+msgstr "Priečinok"
+
+msgid "Folder with the backups"
+msgstr "Priečinok so zálohami"
+
+msgid "Lists of the channels (CSV):"
+msgstr "Zoznamy kanálov (CSV):"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Žiadne picony v %s."
+
+msgid "No picons to back up."
+msgstr "Žiadne picony na zálohovanie."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "Nedostatok voľného miesta v %s."
+
+msgid "Other folder..."
+msgstr "Iný priečinok..."
+
+#, python-format
+msgid "Picons backed up: %d\nErrors: %d"
+msgstr "Zálohovaných piconov: %d\nChyby: %d"
+
+#, python-format
+msgid "Picons restored: %d\nErrors: %d"
+msgstr "Obnovených piconov: %d\nChyby: %d"
+
+msgid "Picons:"
+msgstr "Picony:"
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Obnovenie: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Názov kanála UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "Priečinok, do ktorého sa záloha uloží (OK: vybrať). Záloha dostane názov picons_<priečinok>_<dátum a čas>."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "Picony z priečinka piconov do súboru ZIP alebo priečinka (napr. na USB alebo pevný disk): tak, ako sú, alebo pod názvami iného formátu (pre iný image), voliteľne so zoznamami kanálov s piconom a bez neho (CSV pre tabuľkový procesor)."
+
+msgid "ZIP file"
+msgstr "Súbor ZIP"
+
+msgid "all picons of the folder"
+msgstr "všetky picony v priečinku"
+
+msgid "as in the picon folder"
+msgstr "ako v priečinku piconov"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv a picons-no-name.csv s kanálom, piconom, orbitálnou pozíciou, buketom a referenciou služby: kanály s piconom, bez piconu a bez názvu súboru vo formáte názvov."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "picony kanálov buketov"
+
+msgid "Renames the picons of the picon folder into another name format: the picon every channel of the bouquets shows is saved under its name in that format (service reference for every image, SNP, utf8snp or VTi name). Picon files no channel needs afterwards are deleted, own picons keep their mark."
+msgstr "Premenuje picony v priečinku piconov do iného formátu názvov: picon, ktorý ukazuje každý kanál buketov, sa uloží pod jeho názvom v tomto formáte (referencia služby pre každý image, SNP, utf8snp alebo názov VTi). Súbory piconov, ktoré potom už žiadny kanál nepotrebuje, sa vymažú, vlastné picony si zachovajú označenie."
+
+msgid "Add a source (address or path) ..."
+msgstr "Pridať zdroj (adresa alebo cesta) ..."
+
+msgid "Remove a source ..."
+msgstr "Odstrániť zdroj ..."
+
+msgid "Address (http / https) or path of a picon archive or folder:"
+msgstr "Adresa (http / https) alebo cesta k archívu či priečinku piconov:"
+
+msgid "An address (http / https) or a path (/...) please."
+msgstr "Zadajte prosím adresu (http / https) alebo cestu (/...)."
+
+msgid "Reading %s ..."
+msgstr "Čítam %s ..."
+
+msgid "The picons of the channels of the bouquets: %d"
+msgstr "Picony kanálov buketov: %d"
+
+msgid "All picons: %d"
+msgstr "Všetky picony: %d"
+
+msgid "%d picons into %s:"
+msgstr "%d piconov do %s:"
+
+msgid "Too many picons for the undo: this change can not be undone."
+msgstr "Príliš veľa piconov na vrátenie: túto zmenu nemožno vrátiť späť."
+
+msgid "%s is needed for this archive. Install it now?"
+msgstr "Pre tento archív je potrebný %s. Nainštalovať teraz?"
+
+msgid "Load / restore picons ..."
+msgstr "Načítať / obnoviť picony ..."
+
+msgid "Picons out of a backup of the plugin (ZIP file or folder), an archive of another tool, a picon package or a source of your own (address or path): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. All picons or only those of the channels of the bouquets (saved as the setting \"Save as\" says); picons with the same name are replaced, own picons stay as they are. The bouquet picon editor can undo it."
+msgstr "Picony zo zálohy pluginu (súbor ZIP alebo priečinok), z archívu iného nástroja, z balíčka piconov alebo z vlastného zdroja (adresa alebo cesta): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. Všetky picony alebo len picony kanálov buketov (uložené podľa nastavenia \"Uložiť ako\"); picony s rovnakým názvom sa nahradia, vlastné picony zostanú bez zmeny. Editor piconov buketov to vie vrátiť späť."
