@@ -2011,3 +2011,196 @@ msgstr "Το στυλ \"%s\" αποθηκεύτηκε."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Ο φάκελος picon περιέχει τα picon πολλών σετ, το καθένα για τα μπουκέτα του (μια λήψη για ορισμένα μπουκέτα διατηρεί το σετ και το στυλ των άλλων). Η ενημέρωση των φακέλων picon φορτώνει κάθε σετ για τα μπουκέτα του· ένα κανάλι σε περισσότερα από ένα παίρνει το picon του νεότερου σετ."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "Το %s είναι τώρα το picon του %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Μια γραμμή κάτω από κάθε γραμμή του ονόματος."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Ένα μεγάλο όνομα καναλιού χωρίζεται σε το πολύ τόσες γραμμές."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Μια απαλή σκιά κάτω δεξιά από τα γράμματα."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Ένα λεπτό περίγραμμα γύρω από τα γράμματα (σκούρο γύρω από ανοιχτόχρωμο κείμενο, ανοιχτό γύρω από σκούρο): ευανάγνωστο σε κάθε σημείο του φόντου."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Μετά από μια λήψη, τα κανάλια χωρίς κανένα picon στον φάκελο picon παίρνουν το όνομά τους ως picon, στο στυλ picon. Μια μεταγενέστερη λήψη αντικαθιστά ένα picon κειμένου όταν το σετ έχει picon για το κανάλι."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Ανάθεση picon"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Ανάθεση σε κανάλι"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Αυτόματο: λευκό κείμενο σε σκούρο φόντο, σκούρο κείμενο σε ανοιχτό."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Φόντο από τα picon ενός φακέλου..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Φόντο των picon: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Φόντο των picon: παρακαλώ περιμένετε..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Έντονα και πλάγια για κάθε γραμματοσειρά (έντονα: πιο χοντρά γράμματα, πλάγια: κεκλιμένα γράμματα)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Φάκελος με τα picon ενός σετ (για το φόντο του)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Στυλ γραμματοσειράς:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Γραμματοσειρά:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Γράμματα:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Το πολύ γραμμές:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Δεν βρέθηκε φόντο: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Περίγραμμα:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Αντικατάσταση του picon του %s με το %s;"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Αποθήκευση του %s για το κανάλι:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Σκιά:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Χρώμα κειμένου:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Picon κειμένου"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Picon κειμένου για %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Picon κειμένου"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Picon κειμένου για κανάλια χωρίς picon:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Picon κειμένου για τα κανάλια χωρίς picon (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Picon κειμένου: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Picon κειμένου: %d από %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Το πολύ μέγεθος κειμένου:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Το όνομα του καναλιού όπως στη λίστα καναλιών ή με κεφαλαία."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Η γραμματοσειρά των picon κειμένου: το αυτόματο παίρνει μια έντονη γραμματοσειρά του image. Δικές σας γραμματοσειρές (.ttf, .otf) μπαίνουν στο /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Τα μεγαλύτερα γράμματα, ως προς το ύψος του picon: ένα σύντομο όνομα δεν εμφανίζεται ως τεράστιο μπλοκ."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Υπογράμμιση:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "όπως στη λίστα καναλιών"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "έντονα"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "έντονα πλάγια"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "έχει picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "πλάγια"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "κανονικά"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "κεφαλαία"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "Το φόντο %s δημιουργήθηκε από %d από %d picon και επιλέχθηκε ως δικό σας γραφικό.\nΌπου το καλύπτουν τα λογότυπα του σετ, συμπληρώθηκε από τον περίγυρο (%d %%). Ίσως χρειάζεται αλλαγή του περιθωρίου."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Picon κειμένου (το όνομα του καναλιού στο στυλ picon) για %d κανάλια χωρίς picon στο %s;\nΜια λήψη αντικαθιστά ένα picon κειμένου όταν το σετ έχει picon για το κανάλι."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Δημιουργήθηκαν picon κειμένου: %d\nΣφάλματα: %d"
