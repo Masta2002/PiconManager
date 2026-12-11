@@ -1,0 +1,2004 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
+"PO-Revision-Date: 2026-12-11 12:00+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Tümü"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "İptal"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "İndirmeyi iptal et"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Kanallar:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Picon klasörünü seçin"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Renk derinliği: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Oluşturan"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Oluşturan: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Sil"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "Kullanılmayan %d picon silinsin mi?"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Silinen: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "Seçili picon'lar indirilsin mi?"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "İndirme tamamlandı"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "İndirme durumu"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "İndirme iptal edildi"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Picon'ları indir"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "İndirmeler tamamlandı"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Klasör oluşturma hatası:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Yol seçme hatası:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Hatalar: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Hatalar: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Çıkış"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Boş alan:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Boş alan: hata - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "Geçersiz yol!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Yükleniyor, lütfen bekleyin..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Picon'larınızı yönetin"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Diğer filtreler"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Sonraki grup"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Sonraki renk derinliği"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Sonraki picon oluşturucu"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Sonraki picon boyutu"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "Yazma izni yok!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "Seçili listede picon yok"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "Silinecek picon yok"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Arama sonucu yok, lütfen filtre seçeneklerini değiştirin..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "X günden eski olmayan:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "X günden eski olmayan: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK ve çıkış"
+
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "İşlem tamamlandı!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Picon klasörü: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Ayarlar"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Bulunan picon: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Yüklenen picon: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Bulunamayan picon: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Silinecek picon: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Önceki grup"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Önceki renk derinliği"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Önceki picon oluşturucu"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Önceki picon boyutu"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Kanallar okunuyor..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Picon'lar okunuyor..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "Kalıcı olarak hatırlansın mı?"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Kullanılmayan picon'ları kaldır"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Kanal adı picon'larını (SNP) kaydetme biçimi:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "IPTV kanallarını hariç tut:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Ebeveyn denetimiyle gizlenen kanalları dahil et:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Tüm picon'ları sil"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Tüm %d picon silinsin mi (klasör: %s)?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Yeni klasör"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Picon klasörünü girin:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Geçersiz klasör adı!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Hayır"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Evet, enigma2 günlüğüne"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Evet, %s dosyasına"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Hata ayıklama günlüğü:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Azami günlük dosyası boyutu"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "tüm buketler"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "indirmedeki gibi"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Picon listesi filtresi"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "İndir"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Picon'ları korunacak kanallar:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Diğer"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "VTi adı"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "Kullanılmayan %d picon %s konumuna taşınsın mı?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Tüm %d picon %s konumuna taşınsın mı?"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"Buketlerde kanal bulunamadı.\n"
+"Kanallarınızla bir buket oluşturun veya ayarlarda (MENU) buketleri, IPTV ve radyoyu kontrol edin."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Buketleri seçin"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Buketler:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Radyo"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Tümü / hiçbiri"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Son indirme:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Setin tüm picon'larını indir (yalnızca buket kanallarını değil):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Radyo kanallarını hariç tut:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Yalnızca yeni ve değişen picon'ları indir:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Kaldırılan picon'ları \"removed\" alt klasörüne taşı:"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Değişmeyen: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "değişmeyen: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "%s konumuna taşınan: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Sunucu seçin:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Sürücü seçin"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Yol seçin"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Picon için kanal seçin"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Kanal adı (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Servis referansı (tüm imajlar)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Standart picon ayarla / temizle"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Gösterilen grup: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Rastgele picon göster"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Boyut"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Boyut: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Atlanan: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Üzgünüz, sunucuya şu anda ulaşılamıyor"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Standart picon: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Başarılı: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "yüklü değil."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Picon'lar indiriliyor"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} / {total} - indirilen: {loaded}, bulunamayan: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlink'ler: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Picon'u olmayan kanallar %s dosyasında listelenir"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Bouquet picon editor"
+msgstr "Buket picon düzenleyici"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Servis referansı"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Picon kopyala"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Picon yapıştır"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Yalnızca picon'suz"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Picon sil"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Kanallar: %d, picon'suz: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Tüm kanallar"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "picon yok"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Buket:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "Bu picon'u %d kanal kullanıyor"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Kopyalanan:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Bu kanalın picon'u yok."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "%s kanalının picon'u %s için kaydedilsin mi?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "%s kaydedilirken hata"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "%s picon'u silinsin mi?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "%s silinirken hata"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Tüm kanalların picon'larını kaydetme biçimi:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"%d kanalın picon'ları \"%s\" olarak kaydedilsin mi?\n"
+"Ardından hiçbir kanalın kullanmadığı picon dosyaları silinir."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Lütfen bekleyin..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Kaydedilen picon: %d\n"
+"Kaldırılan: %d\n"
+"Hatalar: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "\"Son taranan\" buketini atla:"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Birden çok kanalın ortak picon'unu bir kez kaydet (symlink):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Pencereyi gizle"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "İndirme için:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Yardım"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "Picon setleri listesinin geldiği sunucu."
+
+#: ../plugin.py:2631
+msgid ""
+"Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr "Yalnızca bu gruptaki picon setlerini göster (uydu, kablo, karasal)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Yalnızca bu picon boyutundaki picon setlerini göster."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Yalnızca bu oluşturucunun picon setlerini göster."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Yalnızca bu renk derinliğindeki picon setlerini göster."
+
+#: ../plugin.py:2635
+msgid ""
+"Show only the picon sets updated within the last X days (0: all). The logo "
+"sets are always shown."
+msgstr ""
+"Yalnızca son X gün içinde güncellenen picon setlerini göster (0: tümü). Logo"
+" setleri her zaman gösterilir."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the"
+" plugin is closed."
+msgstr ""
+"Evet: yukarıdaki filtreler bir sonraki başlatmada korunur. Hayır: eklenti "
+"kapanana kadar geçerlidir."
+
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Akış (IPTV) kanalları picon almaz ve kullanılmayan picon'lar kaldırılırken "
+"onlarınkine dokunulmaz."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Radyo buketleri picon almaz."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Son taramada bulunan kanallar picon almaz."
+
+#: ../plugin.py:2647
+msgid ""
+"Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Ebeveyn denetiminin kanal listesinde gizlediği kanallar da picon alır."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr "Setin her picon'u, hiçbir bukette olmayan kanallar için de."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only "
+"checked with the server, not loaded again."
+msgstr ""
+"Aynı set klasörde zaten varsa, değişmeyen picon'lar yalnızca sunucuyla "
+"karşılaştırılır, yeniden indirilmez."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"Kanal adına göre olan setlerin picon'larının kaydedildiği dosya adları. "
+"Servis referansı her imajla çalışır."
+
+#: ../plugin.py:2651
+msgid ""
+"Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Aynı picon'u paylaşan kanallar, her biri için bir kopya yerine tek bir "
+"dosyaya bağlantı alır."
+
+#: ../plugin.py:2654
+msgid ""
+"The picons of these channels count as used when removing unused picons."
+msgstr ""
+"Kullanılmayan picon'lar kaldırılırken bu kanalların picon'ları kullanılıyor "
+"sayılır."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Kaldırılan picon'lar silinmek yerine picon klasörünün \"removed\" alt "
+"klasörüne taşınır."
+
+#: ../plugin.py:2658
+msgid ""
+"A log of the downloads with times: into the enigma2 log or into a file."
+msgstr ""
+"İndirmelerin zamanlarıyla birlikte günlüğü: enigma2 günlüğüne veya bir "
+"dosyaya."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr ""
+"Daha büyük bir günlük dosyası <dosya>.1 olarak yeniden adlandırılır ve "
+"yenisi başlatılır."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Picon stili"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Arka plan:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Ayna efekti:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Renkleri azalt (daha küçük dosyalar):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Renkleri azaltmak için pngquant gerekli. Şimdi yüklensin mi?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "ayna efekti"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 renk"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "kapalı"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Picon stili:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "bu set için değil (kendi arka planı var)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Stil ile"
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Daha az renk: her set için picon'lar çok daha az yer kaplar (pngquant, "
+"gerektiğinde yüklenir)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"Stil, picon'lara indirilirken uygulanır. Başka bir stil, setin tüm "
+"picon'larını yeniden indirir."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Kaydet"
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Bu setin picon'ları saydam: stili alırlar."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Bu setin önizleme picon'u yok."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Set:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "set gibi"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Kanalın picon'u"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Setin örnek picon'u"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Saydam logo"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Picon boyutu:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Önizleme picon'u:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Picon boyutu: picon'lar bu boyuta ölçeklenir (ör. küçük bir skin için daha "
+"küçük picon'lar)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Daha fazla"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Daha fazla: kullanılmayan picon'ları kaldır, picon stili, buketler, picon "
+"klasörlerini güncelle"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Picon klasörlerini şimdi güncelle"
+
+#: ../plugin.py:1365
+msgid ""
+"No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Hiçbir picon klasöründe eklentinin bu sürümüyle indirilmiş bir set yok."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Zaten bir indirme çalışıyor."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Picon klasörleri güncelleniyor..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "hata"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Picon klasörleri güncellendi"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Güncelleme mevcut:"
+
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Güncelleme mevcut: %d picon"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr ""
+"Picon klasörleri arka planda güncelleniyor. Lütfen daha sonra tekrar "
+"deneyin."
+
+#: ../plugin.py:2022
+#, python-format
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"Picon klasöründe yalnızca %s boş, picon'lar yaklaşık %s gerektiriyor.\n"
+"Yine de indirilsin mi?"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "indirilecek picon yok"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "yeterli alan yok"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "iptal edildi"
+
+#: ../plugin.py:3365
+#, python-format
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d indirildi, %d değişmedi, %d bulunamadı"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: picon klasörlerini güncelle"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "mavi tuş"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Sürücü bağlı değil"
+
+#: ../plugin.py:1364
+msgid ""
+"Background (colour with finish and texture, template or graphic of your "
+"own), logo effects, mirror and glass effect, shape and frame, picon size and "
+"fewer colors, with a before / after preview of the picons of the channels. "
+"The style is given to the picons while downloading."
+msgstr ""
+"Arka plan (yüzey ve dokulu renk, şablon veya kendi grafiğiniz), logo "
+"efektleri, ayna ve cam efekti, şekil ve çerçeve, picon boyutu ve daha az "
+"renk; kanalların piconları için önce / sonra önizlemesiyle. Stil, piconlara "
+"indirme sırasında verilir."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "Kanalları picon alan buketler: tümü veya seçtikleriniz."
+
+#: ../plugin.py:1368
+msgid ""
+"Every picon folder the plugin downloaded a set into gets the new and changed"
+" picons of its set, in its picon style (several picon folders of openATV "
+"each with its own set). The Scheduler (Menu > Timers > Scheduler) does it "
+"regularly: function \"PiconManager: update the picon folders\"."
+msgstr ""
+"Eklentinin set indirdiği her picon klasörü, kendi setinin yeni ve değişen "
+"picon'larını kendi picon stilinde alır (openATV'nin birden çok picon "
+"klasörü, her biri kendi setiyle). Zamanlayıcı (Menü > Zamanlayıcılar > "
+"Zamanlayıcı) bunu düzenli olarak yapar: \"PiconManager: picon klasörlerini "
+"güncelle\" işlevi."
+
+#: ../plugin.py:1367
+msgid ""
+"Every channel of the bouquets with its picon: without picon in red, own "
+"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
+"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
+"view. Yellow: only without picon or only odd picons. OK: next channel "
+"without picon. MENU: search the picon in all sources, picon style for one "
+"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"channel, other name format."
+msgstr ""
+"Buketlerdeki her kanal kendi picon'u ile: picon'suz olanlar kırmızı, özel "
+"picon'lar mavi (indirmeler onları korur). Picon kopyalama, ekleme ve silme, "
+"son değişiklikleri geri alma. EPG: buketlere göre gruplu, CH+ / CH-: sonraki "
+"buket. 0: ızgara görünümü. Sarı: yalnızca picon'suz veya yalnızca farklı "
+"picon'lar. OK: picon'suz sonraki kanal. MENU: picon'u tüm kaynaklarda arama, "
+"tek picon için picon stili, kendi resminiz, özel picon işareti, IPTV "
+"logoları, bukete git, kanal ara, başka ad biçimi."
+
+#: ../plugin.py:1369
+msgid ""
+"Lists the picons of the picon folder no channel uses and deletes them or "
+"moves them to the subfolder \"removed\"."
+msgstr ""
+"Picon klasöründe hiçbir kanalın kullanmadığı picon'ları listeler ve siler ya"
+" da \"removed\" alt klasörüne taşır."
+
+#: ../plugin.py:2184
+#, python-format
+msgid "Download failed (network or drive): %d"
+msgstr "İndirme başarısız (ağ veya sürücü): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "atlandı"
+
+msgid "Colour"
+msgstr "Renk"
+
+msgid "Colour:"
+msgstr "Renk:"
+
+msgid "Opacity:"
+msgstr "Opaklık:"
+
+msgid "Glass effect:"
+msgstr "Cam efekti:"
+
+msgid "Padding:"
+msgstr "Logo boşluğu:"
+
+msgid "Logo up / down:"
+msgstr "Logo yukarı / aşağı:"
+
+msgid "Reflection strength:"
+msgstr "Yansıma gücü:"
+
+msgid "Reflection height:"
+msgstr "Yansıma yüksekliği:"
+
+msgid "rounded corners"
+msgstr "yuvarlak köşeler"
+
+msgid "glass effect"
+msgstr "cam efekti"
+
+msgid "as the background"
+msgstr "arka plan gibi"
+
+msgid "own"
+msgstr "özel"
+
+msgid "weak"
+msgstr "zayıf"
+
+msgid "medium"
+msgstr "orta"
+
+msgid "strong"
+msgstr "güçlü"
+
+msgid "Black"
+msgstr "Siyah"
+
+msgid "Dark grey"
+msgstr "Koyu gri"
+
+msgid "Grey"
+msgstr "Gri"
+
+msgid "Light grey"
+msgstr "Açık gri"
+
+msgid "White"
+msgstr "Beyaz"
+
+msgid "Midnight blue"
+msgstr "Gece mavisi"
+
+msgid "Navy"
+msgstr "Lacivert"
+
+msgid "Royal blue"
+msgstr "Kraliyet mavisi"
+
+msgid "Teal"
+msgstr "Koyu camgöbeği"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Olive"
+msgstr "Zeytin yeşili"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Wine red"
+msgstr "Şarap kırmızısı"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Violet"
+msgstr "Menekşe"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Silver"
+msgstr "Gümüş"
+
+msgid "Sky blue"
+msgstr "Gök mavisi"
+
+msgid "Turquoise"
+msgstr "Turkuaz"
+
+msgid "Dark green"
+msgstr "Koyu yeşil"
+
+msgid "Lime"
+msgstr "Limon yeşili"
+
+msgid "Dark red"
+msgstr "Koyu kırmızı"
+
+msgid "Brown"
+msgstr "Kahverengi"
+
+msgid "Bronze"
+msgstr "Bronz"
+
+msgid "Beige"
+msgstr "Bej"
+
+msgid "Gold"
+msgstr "Altın"
+
+msgid "Lavender"
+msgstr "Lavanta"
+
+msgid "Anthracite"
+msgstr "Antrasit"
+
+msgid "Cream"
+msgstr "Krem"
+
+msgid "Steel blue"
+msgstr "Çelik mavisi"
+
+msgid "Ice blue"
+msgstr "Buz mavisi"
+
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+msgid "Petrol"
+msgstr "Petrol mavisi"
+
+msgid "Mint"
+msgstr "Nane yeşili"
+
+msgid "Emerald"
+msgstr "Zümrüt yeşili"
+
+msgid "Burgundy"
+msgstr "Bordo"
+
+msgid "Coral"
+msgstr "Mercan"
+
+msgid "Amber"
+msgstr "Kehribar"
+
+msgid "Copper"
+msgstr "Bakır"
+
+msgid "Plum"
+msgstr "Erik moru"
+
+msgid "Magenta"
+msgstr "Macenta"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Arka planın rengi ve ne kadar opak olduğu."
+
+msgid ""
+"How strong and how high the reflection below the logo is (of the logo "
+"height)."
+msgstr ""
+"Logonun altındaki yansımanın ne kadar güçlü ve ne kadar yüksek olduğu (logo "
+"yüksekliğine göre)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Logoyu yukarı (-) veya aşağı (+) taşır, picon yüksekliğine göre."
+
+msgid ""
+"The room around the logo, of the picon size; \"as the background\" uses the "
+"room of the template. The logo is placed without its transparent edges: "
+"every logo of the set fills the same room."
+msgstr ""
+"Logonun etrafındaki boşluk, picon boyutuna göre; \"arka plan gibi\" şablonun"
+" boşluğunu kullanır. Logo saydam kenarları olmadan yerleştirilir: setin her "
+"logosu aynı alanı doldurur."
+
+msgid "Remove a white background:"
+msgstr "Beyaz arka planı kaldır:"
+
+msgid "without white background"
+msgstr "beyaz arka plansız"
+
+msgid "dark parts light"
+msgstr "koyu kısımlar açık"
+
+msgid ""
+"Logos on a white background (often logos of IPTV providers) get a "
+"transparent background: then they get the background, mirror and glass of "
+"the style like transparent logos."
+msgstr ""
+"Beyaz arka plan üzerindeki logolar (genellikle IPTV sağlayıcılarının "
+"logoları) saydam arka plan alır: ardından saydam logolar gibi stilin arka "
+"planını, yansımasını ve camını alırlar."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "%s için picon seçin"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr "Önce kırmızı tuşla bir picon kopyalayın (veya MENU ile birini seçin)."
+
+#, python-format
+msgid ""
+"IPTV logos loaded: %d\n"
+"Without logo: %d\n"
+"Errors: %d"
+msgstr ""
+"Yüklenen IPTV logoları: %d\n"
+"Logosuz: %d\n"
+"Hatalar: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "IPTV logoları: %d / %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "SOL / SAĞ: sayfa"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Bu IPTV kanalının logosunu indir"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Picon'u olmayan IPTV kanallarının logolarını indir (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Xtream Codes sağlayıcısına ait picon'suz IPTV kanalı yok."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Tüm kanalların picon'larını farklı kaydet ..."
+
+#, python-format
+msgid ""
+"Load the logos of %d IPTV channels into %s?\n"
+"EXIT stops the download."
+msgstr ""
+"%d IPTV kanalının logoları %s konumuna indirilsin mi?\n"
+"EXIT indirmeyi durdurur."
+
+msgid "Stopping..."
+msgstr "Durduruluyor..."
+
+msgid "Other picon folder"
+msgstr "Başka picon klasörü"
+
+msgid "Other folder ..."
+msgstr "Başka klasör ..."
+
+msgid "Picon folder"
+msgstr "Picon klasörü"
+
+msgid "Graphic of your own"
+msgstr "Kendi grafiğiniz"
+
+msgid "none found"
+msgstr "hiçbiri bulunamadı"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Satin"
+msgstr "Saten"
+
+msgid "High gloss"
+msgstr "Yüksek parlaklık"
+
+msgid "Metallic"
+msgstr "Metalik"
+
+msgid "Chrome"
+msgstr "Krom"
+
+msgid "Linear gradient"
+msgstr "Doğrusal geçiş"
+
+msgid "Radial gradient"
+msgstr "Dairesel geçiş"
+
+msgid "Mother of pearl"
+msgstr "Sedef"
+
+msgid "Holographic"
+msgstr "Holografik"
+
+msgid "Chameleon"
+msgstr "Bukalemun"
+
+msgid "Brushed"
+msgstr "Fırçalanmış"
+
+msgid "Linen"
+msgstr "Keten"
+
+msgid "Leather"
+msgstr "Deri"
+
+msgid "Hammered"
+msgstr "Dövme"
+
+msgid "Mosaic"
+msgstr "Mozaik"
+
+msgid "Honeycomb"
+msgstr "Petek"
+
+msgid "Dots"
+msgstr "Noktalar"
+
+msgid "Stripes"
+msgstr "Çizgiler"
+
+msgid "Checkered"
+msgstr "Damalı"
+
+msgid "Glitter"
+msgstr "Sim"
+
+msgid "Rust"
+msgstr "Pas"
+
+msgid "Patina"
+msgstr "Patina"
+
+msgid "Square"
+msgstr "Köşeli"
+
+msgid "Rounded"
+msgstr "Yuvarlatılmış"
+
+msgid "Chamfered"
+msgstr "Pahlı"
+
+msgid "Notched"
+msgstr "Çentikli"
+
+msgid "Pillow"
+msgstr "Yastık"
+
+msgid "Barrel"
+msgstr "Fıçı"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "İki köşe"
+
+msgid "Hexagon"
+msgstr "Altıgen"
+
+msgid "Slanted"
+msgstr "Eğik"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgid "Shadow"
+msgstr "Gölge"
+
+msgid "Glow (neon)"
+msgstr "Parlama (neon)"
+
+msgid "Relief"
+msgstr "Kabartma"
+
+msgid "Dark parts light"
+msgstr "Koyu kısımlar açık"
+
+msgid "Light parts dark"
+msgstr "Açık kısımlar koyu"
+
+msgid "Line"
+msgstr "Çizgi"
+
+msgid "3D edge"
+msgstr "3D kenar"
+
+msgid "Vignette"
+msgstr "Vinyet"
+
+msgid "Frame"
+msgstr "Çerçeve"
+
+msgid "Logo contrast"
+msgstr "Logo kontrastı"
+
+msgid "Picons of the channels"
+msgstr "Kanalların picon'ları"
+
+msgid "Previous picon"
+msgstr "Önceki picon"
+
+msgid "Next picon"
+msgstr "Sonraki picon"
+
+msgid "Page"
+msgstr "Sayfa çevir"
+
+msgid "Multi view"
+msgstr "Çoklu görünüm"
+
+msgid "Background"
+msgstr "Arka plan"
+
+msgid "Graphic:"
+msgstr "Grafik:"
+
+msgid "Finish:"
+msgstr "Yüzey:"
+
+msgid "Second colour:"
+msgstr "İkinci renk:"
+
+msgid "Texture:"
+msgstr "Doku:"
+
+msgid "Vignette:"
+msgstr "Vinyet:"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo effect:"
+msgstr "Logo efekti:"
+
+msgid "Glow colour:"
+msgstr "Parlama rengi:"
+
+msgid "Logo contrast:"
+msgstr "Logo kontrastı:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Kendi arka planı olan picon'lar da:"
+
+msgid "Glass graphic:"
+msgstr "Cam grafiği:"
+
+msgid "Shape and frame"
+msgstr "Şekil ve çerçeve"
+
+msgid "Shape:"
+msgstr "Şekil:"
+
+msgid "Strength:"
+msgstr "Şiddet:"
+
+msgid "Round the corners:"
+msgstr "Köşeleri yuvarla:"
+
+msgid "Frame:"
+msgstr "Çerçeve:"
+
+msgid "Frame width:"
+msgstr "Çerçeve genişliği:"
+
+msgid "Frame colour:"
+msgstr "Çerçeve rengi:"
+
+msgid "Frame finish:"
+msgstr "Çerçeve yüzeyi:"
+
+msgid "Second frame colour:"
+msgstr "İkinci çerçeve rengi:"
+
+msgid "Frame opacity:"
+msgstr "Çerçeve opaklığı:"
+
+msgid "Output"
+msgstr "Çıktı"
+
+msgid ""
+"Finish: the surface of the colour (satin, high gloss, metallic and chrome "
+"for gold, silver and bronze, gradients, mother of pearl, holographic, "
+"chameleon). Made on the receiver, for every colour and picon size."
+msgstr ""
+"Yüzey: rengin yüzeyi (saten, yüksek parlaklık, altın, gümüş ve bronz için "
+"metalik ve krom, geçişler, sedef, holografik, bukalemun). Alıcıda, her renk "
+"ve picon boyutu için oluşturulur."
+
+msgid ""
+"A frame inside the edge of the picon, along its shape, with a colour, finish"
+" and opacity of its own; the logo is placed inside it. Also for picons with "
+"a background of their own."
+msgstr ""
+"Picon'un kenarının içinde, şeklini izleyen, kendi rengi, yüzeyi ve opaklığı "
+"olan bir çerçeve; logo bunun içine yerleştirilir. Kendi arka planı olan "
+"picon'lar için de."
+
+msgid ""
+"PNG files in /etc/enigma2/PiconManager/backgrounds and "
+"/etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the "
+"picon size."
+msgstr ""
+"/etc/enigma2/PiconManager/backgrounds ve /etc/enigma2/PiconManager/glass "
+"içindeki PNG dosyaları (veya E2Piconizer'ınkiler), picon boyutuna "
+"ölçeklenir."
+
+msgid ""
+"The picon the preview shows. Picons of the channels: the picons of the "
+"channels of your bouquets in this set, yellow / blue or CH- / CH+ page "
+"through them, key 0 shows 4 or 6 at a time."
+msgstr ""
+"Önizlemenin gösterdiği picon. Kanalların picon'ları: bu setteki "
+"buketlerinizin kanallarının picon'ları; sarı / mavi veya CH- / CH+ ile "
+"aralarında gezinin, 0 tuşu aynı anda 4 veya 6 tanesini gösterir."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Renk: yüzeyi ve dokusu olan tek renkli bir arka plan."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Yüksek parlaklık ve cam efekti birlikte çift parlaklık verir."
+
+msgid ""
+"The second colour of a gradient or of the chameleon; automatic: a lighter "
+"shade (another hue for the chameleon)."
+msgstr ""
+"Bir geçişin veya bukalemunun ikinci rengi; otomatik: daha açık bir ton "
+"(bukalemun için başka bir renk tonu)."
+
+msgid ""
+"A texture or pattern on the colour: brushed, linen, leather, hammered, "
+"mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With "
+"fewer colors the picons get larger with a texture."
+msgstr ""
+"Renk üzerinde bir doku veya desen: fırçalanmış, keten, deri, dövme, mozaik, "
+"petek, noktalar, çizgiler, damalı, sim, pas, patina. Daha az renkle, dokulu "
+"picon'lar daha büyük olur."
+
+msgid ""
+"The background darker to its edges (along the shape): the logo stands out."
+msgstr ""
+"Arka plan kenarlarına doğru koyulaşır (şekil boyunca): logo öne çıkar."
+
+msgid ""
+"Shadow: a soft shadow below the logo. Glow: a neon light around the logo in "
+"a colour of its own. Relief: the logo raised, with light and shadow edges. "
+"These take some time for every picon."
+msgstr ""
+"Gölge: logonun altında yumuşak bir gölge. Parlama: logonun etrafında kendi "
+"renginde bir neon ışığı. Kabartma: açık ve koyu kenarlarla kabartılmış logo."
+" Bunlar her picon için biraz zaman alır."
+
+msgid "The colour of the glow around the logo."
+msgstr "Logonun etrafındaki parlamanın rengi."
+
+msgid ""
+"Dark parts light: black and dark grey text and outlines of a logo get white "
+"on a dark background. Light parts dark: white and light grey text gets dark "
+"on a light background. Automatic: as the background is. Coloured parts stay "
+"as they are, also text in a coloured box of the logo."
+msgstr ""
+"Koyu kısımlar açık: bir logonun siyah ve koyu gri yazıları ve dış hatları "
+"koyu arka planda beyaz olur. Açık kısımlar koyu: beyaz ve açık gri yazılar "
+"açık arka planda koyu olur. Otomatik: arka plana göre. Renkli kısımlar, "
+"logonun renkli bir kutusundaki yazılar da dahil, olduğu gibi kalır."
+
+msgid ""
+"Picons with a background of their own get the mirror effect too: the whole "
+"picon gets smaller and is reflected, on the background of the style (or "
+"transparent)."
+msgstr ""
+"Kendi arka planı olan picon'lar da ayna efekti alır: tüm picon küçülür ve "
+"stilin arka planı (veya saydam) üzerinde yansıtılır."
+
+msgid ""
+"A glass graphic over the picon; \"as the background\" uses the one of the "
+"template."
+msgstr ""
+"Picon'un üzerinde bir cam grafiği; \"arka plan gibi\" şablonunkini kullanır."
+
+msgid ""
+"With a frame or a shape the room counts from the inside of the frame; the "
+"logo never gets cut by the shape."
+msgstr ""
+"Çerçeve veya şekil varsa boşluk çerçevenin iç kenarından hesaplanır; logo "
+"şekil tarafından asla kesilmez."
+
+msgid ""
+"The shape of the picon: rounded, chamfered, notched corners, pillow (sides "
+"pressed in), barrel (sides bulging), squircle, two corners, hexagon, "
+"slanted. For picons on a background and for picons with a background of "
+"their own; outside the shape the picon is transparent (the skin shows "
+"there)."
+msgstr ""
+"Picon'un şekli: yuvarlatılmış, pahlı, çentikli köşeler, yastık (kenarlar içe"
+" basık), fıçı (kenarlar dışa şişkin), squircle, iki köşe, altıgen, eğik. "
+"Arka plan üzerindeki picon'lar ve kendi arka planı olan picon'lar için; "
+"şeklin dışında picon saydamdır (orada skin görünür)."
+
+msgid ""
+"How strong the shape is: the radius or size of the corners, how far the "
+"sides bend."
+msgstr ""
+"Şeklin ne kadar güçlü olduğu: köşelerin yarıçapı veya boyutu, kenarların ne "
+"kadar büküldüğü."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Yastık ve fıçının sivri köşeleri yuvarlatılır."
+
+msgid ""
+"Line: a flat frame. 3D edge: a raised frame, lit from the top left. The "
+"template \"transparent frame\" has a frame of its own."
+msgstr ""
+"Çizgi: düz bir çerçeve. 3D kenar: sol üstten aydınlatılmış kabarık bir "
+"çerçeve. \"transparent frame\" şablonunun kendi çerçevesi vardır."
+
+msgid "Gradients can show slight steps then."
+msgstr "Geçişlerde o zaman hafif kademeler görünebilir."
+
+msgid "No picons of the channels"
+msgstr "Kanalların picon'ları yok"
+
+msgid "Single view"
+msgstr "Tekli görünüm"
+
+msgid ""
+"This picon has a background of its own: it gets only the shape, the frame "
+"and (when chosen) the mirror effect."
+msgstr ""
+"Bu picon'un kendi arka planı var: yalnızca şekli, çerçeveyi ve (seçildiyse) "
+"ayna efektini alır."
+
+msgid ""
+"The background is for transparent picons (logos without a background of "
+"their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own keep it; shape and "
+"frame apply to them too."
+msgstr ""
+"Arka plan saydam picon'lar içindir (kendi arka planı olmayan logolar, ör. "
+"picons/picons'un saydam setleri ve PiconsUpdater). Kendi arka planı olan "
+"picon'lar onu korur; şekil ve çerçeve onlara da uygulanır."
+
+msgid ""
+"A reflection below the logo, for transparent picons (logos without a "
+"background of their own). Picons with a background of their own get it with "
+"\"Also picons with a background of their own\"."
+msgstr ""
+"Logonun altında bir yansıma, saydam picon'lar için (kendi arka planı olmayan"
+" logolar). Kendi arka planı olan picon'lar bunu \"Kendi arka planı olan "
+"picon'lar da\" ile alır."
+
+msgid ""
+"The picons of this set have a background of their own: they keep it. Shape, "
+"frame, size and fewer colours apply to them, the mirror effect with \"Also "
+"picons with a background of their own\"."
+msgstr ""
+"Bu setin picon'larının kendi arka planı var: onu korurlar. Şekil, çerçeve, "
+"boyut ve daha az renk onlara uygulanır, ayna efekti \"Kendi arka planı olan "
+"picon'lar da\" ile."
+
+msgid "partly for this set (background of its own)"
+msgstr "bu set için kısmen (kendi arka planı var)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (kanal: %d, picon'suz: %d)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(%d bukette)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Zaten picon stili olan bir picon, stili ikinci kez alır."
+
+msgid "After"
+msgstr "Sonra"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Tüm kanallar / yalnızca picon'suz / yalnızca farklı picon'lar"
+
+msgid "Before"
+msgstr "Önce"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Buket picon düzenleyici buketlere göre gruplu:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Bir resim seçin (PNG, JPG ...), örn. bir USB bellekte. Klasörün picon boyutuna ölçeklenir."
+
+msgid "Copy the picon of the channel"
+msgstr "Kanalın picon'unu kopyala"
+
+msgid "Delete the picon of the channel"
+msgstr "Kanalın picon'unu sil"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Hata: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "YEŞİL bu picon'u kanal için özel picon olarak kaydeder: indirmeler onu değiştirmez."
+
+msgid "Give this picon the picon style"
+msgstr "Bu picon'a picon stilini uygula"
+
+msgid "Go to bouquet"
+msgstr "Bukete git"
+
+msgid "Grid view"
+msgstr "Izgara görünümü"
+
+msgid "Grid view / list view"
+msgstr "Izgara görünümü / liste görünümü"
+
+msgid "Group by bouquets on / off"
+msgstr "Buketlere göre gruplama açık / kapalı"
+
+msgid "Group by bouquets: off"
+msgstr "Buketlere göre gruplama: kapalı"
+
+msgid "Group by bouquets: on"
+msgstr "Buketlere göre gruplama: açık"
+
+msgid "It is an own picon."
+msgstr "Bu özel bir picon."
+
+msgid "List view"
+msgstr "Liste görünümü"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Özel picon olarak işaretle (indirmeler korur)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Diğer: picon seç veya ara, picon stili, kendi resminiz, geri al, buketler, ara"
+
+msgid "Next bouquet"
+msgstr "Sonraki buket"
+
+msgid "Next channel without picon"
+msgstr "Picon'suz sonraki kanal"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Kanal bulunamadı: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Bu buketin hiçbir kanalı gösterilmiyor (filtre)."
+
+msgid "No picon found for this channel."
+msgstr "Bu kanal için picon bulunamadı."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Farklı picon: %d"
+
+msgid "Odd:"
+msgstr "Farklı:"
+
+msgid "Only odd picons"
+msgstr "Yalnızca farklı"
+
+msgid "Own picon: downloads keep it"
+msgstr "Özel picon: indirmeler korur"
+
+msgid "Own picon: remove the mark"
+msgstr "Özel picon: işareti kaldır"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Korunan özel picon: %d"
+
+msgid "Picon of all sources"
+msgstr "Tüm kaynaklardan picon"
+
+msgid "Picon style for one picon"
+msgstr "Tek picon için picon stili"
+
+msgid "Picons of all sources"
+msgstr "Tüm kaynaklardan picon'lar"
+
+msgid "Picture of your own"
+msgstr "Kendi resminiz"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "%s için kendi resminiz (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Önceki buket"
+
+msgid "Save the copied picon for the channel"
+msgstr "Kopyalanan picon'u kanal için kaydet"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Tekrar ara: %s"
+
+msgid "Search channel"
+msgstr "Kanal ara"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "%s picon'unu tüm kaynaklarda ara"
+
+msgid "Set of the picon folder"
+msgstr "Picon klasörünün seti"
+
+msgid "Source:"
+msgstr "Kaynak:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "Buket picon düzenleyici her buketi kanallarıyla gösterir (birden fazla bukette olan bir kanal her birinde görünür). Düzenleyicinin EPG tuşu da bunu değiştirir."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "Kanalın picon'u picon klasörünün setinde, PiconBrowser setlerinde, PiconsUpdater'da ve OwnerPlugins logolarında aranır."
+
+msgid "This file is no picture."
+msgstr "Bu dosya bir resim değil."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Geri al: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Geri alındı: %s"
+
+msgid "With style"
+msgstr "Stilli"
+
+msgid "Without style"
+msgstr "Stilsiz"
+
+msgid "another size"
+msgstr "farklı boyut"
+
+msgid "broken (no PNG picture)"
+msgstr "bozuk (PNG resmi değil)"
+
+msgid "not transparent"
+msgstr "saydam değil"
+
+msgid "transparent"
+msgstr "saydam"
+
+msgid "very small"
+msgstr "çok küçük"
+
+msgid "Every channel has a picon."
+msgstr "Her kanalın bir picon'u var."
+
+msgid ""
+"No odd picons: every picon has the usual size and transparency, none is "
+"broken or very small."
+msgstr ""
+"Farklı picon yok: her picon olağan boyutta ve saydamlıkta, hiçbiri bozuk "
+"veya çok küçük değil."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "%s boyutundan klasörün picon boyutuna ölçeklendi"
+
+msgid "Picon style for this picon"
+msgstr "Bu picon için picon stili"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Bu stil yalnızca bu picon içindir: picon stili ayarlarınız olduğu gibi kalır."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "%s picon'u IPTV kanalının logosuyla değiştirilsin mi?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "Picon geri alma için kaydedilemiyor (yer yok mu?). Yine de silinsin mi?"
+
+msgid "The picon the preview shows."
+msgstr "Önizlemenin gösterdiği picon."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "%d stil %s konumuna aktarıldı (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "%d stil içe aktarıldı."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s bir stil dosyası değil."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d set)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Kanal taramasından veya buketlerin değişmesinden sonra bir mesaj, indirme buketlerinin picon klasöründe piconu olmayan yeni kanallarını listeler; evet, buket picon düzenleyiciyi piconsuz kanallarla açar."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Tüm buketler"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Stil sil..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "\"%s\" stili silinsin mi?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "%s yazılırken hata:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Stilleri dışa aktar"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Stilleri içe aktar"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Stil yükle:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: stilleri kaydet, yükle, dışa ve içe aktar."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Stilin adı"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Piconsuz yeni kanallar: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Stil dosyası (%s...json) yok: %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Kullanılmadı (bu alıcıda yok, yerine varsayılan): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Piconsuz yeni kanalları bildir:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "Buket picon düzenleyici açılsın mı?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Picon stilleri"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "\"%s\" stili değiştirilsin mi?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Stili farklı kaydet..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Picon klasörünün setleri"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Picon klasörünün setleri: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "\"%s\" stili kaydedildi."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "Picon klasörü, her biri kendi buketleri için olmak üzere birden fazla setin piconlarını içerir (bazı buketler için indirme, diğerlerinin setini ve stilini korur). Picon klasörlerinin güncellenmesi her seti kendi buketleri için yükler; birden fazlasında bulunan bir kanal en yeni setin piconunu alır."

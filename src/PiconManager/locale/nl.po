@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 20:14+0200\n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
 "PO-Revision-Date: 2026-10-07 20:14+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -184,6 +184,7 @@ msgstr "OK"
 #: ../plugin.py:1560 ../plugin.py:1568
 msgid "OK and exit"
 msgstr "OK en afsluiten"
+
 #: ../plugin.py:1444
 msgid "Operation completed!"
 msgstr "Bewerking voltooid!"
@@ -362,6 +363,7 @@ msgstr "Favorieten:"
 #, python-format
 msgid "%d of %d"
 msgstr "%d van %d"
+
 #: ../plugin.py:1876
 msgid "Radio"
 msgstr "Radio"
@@ -495,8 +497,8 @@ msgid "The channels without picon are listed in %s"
 msgstr "De zenders zonder picon staan in %s"
 
 #: ../plugin.py:1770 ../plugin.py:2050
-msgid "Channel overview"
-msgstr "Zenderoverzicht"
+msgid "Bouquet picon editor"
+msgstr "Picon-editor van de favorietenlijsten"
 
 #: ../plugin.py:1953
 msgid "Service reference"
@@ -555,10 +557,6 @@ msgstr "Gekopieerd:"
 #: ../plugin.py:2161
 msgid "This channel has no picon."
 msgstr "Deze zender heeft geen picon."
-
-#: ../plugin.py:2172
-msgid "Copy a picon with the red button first."
-msgstr "Kopieer eerst een picon met de rode knop."
 
 #: ../plugin.py:2180
 #, python-format
@@ -649,8 +647,8 @@ msgid "Show only the picon sets of this color depth."
 msgstr "Alleen de piconsets met deze kleurdiepte tonen."
 
 #: ../plugin.py:2635
-msgid "Show only the picon sets updated within the last X days (0: all)."
-msgstr ""
+msgid "Show only the picon sets updated within the last X days (0: all). The logo sets are always shown."
+msgstr "Alleen de picon-sets tonen die in de laatste X dagen zijn bijgewerkt (0: alle). De logo-sets worden altijd getoond."
 "Alleen de piconsets tonen die in de laatste X dagen zijn bijgewerkt (0: "
 "alle)."
 
@@ -661,6 +659,7 @@ msgid ""
 msgstr ""
 "Ja: de filters hierboven blijven bewaard voor de volgende start. Nee: ze "
 "gelden tot de plugin wordt gesloten."
+
 #: ../plugin.py:2644
 msgid ""
 "Stream (IPTV) channels get no picons, and removing unused picons leaves "
@@ -775,19 +774,10 @@ msgstr "Piconstijl:"
 #: ../plugin.py:1223
 msgid "not for this set (background of its own)"
 msgstr "niet bij deze set (eigen achtergrond)"
+
 #: ../plugin.py:2770
 msgid "With the style"
 msgstr "Met stijl"
-
-#: ../plugin.py:2772
-msgid ""
-"Background and mirror effect: only for transparent picons (logos without a "
-"background of their own, e.g. the transparent sets of picons/picons and the "
-"PiconsUpdater). Picons with a background of their own stay as they are."
-msgstr ""
-"Achtergrond en spiegeleffect: alleen voor transparante picons (logo's zonder "
-"eigen achtergrond, bijv. de transparante sets van picons/picons en de "
-"PiconsUpdater). Picons met een eigen achtergrond blijven zoals ze zijn."
 
 #: ../plugin.py:2773
 msgid ""
@@ -808,14 +798,6 @@ msgstr ""
 #: ../plugin.py:2777
 msgid "Save"
 msgstr "Opslaan"
-
-#: ../plugin.py:2804
-msgid ""
-"The picons of this set have a background of their own: they get no background"
-" and no mirror effect (fewer colors works)."
-msgstr ""
-"De picons van deze set hebben een eigen achtergrond: ze krijgen geen "
-"achtergrond en geen spiegeleffect (minder kleuren werkt wel)."
 
 #: ../plugin.py:2806
 msgid "The picons of this set are transparent: they get the style."
@@ -915,12 +897,14 @@ msgstr ""
 "opnieuw."
 
 #: ../plugin.py:2022
+#, python-format
 msgid ""
 "Only %s free in the picon folder, the picons need about %s.\n"
 "Download anyway?"
 msgstr ""
 "Slechts %s vrij in de piconmap, de picons hebben ongeveer %s nodig.\n"
 "Toch downloaden?"
+
 #: ../plugin.py:3340
 msgid "no picons to load"
 msgstr "geen picons om te laden"
@@ -934,6 +918,7 @@ msgid "cancelled"
 msgstr "geannuleerd"
 
 #: ../plugin.py:3365
+#, python-format
 msgid "%d loaded, %d unchanged, %d not found"
 msgstr "%d geladen, %d ongewijzigd, %d niet gevonden"
 
@@ -950,8 +935,8 @@ msgid "Drive not mounted"
 msgstr "Schijf niet gekoppeld"
 
 #: ../plugin.py:1364
-msgid "Background, mirror effect, picon size and fewer colors for the picons, with a before / after preview. The style is given to the picons while downloading."
-msgstr "Achtergrond, spiegeleffect, picongrootte en minder kleuren voor de picons, met een voorbeeld vooraf / achteraf. De stijl wordt bij het downloaden toegepast."
+msgid "Background (colour with finish and texture, template or graphic of your own), logo effects, mirror and glass effect, shape and frame, picon size and fewer colors, with a before / after preview of the picons of the channels. The style is given to the picons while downloading."
+msgstr "Achtergrond (kleur met afwerking en textuur, sjabloon of eigen afbeelding), logo-effecten, spiegel- en glaseffect, vorm en rand, piconformaat en minder kleuren, met een voor / na-voorbeeld van de picons van de zenders. De stijl wordt bij het downloaden aan de picons gegeven."
 
 #: ../plugin.py:1366
 msgid "The bouquets whose channels get picons: all or the ones you choose."
@@ -962,14 +947,15 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Elke piconmap waarin de plugin een set heeft gedownload krijgt de nieuwe en gewijzigde picons van zijn set, in zijn piconstijl (meerdere piconmappen van openATV, elk met een eigen set). De PowerTimer (Menu > Timers > PowerTimers) doet dit regelmatig: functie \"PiconManager: piconmappen bijwerken\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
-msgstr "Elke zender van de favorietenlijsten met de picon die de ontvanger ervoor toont, zenders zonder picon in rood. De picon van een zender kopiëren en voor een andere opslaan (ook uit een andere piconmap), de picon van een zender verwijderen. MENU: een picon uit de map kiezen, de logo's van IPTV-zenders laden, alle picons in een ander naamformaat opslaan."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, IPTV logos, go to bouquet, search channel, other name format."
+msgstr "Elke zender van de favorietenlijsten met zijn picon: zonder picon in rood, eigen picons in blauw (downloads behouden ze). Picons kopiëren, invoegen en verwijderen, de laatste wijzigingen ongedaan maken. EPG: gegroepeerd per favorietenlijst, CH+ / CH-: volgende favorietenlijst. 0: rasterweergave. Geel: alleen zonder picon of alleen afwijkende picons. OK: volgende zender zonder picon. MENU: de picon in alle bronnen zoeken, piconstijl voor één picon, eigen afbeelding, markering als eigen picon, IPTV-logo's, naar favorietenlijst gaan, zender zoeken, ander naamformaat."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
 msgstr "Toont de picons in de piconmap die geen zender gebruikt en verwijdert ze of verplaatst ze naar de submap \"removed\"."
 
 #: ../plugin.py:2184
+#, python-format
 msgid "Download failed (network or drive): %d"
 msgstr "Download mislukt (netwerk of schijf): %d"
 
@@ -1000,9 +986,6 @@ msgstr "Sterkte van de reflectie:"
 
 msgid "Reflection height:"
 msgstr "Hoogte van de reflectie:"
-
-msgid "Rounded corners:"
-msgstr "Afgeronde hoeken:"
 
 msgid "rounded corners"
 msgstr "afgeronde hoeken"
@@ -1076,17 +1059,83 @@ msgstr "Violet"
 msgid "Pink"
 msgstr "Roze"
 
+msgid "Silver"
+msgstr "Zilver"
+
+msgid "Sky blue"
+msgstr "Hemelsblauw"
+
+msgid "Turquoise"
+msgstr "Turquoise"
+
+msgid "Dark green"
+msgstr "Donkergroen"
+
+msgid "Lime"
+msgstr "Limoengroen"
+
+msgid "Dark red"
+msgstr "Donkerrood"
+
+msgid "Brown"
+msgstr "Bruin"
+
+msgid "Bronze"
+msgstr "Brons"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Gold"
+msgstr "Goud"
+
+msgid "Lavender"
+msgstr "Lavendel"
+
+msgid "Anthracite"
+msgstr "Antraciet"
+
+msgid "Cream"
+msgstr "Crème"
+
+msgid "Steel blue"
+msgstr "Staalblauw"
+
+msgid "Ice blue"
+msgstr "IJsblauw"
+
+msgid "Cyan"
+msgstr "Cyaan"
+
+msgid "Petrol"
+msgstr "Petrol"
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Emerald"
+msgstr "Smaragdgroen"
+
+msgid "Burgundy"
+msgstr "Bordeaux"
+
+msgid "Coral"
+msgstr "Koraal"
+
+msgid "Amber"
+msgstr "Amber"
+
+msgid "Copper"
+msgstr "Koper"
+
+msgid "Plum"
+msgstr "Pruim"
+
+msgid "Magenta"
+msgstr "Magenta"
+
 msgid "The colour of the background and how opaque it is."
 msgstr "De kleur van de achtergrond en hoe dekkend die is."
-
-msgid "The picon the preview shows."
-msgstr "Het picon dat de voorbeeldweergave toont."
-
-msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
-msgstr "Kleur: een achtergrond in één kleur. Eigen afbeeldingen: PNG-bestanden in /etc/enigma2/PiconManager/backgrounds (of die van E2Piconizer), geschaald naar de picongrootte."
-
-msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
-msgstr "Een glasafbeelding over het picon; \"zoals de achtergrond\" gebruikt die van de sjabloon. Eigen afbeeldingen: PNG-bestanden in /etc/enigma2/PiconManager/glass (of die van E2Piconizer)."
 
 msgid "How strong and how high the reflection below the logo is (of the logo height)."
 msgstr "Hoe sterk en hoe hoog de reflectie onder het logo is (van de logohoogte)."
@@ -1094,17 +1143,11 @@ msgstr "Hoe sterk en hoe hoog de reflectie onder het logo is (van de logohoogte)
 msgid "Moves the logo up (-) or down (+), of the picon height."
 msgstr "Verschuift het logo omhoog (-) of omlaag (+), van de piconhoogte."
 
-msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
-msgstr "Afgeronde hoeken, de straal van de piconhoogte: voor picons op een achtergrond en voor picons met een eigen achtergrond."
-
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "De marge rond het logo, van de piconafmeting; \"zoals de achtergrond\" gebruikt de marge van de sjabloon. Het logo wordt zonder zijn transparante randen geplaatst: elk logo van de set vult dezelfde ruimte."
 
 msgid "Remove a white background:"
 msgstr "Witte achtergrond verwijderen:"
-
-msgid "Dark logo parts light:"
-msgstr "Donkere logodelen licht:"
 
 msgid "without white background"
 msgstr "zonder witte achtergrond"
@@ -1114,9 +1157,6 @@ msgstr "donkere delen licht"
 
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Logo's op een witte achtergrond (vaak logo's van IPTV-aanbieders) krijgen een transparante achtergrond: dan krijgen ze achtergrond, reflectie en glas van de stijl zoals transparante logo's."
-
-msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
-msgstr "Zwarte en donkergrijze tekst en contouren van een logo worden wit op een donkere achtergrond (of zonder achtergrond op de donkere skin), gekleurde delen blijven zoals ze zijn. Logo's met een eigen wit vlak blijven zoals ze zijn."
 
 #, python-format
 msgid "Choose a picon for %s"
@@ -1164,3 +1204,630 @@ msgstr "Andere map ..."
 
 msgid "Picon folder"
 msgstr "Piconmap"
+
+msgid "Graphic of your own"
+msgstr "Eigen afbeelding"
+
+msgid "none found"
+msgstr "geen gevonden"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Satin"
+msgstr "Satijn"
+
+msgid "High gloss"
+msgstr "Hoogglans"
+
+msgid "Metallic"
+msgstr "Metallic"
+
+msgid "Chrome"
+msgstr "Chroom"
+
+msgid "Linear gradient"
+msgstr "Lineair verloop"
+
+msgid "Radial gradient"
+msgstr "Radiaal verloop"
+
+msgid "Mother of pearl"
+msgstr "Parelmoer"
+
+msgid "Holographic"
+msgstr "Holografisch"
+
+msgid "Chameleon"
+msgstr "Kameleon"
+
+msgid "Brushed"
+msgstr "Geborsteld"
+
+msgid "Linen"
+msgstr "Linnen"
+
+msgid "Leather"
+msgstr "Leer"
+
+msgid "Hammered"
+msgstr "Gehamerd"
+
+msgid "Mosaic"
+msgstr "Mozaïek"
+
+msgid "Honeycomb"
+msgstr "Honingraat"
+
+msgid "Dots"
+msgstr "Stippen"
+
+msgid "Stripes"
+msgstr "Strepen"
+
+msgid "Checkered"
+msgstr "Geblokt"
+
+msgid "Glitter"
+msgstr "Glitter"
+
+msgid "Rust"
+msgstr "Roest"
+
+msgid "Patina"
+msgstr "Patina"
+
+msgid "Square"
+msgstr "Hoekig"
+
+msgid "Rounded"
+msgstr "Afgerond"
+
+msgid "Chamfered"
+msgstr "Afgeschuind"
+
+msgid "Notched"
+msgstr "Ingekeept"
+
+msgid "Pillow"
+msgstr "Kussen"
+
+msgid "Barrel"
+msgstr "Bol"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "Twee hoeken"
+
+msgid "Hexagon"
+msgstr "Zeshoek"
+
+msgid "Slanted"
+msgstr "Schuin"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "Shadow"
+msgstr "Schaduw"
+
+msgid "Glow (neon)"
+msgstr "Gloed (neon)"
+
+msgid "Relief"
+msgstr "Reliëf"
+
+msgid "Dark parts light"
+msgstr "Donkere delen licht"
+
+msgid "Light parts dark"
+msgstr "Lichte delen donker"
+
+msgid "Line"
+msgstr "Lijn"
+
+msgid "3D edge"
+msgstr "3D-rand"
+
+msgid "Vignette"
+msgstr "Vignet"
+
+msgid "Frame"
+msgstr "Kader"
+
+msgid "Logo contrast"
+msgstr "Logocontrast"
+
+msgid "Picons of the channels"
+msgstr "Picons van de zenders"
+
+msgid "Previous picon"
+msgstr "Vorige picon"
+
+msgid "Next picon"
+msgstr "Volgende picon"
+
+msgid "Page"
+msgstr "Bladeren"
+
+msgid "Multi view"
+msgstr "Multiweergave"
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Graphic:"
+msgstr "Afbeelding:"
+
+msgid "Finish:"
+msgstr "Afwerking:"
+
+msgid "Second colour:"
+msgstr "Tweede kleur:"
+
+msgid "Texture:"
+msgstr "Structuur:"
+
+msgid "Vignette:"
+msgstr "Vignet:"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo effect:"
+msgstr "Logo-effect:"
+
+msgid "Glow colour:"
+msgstr "Gloedkleur:"
+
+msgid "Logo contrast:"
+msgstr "Logocontrast:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Ook picons met eigen achtergrond:"
+
+msgid "Glass graphic:"
+msgstr "Glasafbeelding:"
+
+msgid "Shape and frame"
+msgstr "Vorm en kader"
+
+msgid "Shape:"
+msgstr "Vorm:"
+
+msgid "Strength:"
+msgstr "Sterkte:"
+
+msgid "Round the corners:"
+msgstr "Hoeken afronden:"
+
+msgid "Frame:"
+msgstr "Kader:"
+
+msgid "Frame width:"
+msgstr "Kaderbreedte:"
+
+msgid "Frame colour:"
+msgstr "Kaderkleur:"
+
+msgid "Frame finish:"
+msgstr "Kaderafwerking:"
+
+msgid "Second frame colour:"
+msgstr "Tweede kaderkleur:"
+
+msgid "Frame opacity:"
+msgstr "Kaderdekking:"
+
+msgid "Output"
+msgstr "Uitvoer"
+
+msgid "Finish: the surface of the colour (satin, high gloss, metallic and chrome for gold, silver and bronze, gradients, mother of pearl, holographic, chameleon). Made on the receiver, for every colour and picon size."
+msgstr "Afwerking: het oppervlak van de kleur (satijn, hoogglans, metallic en chroom voor goud, zilver en brons, verlopen, parelmoer, holografisch, kameleon). Op de ontvanger gemaakt, voor elke kleur en picongrootte."
+
+msgid "A frame inside the edge of the picon, along its shape, with a colour, finish and opacity of its own; the logo is placed inside it. Also for picons with a background of their own."
+msgstr "Een kader binnen de rand van de picon, langs de vorm, met een eigen kleur, afwerking en dekking; het logo komt erin. Ook voor picons met een eigen achtergrond."
+
+msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
+msgstr "PNG-bestanden in /etc/enigma2/PiconManager/backgrounds en /etc/enigma2/PiconManager/glass (of die van E2Piconizer), geschaald naar de picongrootte."
+
+msgid "The picon the preview shows. Picons of the channels: the picons of the channels of your bouquets in this set, yellow / blue or CH- / CH+ page through them, key 0 shows 4 or 6 at a time."
+msgstr "De picon die de voorvertoning toont. Picons van de zenders: de picons van de zenders van je boeketten in deze set, geel / blauw of CH- / CH+ bladeren, toets 0 toont er 4 of 6 tegelijk."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Kleur: een achtergrond in één kleur, met afwerking en structuur."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Hoogglans en een glaseffect samen geven dubbele glans."
+
+msgid "The second colour of a gradient or of the chameleon; automatic: a lighter shade (another hue for the chameleon)."
+msgstr "De tweede kleur van een verloop of van de kameleon; automatisch: een lichtere tint (een andere kleurtoon voor de kameleon)."
+
+msgid "A texture or pattern on the colour: brushed, linen, leather, hammered, mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With fewer colors the picons get larger with a texture."
+msgstr "Een structuur of patroon op de kleur: geborsteld, linnen, leer, gehamerd, mozaïek, honingraat, stippen, strepen, geblokt, glitter, roest, patina. Met minder kleuren worden picons met structuur groter."
+
+msgid "The background darker to its edges (along the shape): the logo stands out."
+msgstr "De achtergrond donkerder naar de randen (langs de vorm): het logo springt eruit."
+
+msgid "Shadow: a soft shadow below the logo. Glow: a neon light around the logo in a colour of its own. Relief: the logo raised, with light and shadow edges. These take some time for every picon."
+msgstr "Schaduw: een zachte schaduw onder het logo. Gloed: een neonlicht rond het logo in een eigen kleur. Reliëf: het logo verhoogd, met lichte en donkere randen. Deze kosten per picon wat tijd."
+
+msgid "The colour of the glow around the logo."
+msgstr "De kleur van de gloed rond het logo."
+
+msgid "Dark parts light: black and dark grey text and outlines of a logo get white on a dark background. Light parts dark: white and light grey text gets dark on a light background. Automatic: as the background is. Coloured parts stay as they are, also text in a coloured box of the logo."
+msgstr "Donkere delen licht: zwarte en donkergrijze tekst en omtrekken van een logo worden wit op een donkere achtergrond. Lichte delen donker: witte en lichtgrijze tekst wordt donker op een lichte achtergrond. Automatisch: naar de achtergrond. Gekleurde delen blijven zoals ze zijn, ook tekst in een gekleurd vlak van het logo."
+
+msgid "Picons with a background of their own get the mirror effect too: the whole picon gets smaller and is reflected, on the background of the style (or transparent)."
+msgstr "Picons met een eigen achtergrond krijgen ook de spiegeling: de hele picon wordt kleiner en gespiegeld, op de achtergrond van de stijl (of transparant)."
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template."
+msgstr "Een glasafbeelding over de picon; \"zoals de achtergrond\" gebruikt die van de sjabloon."
+
+msgid "With a frame or a shape the room counts from the inside of the frame; the logo never gets cut by the shape."
+msgstr "Met een kader of vorm telt de ruimte vanaf de binnenkant van het kader; het logo wordt nooit door de vorm afgesneden."
+
+msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
+msgstr "De vorm van de picon: afgeronde, afgeschuinde, ingekeepte hoeken, kussen (zijden ingedrukt), bol (zijden uitgebold), squircle, twee hoeken, zeshoek, schuin. Voor picons op een achtergrond en picons met een eigen achtergrond; buiten de vorm is de picon transparant (daar is de skin te zien)."
+
+msgid "How strong the shape is: the radius or size of the corners, how far the sides bend."
+msgstr "Hoe sterk de vorm is: de straal of grootte van de hoeken, hoe ver de zijden buigen."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "De puntige hoeken van het kussen en de bolle vorm afgerond."
+
+msgid "Line: a flat frame. 3D edge: a raised frame, lit from the top left. The template \"transparent frame\" has a frame of its own."
+msgstr "Lijn: een vlak kader. 3D-rand: een verhoogd kader, belicht van linksboven. De sjabloon \"transparent frame\" heeft een eigen kader."
+
+msgid "Gradients can show slight steps then."
+msgstr "Verlopen kunnen dan lichte stappen tonen."
+
+msgid "No picons of the channels"
+msgstr "Geen picons van de zenders"
+
+msgid "Single view"
+msgstr "Enkele weergave"
+
+msgid "This picon has a background of its own: it gets only the shape, the frame and (when chosen) the mirror effect."
+msgstr "Deze picon heeft een eigen achtergrond: hij krijgt alleen de vorm, het kader en (indien gekozen) de spiegeling."
+
+msgid "The background is for transparent picons (logos without a background of their own, e.g. the transparent sets of picons/picons and the PiconsUpdater). Picons with a background of their own keep it; shape and frame apply to them too."
+msgstr "De achtergrond is voor transparante picons (logo's zonder eigen achtergrond, bijv. de transparante sets van picons/picons en de PiconsUpdater). Picons met eigen achtergrond houden die; vorm en rand gelden ook voor hen."
+
+msgid "A reflection below the logo, for transparent picons (logos without a background of their own). Picons with a background of their own get it with \"Also picons with a background of their own\"."
+msgstr "Een spiegeling onder het logo, voor transparante picons (logo's zonder eigen achtergrond). Picons met eigen achtergrond krijgen die met \"Ook picons met eigen achtergrond\"."
+
+msgid "The picons of this set have a background of their own: they keep it. Shape, frame, size and fewer colours apply to them, the mirror effect with \"Also picons with a background of their own\"."
+msgstr "De picons van deze set hebben een eigen achtergrond: die blijft. Vorm, rand, grootte en kleuren verminderen gelden ook voor hen, het spiegeleffect met \"Ook picons met eigen achtergrond\"."
+
+msgid "partly for this set (background of its own)"
+msgstr "deels bij deze set (eigen achtergrond)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (%d zenders, %d zonder picon)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(in %d favorietenlijsten)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Een picon die de piconstijl al heeft, krijgt hem een tweede keer."
+
+msgid "After"
+msgstr "Na"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Alle zenders / alleen zonder picon / alleen afwijkende picons"
+
+msgid "Before"
+msgstr "Voor"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Picon-editor gegroepeerd per favorietenlijst:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Kies een afbeelding (PNG, JPG ...), bijv. op een USB-stick. Ze wordt geschaald naar de picongrootte van de map."
+
+msgid "Copy the picon of the channel"
+msgstr "Picon van de zender kopiëren"
+
+msgid "Delete the picon of the channel"
+msgstr "Picon van de zender verwijderen"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "GROEN slaat deze picon op als eigen picon van de zender: downloads vervangen hem niet."
+
+msgid "Give this picon the picon style"
+msgstr "Deze picon de piconstijl geven"
+
+msgid "Go to bouquet"
+msgstr "Naar favorietenlijst gaan"
+
+msgid "Grid view"
+msgstr "Rasterweergave"
+
+msgid "Grid view / list view"
+msgstr "Rasterweergave / lijstweergave"
+
+msgid "Group by bouquets on / off"
+msgstr "Groeperen per favorietenlijst aan / uit"
+
+msgid "Group by bouquets: off"
+msgstr "Groeperen per favorietenlijst: uit"
+
+msgid "Group by bouquets: on"
+msgstr "Groeperen per favorietenlijst: aan"
+
+msgid "It is an own picon."
+msgstr "Het is een eigen picon."
+
+msgid "List view"
+msgstr "Lijstweergave"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Markeren als eigen picon (downloads behouden hem)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Meer: picon kiezen of zoeken, piconstijl, eigen afbeelding, ongedaan maken, favorietenlijsten, zoeken"
+
+msgid "Next bouquet"
+msgstr "Volgende favorietenlijst"
+
+msgid "Next channel without picon"
+msgstr "Volgende zender zonder picon"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Geen zender gevonden: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Geen zender van deze favorietenlijst wordt getoond (filter)."
+
+msgid "No picon found for this channel."
+msgstr "Geen picon gevonden voor deze zender."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Afwijkende picons: %d"
+
+msgid "Odd:"
+msgstr "Afwijkend:"
+
+msgid "Only odd picons"
+msgstr "Alleen afwijkend"
+
+msgid "Own picon: downloads keep it"
+msgstr "Eigen picon: downloads behouden hem"
+
+msgid "Own picon: remove the mark"
+msgstr "Eigen picon: markering verwijderen"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Eigen picons behouden: %d"
+
+msgid "Picon of all sources"
+msgstr "Picon uit alle bronnen"
+
+msgid "Picon style for one picon"
+msgstr "Piconstijl voor één picon"
+
+msgid "Picons of all sources"
+msgstr "Picons uit alle bronnen"
+
+msgid "Picture of your own"
+msgstr "Eigen afbeelding"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Eigen afbeelding voor %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Vorige favorietenlijst"
+
+msgid "Save the copied picon for the channel"
+msgstr "Gekopieerde picon voor de zender opslaan"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Opnieuw zoeken: %s"
+
+msgid "Search channel"
+msgstr "Zender zoeken"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Picon van %s in alle bronnen zoeken"
+
+msgid "Set of the picon folder"
+msgstr "Set van de piconmap"
+
+msgid "Source:"
+msgstr "Bron:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "De picon-editor toont elke favorietenlijst met haar zenders (een zender die in meerdere lijsten staat, staat in elk ervan). De EPG-toets van de editor schakelt dit ook om."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "De picon van de zender wordt gezocht in de set van de piconmap, de sets van de PiconBrowser, de PiconsUpdater en de logo's van de OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Dit bestand is geen afbeelding."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Ongedaan maken: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Ongedaan gemaakt: %s"
+
+msgid "With style"
+msgstr "Met stijl"
+
+msgid "Without style"
+msgstr "Zonder stijl"
+
+msgid "another size"
+msgstr "andere grootte"
+
+msgid "broken (no PNG picture)"
+msgstr "defect (geen PNG-afbeelding)"
+
+msgid "not transparent"
+msgstr "niet transparant"
+
+msgid "transparent"
+msgstr "transparant"
+
+msgid "very small"
+msgstr "erg klein"
+
+msgid "Every channel has a picon."
+msgstr "Elke zender heeft een picon."
+
+msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
+msgstr "Geen afwijkende picons: elke picon heeft de gebruikelijke grootte en transparantie, geen enkele is defect of erg klein."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Geschaald van %s naar de picongrootte van de map"
+
+msgid "Picon style for this picon"
+msgstr "Piconstijl voor deze picon"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Deze stijl geldt alleen voor deze picon: je instellingen van de piconstijl blijven zoals ze zijn."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "De picon van %s vervangen door het logo van de IPTV-zender?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "De picon kan niet worden onthouden voor ongedaan maken (geen ruimte?). Toch verwijderen?"
+
+msgid "The picon the preview shows."
+msgstr "Het picon dat de voorbeeldweergave toont."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "%d stijlen geëxporteerd naar %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "%d stijlen geïmporteerd."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s is geen stijlbestand."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d sets)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Na een kanaalzoekactie of een wijziging van de favorietenlijsten noemt een melding de nieuwe kanalen van de downloadlijsten die geen picon in de piconmap hebben; ja opent de picon-editor van de favorietenlijsten met de kanalen zonder picon."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Alle favorietenlijsten"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Stijl verwijderen..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "De stijl \"%s\" verwijderen?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Fout bij het schrijven van %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Stijlen exporteren"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Stijlen importeren"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Stijl laden:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: stijlen opslaan, laden, exporteren en importeren."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Naam van de stijl"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Nieuwe kanalen zonder picon: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Geen stijlbestanden (%s...json) in %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Niet gebruikt (niet op deze ontvanger, in plaats daarvan de standaard): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Nieuwe kanalen zonder picon melden:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "De picon-editor van de favorietenlijsten openen?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Piconstijlen"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "De stijl \"%s\" vervangen?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Stijl opslaan als..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Sets van de piconmap"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Sets van de piconmap: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Stijl \"%s\" opgeslagen."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "De piconmap bevat de picons van meerdere sets, elk voor zijn eigen favorietenlijsten (een download voor sommige lijsten behoudt set en stijl van de andere). Het bijwerken van de piconmappen laadt elke set voor zijn lijsten; een kanaal dat in meerdere ervan staat krijgt de picon van de nieuwste set."

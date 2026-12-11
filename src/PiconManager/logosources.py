@@ -10,7 +10,11 @@ variants known since 11/2026 (until the list has them); without the list the rep
 organisation that publish GitHub Pages and are named <width>-<style>, else the 9 known variants.
 
 PiconsUpdater (templates of gigablue-support-org on GitHub): transparent 220x132 logos named with a slug of the
-channel name ("das-erste-hd"), the file list comes from the GitHub API."""
+channel name ("das-erste-hd"), the file list comes from the GitHub API.
+
+OwnerPlugins (logos of Lululla / Belfagor2005 on GitHub): logos/SNP, mostly transparent 220x132 logos named like
+the utf8snp picons ("daserstehd"); logos_list.txt lists them, the version of all of them is the last commit of the
+folder (the tree of the 40000 logos would be 12 MB)."""
 from datetime import date
 from json import loads
 from re import compile as re_compile, sub
@@ -38,6 +42,14 @@ PU_COMMITS = f"https://api.github.com/repos/{PU_REPO}/commits?path=picon_all&per
 PU_GROUP = "PiconsUpdater"
 PU_CREATOR = "gigablue-support"
 PU_SAMPLE = "das-erste-hd.png"
+
+OP_REPO = "OwnerPlugins/logos"
+OP_URL = f"https://raw.githubusercontent.com/{OP_REPO}/main/logos/SNP"
+OP_LIST = f"https://raw.githubusercontent.com/{OP_REPO}/main/logos_list.txt"
+OP_COMMITS = f"https://api.github.com/repos/{OP_REPO}/commits?path=logos/SNP&per_page=1"
+OP_GROUP = "OwnerPlugins"
+OP_CREATOR = "Lululla"
+OP_SAMPLE = "daserstehd.png"
 
 
 def pbVariants():
@@ -243,10 +255,21 @@ class PiconsUpdaterNames(LogoNames):
 		return super().byName([y for x in names for y in (puSlug(x), x)])
 
 
+class OwnerPluginsNames(LogoNames):
+	def read(self, dirUrl, fetch):
+		version = loads(fetch(OP_COMMITS).decode("utf-8"))[0]["sha"]  # a changed folder loads all logos again
+		names = fetch(OP_LIST).decode("utf-8", "replace").splitlines()
+		self.files = {x[:-4] if x.endswith(".png") else x for x in (y.strip() for y in names) if x}
+		self.versions = {f"{x}.png": version for x in self.files}
+
+
 pbNames = PiconBrowserNames()
 puNames = PiconsUpdaterNames()
+opNames = OwnerPluginsNames()
 
 
 def logoNames(dirUrl):
 	"""The names object of the logo source of a set folder url."""
-	return puNames if dirUrl.startswith(PU_URL) else pbNames
+	if dirUrl.startswith(PU_URL):
+		return puNames
+	return opNames if dirUrl.startswith(OP_URL) else pbNames

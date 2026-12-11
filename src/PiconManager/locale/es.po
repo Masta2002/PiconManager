@@ -1,0 +1,2014 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
+"PO-Revision-Date: 2026-12-11 12:00+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Todos"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "Cancelar descarga"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Canales:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Elegir carpeta de picons"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Profundidad de color: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Creador"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Creador: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Borrar"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "¿Borrar %d picons no usados?"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Borrados: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "¿Desea descargar los picons seleccionados?"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "Descarga completada"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "Progreso de la descarga"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "Descarga cancelada"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Descargar picons"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "Descargas completadas"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Error al crear la carpeta:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Error al seleccionar la ruta:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Errores: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Errores: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Salir"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Espacio libre:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Espacio libre: error - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "¡Ruta no válida!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Cargando, espere por favor..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Gestione sus picons"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Más filtros"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Grupo siguiente"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Profundidad de color siguiente"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Creador de picons siguiente"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Tamaño de picon siguiente"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "¡Sin permisos de escritura!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "No hay picons en la lista seleccionada"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "No hay picons para borrar"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Sin resultados, cambie las opciones del filtro..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "No más antiguos de X días:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "No más antiguos de X días: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK y salir"
+
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "¡Operación completada!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Carpeta de picons: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Configuración"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Picons encontrados: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Picons cargados: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Picons no encontrados: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Picons a borrar: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Grupo anterior"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Profundidad de color anterior"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Creador de picons anterior"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Tamaño de picon anterior"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Leyendo canales..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Leyendo picons..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "¿Recordar permanentemente?"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Eliminar picons no usados"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Guardar picons por nombre de canal (SNP) como:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "Excluir canales IPTV:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Incluir canales ocultos por el control parental:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Borrar todos los picons"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "¿Borrar los %d picons de %s?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Nueva carpeta"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Introducir carpeta de picons:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "¡Nombre de carpeta no válido!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "No"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Sí, en el log de enigma2"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Sí, en el archivo %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Log de depuración:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Tamaño máximo del archivo de log"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "todos los bouquets"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "como en la descarga"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Filtro de la lista de picons"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Descargar"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Conservar los picons de los canales de:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Otros"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "Nombre VTi"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "¿Mover %d picons no usados a %s?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "¿Mover los %d picons a %s?"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"No se encontraron canales en los bouquets.\n"
+"Cree un bouquet con sus canales o revise bouquets, IPTV y radio en la configuración (MENU)."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Elegir los bouquets"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Bouquets:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d de %d"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Radio"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Todos / ninguno"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Última descarga:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr ""
+"Descargar todos los picons del set (no solo los canales de los bouquets):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Excluir canales de radio:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Descargar solo picons nuevos y modificados:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Mover los picons eliminados a la subcarpeta \"removed\":"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Sin cambios: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "sin cambios: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Movidos a %s: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Seleccionar servidor:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Seleccionar unidad"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Seleccionar ruta"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Seleccionar canal para el picon"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Nombre del canal (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Referencia de servicio (todas las imágenes)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Fijar / quitar picon estándar"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Mostrar grupo: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Mostrar picon aleatorio"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Tamaño"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Tamaño: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Omitidos: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Servidor no disponible temporalmente"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Picon estándar: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Correctos: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "no está instalado."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Descargando los picons"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} de {total} - cargados: {loaded}, no encontrados: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlinks: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Los canales sin picon están en %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Bouquet picon editor"
+msgstr "Editor de picons de bouquets"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Referencia de servicio"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Copiar picon"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Insertar picon"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Solo sin picon"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Borrar picon"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Canales: %d, sin picon: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Todos los canales"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "sin picon"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Bouquet:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "%d canales usan este picon"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Copiado:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Este canal no tiene picon."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "¿Guardar el picon de %s para %s?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Error al guardar %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "¿Borrar el picon %s?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Error al borrar %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Guardar los picons de todos los canales como:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"¿Guardar los picons de %d canales como \"%s\"?\n"
+"Se borrarán los archivos de picon que ya no necesite ningún canal."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Espere por favor..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Picons guardados: %d\n"
+"Eliminados: %d\n"
+"Errores: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Omitir el bouquet \"Last Scanned\":"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr ""
+"Guardar una sola vez el picon que comparten varios canales (symlinks):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Ocultar ventana"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Para la descarga:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Ayuda"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "El servidor del que viene la lista de sets de picons."
+
+#: ../plugin.py:2631
+msgid ""
+"Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr ""
+"Mostrar solo los sets de picons de este grupo (satélite, cable, terrestre)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Mostrar solo los sets de picons de este tamaño de picon."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Mostrar solo los sets de picons de este creador."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Mostrar solo los sets de picons de esta profundidad de color."
+
+#: ../plugin.py:2635
+msgid ""
+"Show only the picon sets updated within the last X days (0: all). The logo "
+"sets are always shown."
+msgstr ""
+"Mostrar solo los sets de picons actualizados en los últimos X días (0: "
+"todos). Los sets de logos se muestran siempre."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the"
+" plugin is closed."
+msgstr ""
+"Sí: los filtros de arriba se conservan para el próximo inicio. No: valen "
+"hasta cerrar el plugin."
+
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Los canales stream (IPTV) no reciben picons, y al eliminar picons no usados "
+"se conservan los suyos."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Los bouquets de radio no reciben picons."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Los canales encontrados en la última búsqueda no reciben picons."
+
+#: ../plugin.py:2647
+msgid ""
+"Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Los canales que el control parental oculta en la lista de canales también "
+"reciben picons."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr ""
+"Todos los picons del set, también para canales que no están en ningún "
+"bouquet."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only "
+"checked with the server, not loaded again."
+msgstr ""
+"Si el mismo set ya está en la carpeta, los picons sin cambios solo se "
+"comprueban con el servidor, no se descargan de nuevo."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"Los nombres de archivo con los que se guardan los picons de sets por nombre "
+"de canal. La referencia de servicio funciona con cualquier imagen."
+
+#: ../plugin.py:2651
+msgid ""
+"Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Los canales que comparten un picon reciben un enlace a un único archivo en "
+"lugar de una copia cada uno."
+
+#: ../plugin.py:2654
+msgid ""
+"The picons of these channels count as used when removing unused picons."
+msgstr ""
+"Los picons de estos canales cuentan como usados al eliminar picons no "
+"usados."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Los picons eliminados se mueven a la subcarpeta \"removed\" de la carpeta de"
+" picons en lugar de borrarse."
+
+#: ../plugin.py:2658
+msgid ""
+"A log of the downloads with times: into the enigma2 log or into a file."
+msgstr ""
+"Un log de las descargas con tiempos: en el log de enigma2 o en un archivo."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr ""
+"Un archivo de log más grande se renombra a <archivo>.1 y se empieza uno "
+"nuevo."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Estilo de picon"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Fondo:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Efecto espejo:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Reducir colores (archivos más pequeños):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Para reducir los colores se necesita pngquant. ¿Instalarlo ahora?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "efecto espejo"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 colores"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "no"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Estilo de picon:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "no para este set (fondo propio)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Con el estilo"
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Menos colores: para cada set, los picons ocupan mucho menos espacio "
+"(pngquant, se instala cuando hace falta)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"El estilo se aplica a los picons al descargarlos. Otro estilo vuelve a "
+"descargar todos los picons del set."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Guardar"
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Los picons de este set son transparentes: reciben el estilo."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "No hay picon de vista previa de este set."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Set:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "como el set"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Picon del canal"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Picon de ejemplo del set"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Logo transparente"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Tamaño de picon:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Picon de vista previa:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Tamaño de picon: los picons se escalan a este tamaño (p. ej. picons más "
+"pequeños para un skin pequeño)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Más"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Más: eliminar picons no usados, estilo de picon, bouquets, actualizar las "
+"carpetas de picons"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Actualizar ahora las carpetas de picons"
+
+#: ../plugin.py:1365
+msgid ""
+"No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Ninguna carpeta de picons contiene un set descargado con esta versión del "
+"plugin."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Ya hay una descarga en curso."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Actualizando las carpetas de picons..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "error"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Carpetas de picons actualizadas"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Actualización disponible:"
+
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Actualización disponible: %d picons"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr ""
+"Las carpetas de picons se están actualizando en segundo plano. Inténtelo más"
+" tarde."
+
+#: ../plugin.py:2022
+#, python-format
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"Solo hay %s libres en la carpeta de picons, los picons necesitan unos %s.\n"
+"¿Descargar de todos modos?"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "no hay picons para descargar"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "no hay espacio suficiente"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "cancelado"
+
+#: ../plugin.py:3365
+#, python-format
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d cargados, %d sin cambios, %d no encontrados"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: actualizar las carpetas de picons"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "botón azul"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Unidad no montada"
+
+#: ../plugin.py:1364
+msgid ""
+"Background (colour with finish and texture, template or graphic of your "
+"own), logo effects, mirror and glass effect, shape and frame, picon size and "
+"fewer colors, with a before / after preview of the picons of the channels. "
+"The style is given to the picons while downloading."
+msgstr ""
+"Fondo (color con acabado y textura, plantilla o gráfico propio), efectos del "
+"logo, efecto espejo y cristal, forma y marco, tamaño de los picons y menos "
+"colores, con una vista previa antes / después de los picons de los canales. "
+"El estilo se aplica a los picons al descargarlos."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "Los bouquets cuyos canales reciben picons: todos o los que elija."
+
+#: ../plugin.py:1368
+msgid ""
+"Every picon folder the plugin downloaded a set into gets the new and changed"
+" picons of its set, in its picon style (several picon folders of openATV "
+"each with its own set). The Scheduler (Menu > Timers > Scheduler) does it "
+"regularly: function \"PiconManager: update the picon folders\"."
+msgstr ""
+"Cada carpeta de picons en la que el plugin descargó un set recibe los picons"
+" nuevos y modificados de su set, con su estilo de picon (varias carpetas de "
+"picons de openATV, cada una con su propio set). El Programador (Menú > "
+"Temporizadores > Programador) lo hace de forma regular: función "
+"\"PiconManager: actualizar las carpetas de picons\"."
+
+#: ../plugin.py:1367
+msgid ""
+"Every channel of the bouquets with its picon: without picon in red, own "
+"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
+"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
+"view. Yellow: only without picon or only odd picons. OK: next channel "
+"without picon. MENU: search the picon in all sources, picon style for one "
+"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"channel, other name format."
+msgstr ""
+"Cada canal de los bouquets con su picon: sin picon en rojo, picons propios "
+"en azul (las descargas los conservan). Copiar, insertar y eliminar picons, "
+"deshacer los últimos cambios. EPG: agrupado por bouquet, CH+ / CH-: bouquet "
+"siguiente. 0: vista cuadrícula. Amarillo: solo sin picon o solo picons "
+"anómalos. OK: siguiente canal sin picon. MENU: buscar el picon en todas las "
+"fuentes, estilo de picon para un picon, imagen propia, marca de picon "
+"propio, logos IPTV, ir al bouquet, buscar canal, otro formato de nombre."
+
+#: ../plugin.py:1369
+msgid ""
+"Lists the picons of the picon folder no channel uses and deletes them or "
+"moves them to the subfolder \"removed\"."
+msgstr ""
+"Lista los picons de la carpeta de picons que ningún canal usa y los borra o "
+"los mueve a la subcarpeta \"removed\"."
+
+#: ../plugin.py:2184
+#, python-format
+msgid "Download failed (network or drive): %d"
+msgstr "Descarga fallida (red o unidad): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "omitido"
+
+msgid "Colour"
+msgstr "Color"
+
+msgid "Colour:"
+msgstr "Color:"
+
+msgid "Opacity:"
+msgstr "Opacidad:"
+
+msgid "Glass effect:"
+msgstr "Efecto cristal:"
+
+msgid "Padding:"
+msgstr "Margen del logo:"
+
+msgid "Logo up / down:"
+msgstr "Logo arriba / abajo:"
+
+msgid "Reflection strength:"
+msgstr "Intensidad del reflejo:"
+
+msgid "Reflection height:"
+msgstr "Altura del reflejo:"
+
+msgid "rounded corners"
+msgstr "esquinas redondeadas"
+
+msgid "glass effect"
+msgstr "efecto cristal"
+
+msgid "as the background"
+msgstr "como el fondo"
+
+msgid "own"
+msgstr "propio"
+
+msgid "weak"
+msgstr "débil"
+
+msgid "medium"
+msgstr "medio"
+
+msgid "strong"
+msgstr "fuerte"
+
+msgid "Black"
+msgstr "Negro"
+
+msgid "Dark grey"
+msgstr "Gris oscuro"
+
+msgid "Grey"
+msgstr "Gris"
+
+msgid "Light grey"
+msgstr "Gris claro"
+
+msgid "White"
+msgstr "Blanco"
+
+msgid "Midnight blue"
+msgstr "Azul medianoche"
+
+msgid "Navy"
+msgstr "Azul marino"
+
+msgid "Royal blue"
+msgstr "Azul real"
+
+msgid "Teal"
+msgstr "Verde azulado"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Olive"
+msgstr "Oliva"
+
+msgid "Red"
+msgstr "Rojo"
+
+msgid "Wine red"
+msgstr "Rojo vino"
+
+msgid "Orange"
+msgstr "Naranja"
+
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Silver"
+msgstr "Plata"
+
+msgid "Sky blue"
+msgstr "Azul cielo"
+
+msgid "Turquoise"
+msgstr "Turquesa"
+
+msgid "Dark green"
+msgstr "Verde oscuro"
+
+msgid "Lime"
+msgstr "Verde lima"
+
+msgid "Dark red"
+msgstr "Rojo oscuro"
+
+msgid "Brown"
+msgstr "Marrón"
+
+msgid "Bronze"
+msgstr "Bronce"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Gold"
+msgstr "Oro"
+
+msgid "Lavender"
+msgstr "Lavanda"
+
+msgid "Anthracite"
+msgstr "Antracita"
+
+msgid "Cream"
+msgstr "Crema"
+
+msgid "Steel blue"
+msgstr "Azul acero"
+
+msgid "Ice blue"
+msgstr "Azul hielo"
+
+msgid "Cyan"
+msgstr "Cian"
+
+msgid "Petrol"
+msgstr "Petróleo"
+
+msgid "Mint"
+msgstr "Menta"
+
+msgid "Emerald"
+msgstr "Esmeralda"
+
+msgid "Burgundy"
+msgstr "Burdeos"
+
+msgid "Coral"
+msgstr "Coral"
+
+msgid "Amber"
+msgstr "Ámbar"
+
+msgid "Copper"
+msgstr "Cobre"
+
+msgid "Plum"
+msgstr "Ciruela"
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "El color del fondo y su opacidad."
+
+msgid ""
+"How strong and how high the reflection below the logo is (of the logo "
+"height)."
+msgstr ""
+"La intensidad y la altura del reflejo bajo el logo (respecto a la altura del"
+" logo)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr ""
+"Mueve el logo hacia arriba (-) o hacia abajo (+), respecto a la altura del "
+"picon."
+
+msgid ""
+"The room around the logo, of the picon size; \"as the background\" uses the "
+"room of the template. The logo is placed without its transparent edges: "
+"every logo of the set fills the same room."
+msgstr ""
+"El espacio alrededor del logo, respecto al tamaño del picon; \"como el "
+"fondo\" usa el espacio de la plantilla. El logo se coloca sin sus bordes "
+"transparentes: todos los logos del set ocupan el mismo espacio."
+
+msgid "Remove a white background:"
+msgstr "Quitar un fondo blanco:"
+
+msgid "without white background"
+msgstr "sin fondo blanco"
+
+msgid "dark parts light"
+msgstr "partes oscuras claras"
+
+msgid ""
+"Logos on a white background (often logos of IPTV providers) get a "
+"transparent background: then they get the background, mirror and glass of "
+"the style like transparent logos."
+msgstr ""
+"Los logos sobre fondo blanco (a menudo logos de proveedores IPTV) reciben un"
+" fondo transparente: así reciben el fondo, el espejo y el cristal del estilo"
+" como los logos transparentes."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Elegir un picon para %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr "Primero copie un picon con el botón rojo (o elija uno con MENU)."
+
+#, python-format
+msgid ""
+"IPTV logos loaded: %d\n"
+"Without logo: %d\n"
+"Errors: %d"
+msgstr ""
+"Logos IPTV cargados: %d\n"
+"Sin logo: %d\n"
+"Errores: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "Logos IPTV: %d de %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "IZQUIERDA / DERECHA: página"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Cargar el logo de este canal IPTV"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Cargar los logos de los canales IPTV sin picon (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Ningún canal IPTV de un proveedor Xtream Codes sin picon."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Guardar los picons de todos los canales como ..."
+
+#, python-format
+msgid ""
+"Load the logos of %d IPTV channels into %s?\n"
+"EXIT stops the download."
+msgstr ""
+"¿Cargar los logos de %d canales IPTV en %s?\n"
+"EXIT detiene la descarga."
+
+msgid "Stopping..."
+msgstr "Deteniendo..."
+
+msgid "Other picon folder"
+msgstr "Otra carpeta de picons"
+
+msgid "Other folder ..."
+msgstr "Otra carpeta ..."
+
+msgid "Picon folder"
+msgstr "Carpeta de picons"
+
+msgid "Graphic of your own"
+msgstr "Gráfico propio"
+
+msgid "none found"
+msgstr "no se encontró ninguno"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Satin"
+msgstr "Satinado"
+
+msgid "High gloss"
+msgstr "Alto brillo"
+
+msgid "Metallic"
+msgstr "Metalizado"
+
+msgid "Chrome"
+msgstr "Cromo"
+
+msgid "Linear gradient"
+msgstr "Degradado lineal"
+
+msgid "Radial gradient"
+msgstr "Degradado radial"
+
+msgid "Mother of pearl"
+msgstr "Nácar"
+
+msgid "Holographic"
+msgstr "Holográfico"
+
+msgid "Chameleon"
+msgstr "Camaleón"
+
+msgid "Brushed"
+msgstr "Cepillado"
+
+msgid "Linen"
+msgstr "Lino"
+
+msgid "Leather"
+msgstr "Cuero"
+
+msgid "Hammered"
+msgstr "Martillado"
+
+msgid "Mosaic"
+msgstr "Mosaico"
+
+msgid "Honeycomb"
+msgstr "Panal"
+
+msgid "Dots"
+msgstr "Puntos"
+
+msgid "Stripes"
+msgstr "Rayas"
+
+msgid "Checkered"
+msgstr "Cuadros"
+
+msgid "Glitter"
+msgstr "Purpurina"
+
+msgid "Rust"
+msgstr "Óxido"
+
+msgid "Patina"
+msgstr "Pátina"
+
+msgid "Square"
+msgstr "Recto"
+
+msgid "Rounded"
+msgstr "Redondeado"
+
+msgid "Chamfered"
+msgstr "Biselado"
+
+msgid "Notched"
+msgstr "Con muescas"
+
+msgid "Pillow"
+msgstr "Cojín"
+
+msgid "Barrel"
+msgstr "Barril"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "Dos esquinas"
+
+msgid "Hexagon"
+msgstr "Hexágono"
+
+msgid "Slanted"
+msgstr "Inclinado"
+
+msgid "automatic"
+msgstr "automático"
+
+msgid "Shadow"
+msgstr "Sombra"
+
+msgid "Glow (neon)"
+msgstr "Brillo (neón)"
+
+msgid "Relief"
+msgstr "Relieve"
+
+msgid "Dark parts light"
+msgstr "Partes oscuras claras"
+
+msgid "Light parts dark"
+msgstr "Partes claras oscuras"
+
+msgid "Line"
+msgstr "Línea"
+
+msgid "3D edge"
+msgstr "Borde 3D"
+
+msgid "Vignette"
+msgstr "Viñeta"
+
+msgid "Frame"
+msgstr "Marco"
+
+msgid "Logo contrast"
+msgstr "Contraste del logo"
+
+msgid "Picons of the channels"
+msgstr "Picons de los canales"
+
+msgid "Previous picon"
+msgstr "Picon anterior"
+
+msgid "Next picon"
+msgstr "Picon siguiente"
+
+msgid "Page"
+msgstr "Página"
+
+msgid "Multi view"
+msgstr "Vista múltiple"
+
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Graphic:"
+msgstr "Gráfico:"
+
+msgid "Finish:"
+msgstr "Acabado:"
+
+msgid "Second colour:"
+msgstr "Segundo color:"
+
+msgid "Texture:"
+msgstr "Textura:"
+
+msgid "Vignette:"
+msgstr "Viñeta:"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo effect:"
+msgstr "Efecto del logo:"
+
+msgid "Glow colour:"
+msgstr "Color del brillo:"
+
+msgid "Logo contrast:"
+msgstr "Contraste del logo:"
+
+msgid "Also picons with a background of their own:"
+msgstr "También picons con fondo propio:"
+
+msgid "Glass graphic:"
+msgstr "Gráfico de cristal:"
+
+msgid "Shape and frame"
+msgstr "Forma y marco"
+
+msgid "Shape:"
+msgstr "Forma:"
+
+msgid "Strength:"
+msgstr "Intensidad:"
+
+msgid "Round the corners:"
+msgstr "Redondear las esquinas:"
+
+msgid "Frame:"
+msgstr "Marco:"
+
+msgid "Frame width:"
+msgstr "Ancho del marco:"
+
+msgid "Frame colour:"
+msgstr "Color del marco:"
+
+msgid "Frame finish:"
+msgstr "Acabado del marco:"
+
+msgid "Second frame colour:"
+msgstr "Segundo color del marco:"
+
+msgid "Frame opacity:"
+msgstr "Opacidad del marco:"
+
+msgid "Output"
+msgstr "Salida"
+
+msgid ""
+"Finish: the surface of the colour (satin, high gloss, metallic and chrome "
+"for gold, silver and bronze, gradients, mother of pearl, holographic, "
+"chameleon). Made on the receiver, for every colour and picon size."
+msgstr ""
+"Acabado: la superficie del color (satinado, alto brillo, metalizado y cromo "
+"para oro, plata y bronce, degradados, nácar, holográfico, camaleón). "
+"Generado en el receptor, para cada color y tamaño de picon."
+
+msgid ""
+"A frame inside the edge of the picon, along its shape, with a colour, finish"
+" and opacity of its own; the logo is placed inside it. Also for picons with "
+"a background of their own."
+msgstr ""
+"Un marco por dentro del borde del picon, siguiendo su forma, con color, "
+"acabado y opacidad propios; el logo se coloca dentro. También para picons "
+"con fondo propio."
+
+msgid ""
+"PNG files in /etc/enigma2/PiconManager/backgrounds and "
+"/etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the "
+"picon size."
+msgstr ""
+"Archivos PNG en /etc/enigma2/PiconManager/backgrounds y "
+"/etc/enigma2/PiconManager/glass (o los de E2Piconizer), escalados al tamaño "
+"del picon."
+
+msgid ""
+"The picon the preview shows. Picons of the channels: the picons of the "
+"channels of your bouquets in this set, yellow / blue or CH- / CH+ page "
+"through them, key 0 shows 4 or 6 at a time."
+msgstr ""
+"El picon que muestra la vista previa. Picons de los canales: los picons de "
+"los canales de sus bouquets en este set, amarillo / azul o CH- / CH+ para "
+"pasar de uno a otro, la tecla 0 muestra 4 o 6 a la vez."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Color: un fondo de un solo color, con acabado y textura."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Alto brillo y efecto cristal juntos dan un doble brillo."
+
+msgid ""
+"The second colour of a gradient or of the chameleon; automatic: a lighter "
+"shade (another hue for the chameleon)."
+msgstr ""
+"El segundo color de un degradado o del camaleón; automático: un tono más "
+"claro (otro matiz para el camaleón)."
+
+msgid ""
+"A texture or pattern on the colour: brushed, linen, leather, hammered, "
+"mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With "
+"fewer colors the picons get larger with a texture."
+msgstr ""
+"Una textura o patrón sobre el color: cepillado, lino, cuero, martillado, "
+"mosaico, panal, puntos, rayas, cuadros, purpurina, óxido, pátina. Con menos "
+"colores, los picons con textura ocupan más."
+
+msgid ""
+"The background darker to its edges (along the shape): the logo stands out."
+msgstr ""
+"El fondo más oscuro hacia los bordes (siguiendo la forma): el logo destaca."
+
+msgid ""
+"Shadow: a soft shadow below the logo. Glow: a neon light around the logo in "
+"a colour of its own. Relief: the logo raised, with light and shadow edges. "
+"These take some time for every picon."
+msgstr ""
+"Sombra: una sombra suave bajo el logo. Brillo: una luz de neón alrededor del"
+" logo con color propio. Relieve: el logo en relieve, con bordes de luz y "
+"sombra. Estos efectos tardan algo de tiempo por cada picon."
+
+msgid "The colour of the glow around the logo."
+msgstr "El color del brillo alrededor del logo."
+
+msgid ""
+"Dark parts light: black and dark grey text and outlines of a logo get white "
+"on a dark background. Light parts dark: white and light grey text gets dark "
+"on a light background. Automatic: as the background is. Coloured parts stay "
+"as they are, also text in a coloured box of the logo."
+msgstr ""
+"Partes oscuras claras: el texto y los contornos negros y gris oscuro de un "
+"logo se vuelven blancos sobre un fondo oscuro. Partes claras oscuras: el "
+"texto blanco y gris claro se vuelve oscuro sobre un fondo claro. Automático:"
+" según el fondo. Las partes de color quedan como están, también el texto en "
+"un recuadro de color del logo."
+
+msgid ""
+"Picons with a background of their own get the mirror effect too: the whole "
+"picon gets smaller and is reflected, on the background of the style (or "
+"transparent)."
+msgstr ""
+"Los picons con fondo propio también reciben el efecto espejo: todo el picon "
+"se reduce y se refleja, sobre el fondo del estilo (o transparente)."
+
+msgid ""
+"A glass graphic over the picon; \"as the background\" uses the one of the "
+"template."
+msgstr ""
+"Un gráfico de cristal sobre el picon; \"como el fondo\" usa el de la "
+"plantilla."
+
+msgid ""
+"With a frame or a shape the room counts from the inside of the frame; the "
+"logo never gets cut by the shape."
+msgstr ""
+"Con un marco o una forma, el espacio se cuenta desde el interior del marco; "
+"la forma nunca corta el logo."
+
+msgid ""
+"The shape of the picon: rounded, chamfered, notched corners, pillow (sides "
+"pressed in), barrel (sides bulging), squircle, two corners, hexagon, "
+"slanted. For picons on a background and for picons with a background of "
+"their own; outside the shape the picon is transparent (the skin shows "
+"there)."
+msgstr ""
+"La forma del picon: esquinas redondeadas, biseladas o con muescas, cojín "
+"(lados hundidos), barril (lados abombados), squircle, dos esquinas, "
+"hexágono, inclinado. Para picons sobre un fondo y para picons con fondo "
+"propio; fuera de la forma el picon es transparente (ahí se ve el skin)."
+
+msgid ""
+"How strong the shape is: the radius or size of the corners, how far the "
+"sides bend."
+msgstr ""
+"La intensidad de la forma: el radio o tamaño de las esquinas, cuánto se "
+"curvan los lados."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Las esquinas en punta del cojín y del barril, redondeadas."
+
+msgid ""
+"Line: a flat frame. 3D edge: a raised frame, lit from the top left. The "
+"template \"transparent frame\" has a frame of its own."
+msgstr ""
+"Línea: un marco plano. Borde 3D: un marco en relieve, iluminado desde arriba"
+" a la izquierda. La plantilla \"transparent frame\" tiene un marco propio."
+
+msgid "Gradients can show slight steps then."
+msgstr "Los degradados pueden mostrar entonces ligeros escalones."
+
+msgid "No picons of the channels"
+msgstr "No hay picons de los canales"
+
+msgid "Single view"
+msgstr "Vista individual"
+
+msgid ""
+"This picon has a background of its own: it gets only the shape, the frame "
+"and (when chosen) the mirror effect."
+msgstr ""
+"Este picon tiene fondo propio: solo recibe la forma, el marco y (si se "
+"elige) el efecto espejo."
+
+msgid ""
+"The background is for transparent picons (logos without a background of "
+"their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own keep it; shape and "
+"frame apply to them too."
+msgstr ""
+"El fondo es para picons transparentes (logos sin fondo propio, p. ej. los "
+"sets transparentes de picons/picons y el PiconsUpdater). Los picons con "
+"fondo propio lo conservan; la forma y el marco también se les aplican."
+
+msgid ""
+"A reflection below the logo, for transparent picons (logos without a "
+"background of their own). Picons with a background of their own get it with "
+"\"Also picons with a background of their own\"."
+msgstr ""
+"Un reflejo bajo el logo, para picons transparentes (logos sin fondo propio)."
+" Los picons con fondo propio lo reciben con \"También picons con fondo "
+"propio\"."
+
+msgid ""
+"The picons of this set have a background of their own: they keep it. Shape, "
+"frame, size and fewer colours apply to them, the mirror effect with \"Also "
+"picons with a background of their own\"."
+msgstr ""
+"Los picons de este set tienen fondo propio: lo conservan. La forma, el "
+"marco, el tamaño y menos colores se les aplican, el efecto espejo con "
+"\"También picons con fondo propio\"."
+
+msgid "partly for this set (background of its own)"
+msgstr "solo en parte para este set (fondo propio)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (%d canales, %d sin picon)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(en %d bouquets)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Un picon que ya tiene el estilo de picon lo recibe una segunda vez."
+
+msgid "After"
+msgstr "Después"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Todos los canales / solo sin picon / solo picons anómalos"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Editor de picons de bouquets agrupado por bouquets:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Elija una imagen (PNG, JPG ...), p. ej. en una memoria USB. Se escala al tamaño de picon de la carpeta."
+
+msgid "Copy the picon of the channel"
+msgstr "Copiar el picon del canal"
+
+msgid "Delete the picon of the channel"
+msgstr "Borrar el picon del canal"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Error: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "VERDE guarda este picon como picon propio del canal: las descargas no lo reemplazan."
+
+msgid "Give this picon the picon style"
+msgstr "Aplicar el estilo de picon a este picon"
+
+msgid "Go to bouquet"
+msgstr "Ir al bouquet"
+
+msgid "Grid view"
+msgstr "Vista cuadrícula"
+
+msgid "Grid view / list view"
+msgstr "Vista cuadrícula / vista de lista"
+
+msgid "Group by bouquets on / off"
+msgstr "Agrupar por bouquets sí / no"
+
+msgid "Group by bouquets: off"
+msgstr "Agrupar por bouquets: no"
+
+msgid "Group by bouquets: on"
+msgstr "Agrupar por bouquets: sí"
+
+msgid "It is an own picon."
+msgstr "Es un picon propio."
+
+msgid "List view"
+msgstr "Vista de lista"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Marcar como picon propio (las descargas lo conservan)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Más: elegir o buscar un picon, estilo de picon, imagen propia, deshacer, bouquets, buscar"
+
+msgid "Next bouquet"
+msgstr "Bouquet siguiente"
+
+msgid "Next channel without picon"
+msgstr "Siguiente canal sin picon"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "No se encontró ningún canal: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "No se muestra ningún canal de este bouquet (filtro)."
+
+msgid "No picon found for this channel."
+msgstr "No se encontró ningún picon para este canal."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Picons anómalos: %d"
+
+msgid "Odd:"
+msgstr "Anómalo:"
+
+msgid "Only odd picons"
+msgstr "Solo anómalos"
+
+msgid "Own picon: downloads keep it"
+msgstr "Picon propio: las descargas lo conservan"
+
+msgid "Own picon: remove the mark"
+msgstr "Picon propio: quitar la marca"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Picons propios conservados: %d"
+
+msgid "Picon of all sources"
+msgstr "Picon de todas las fuentes"
+
+msgid "Picon style for one picon"
+msgstr "Estilo para un solo picon"
+
+msgid "Picons of all sources"
+msgstr "Picons de todas las fuentes"
+
+msgid "Picture of your own"
+msgstr "Imagen propia"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Imagen propia para %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Bouquet anterior"
+
+msgid "Save the copied picon for the channel"
+msgstr "Guardar el picon copiado para el canal"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Buscar de nuevo: %s"
+
+msgid "Search channel"
+msgstr "Buscar canal"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Buscar el picon de %s en todas las fuentes"
+
+msgid "Set of the picon folder"
+msgstr "Set de la carpeta de picons"
+
+msgid "Source:"
+msgstr "Fuente:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "El editor de picons de bouquets muestra cada bouquet con sus canales (un canal que está en varios bouquets aparece en cada uno). La tecla EPG del editor también lo cambia."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "El picon del canal se busca en el set de la carpeta de picons, los sets del PiconBrowser, el PiconsUpdater y los logos de los OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Este archivo no es una imagen."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Deshacer: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Deshecho: %s"
+
+msgid "With style"
+msgstr "Con estilo"
+
+msgid "Without style"
+msgstr "Sin estilo"
+
+msgid "another size"
+msgstr "otro tamaño"
+
+msgid "broken (no PNG picture)"
+msgstr "dañado (no es imagen PNG)"
+
+msgid "not transparent"
+msgstr "no transparente"
+
+msgid "transparent"
+msgstr "transparente"
+
+msgid "very small"
+msgstr "muy pequeño"
+
+msgid "Every channel has a picon."
+msgstr "Cada canal tiene un picon."
+
+msgid ""
+"No odd picons: every picon has the usual size and transparency, none is "
+"broken or very small."
+msgstr ""
+"Ningún picon anómalo: cada picon tiene el tamaño y la transparencia "
+"habituales, ninguno está dañado ni es muy pequeño."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Escalado de %s al tamaño de picon de la carpeta"
+
+msgid "Picon style for this picon"
+msgstr "Estilo de picon para este picon"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Este estilo es solo para este picon: tus ajustes del estilo de picon no cambian."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "¿Reemplazar el picon de %s por el logo del canal IPTV?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "No se puede guardar el picon para deshacer (¿sin espacio?). ¿Borrarlo de todos modos?"
+
+msgid "The picon the preview shows."
+msgstr "El picon que muestra la vista previa."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "%d estilos exportados a %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "%d estilos importados."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s no es un archivo de estilo."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d sets)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Tras una búsqueda de canales o un cambio en los bouquets, un mensaje nombra los canales nuevos de los bouquets de descarga que no tienen picon en la carpeta de picons; sí abre el editor de picons de bouquets con los canales sin picon."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Todos los bouquets"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Borrar un estilo..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "¿Borrar el estilo \"%s\"?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Error al escribir %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Exportar los estilos"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Importar estilos"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Cargar estilo:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: guardar, cargar, exportar e importar estilos."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Nombre del estilo"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Canales nuevos sin picon: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "No hay archivos de estilo (%s...json) en %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "No usado (no existe en este receptor, en su lugar el valor por defecto): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Avisar de canales nuevos sin picon:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "¿Abrir el editor de picons de bouquets?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Estilos de picon"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "¿Reemplazar el estilo \"%s\"?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Guardar estilo como..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Sets de la carpeta de picons"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Sets de la carpeta de picons: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Estilo \"%s\" guardado."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "La carpeta de picons tiene los picons de varios sets, cada uno para sus bouquets (una descarga para algunos bouquets conserva el set y el estilo de los demás). La actualización de las carpetas de picons carga cada set para sus bouquets; un canal presente en varios de ellos recibe el picon del set más reciente."
