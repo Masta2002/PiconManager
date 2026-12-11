@@ -10,7 +10,7 @@ from os.path import getmtime, getsize, isfile, join
 from re import compile as re_compile
 from shutil import which
 from subprocess import DEVNULL, run
-from threading import get_ident, Lock
+from threading import get_ident, RLock
 from time import monotonic
 
 try:
@@ -19,6 +19,10 @@ try:
 	FLIP = getattr(Image, "Transpose", Image).FLIP_TOP_BOTTOM
 except ImportError:
 	Image = None
+
+from .piconeffects import (
+	FINISHES, SHAPES, SHAPES_ROUND, TEXTURES, applyMask, background as effectBackground, darkenLight, frameLayer,
+	glowLayer, insideScale, neutralParts, relief, rgb, roundedRect, shadowLayer, shapeMask, vignette, vignetteFactor)
 
 # the templates folder of the PiconManager repository: the backgrounds and glass effects of the PiconsUpdater and of
 # E2_Piconizer (credits in templates/README.md); not in the plugin package
@@ -93,12 +97,20 @@ MIRROR_DEFAULT = ("2", "33")  # the mirror effect of version 2.7.4
 # mirror_<strength>_<size>; size: "" | one of SIZES; corners: radius in % of the picon height; padding: "" (as the
 # background) | space around the logo in % of the picon size; offset: logo up (-) / down (+) in % of the picon
 # height; glass: "" (as the background) | "none" | key of GLASSES | file_<name> (glass graphics of your own);
-# nowhite: a white background of a picon removed (the logo gets the style then); brighten: neutral dark parts of a
-# logo white on a dark background
-Style = namedtuple("Style", "background mirror reduce size corners padding offset glass nowhite brighten")
-NO_STYLE = Style("", "", False, "", 0, "", 0, "", False, False)
+# nowhite: a white background of a picon removed (the logo gets the style then); brighten: the logo contrast, "" |
+# "light" (neutral dark parts of a logo white on a dark background, True of 2.7.5) | "dark" (neutral light parts dark
+# on a light background) | "auto" (as the background is); finish, color2 (RRGGBB, "" automatic), texture: of a colour
+# background (piconeffects); vignette: the background darker to its edges; logofx: "" | "shadow" | "relief" |
+# "glow_RRGGBB"; mirrorall: the mirror effect also for picons with a background of their own; shape: "" (rounded with
+# corners) | one of SHAPES, its strength in corners (half the strength %: the radius of 2.7.5); shaperound: pointed
+# corners of the shape rounded; frame: "" | "<line|bevel>_<width %>_<RRGGBBAA>_<finish|flat>_<RRGGBB|auto>"
+Style = namedtuple("Style", "background mirror reduce size corners padding offset glass nowhite brighten finish color2 texture vignette logofx "
+	"mirrorall shape shaperound frame", defaults=("", "", "", False, "", False, "", False, ""))
+NO_STYLE = Style("", "", False, "", 0, "", 0, "", False, "")
+FRAME = re_compile(r"^(line|bevel)_(\d{1,2})_([0-9A-F]{8})_([a-z]+)_([0-9A-F]{6}|auto)$")
+HEX6 = re_compile(r"^[0-9A-F]{6}$")
 
-_lock = Lock()
+_lock = RLock()  # RLock: a generated image may use another one (logoRoom -> pictureMasks)
 _templates = {}  # url or (path, time): RGBA image (None when it could not be loaded)
 
 
@@ -137,21 +149,48 @@ def mirrorParams(mirror):
 
 
 def logoStyled(style):
-	"""True when the logo gets placed (background, mirror or glass): only for transparent picons."""
-	return bool(style.background or style.mirror or (style.glass and style.glass != "none"))
+	"""True when the logo gets placed (background, mirror, glass or a logo effect): only for transparent picons (and
+	with mirrorall the picons with a background of their own)."""
+	return bool(style.background or style.mirror or (style.glass and style.glass != "none") or style.logofx or style.frame)
+
+
+def logoOnlyParts(style):
+	"""True when the style has parts only transparent picons get: background (with mirrorall the picons with a
+	background of their own get it too), mirror without mirrorall, glass, logo effect."""
+	mirrorAll = style.mirror and style.mirrorall
+	return bool((style.background and not mirrorAll) or (style.mirror and not mirrorAll) or (style.glass and style.glass != "none") or style.logofx)
+
+
+def shaped(style):
+	"""True when the picon gets a shape (rounded corners of 2.7.5 included) or a frame."""
+	return bool(style.corners or style.frame)
 
 
 def styleActive(style):
-	return bool(logoStyled(style) or style.reduce or style.size in SIZES or style.corners or style.nowhite or style.brighten)
+	return bool(logoStyled(style) or style.reduce or style.size in SIZES or shaped(style) or style.nowhite or style.brighten)
+
+
+def _shapeTag(style):
+	if not style.corners:
+		return ""
+	if style.shape in ("", "rounded"):
+		return f"corners_{style.corners}"  # the rounded corners of 2.7.5 keep their tag
+	return f"shape_{style.shape}_{style.corners}" + ("_r" if style.shaperound and style.shape in SHAPES_ROUND else "")
 
 
 def styleTag(style):
 	"""The style for the set marker ("" without one): another style loads every picon again. "crop": the logo is
-	placed without its transparent edges (since 2.7.5), the styled picons of older versions are loaded again."""
+	placed without its transparent edges (since 2.7.5), the styled picons of older versions are loaded again. The
+	options of 2.7.7 are only in the tag when they are used (the sets of older versions are not loaded again)."""
+	contrast = {"light": "brighten", "dark": "contrast_dark", "auto": "contrast_auto"}.get(style.brighten, "")
 	parts = [style.background, style.mirror, "reduce" if style.reduce else "", style.size if style.size in SIZES else "",
-		f"corners_{style.corners}" if style.corners else "", f"pad_{style.padding}" if style.padding != "" else "",
+		_shapeTag(style), f"pad_{style.padding}" if style.padding != "" else "",
 		f"offset_{style.offset}" if style.offset else "", f"glass_{style.glass}" if style.glass else "",
-		"nowhite" if style.nowhite else "", "brighten" if style.brighten else "", "crop" if logoStyled(style) else ""]
+		"nowhite" if style.nowhite else "", contrast, "crop" if logoStyled(style) else "",
+		f"finish_{style.finish}" if style.finish else "", f"color2_{style.color2}" if style.color2 else "",
+		f"texture_{style.texture}" if style.texture else "", "vignette" if style.vignette else "",
+		f"fx_{style.logofx}" if style.logofx else "", "mirrorall" if style.mirrorall and style.mirror else "",
+		f"frame_{style.frame}" if style.frame else ""]
 	parts = [x for x in parts if x]
 	return "#" + ",".join(parts) if parts else ""
 
@@ -178,12 +217,33 @@ def parseStyleTag(url):
 			values["background"] = part
 		elif part == "mirror" or MIRROR.match(part):
 			values["mirror"] = part
-		elif part in ("reduce", "nowhite", "brighten"):
+		elif part in ("reduce", "nowhite"):
 			values[part] = True
+		elif part == "brighten":
+			values["brighten"] = "light"
+		elif part in ("contrast_dark", "contrast_auto"):
+			values["brighten"] = part[9:]
 		elif part in SIZES:
 			values["size"] = part
 		elif part.startswith("corners_") and _number(part[8:], 1, 50):
 			values["corners"] = _number(part[8:], 1, 50)
+		elif part.startswith("shape_"):
+			fields = part[6:].split("_")
+			if fields[0] in SHAPES and len(fields) > 1 and _number(fields[1], 1, 50):
+				values["shape"], values["corners"] = fields[0], _number(fields[1], 1, 50)
+				values["shaperound"] = fields[2:] == ["r"]
+		elif part.startswith("finish_") and part[7:] in FINISHES:
+			values["finish"] = part[7:]
+		elif part.startswith("color2_") and HEX6.match(part[7:]):
+			values["color2"] = part[7:]
+		elif part.startswith("texture_") and part[8:] in TEXTURES:
+			values["texture"] = part[8:]
+		elif part in ("vignette", "mirrorall"):
+			values[part] = True
+		elif part in ("fx_shadow", "fx_relief") or (part.startswith("fx_glow_") and HEX6.match(part[8:])):
+			values["logofx"] = part[3:]
+		elif part.startswith("frame_") and FRAME.match(part[6:]):
+			values["frame"] = part[6:]
 		elif part.startswith("pad_") and _number(part[4:], 0, 40) is not None:
 			values["padding"] = str(_number(part[4:], 0, 40))
 		elif part.startswith("offset_") and _number(part[7:], -40, 40):
@@ -199,7 +259,7 @@ def pixelSize(size):
 
 def resizeImage(image, size):
 	"""(image scaled to the picon size (aspect kept, centered on a transparent picon), note for the log): the
-	image itself and "" when it has that size or the size is not one of SIZES."""
+	image itself and "" when it has that size or the size is not given as "220x132"."""
 	target = pixelSize(size)
 	if not target or image.size == target:
 		return image, ""
@@ -279,20 +339,12 @@ def _fit(image, width, height):
 
 def roundCorners(image, percent):
 	"""The image with rounded corners, the radius in % of its height (50: round ends); smooth edges from a mask
-	drawn 4 times larger (rectangles and circles: rounded_rectangle needs Pillow 8.2)."""
+	drawn 4 times larger."""
 	width, height = image.size
 	radius = min(height // 2, width // 2, int(height * percent / 100))
 	if radius < 1:
 		return image
-	w, h, r = width * 4, height * 4, radius * 4
-	mask = Image.new("L", (w, h), 0)
-	draw = ImageDraw.Draw(mask)
-	if w - 1 - r > r:  # not empty: radius of half the width / height
-		draw.rectangle((r, 0, w - 1 - r, h - 1), fill=255)
-	if h - 1 - r > r:
-		draw.rectangle((0, r, w - 1, h - 1 - r), fill=255)
-	for x, y in ((0, 0), (w - 1 - 2 * r, 0), (0, h - 1 - 2 * r), (w - 1 - 2 * r, h - 1 - 2 * r)):
-		draw.ellipse((x, y, x + 2 * r, y + 2 * r), fill=255)
+	mask = roundedRect(width * 4, height * 4, radius * 4)
 	result = image.copy()
 	result.putalpha(ImageChops.darker(image.getchannel("A"), mask.resize((width, height), LANCZOS)))
 	return result
@@ -346,10 +398,7 @@ def brightenDark(logo):
 	"""(logo, True) with its neutral dark parts (black / dark grey text and outlines) light grey to white, coloured
 	parts as they are; (logo, False) without such parts, and for a logo with a white panel of its own (its dark text
 	belongs on the panel)."""
-	r, g, b, a = logo.split()
-	high = ImageChops.lighter(ImageChops.lighter(r, g), b)
-	low = ImageChops.darker(ImageChops.darker(r, g), b)
-	neutral = _mask(ImageChops.subtract(high, low), lambda v: v <= 28)
+	high, low, neutral, a = neutralParts(logo)
 	opaque = _mask(a, lambda v: v > 128)
 	light = ImageChops.multiply(ImageChops.multiply(_mask(low, lambda v: v >= 200), neutral), opaque)
 	if _count(light) > 0.1 * max(1, _count(opaque)):
@@ -381,9 +430,59 @@ def isTransparent(path):
 		return None
 
 
-def _background(background, width, height, fetch):
+_generated = {}  # key: generated image (backgrounds, masks, frames of a style and size: made once per set)
+GENERATED_MAX = 24  # the style screen makes another key for every change
+
+
+def _cached(key, make):
+	"""A generated image of the key, made once (the download threads share it)."""
+	with _lock:
+		if key not in _generated:
+			if len(_generated) >= GENERATED_MAX:
+				_generated.pop(next(iter(_generated)))
+			_generated[key] = make()
+		return _generated[key]
+
+
+def frameParts(style):
+	"""(kind, width %, (r, g, b), opacity 0..255, finish, second colour or None) of the frame of the style."""
+	kind, width, color, finishKind, color2 = FRAME.match(style.frame).groups()
+	return kind, int(width), rgb(color[:6]), int(color[6:], 16), "" if finishKind == "flat" else finishKind, None if color2 == "auto" else rgb(color2)
+
+
+def pictureMasks(style, width, height):
+	"""(shape mask, frame layer or None, mask inside the frame) of the style in the picon size."""
+	def make():
+		mask = shapeMask(style.shape, 2 * style.corners, style.shaperound, width, height)
+		if not style.frame or not FRAME.match(style.frame):
+			return mask, None, mask
+		kind, frameWidth, color, opacity, finishKind, color2 = frameParts(style)
+		layer, inner = frameLayer(kind, frameWidth, color, finishKind if finishKind in FINISHES else "", color2, opacity, mask)
+		return mask, layer, inner
+	return _cached(("masks", style.shape, style.corners, style.shaperound, style.frame, width, height), make)
+
+
+def logoRoom(style, width, height):
+	"""The scale of the room inside a frame or a shape (1 without them and for the rounded corners of 2.7.5): the
+	logo is fitted into it (the padding counts from the frame)."""
+	if not style.frame and (style.shape in ("", "rounded") or not style.corners):
+		return 1.0
+	return _cached(("room", style.shape, style.corners, style.shaperound, style.frame, width, height),
+		lambda: insideScale(pictureMasks(style, width, height)[2]))
+
+
+def _background(style, width, height, fetch):
 	"""(canvas, logo size of the picon size, foreground file of the template, why not): the canvas is None when the
 	background could not be loaded."""
+	background = style.background
+	if COLOR.match(background) and (style.finish or style.texture):
+		value = background[6:]
+		color2 = rgb(style.color2) if style.color2 else None
+		finishKind = style.finish if style.finish in FINISHES else ""
+		textureKind = style.texture if style.texture in TEXTURES else ""
+		canvas = _cached(("bg", value, finishKind, style.color2, textureKind, width, height),
+			lambda: effectBackground(finishKind, textureKind, rgb(value[:6]), color2, int(value[6:], 16), width, height))
+		return canvas.copy(), LOGO_FACTOR, None, ""
 	if background in BACKGROUNDS:
 		file, factor, foreground = BACKGROUNDS[background]
 		url = TEMPLATES + file
@@ -413,35 +512,62 @@ def _glass(glass, foreground, fetch):
 
 
 def styleImage(logo, style, fetch, transparent=None):
-	"""(picon on the background, with a mirror and / or a glass effect in its own size, note for the log): (None,
-	why not) for a picon with a background of its own or without the background, (None, "") without a style.
+	"""(picon on the background with the effects of its logo, a mirror and a glass in its own size, note for the
+	log): (None, why not) for a picon with a background of its own (unless every picon is mirrored: then only the
+	mirror) or without the background, (None, "") without a style.
 	transparent: imageTransparent() of the picon before it was scaled (scaling to another aspect adds transparent
 	edges)."""
 	if not logoStyled(style):
 		return None, ""
 	width, height = logo.size
-	if not (imageTransparent(logo) if transparent is None else transparent):  # a picon with a background of its own stays as it is
+	own = not (imageTransparent(logo) if transparent is None else transparent)
+	if own and not (style.mirror and style.mirrorall):  # a picon with a background of its own stays as it is
 		return None, "background of its own"
-	canvas, factor, foreground, why = _background(style.background, width, height, fetch)
+	canvas, logoFactor, foreground, why = _background(style, width, height, fetch)
 	if canvas is None:
 		return None, why
+	if style.vignette and style.background:
+		factor = _cached(("vignette", style.shape, style.corners, style.shaperound, width, height),
+			lambda: vignetteFactor(pictureMasks(style, width, height)[0]))
+		canvas = vignette(canvas, factor)
+	factor = logoFactor
 	if style.mirror and not style.background:
 		factor = MIRROR_FACTOR
 	if style.padding != "":
 		factor = max(0.2, 1 - 2 * int(style.padding) / 100.0)
+	factor *= logoRoom(style, width, height)
 	logo = autocrop(logo)
-	brightened = False
-	if style.brighten and isDark(canvas):
-		logo, brightened = brightenDark(logo)
+	contrast = ""
+	if style.brighten and not own:
+		dark = isDark(canvas)
+		if style.brighten in ("light", "auto") and dark:
+			logo, changed = brightenDark(logo)
+			contrast = "brightened" if changed else ""
+		elif style.brighten in ("dark", "auto") and not dark:
+			logo, changed = darkenLight(logo)
+			contrast = "darkened" if changed else ""
+	if style.logofx == "relief" and not own:
+		logo = relief(logo)
+	logoHeight = logo.size[1]
 	if style.mirror:
 		logo = _reflection(logo, style.mirror)
+	scale = min(width * factor / logo.size[0], height * factor / logo.size[1])
 	logo = _fit(logo, int(width * factor), int(height * factor))
 	# paste on a layer, not alpha_composite: the offset may move the logo over the edge
 	layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-	layer.paste(logo, ((width - logo.size[0]) // 2, (height - logo.size[1]) // 2 + int(height * style.offset / 100)))
+	position = ((width - logo.size[0]) // 2, (height - logo.size[1]) // 2 + int(height * style.offset / 100))
+	layer.paste(logo, position)
+	logofx = "" if own else style.logofx  # a picon with a background of its own: only its mirror
+	if logofx in ("shadow", "relief"):  # the shadow of the logo, not of its reflection
+		alpha = Image.new("L", (width, height), 0)
+		alpha.paste(logo.getchannel("A").crop((0, 0, logo.size[0], max(1, round(logoHeight * scale)))), position)
+		canvas = Image.alpha_composite(canvas, shadowLayer(alpha, height, 1.0 if logofx == "shadow" else 0.5))
+	elif logofx.startswith("glow_"):  # around the logo and its reflection (fading with it)
+		canvas = Image.alpha_composite(canvas, glowLayer(layer.getchannel("A"), rgb(logofx[5:]), height))
 	canvas = Image.alpha_composite(canvas, layer)
-	notes = [style.background.replace("file_", "") if style.background else "", "mirror" if style.mirror else "",
-		"brightened" if brightened else ""]
+	notes = [style.background.replace("file_", "") if style.background else "", style.finish, style.texture,
+		"vignette" if style.vignette and style.background else "", "mirror" if style.mirror else "", contrast,
+		logofx.partition("_")[0]]
 	if style.glass or foreground:
 		fg = _glass(style.glass, foreground, fetch)
 		if fg is not None:
@@ -477,8 +603,8 @@ def applyStyle(path, style, fetch, transparent=None):
 	"""Style a downloaded picon file and keep its time (the server time "only changed picons" compares). Size and
 	style in one pass, the file is written once (fewer colors write it again with pngquant). Returns what was done
 	for the log ("220x132 -> 500x300, carbon, mirror, corners, 256 colors 41.2 -> 12.3 KB"), "" without a style.
-	Rounded corners: for a picon on a background and a picon with a background of its own, not for a transparent
-	logo without a background. transparent: whether the picon is a transparent logo, when the caller knows it
+	Shape and rounded corners: for a picon on a background and a picon with a background of its own, not for a
+	transparent logo without a background; a frame for every picon. transparent: whether the picon is a transparent logo, when the caller knows it
 	better than imageTransparent() (an IPTV logo with a background of its own on a transparent picon)."""
 	reduce = style.reduce and which("pngquant")
 	if not styleActive(style):
@@ -486,7 +612,7 @@ def applyStyle(path, style, fetch, transparent=None):
 	times = stat(path)
 	done = []
 	changed = False
-	if Image is not None and (logoStyled(style) or style.size in SIZES or style.corners or style.nowhite or style.brighten):
+	if Image is not None and (logoStyled(style) or style.size in SIZES or shaped(style) or style.nowhite or style.brighten):
 		try:
 			image = Image.open(path).convert("RGBA")
 			if transparent is None:
@@ -499,13 +625,22 @@ def applyStyle(path, style, fetch, transparent=None):
 			image, sizeNote = resizeImage(image, style.size)
 			styled, styleNote = styleImage(image, style, fetch, transparent)
 			result = image if styled is None else styled
-			if style.brighten and styled is None and transparent and not logoStyled(style):  # on the dark skin
+			if style.brighten in ("light", "auto") and styled is None and transparent and not logoStyled(style):  # on the dark skin
 				result, brightened = brightenDark(result)
 				styleNote = "brightened" if brightened else styleNote
 			cornersNote = ""
-			if style.corners and not styleFailed(styleNote) and ((styled is not None and style.background) or not transparent):
-				result = roundCorners(result, style.corners)
-				cornersNote = "corners"
+			onPicon = (styled is not None and style.background) or not transparent
+			if shaped(style) and not styleFailed(styleNote) and (onPicon or style.frame):
+				if not style.frame and style.shape in ("", "rounded"):
+					result = roundCorners(result, style.corners)  # the rounded corners of 2.7.5, pixel for pixel
+					cornersNote = "corners"
+				else:
+					mask, frame, _inner = pictureMasks(style, *result.size)
+					if frame is not None:
+						result = Image.alpha_composite(result, frame)
+					if style.corners:
+						result = applyMask(result, mask)
+					cornersNote = ", ".join(x for x in (style.shape or "corners" if style.corners else "", "frame" if frame else "") if x)
 			if sizeNote or styled is not None or cornersNote or whiteNote or result is not image:
 				tmp = f"{path}.{get_ident()}.style"
 				try:

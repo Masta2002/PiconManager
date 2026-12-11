@@ -1,0 +1,2013 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
+"PO-Revision-Date: 2026-12-11 12:00+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: Greek\n"
+"Language: el_GR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Όλα"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "Ακύρωση λήψης"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Κανάλια:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Επιλογή φακέλου picon"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Βάθος χρώματος: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Δημιουργός"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Δημιουργός: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "Διαγραφή %d αχρησιμοποίητων picon;"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Διαγράφηκαν: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "Θέλετε να γίνει λήψη των επιλεγμένων picon;"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "Η λήψη ολοκληρώθηκε"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "Πρόοδος λήψης"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "Η λήψη ακυρώθηκε"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Λήψη picon"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "Οι λήψεις ολοκληρώθηκαν"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Σφάλμα δημιουργίας φακέλου:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Σφάλμα επιλογής διαδρομής:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Σφάλματα: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Σφάλματα: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Έξοδος"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Ελεύθερος χώρος:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Ελεύθερος χώρος: σφάλμα - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "Μη έγκυρη διαδρομή!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Φόρτωση, παρακαλώ περιμένετε..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Διαχείριση των picon σας"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Περισσότερα φίλτρα"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Επόμενη ομάδα"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Επόμενο βάθος χρώματος"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Επόμενος δημιουργός picon"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Επόμενο μέγεθος picon"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "Δεν υπάρχουν δικαιώματα εγγραφής!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "Δεν υπάρχουν picon στην επιλεγμένη λίστα"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "Δεν υπάρχουν picon για διαγραφή"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Κανένα αποτέλεσμα, αλλάξτε τις επιλογές φίλτρου..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "Όχι παλαιότερα από X ημέρες:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "Όχι παλαιότερα από X ημέρες: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK και έξοδος"
+
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "Η λειτουργία ολοκληρώθηκε!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Φάκελος picon: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Ρυθμίσεις"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Βρέθηκαν picon: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Φορτώθηκαν picon: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Δεν βρέθηκαν picon: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Picon προς διαγραφή: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Προηγούμενη ομάδα"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Προηγούμενο βάθος χρώματος"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Προηγούμενος δημιουργός picon"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Προηγούμενο μέγεθος picon"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Ανάγνωση καναλιών..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Ανάγνωση picon..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "Μόνιμη απομνημόνευση;"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Αφαίρεση αχρησιμοποίητων picon"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Αποθήκευση picon ονόματος καναλιού (SNP) ως:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "Εξαίρεση καναλιών IPTV:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Συμπερίληψη καναλιών κρυμμένων από τον γονικό έλεγχο:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Διαγραφή όλων των picon"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Διαγραφή και των %d picon στο %s;"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Νέος φάκελος"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Εισαγωγή φακέλου picon:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Μη έγκυρο όνομα φακέλου!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Όχι"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Ναι, στο log του enigma2"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Ναι, στο αρχείο %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Log αποσφαλμάτωσης:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Μέγιστο μέγεθος αρχείου log"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "όλα τα μπουκέτα"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "όπως στη λήψη"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Φίλτρο της λίστας picon"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Λήψη"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Διατήρηση των picon των καναλιών από:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Άλλο"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "Όνομα VTi"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "Μετακίνηση %d αχρησιμοποίητων picon στο %s;"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Μετακίνηση και των %d picon στο %s;"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"Δεν βρέθηκαν κανάλια στα μπουκέτα.\n"
+"Δημιουργήστε ένα μπουκέτο με τα κανάλια σας ή ελέγξτε τα μπουκέτα, το IPTV και το ραδιόφωνο στις ρυθμίσεις (MENU)."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Επιλογή μπουκέτων"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Μπουκέτα:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d από %d"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Ραδιόφωνο"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Όλα / κανένα"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Τελευταία λήψη:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Λήψη όλων των picon του σετ (όχι μόνο των καναλιών των μπουκέτων):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Εξαίρεση ραδιοφωνικών καναλιών:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Λήψη μόνο νέων και αλλαγμένων picon:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Μετακίνηση των αφαιρεμένων picon στον υποφάκελο \"removed\":"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Αμετάβλητα: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "αμετάβλητα: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Μετακινήθηκαν στο %s: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Επιλογή διακομιστή:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Επιλογή δίσκου"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Επιλογή διαδρομής"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Επιλογή καναλιού για το picon"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Όνομα καναλιού (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Αναφορά υπηρεσίας (όλα τα images)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Ορισμός / κατάργηση τυπικού picon"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Εμφάνιση ομάδας: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Εμφάνιση τυχαίου picon"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Μέγεθος"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Μέγεθος: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Παραλείφθηκαν: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Ο διακομιστής δεν είναι προσωρινά διαθέσιμος"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Τυπικό picon: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Επιτυχία: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "δεν είναι εγκατεστημένο."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Λήψη των picon"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} από {total} - φορτώθηκαν: {loaded}, δεν βρέθηκαν: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlinks: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Τα κανάλια χωρίς picon αναφέρονται στο %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Bouquet picon editor"
+msgstr "Επεξεργαστής picon μπουκέτων"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Αναφορά υπηρεσίας"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Αντιγραφή picon"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Επικόλληση picon"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Μόνο χωρίς picon"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Διαγραφή picon"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Κανάλια: %d, χωρίς picon: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Όλα τα κανάλια"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "χωρίς picon"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Μπουκέτο:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "%d κανάλια χρησιμοποιούν αυτό το picon"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Αντιγράφηκε:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Αυτό το κανάλι δεν έχει picon."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "Αποθήκευση του picon του %s για το %s;"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Σφάλμα αποθήκευσης %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "Διαγραφή του picon %s;"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Σφάλμα διαγραφής %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Αποθήκευση των picon όλων των καναλιών ως:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"Αποθήκευση των picon %d καναλιών ως \"%s\";\n"
+"Τα αρχεία picon που δεν χρειάζεται πλέον κανένα κανάλι διαγράφονται."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Παρακαλώ περιμένετε..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Αποθηκεύτηκαν picon: %d\n"
+"Αφαιρέθηκαν: %d\n"
+"Σφάλματα: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Παράλειψη του μπουκέτου \"Last Scanned\":"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Ένα picon κοινό σε πολλά κανάλια αποθηκεύεται μία φορά (symlinks):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Απόκρυψη παραθύρου"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Για τη λήψη:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Βοήθεια"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "Ο διακομιστής από τον οποίο προέρχεται η λίστα των σετ picon."
+
+#: ../plugin.py:2631
+msgid ""
+"Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr ""
+"Εμφάνιση μόνο των σετ picon αυτής της ομάδας (δορυφορικά, καλωδιακά, "
+"επίγεια)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Εμφάνιση μόνο των σετ picon αυτού του μεγέθους."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Εμφάνιση μόνο των σετ picon αυτού του δημιουργού."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Εμφάνιση μόνο των σετ picon αυτού του βάθους χρώματος."
+
+#: ../plugin.py:2635
+msgid ""
+"Show only the picon sets updated within the last X days (0: all). The logo "
+"sets are always shown."
+msgstr ""
+"Εμφάνιση μόνο των σετ picon που ενημερώθηκαν τις τελευταίες X ημέρες (0: "
+"όλα). Τα σετ λογότυπων εμφανίζονται πάντα."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the"
+" plugin is closed."
+msgstr ""
+"Ναι: τα παραπάνω φίλτρα διατηρούνται για την επόμενη εκκίνηση. Όχι: ισχύουν "
+"μέχρι να κλείσει το plugin."
+
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Τα κανάλια stream (IPTV) δεν παίρνουν picon, και η αφαίρεση αχρησιμοποίητων "
+"picon αφήνει τα δικά τους ανέγγιχτα."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Τα ραδιοφωνικά μπουκέτα δεν παίρνουν picon."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Τα κανάλια της τελευταίας σάρωσης δεν παίρνουν picon."
+
+#: ../plugin.py:2647
+msgid ""
+"Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Τα κανάλια που κρύβει ο γονικός έλεγχος στη λίστα καναλιών παίρνουν επίσης "
+"picon."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr ""
+"Όλα τα picon του σετ, και για κανάλια που δεν είναι σε κανένα μπουκέτο."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only "
+"checked with the server, not loaded again."
+msgstr ""
+"Όταν το ίδιο σετ υπάρχει ήδη στον φάκελο, τα αμετάβλητα picon απλώς "
+"ελέγχονται με τον διακομιστή, χωρίς νέα λήψη."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"Τα ονόματα αρχείων με τα οποία αποθηκεύονται τα picon των σετ κατά όνομα "
+"καναλιού. Η αναφορά υπηρεσίας λειτουργεί με κάθε image."
+
+#: ../plugin.py:2651
+msgid ""
+"Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Τα κανάλια που μοιράζονται ένα picon παίρνουν σύνδεσμο σε ένα αρχείο αντί "
+"για ξεχωριστό αντίγραφο το καθένα."
+
+#: ../plugin.py:2654
+msgid ""
+"The picons of these channels count as used when removing unused picons."
+msgstr ""
+"Τα picon αυτών των καναλιών θεωρούνται χρησιμοποιούμενα κατά την αφαίρεση "
+"αχρησιμοποίητων picon."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Τα αφαιρεμένα picon μετακινούνται στον υποφάκελο \"removed\" του φακέλου "
+"picon αντί να διαγραφούν."
+
+#: ../plugin.py:2658
+msgid ""
+"A log of the downloads with times: into the enigma2 log or into a file."
+msgstr "Ένα log των λήψεων με χρόνους: στο log του enigma2 ή σε αρχείο."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr "Ένα μεγαλύτερο αρχείο log μετονομάζεται σε <file>.1 και ξεκινά νέο."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Στυλ picon"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Φόντο:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Εφέ καθρέφτη:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Μείωση χρωμάτων (μικρότερα αρχεία):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr ""
+"Για τη μείωση των χρωμάτων χρειάζεται το pngquant. Να εγκατασταθεί τώρα;"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "εφέ καθρέφτη"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 χρώματα"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "όχι"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Στυλ picon:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "όχι για αυτό το σετ (δικό του φόντο)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Με το στυλ"
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Λιγότερα χρώματα: για κάθε σετ, τα picon πιάνουν πολύ λιγότερο χώρο "
+"(pngquant, εγκαθίσταται όταν χρειαστεί)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"Το στυλ εφαρμόζεται στα picon κατά τη λήψη τους. Άλλο στυλ κατεβάζει ξανά "
+"όλα τα picon του σετ."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Τα picon αυτού του σετ είναι διάφανα: παίρνουν το στυλ."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Δεν υπάρχει picon προεπισκόπησης για αυτό το σετ."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Σετ:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "όπως το σετ"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Picon του καναλιού"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Δείγμα picon του σετ"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Διάφανο λογότυπο"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Μέγεθος picon:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Picon προεπισκόπησης:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Μέγεθος picon: τα picon κλιμακώνονται σε αυτό το μέγεθος (π.χ. μικρότερα "
+"picon για μικρό skin)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Περισσότερα"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Περισσότερα: αφαίρεση αχρησιμοποίητων picon, στυλ picon, μπουκέτα, ενημέρωση"
+" φακέλων picon"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Ενημέρωση των φακέλων picon τώρα"
+
+#: ../plugin.py:1365
+msgid ""
+"No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Κανένας φάκελος picon δεν περιέχει σετ που κατέβηκε με αυτή την έκδοση του "
+"plugin."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Εκτελείται ήδη μια λήψη."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Ενημέρωση των φακέλων picon..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "σφάλμα"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Οι φάκελοι picon ενημερώθηκαν"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Διαθέσιμη ενημέρωση:"
+
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Διαθέσιμη ενημέρωση: %d picon"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr ""
+"Οι φάκελοι picon ενημερώνονται στο παρασκήνιο. Δοκιμάστε ξανά αργότερα."
+
+#: ../plugin.py:2022
+#, python-format
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"Μόνο %s ελεύθερα στον φάκελο picon, τα picon χρειάζονται περίπου %s.\n"
+"Λήψη παρ' όλα αυτά;"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "δεν υπάρχουν picon για λήψη"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "δεν υπάρχει αρκετός χώρος"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "ακυρώθηκε"
+
+#: ../plugin.py:3365
+#, python-format
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d φορτώθηκαν, %d αμετάβλητα, %d δεν βρέθηκαν"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: ενημέρωση των φακέλων picon"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "μπλε πλήκτρο"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Η μονάδα δεν είναι προσαρτημένη"
+
+#: ../plugin.py:1364
+msgid ""
+"Background (colour with finish and texture, template or graphic of your "
+"own), logo effects, mirror and glass effect, shape and frame, picon size and "
+"fewer colors, with a before / after preview of the picons of the channels. "
+"The style is given to the picons while downloading."
+msgstr ""
+"Φόντο (χρώμα με φινίρισμα και υφή, πρότυπο ή δικό σας γραφικό), εφέ "
+"λογότυπου, εφέ καθρέφτη και γυαλιού, σχήμα και πλαίσιο, μέγεθος picon και "
+"λιγότερα χρώματα, με προεπισκόπηση πριν / μετά στα picons των καναλιών. Το "
+"στυλ εφαρμόζεται στα picons κατά τη λήψη."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr ""
+"Τα μπουκέτα των οποίων τα κανάλια παίρνουν picon: όλα ή όσα επιλέξετε."
+
+#: ../plugin.py:1368
+msgid ""
+"Every picon folder the plugin downloaded a set into gets the new and changed"
+" picons of its set, in its picon style (several picon folders of openATV "
+"each with its own set). The Scheduler (Menu > Timers > Scheduler) does it "
+"regularly: function \"PiconManager: update the picon folders\"."
+msgstr ""
+"Κάθε φάκελος picon στον οποίο το plugin κατέβασε ένα σετ παίρνει τα νέα και "
+"αλλαγμένα picon του σετ του, στο δικό του στυλ picon (πολλοί φάκελοι picon "
+"του openATV, ο καθένας με δικό του σετ). Ο Προγραμματιστής (Μενού > "
+"Χρονοδιακόπτες > Προγραμματιστής) το κάνει τακτικά: λειτουργία "
+"\"PiconManager: ενημέρωση των φακέλων picon\"."
+
+#: ../plugin.py:1367
+msgid ""
+"Every channel of the bouquets with its picon: without picon in red, own "
+"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
+"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
+"view. Yellow: only without picon or only odd picons. OK: next channel "
+"without picon. MENU: search the picon in all sources, picon style for one "
+"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"channel, other name format."
+msgstr ""
+"Κάθε κανάλι των μπουκέτων με το picon του: χωρίς picon με κόκκινο, δικά σας "
+"picon με μπλε (οι λήψεις τα διατηρούν). Αντιγραφή, εισαγωγή και διαγραφή "
+"picon, αναίρεση των τελευταίων αλλαγών. EPG: ομαδοποίηση ανά μπουκέτο, CH+ / "
+"CH-: επόμενο μπουκέτο. 0: πλέγμα. Κίτρινο: μόνο χωρίς picon ή μόνο "
+"ασυνήθιστα picon. OK: επόμενο κανάλι χωρίς picon. MENU: αναζήτηση του picon "
+"σε όλες τις πηγές, στυλ picon για ένα picon, δική σας εικόνα, σήμανση ως "
+"δικό σας, λογότυπα IPTV, μετάβαση σε μπουκέτο, αναζήτηση καναλιού, άλλη "
+"μορφή ονομάτων."
+
+#: ../plugin.py:1369
+msgid ""
+"Lists the picons of the picon folder no channel uses and deletes them or "
+"moves them to the subfolder \"removed\"."
+msgstr ""
+"Εμφανίζει τα picon του φακέλου picon που δεν χρησιμοποιεί κανένα κανάλι και "
+"τα διαγράφει ή τα μετακινεί στον υποφάκελο \"removed\"."
+
+#: ../plugin.py:2184
+#, python-format
+msgid "Download failed (network or drive): %d"
+msgstr "Η λήψη απέτυχε (δίκτυο ή μονάδα): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "παραλείφθηκε"
+
+msgid "Colour"
+msgstr "Χρώμα"
+
+msgid "Colour:"
+msgstr "Χρώμα:"
+
+msgid "Opacity:"
+msgstr "Αδιαφάνεια:"
+
+msgid "Glass effect:"
+msgstr "Εφέ γυαλιού:"
+
+msgid "Padding:"
+msgstr "Περιθώριο λογότυπου:"
+
+msgid "Logo up / down:"
+msgstr "Λογότυπο πάνω / κάτω:"
+
+msgid "Reflection strength:"
+msgstr "Ένταση αντανάκλασης:"
+
+msgid "Reflection height:"
+msgstr "Ύψος αντανάκλασης:"
+
+msgid "rounded corners"
+msgstr "στρογγυλεμένες γωνίες"
+
+msgid "glass effect"
+msgstr "εφέ γυαλιού"
+
+msgid "as the background"
+msgstr "όπως το φόντο"
+
+msgid "own"
+msgstr "δικό του"
+
+msgid "weak"
+msgstr "ασθενές"
+
+msgid "medium"
+msgstr "μέτριο"
+
+msgid "strong"
+msgstr "ισχυρό"
+
+msgid "Black"
+msgstr "Μαύρο"
+
+msgid "Dark grey"
+msgstr "Σκούρο γκρι"
+
+msgid "Grey"
+msgstr "Γκρι"
+
+msgid "Light grey"
+msgstr "Ανοιχτό γκρι"
+
+msgid "White"
+msgstr "Λευκό"
+
+msgid "Midnight blue"
+msgstr "Μπλε του μεσονυκτίου"
+
+msgid "Navy"
+msgstr "Μπλε ναυτικό"
+
+msgid "Royal blue"
+msgstr "Βασιλικό μπλε"
+
+msgid "Teal"
+msgstr "Γαλαζοπράσινο"
+
+msgid "Green"
+msgstr "Πράσινο"
+
+msgid "Olive"
+msgstr "Λαδί"
+
+msgid "Red"
+msgstr "Κόκκινο"
+
+msgid "Wine red"
+msgstr "Μπορντό κρασιού"
+
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+msgid "Violet"
+msgstr "Βιολετί"
+
+msgid "Pink"
+msgstr "Ροζ"
+
+msgid "Silver"
+msgstr "Ασημί"
+
+msgid "Sky blue"
+msgstr "Γαλάζιο"
+
+msgid "Turquoise"
+msgstr "Τιρκουάζ"
+
+msgid "Dark green"
+msgstr "Σκούρο πράσινο"
+
+msgid "Lime"
+msgstr "Λαχανί"
+
+msgid "Dark red"
+msgstr "Σκούρο κόκκινο"
+
+msgid "Brown"
+msgstr "Καφέ"
+
+msgid "Bronze"
+msgstr "Μπρούντζινο"
+
+msgid "Beige"
+msgstr "Μπεζ"
+
+msgid "Gold"
+msgstr "Χρυσό"
+
+msgid "Lavender"
+msgstr "Λεβάντα"
+
+msgid "Anthracite"
+msgstr "Ανθρακί"
+
+msgid "Cream"
+msgstr "Κρεμ"
+
+msgid "Steel blue"
+msgstr "Μπλε ατσαλιού"
+
+msgid "Ice blue"
+msgstr "Παγωμένο μπλε"
+
+msgid "Cyan"
+msgstr "Κυανό"
+
+msgid "Petrol"
+msgstr "Πετρόλ"
+
+msgid "Mint"
+msgstr "Μέντα"
+
+msgid "Emerald"
+msgstr "Σμαραγδί"
+
+msgid "Burgundy"
+msgstr "Βυσσινί"
+
+msgid "Coral"
+msgstr "Κοραλλί"
+
+msgid "Amber"
+msgstr "Κεχριμπαρί"
+
+msgid "Copper"
+msgstr "Χάλκινο"
+
+msgid "Plum"
+msgstr "Δαμασκηνί"
+
+msgid "Magenta"
+msgstr "Ματζέντα"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Το χρώμα του φόντου και πόσο αδιαφανές είναι."
+
+msgid ""
+"How strong and how high the reflection below the logo is (of the logo "
+"height)."
+msgstr ""
+"Πόσο έντονη και πόσο ψηλή είναι η αντανάκλαση κάτω από το λογότυπο (ως προς "
+"το ύψος του λογότυπου)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Μετακινεί το λογότυπο πάνω (-) ή κάτω (+), ως προς το ύψος του picon."
+
+msgid ""
+"The room around the logo, of the picon size; \"as the background\" uses the "
+"room of the template. The logo is placed without its transparent edges: "
+"every logo of the set fills the same room."
+msgstr ""
+"Ο χώρος γύρω από το λογότυπο, ως προς το μέγεθος του picon· το \"όπως το "
+"φόντο\" χρησιμοποιεί τον χώρο του προτύπου. Το λογότυπο τοποθετείται χωρίς "
+"τις διάφανες άκρες του: κάθε λογότυπο του σετ γεμίζει τον ίδιο χώρο."
+
+msgid "Remove a white background:"
+msgstr "Αφαίρεση λευκού φόντου:"
+
+msgid "without white background"
+msgstr "χωρίς λευκό φόντο"
+
+msgid "dark parts light"
+msgstr "σκούρα μέρη ανοιχτά"
+
+msgid ""
+"Logos on a white background (often logos of IPTV providers) get a "
+"transparent background: then they get the background, mirror and glass of "
+"the style like transparent logos."
+msgstr ""
+"Τα λογότυπα σε λευκό φόντο (συχνά λογότυπα παρόχων IPTV) παίρνουν διάφανο "
+"φόντο: έτσι παίρνουν το φόντο, τον καθρέφτη και το γυαλί του στυλ όπως τα "
+"διάφανα λογότυπα."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Επιλογή picon για το %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr ""
+"Αντιγράψτε πρώτα ένα picon με το κόκκινο πλήκτρο (ή επιλέξτε ένα με το "
+"MENU)."
+
+#, python-format
+msgid ""
+"IPTV logos loaded: %d\n"
+"Without logo: %d\n"
+"Errors: %d"
+msgstr ""
+"Φορτώθηκαν λογότυπα IPTV: %d\n"
+"Χωρίς λογότυπο: %d\n"
+"Σφάλματα: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "Λογότυπα IPTV: %d από %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: σελίδα"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Φόρτωση του λογότυπου αυτού του καναλιού IPTV"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Φόρτωση των λογότυπων των καναλιών IPTV χωρίς picon (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Κανένα κανάλι IPTV παρόχου Xtream Codes χωρίς picon."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Αποθήκευση των picon όλων των καναλιών ως ..."
+
+#, python-format
+msgid ""
+"Load the logos of %d IPTV channels into %s?\n"
+"EXIT stops the download."
+msgstr ""
+"Φόρτωση των λογότυπων %d καναλιών IPTV στο %s;\n"
+"Το EXIT διακόπτει τη λήψη."
+
+msgid "Stopping..."
+msgstr "Διακοπή..."
+
+msgid "Other picon folder"
+msgstr "Άλλος φάκελος picon"
+
+msgid "Other folder ..."
+msgstr "Άλλος φάκελος ..."
+
+msgid "Picon folder"
+msgstr "Φάκελος picon"
+
+msgid "Graphic of your own"
+msgstr "Δικό σας γραφικό"
+
+msgid "none found"
+msgstr "δεν βρέθηκε κανένα"
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Satin"
+msgstr "Σατινέ"
+
+msgid "High gloss"
+msgstr "Υψηλή γυαλάδα"
+
+msgid "Metallic"
+msgstr "Μεταλλικό"
+
+msgid "Chrome"
+msgstr "Χρώμιο"
+
+msgid "Linear gradient"
+msgstr "Γραμμική διαβάθμιση"
+
+msgid "Radial gradient"
+msgstr "Ακτινική διαβάθμιση"
+
+msgid "Mother of pearl"
+msgstr "Φίλντισι"
+
+msgid "Holographic"
+msgstr "Ολογραφικό"
+
+msgid "Chameleon"
+msgstr "Χαμαιλέων"
+
+msgid "Brushed"
+msgstr "Βουρτσισμένο"
+
+msgid "Linen"
+msgstr "Λινό"
+
+msgid "Leather"
+msgstr "Δέρμα"
+
+msgid "Hammered"
+msgstr "Σφυρήλατο"
+
+msgid "Mosaic"
+msgstr "Ψηφιδωτό"
+
+msgid "Honeycomb"
+msgstr "Κηρήθρα"
+
+msgid "Dots"
+msgstr "Τελείες"
+
+msgid "Stripes"
+msgstr "Ρίγες"
+
+msgid "Checkered"
+msgstr "Καρό"
+
+msgid "Glitter"
+msgstr "Γκλίτερ"
+
+msgid "Rust"
+msgstr "Σκουριά"
+
+msgid "Patina"
+msgstr "Πατίνα"
+
+msgid "Square"
+msgstr "Τετράγωνο"
+
+msgid "Rounded"
+msgstr "Στρογγυλεμένο"
+
+msgid "Chamfered"
+msgstr "Λοξοτμημένο"
+
+msgid "Notched"
+msgstr "Με εγκοπές"
+
+msgid "Pillow"
+msgstr "Μαξιλάρι"
+
+msgid "Barrel"
+msgstr "Βαρέλι"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "Δύο γωνίες"
+
+msgid "Hexagon"
+msgstr "Εξάγωνο"
+
+msgid "Slanted"
+msgstr "Κεκλιμένο"
+
+msgid "automatic"
+msgstr "αυτόματο"
+
+msgid "Shadow"
+msgstr "Σκιά"
+
+msgid "Glow (neon)"
+msgstr "Λάμψη (νέον)"
+
+msgid "Relief"
+msgstr "Ανάγλυφο"
+
+msgid "Dark parts light"
+msgstr "Σκούρα μέρη ανοιχτά"
+
+msgid "Light parts dark"
+msgstr "Ανοιχτά μέρη σκούρα"
+
+msgid "Line"
+msgstr "Γραμμή"
+
+msgid "3D edge"
+msgstr "Τρισδιάστατο περίγραμμα"
+
+msgid "Vignette"
+msgstr "Βινιέτα"
+
+msgid "Frame"
+msgstr "Πλαίσιο"
+
+msgid "Logo contrast"
+msgstr "Αντίθεση λογότυπου"
+
+msgid "Picons of the channels"
+msgstr "Picon των καναλιών"
+
+msgid "Previous picon"
+msgstr "Πίσω"
+
+msgid "Next picon"
+msgstr "Επόμενο"
+
+msgid "Page"
+msgstr "Σελίδα"
+
+msgid "Multi view"
+msgstr "Πολλαπλή προβολή"
+
+msgid "Background"
+msgstr "Φόντο"
+
+msgid "Graphic:"
+msgstr "Γραφικό:"
+
+msgid "Finish:"
+msgstr "Φινίρισμα:"
+
+msgid "Second colour:"
+msgstr "Δεύτερο χρώμα:"
+
+msgid "Texture:"
+msgstr "Υφή:"
+
+msgid "Vignette:"
+msgstr "Βινιέτα:"
+
+msgid "Logo"
+msgstr "Λογότυπο"
+
+msgid "Logo effect:"
+msgstr "Εφέ λογότυπου:"
+
+msgid "Glow colour:"
+msgstr "Χρώμα λάμψης:"
+
+msgid "Logo contrast:"
+msgstr "Αντίθεση λογότυπου:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Και picon με δικό τους φόντο:"
+
+msgid "Glass graphic:"
+msgstr "Γραφικό γυαλιού:"
+
+msgid "Shape and frame"
+msgstr "Σχήμα και πλαίσιο"
+
+msgid "Shape:"
+msgstr "Σχήμα:"
+
+msgid "Strength:"
+msgstr "Ένταση:"
+
+msgid "Round the corners:"
+msgstr "Στρογγύλεμα γωνιών:"
+
+msgid "Frame:"
+msgstr "Πλαίσιο:"
+
+msgid "Frame width:"
+msgstr "Πλάτος πλαισίου:"
+
+msgid "Frame colour:"
+msgstr "Χρώμα πλαισίου:"
+
+msgid "Frame finish:"
+msgstr "Φινίρισμα πλαισίου:"
+
+msgid "Second frame colour:"
+msgstr "Δεύτερο χρώμα πλαισίου:"
+
+msgid "Frame opacity:"
+msgstr "Αδιαφάνεια πλαισίου:"
+
+msgid "Output"
+msgstr "Έξοδος"
+
+msgid ""
+"Finish: the surface of the colour (satin, high gloss, metallic and chrome "
+"for gold, silver and bronze, gradients, mother of pearl, holographic, "
+"chameleon). Made on the receiver, for every colour and picon size."
+msgstr ""
+"Φινίρισμα: η επιφάνεια του χρώματος (σατινέ, υψηλή γυαλάδα, μεταλλικό και "
+"χρώμιο για χρυσό, ασημί και μπρούντζινο, διαβαθμίσεις, φίλντισι, ολογραφικό,"
+" χαμαιλέων). Δημιουργείται στον δέκτη, για κάθε χρώμα και μέγεθος picon."
+
+msgid ""
+"A frame inside the edge of the picon, along its shape, with a colour, finish"
+" and opacity of its own; the logo is placed inside it. Also for picons with "
+"a background of their own."
+msgstr ""
+"Ένα πλαίσιο στο εσωτερικό της άκρης του picon, κατά μήκος του σχήματός του, "
+"με δικό του χρώμα, φινίρισμα και αδιαφάνεια· το λογότυπο τοποθετείται μέσα "
+"σε αυτό. Και για picon με δικό τους φόντο."
+
+msgid ""
+"PNG files in /etc/enigma2/PiconManager/backgrounds and "
+"/etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the "
+"picon size."
+msgstr ""
+"Αρχεία PNG στο /etc/enigma2/PiconManager/backgrounds και στο "
+"/etc/enigma2/PiconManager/glass (ή αυτά του E2Piconizer), κλιμακωμένα στο "
+"μέγεθος του picon."
+
+msgid ""
+"The picon the preview shows. Picons of the channels: the picons of the "
+"channels of your bouquets in this set, yellow / blue or CH- / CH+ page "
+"through them, key 0 shows 4 or 6 at a time."
+msgstr ""
+"Το picon που δείχνει η προεπισκόπηση. Picon των καναλιών: τα picon των "
+"καναλιών των μπουκέτων σας σε αυτό το σετ, κίτρινο / μπλε ή CH- / CH+ για "
+"εναλλαγή, το πλήκτρο 0 δείχνει 4 ή 6 ταυτόχρονα."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Χρώμα: φόντο σε ένα χρώμα, με φινίρισμα και υφή."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Η υψηλή γυαλάδα μαζί με εφέ γυαλιού δίνουν διπλή γυαλάδα."
+
+msgid ""
+"The second colour of a gradient or of the chameleon; automatic: a lighter "
+"shade (another hue for the chameleon)."
+msgstr ""
+"Το δεύτερο χρώμα μιας διαβάθμισης ή του χαμαιλέοντα· αυτόματο: μια πιο "
+"ανοιχτή απόχρωση (άλλη απόχρωση για τον χαμαιλέοντα)."
+
+msgid ""
+"A texture or pattern on the colour: brushed, linen, leather, hammered, "
+"mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With "
+"fewer colors the picons get larger with a texture."
+msgstr ""
+"Μια υφή ή ένα μοτίβο πάνω στο χρώμα: βουρτσισμένο, λινό, δέρμα, σφυρήλατο, "
+"ψηφιδωτό, κηρήθρα, τελείες, ρίγες, καρό, γκλίτερ, σκουριά, πατίνα. Με "
+"λιγότερα χρώματα, τα picon με υφή γίνονται μεγαλύτερα."
+
+msgid ""
+"The background darker to its edges (along the shape): the logo stands out."
+msgstr ""
+"Το φόντο σκουραίνει προς τις άκρες (κατά μήκος του σχήματος): το λογότυπο "
+"ξεχωρίζει."
+
+msgid ""
+"Shadow: a soft shadow below the logo. Glow: a neon light around the logo in "
+"a colour of its own. Relief: the logo raised, with light and shadow edges. "
+"These take some time for every picon."
+msgstr ""
+"Σκιά: μια απαλή σκιά κάτω από το λογότυπο. Λάμψη: ένα φως νέον γύρω από το "
+"λογότυπο σε δικό του χρώμα. Ανάγλυφο: το λογότυπο ανυψωμένο, με άκρες φωτός "
+"και σκιάς. Αυτά χρειάζονται λίγο χρόνο για κάθε picon."
+
+msgid "The colour of the glow around the logo."
+msgstr "Το χρώμα της λάμψης γύρω από το λογότυπο."
+
+msgid ""
+"Dark parts light: black and dark grey text and outlines of a logo get white "
+"on a dark background. Light parts dark: white and light grey text gets dark "
+"on a light background. Automatic: as the background is. Coloured parts stay "
+"as they are, also text in a coloured box of the logo."
+msgstr ""
+"Σκούρα μέρη ανοιχτά: τα μαύρα και σκούρα γκρι κείμενα και περιγράμματα ενός "
+"λογότυπου γίνονται λευκά σε σκούρο φόντο. Ανοιχτά μέρη σκούρα: τα λευκά και "
+"ανοιχτά γκρι κείμενα γίνονται σκούρα σε ανοιχτό φόντο. Αυτόματο: ανάλογα με "
+"το φόντο. Τα χρωματιστά μέρη μένουν ως έχουν, και το κείμενο σε χρωματιστό "
+"πλαίσιο του λογότυπου."
+
+msgid ""
+"Picons with a background of their own get the mirror effect too: the whole "
+"picon gets smaller and is reflected, on the background of the style (or "
+"transparent)."
+msgstr ""
+"Τα picon με δικό τους φόντο παίρνουν κι αυτά το εφέ καθρέφτη: ολόκληρο το "
+"picon μικραίνει και αντανακλάται, πάνω στο φόντο του στυλ (ή διάφανο)."
+
+msgid ""
+"A glass graphic over the picon; \"as the background\" uses the one of the "
+"template."
+msgstr ""
+"Ένα γραφικό γυαλιού πάνω από το picon· το \"όπως το φόντο\" χρησιμοποιεί "
+"αυτό του προτύπου."
+
+msgid ""
+"With a frame or a shape the room counts from the inside of the frame; the "
+"logo never gets cut by the shape."
+msgstr ""
+"Με πλαίσιο ή σχήμα ο χώρος μετράει από το εσωτερικό του πλαισίου· το σχήμα "
+"δεν κόβει ποτέ το λογότυπο."
+
+msgid ""
+"The shape of the picon: rounded, chamfered, notched corners, pillow (sides "
+"pressed in), barrel (sides bulging), squircle, two corners, hexagon, "
+"slanted. For picons on a background and for picons with a background of "
+"their own; outside the shape the picon is transparent (the skin shows "
+"there)."
+msgstr ""
+"Το σχήμα του picon: στρογγυλεμένες, λοξοτμημένες γωνίες ή γωνίες με εγκοπές,"
+" μαξιλάρι (πλευρές προς τα μέσα), βαρέλι (πλευρές προς τα έξω), squircle, "
+"δύο γωνίες, εξάγωνο, κεκλιμένο. Για picon σε φόντο και για picon με δικό "
+"τους φόντο· έξω από το σχήμα το picon είναι διάφανο (εκεί φαίνεται το skin)."
+
+msgid ""
+"How strong the shape is: the radius or size of the corners, how far the "
+"sides bend."
+msgstr ""
+"Πόσο έντονο είναι το σχήμα: η ακτίνα ή το μέγεθος των γωνιών, πόσο λυγίζουν "
+"οι πλευρές."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Οι μυτερές γωνίες του μαξιλαριού και του βαρελιού στρογγυλεμένες."
+
+msgid ""
+"Line: a flat frame. 3D edge: a raised frame, lit from the top left. The "
+"template \"transparent frame\" has a frame of its own."
+msgstr ""
+"Γραμμή: ένα επίπεδο πλαίσιο. Τρισδιάστατο περίγραμμα: ένα ανάγλυφο πλαίσιο, "
+"φωτισμένο από πάνω αριστερά. Το πρότυπο \"transparent frame\" έχει δικό του "
+"πλαίσιο."
+
+msgid "Gradients can show slight steps then."
+msgstr "Οι διαβαθμίσεις μπορεί τότε να δείχνουν ελαφριά σκαλοπάτια."
+
+msgid "No picons of the channels"
+msgstr "Δεν υπάρχουν picon των καναλιών"
+
+msgid "Single view"
+msgstr "Μονή προβολή"
+
+msgid ""
+"This picon has a background of its own: it gets only the shape, the frame "
+"and (when chosen) the mirror effect."
+msgstr ""
+"Αυτό το picon έχει δικό του φόντο: παίρνει μόνο το σχήμα, το πλαίσιο και (αν"
+" επιλεγεί) το εφέ καθρέφτη."
+
+msgid ""
+"The background is for transparent picons (logos without a background of "
+"their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own keep it; shape and "
+"frame apply to them too."
+msgstr ""
+"Το φόντο είναι για διάφανα picon (λογότυπα χωρίς δικό τους φόντο, π.χ. τα "
+"διάφανα σετ των picons/picons και το PiconsUpdater). Τα picon με δικό τους "
+"φόντο το διατηρούν· σχήμα και πλαίσιο εφαρμόζονται και σε αυτά."
+
+msgid ""
+"A reflection below the logo, for transparent picons (logos without a "
+"background of their own). Picons with a background of their own get it with "
+"\"Also picons with a background of their own\"."
+msgstr ""
+"Μια αντανάκλαση κάτω από το λογότυπο, για διάφανα picon (λογότυπα χωρίς δικό"
+" τους φόντο). Τα picon με δικό τους φόντο την παίρνουν με το \"Και picon με "
+"δικό τους φόντο\"."
+
+msgid ""
+"The picons of this set have a background of their own: they keep it. Shape, "
+"frame, size and fewer colours apply to them, the mirror effect with \"Also "
+"picons with a background of their own\"."
+msgstr ""
+"Τα picon αυτού του σετ έχουν δικό τους φόντο: το διατηρούν. Σχήμα, πλαίσιο, "
+"μέγεθος και λιγότερα χρώματα εφαρμόζονται σε αυτά, το εφέ καθρέφτη με το "
+"\"Και picon με δικό τους φόντο\"."
+
+msgid "partly for this set (background of its own)"
+msgstr "εν μέρει για αυτό το σετ (δικό του φόντο)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (κανάλια: %d, χωρίς picon: %d)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(μπουκέτα: %d)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Ένα picon που έχει ήδη το στυλ picon το παίρνει δεύτερη φορά."
+
+msgid "After"
+msgstr "Μετά"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Όλα τα κανάλια / μόνο χωρίς picon / μόνο ασυνήθιστα picon"
+
+msgid "Before"
+msgstr "Πριν"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Επεξεργαστής picon μπουκέτων ομαδοποιημένος ανά μπουκέτο:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Επιλέξτε μια εικόνα (PNG, JPG ...), π.χ. σε ένα USB stick. Προσαρμόζεται στο μέγεθος picon του φακέλου."
+
+msgid "Copy the picon of the channel"
+msgstr "Αντιγραφή του picon του καναλιού"
+
+msgid "Delete the picon of the channel"
+msgstr "Διαγραφή του picon του καναλιού"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Σφάλμα: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "Το ΠΡΑΣΙΝΟ αποθηκεύει αυτό το picon για το κανάλι ως δικό σας picon: οι λήψεις δεν το αντικαθιστούν."
+
+msgid "Give this picon the picon style"
+msgstr "Εφαρμογή του στυλ picon σε αυτό το picon"
+
+msgid "Go to bouquet"
+msgstr "Μετάβαση σε μπουκέτο"
+
+msgid "Grid view"
+msgstr "Πλέγμα"
+
+msgid "Grid view / list view"
+msgstr "Πλέγμα / λίστα"
+
+msgid "Group by bouquets on / off"
+msgstr "Ομαδοποίηση ανά μπουκέτο ναι / όχι"
+
+msgid "Group by bouquets: off"
+msgstr "Ομαδοποίηση ανά μπουκέτο: όχι"
+
+msgid "Group by bouquets: on"
+msgstr "Ομαδοποίηση ανά μπουκέτο: ναι"
+
+msgid "It is an own picon."
+msgstr "Είναι δικό σας picon."
+
+msgid "List view"
+msgstr "Λίστα"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Σήμανση ως δικό σας picon (οι λήψεις το διατηρούν)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Περισσότερα: επιλογή ή αναζήτηση picon, στυλ picon, δική σας εικόνα, αναίρεση, μπουκέτα, αναζήτηση"
+
+msgid "Next bouquet"
+msgstr "Επόμενο μπουκέτο"
+
+msgid "Next channel without picon"
+msgstr "Επόμενο κανάλι χωρίς picon"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Δεν βρέθηκε κανάλι: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Δεν εμφανίζεται κανένα κανάλι αυτού του μπουκέτου (φίλτρο)."
+
+msgid "No picon found for this channel."
+msgstr "Δεν βρέθηκε picon για αυτό το κανάλι."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Ασυνήθιστα picon: %d"
+
+msgid "Odd:"
+msgstr "Ασυνήθιστο:"
+
+msgid "Only odd picons"
+msgstr "Μόνο ασυνήθιστα"
+
+msgid "Own picon: downloads keep it"
+msgstr "Δικό σας picon: οι λήψεις το διατηρούν"
+
+msgid "Own picon: remove the mark"
+msgstr "Δικό σας picon: αφαίρεση σήμανσης"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Διατηρήθηκαν δικά σας picon: %d"
+
+msgid "Picon of all sources"
+msgstr "Picon από όλες τις πηγές"
+
+msgid "Picon style for one picon"
+msgstr "Στυλ picon για ένα picon"
+
+msgid "Picons of all sources"
+msgstr "Τα picon όλων των πηγών"
+
+msgid "Picture of your own"
+msgstr "Δική σας εικόνα"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Δική σας εικόνα για %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Προηγούμενο μπουκέτο"
+
+msgid "Save the copied picon for the channel"
+msgstr "Αποθήκευση του αντιγραμμένου picon για το κανάλι"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Νέα αναζήτηση: %s"
+
+msgid "Search channel"
+msgstr "Αναζήτηση καναλιού"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Αναζήτηση picon για %s σε όλες τις πηγές"
+
+msgid "Set of the picon folder"
+msgstr "Σετ του φακέλου picon"
+
+msgid "Source:"
+msgstr "Πηγή:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "Ο επεξεργαστής picon μπουκέτων δείχνει κάθε μπουκέτο με τα κανάλια του (ένα κανάλι σε πολλά μπουκέτα εμφανίζεται σε καθένα). Το πλήκτρο EPG του επεξεργαστή το αλλάζει επίσης."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "Το picon του καναλιού αναζητείται στο σετ του φακέλου picon, στα σετ του PiconBrowser, στο PiconsUpdater και στα λογότυπα του OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Αυτό το αρχείο δεν είναι εικόνα."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Αναίρεση: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Αναιρέθηκε: %s"
+
+msgid "With style"
+msgstr "Με στυλ"
+
+msgid "Without style"
+msgstr "Χωρίς στυλ"
+
+msgid "another size"
+msgstr "άλλο μέγεθος"
+
+msgid "broken (no PNG picture)"
+msgstr "κατεστραμμένο (όχι εικόνα PNG)"
+
+msgid "not transparent"
+msgstr "μη διάφανο"
+
+msgid "transparent"
+msgstr "διάφανο"
+
+msgid "very small"
+msgstr "πολύ μικρό"
+
+msgid "Every channel has a picon."
+msgstr "Κάθε κανάλι έχει picon."
+
+msgid ""
+"No odd picons: every picon has the usual size and transparency, none is "
+"broken or very small."
+msgstr ""
+"Κανένα ασυνήθιστο picon: κάθε picon έχει το συνηθισμένο μέγεθος και "
+"διαφάνεια, κανένα δεν είναι κατεστραμμένο ή πολύ μικρό."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Κλιμάκωση από %s στο μέγεθος picon του φακέλου"
+
+msgid "Picon style for this picon"
+msgstr "Στυλ picon για αυτό το picon"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Αυτό το στυλ ισχύει μόνο για αυτό το picon: οι ρυθμίσεις στυλ picon μένουν ως έχουν."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "Αντικατάσταση του picon του %s με το λογότυπο του καναλιού IPTV;"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "Το picon δεν μπορεί να σημειωθεί για αναίρεση (δεν υπάρχει χώρος;). Να διαγραφεί παρ' όλα αυτά;"
+
+msgid "The picon the preview shows."
+msgstr "Το picon που δείχνει η προεπισκόπηση."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "%d στυλ εξήχθησαν στο %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "%d στυλ εισήχθησαν."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "Το %s δεν είναι αρχείο στυλ."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d σετ)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Μετά από αναζήτηση καναλιών ή αλλαγή των μπουκέτων ένα μήνυμα αναφέρει τα νέα κανάλια των μπουκέτων λήψης που δεν έχουν picon στον φάκελο picon· το ναι ανοίγει τον επεξεργαστή picon μπουκέτων με τα κανάλια χωρίς picon."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Όλα τα μπουκέτα"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Διαγραφή στυλ..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "Διαγραφή του στυλ \"%s\";"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Σφάλμα εγγραφής του %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Εξαγωγή των στυλ"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Εισαγωγή στυλ"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Φόρτωση στυλ:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: αποθήκευση, φόρτωση, εξαγωγή και εισαγωγή στυλ."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Όνομα του στυλ"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Νέα κανάλια χωρίς picon: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Κανένα αρχείο στυλ (%s...json) στο %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Δεν χρησιμοποιείται (δεν υπάρχει σε αυτόν τον δέκτη, αντί αυτού η προεπιλογή): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Ειδοποίηση για νέα κανάλια χωρίς picon:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "Άνοιγμα του επεξεργαστή picon μπουκέτων;"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Στυλ picon"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "Αντικατάσταση του στυλ \"%s\";"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Αποθήκευση στυλ ως..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Σετ του φακέλου picon"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Σετ του φακέλου picon: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Το στυλ \"%s\" αποθηκεύτηκε."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "Ο φάκελος picon περιέχει τα picon πολλών σετ, το καθένα για τα μπουκέτα του (μια λήψη για ορισμένα μπουκέτα διατηρεί το σετ και το στυλ των άλλων). Η ενημέρωση των φακέλων picon φορτώνει κάθε σετ για τα μπουκέτα του· ένα κανάλι σε περισσότερα από ένα παίρνει το picon του νεότερου σετ."

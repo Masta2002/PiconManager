@@ -1,0 +1,1995 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
+"PO-Revision-Date: 2026-12-11 12:00+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: Ukrainian\n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Усі"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "Скасувати завантаження"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Канали:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Вибрати папку піконів"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Глибина кольору: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Автор"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Автор: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Видалити"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "Видалити %d невикористаних піконів?"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Видалено: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "Завантажити вибрані пікони?"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "Завантаження завершено"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "Хід завантаження"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "Завантаження скасовано"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Завантажити пікони"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "Завантаження завершено"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Помилка створення папки:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Помилка вибору шляху:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Помилки: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Помилки: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Вихід"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Вільне місце:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Вільне місце: помилка - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "Неправильний шлях!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Завантаження, зачекайте..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Керування піконами"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Додаткові фільтри"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Наступна група"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Наступна глибина кольору"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Наступний автор піконів"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Наступний розмір піконів"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "Немає прав на запис!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "У вибраному списку немає піконів"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "Немає піконів для видалення"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Нічого не знайдено, змініть параметри фільтра..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "Не старші за X днів:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "Не старші за X днів: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK і вихід"
+
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "Операцію завершено!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Папка піконів: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Налаштування"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Знайдено піконів: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Завантажено піконів: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Не знайдено піконів: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Піконів до видалення: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Попередня група"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Попередня глибина кольору"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Попередній автор піконів"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Попередній розмір піконів"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Читання каналів..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Читання піконів..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "Запам'ятати назавжди?"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Видалити невикористані пікони"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Зберігати пікони за назвою каналу (SNP) як:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "Виключити IPTV-канали:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Включити канали, приховані батьківським контролем:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Видалити всі пікони"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Видалити всі пікони (%d) у %s?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Нова папка"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Введіть папку піконів:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Неправильна назва папки!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Ні"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Так, у журнал enigma2"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Так, у файл %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Журнал налагодження:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Максимальний розмір файлу журналу"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "усіх букетів"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "як для завантаження"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Фільтр списку піконів"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Завантажити"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Зберігати пікони каналів із:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Інше"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "Назва VTi"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "Перемістити невикористані пікони (%d) у %s?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Перемістити всі пікони (%d) у %s?"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"У букетах не знайдено каналів.\n"
+"Створіть букет зі своїми каналами або перевірте букети, IPTV і радіо в налаштуваннях (MENU)."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Вибрати букети"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Букети:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d з %d"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Радіо"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Усі / жодного"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Останнє завантаження:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Завантажувати всі пікони набору (не лише канали букетів):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Виключити радіоканали:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Завантажувати лише нові та змінені пікони:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Переміщувати видалені пікони в підпапку «removed»:"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Без змін: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "без змін: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Переміщено в %s: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Виберіть сервер:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Вибрати диск"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Вибрати шлях"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Виберіть канал для пікона"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Назва каналу (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Посилання на сервіс (усі образи)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Встановити / прибрати стандартний пікон"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Показати групу: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Показати випадковий пікон"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Розмір"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Розмір: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Пропущено: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Сервіс тимчасово недоступний"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Стандартний пікон: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Успішно: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "не встановлено."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Завантаження піконів"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} з {total} - завантажено: {loaded}, не знайдено: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Симлінки: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Канали без пікона перелічено в %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Bouquet picon editor"
+msgstr "Редактор піконів букетів"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Посилання на сервіс"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Копіювати пікон"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Вставити пікон"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Лише без пікона"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Видалити пікон"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Канали: %d, без пікона: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Усі канали"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "симлінк"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "немає пікона"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Букет:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Пікон:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "Цей пікон використовують канали: %d"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Скопійовано:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Цей канал не має пікона."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "Зберегти пікон %s для %s?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Помилка збереження %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "Видалити пікон %s?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Помилка видалення %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Зберегти пікони всіх каналів як:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"Зберегти пікони каналів (%d) як «%s»?\n"
+"Файли піконів, які потім не потрібні жодному каналу, буде видалено."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Зачекайте..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Збережено піконів: %d\n"
+"Видалено: %d\n"
+"Помилки: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Пропускати букет «Last Scanned»:"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Спільний пікон кількох каналів зберігати один раз (симлінки):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Сховати вікно"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Для завантаження:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Довідка"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "Сервер, з якого надходить список наборів піконів."
+
+#: ../plugin.py:2631
+msgid ""
+"Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr "Показувати лише набори піконів цієї групи (супутник, кабель, ефір)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Показувати лише набори піконів цього розміру."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Показувати лише набори піконів цього автора."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Показувати лише набори піконів цієї глибини кольору."
+
+#: ../plugin.py:2635
+msgid ""
+"Show only the picon sets updated within the last X days (0: all). The logo "
+"sets are always shown."
+msgstr ""
+"Показувати лише набори піконів, оновлені за останні X днів (0: усі). Набори "
+"логотипів показуються завжди."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the"
+" plugin is closed."
+msgstr ""
+"Так: фільтри вище зберігаються до наступного запуску. Ні: вони діють, доки "
+"плагін не закрито."
+
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Потокові (IPTV) канали не отримують піконів, а під час видалення "
+"невикористаних піконів їхні пікони не зачіпаються."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Радіобукети не отримують піконів."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Канали, знайдені останнім скануванням, не отримують піконів."
+
+#: ../plugin.py:2647
+msgid ""
+"Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Канали, які батьківський контроль приховує в списку каналів, теж отримують "
+"пікони."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr "Кожен пікон набору, також для каналів, яких немає в жодному букеті."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only "
+"checked with the server, not loaded again."
+msgstr ""
+"Якщо той самий набір уже є в папці, незмінені пікони лише звіряються із "
+"сервером, а не завантажуються знову."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"Імена файлів, під якими зберігаються пікони наборів за назвою каналу. "
+"Посилання на сервіс працює з будь-яким образом."
+
+#: ../plugin.py:2651
+msgid ""
+"Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Канали зі спільним піконом отримують посилання на один файл замість окремої "
+"копії."
+
+#: ../plugin.py:2654
+msgid ""
+"The picons of these channels count as used when removing unused picons."
+msgstr ""
+"Пікони цих каналів вважаються використаними під час видалення невикористаних"
+" піконів."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Видалені пікони переміщуються в підпапку «removed» папки піконів, а не "
+"видаляються."
+
+#: ../plugin.py:2658
+msgid ""
+"A log of the downloads with times: into the enigma2 log or into a file."
+msgstr "Журнал завантажень із часом: у журнал enigma2 або у файл."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr ""
+"Більший файл журналу перейменовується на <file>.1, і починається новий."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Стиль піконів"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Фон:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Ефект дзеркала:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Зменшити кількість кольорів (менші файли):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Для зменшення кількості кольорів потрібен pngquant. Встановити зараз?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "ефект дзеркала"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 кольорів"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "вимк."
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Стиль піконів:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "не для цього набору (власний фон)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "Зі стилем"
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Менше кольорів: для будь-якого набору пікони займають набагато менше місця "
+"(pngquant встановлюється за потреби)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"Стиль застосовується до піконів під час завантаження. Інший стиль завантажує"
+" всі пікони набору знову."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Зберегти"
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Пікони цього набору прозорі: вони отримують стиль."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Немає пікона цього набору для попереднього перегляду."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Набір:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "як у наборі"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Пікон каналу"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Зразок пікона набору"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Прозорий логотип"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Розмір піконів:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Пікон для перегляду:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Розмір піконів: пікони масштабуються до цього розміру (напр. менші пікони "
+"для малого скіна)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Більше"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Більше: видалити невикористані пікони, стиль піконів, букети, оновити папки "
+"піконів"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Оновити папки піконів зараз"
+
+#: ../plugin.py:1365
+msgid ""
+"No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Жодна папка піконів не містить набору, завантаженого цією версією плагіна."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Завантаження вже триває."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Оновлення папок піконів..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "помилка"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Папки піконів оновлено"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Доступне оновлення:"
+
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Доступне оновлення: %d піконів"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr "Папки піконів оновлюються у фоні. Спробуйте пізніше."
+
+#: ../plugin.py:2022
+#, python-format
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"У папці піконів вільно лише %s, а піконам потрібно близько %s.\n"
+"Усе одно завантажити?"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "немає піконів для завантаження"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "недостатньо місця"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "скасовано"
+
+#: ../plugin.py:3365
+#, python-format
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d завантажено, %d без змін, %d не знайдено"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: оновити папки піконів"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "синя кнопка"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Диск не змонтовано"
+
+#: ../plugin.py:1364
+msgid ""
+"Background (colour with finish and texture, template or graphic of your "
+"own), logo effects, mirror and glass effect, shape and frame, picon size and "
+"fewer colors, with a before / after preview of the picons of the channels. "
+"The style is given to the picons while downloading."
+msgstr ""
+"Фон (колір з обробкою та текстурою, шаблон або власна графіка), ефекти "
+"логотипа, ефект дзеркала та скла, форма та рамка, розмір піконів і менше "
+"кольорів, з попереднім переглядом до / після на піконах каналів. Стиль "
+"застосовується до піконів під час завантаження."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "Букети, канали яких отримують пікони: усі або вибрані."
+
+#: ../plugin.py:1368
+msgid ""
+"Every picon folder the plugin downloaded a set into gets the new and changed"
+" picons of its set, in its picon style (several picon folders of openATV "
+"each with its own set). The Scheduler (Menu > Timers > Scheduler) does it "
+"regularly: function \"PiconManager: update the picon folders\"."
+msgstr ""
+"Кожна папка піконів, у яку плагін завантажив набір, отримує нові та змінені "
+"пікони свого набору у своєму стилі (кілька папок піконів openATV, кожна зі "
+"своїм набором). Планувальник (Меню > Таймери > Планувальник) робить це "
+"регулярно: функція «PiconManager: оновити папки піконів»."
+
+#: ../plugin.py:1367
+msgid ""
+"Every channel of the bouquets with its picon: without picon in red, own "
+"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
+"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
+"view. Yellow: only without picon or only odd picons. OK: next channel "
+"without picon. MENU: search the picon in all sources, picon style for one "
+"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"channel, other name format."
+msgstr ""
+"Кожен канал букетів зі своїм піконом: без пікона червоним, власні пікони "
+"синім (завантаження збережуть їх). Копіювати, вставляти й видаляти пікони, "
+"скасовувати останні зміни. EPG: за букетами, CH+ / CH-: наступний букет. 0: "
+"вигляд сіткою. Жовта: лише без пікона або лише нестандартні пікони. OK: "
+"наступний канал без пікона. MENU: пошук пікона в усіх джерелах, стиль пікона "
+"для одного пікона, власне зображення, позначка «власний», логотипи IPTV, "
+"перейти до букета, пошук каналу, інший формат імен."
+
+#: ../plugin.py:1369
+msgid ""
+"Lists the picons of the picon folder no channel uses and deletes them or "
+"moves them to the subfolder \"removed\"."
+msgstr ""
+"Показує пікони в папці піконів, які не використовує жоден канал, і видаляє "
+"їх або переміщує в підпапку «removed»."
+
+#: ../plugin.py:2184
+#, python-format
+msgid "Download failed (network or drive): %d"
+msgstr "Помилка завантаження (мережа або диск): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "пропущено"
+
+msgid "Colour"
+msgstr "Колір"
+
+msgid "Colour:"
+msgstr "Колір:"
+
+msgid "Opacity:"
+msgstr "Непрозорість:"
+
+msgid "Glass effect:"
+msgstr "Ефект скла:"
+
+msgid "Padding:"
+msgstr "Відступ логотипа:"
+
+msgid "Logo up / down:"
+msgstr "Логотип вгору / вниз:"
+
+msgid "Reflection strength:"
+msgstr "Сила відображення:"
+
+msgid "Reflection height:"
+msgstr "Висота відображення:"
+
+msgid "rounded corners"
+msgstr "заокруглені кути"
+
+msgid "glass effect"
+msgstr "ефект скла"
+
+msgid "as the background"
+msgstr "як фон"
+
+msgid "own"
+msgstr "власний"
+
+msgid "weak"
+msgstr "слабкий"
+
+msgid "medium"
+msgstr "середній"
+
+msgid "strong"
+msgstr "сильний"
+
+msgid "Black"
+msgstr "Чорний"
+
+msgid "Dark grey"
+msgstr "Темно-сірий"
+
+msgid "Grey"
+msgstr "Сірий"
+
+msgid "Light grey"
+msgstr "Світло-сірий"
+
+msgid "White"
+msgstr "Білий"
+
+msgid "Midnight blue"
+msgstr "Опівнічно-синій"
+
+msgid "Navy"
+msgstr "Темно-синій"
+
+msgid "Royal blue"
+msgstr "Королівський синій"
+
+msgid "Teal"
+msgstr "Синьо-зелений"
+
+msgid "Green"
+msgstr "Зелений"
+
+msgid "Olive"
+msgstr "Оливковий"
+
+msgid "Red"
+msgstr "Червоний"
+
+msgid "Wine red"
+msgstr "Винно-червоний"
+
+msgid "Orange"
+msgstr "Помаранчевий"
+
+msgid "Yellow"
+msgstr "Жовтий"
+
+msgid "Violet"
+msgstr "Фіолетовий"
+
+msgid "Pink"
+msgstr "Рожевий"
+
+msgid "Silver"
+msgstr "Сріблястий"
+
+msgid "Sky blue"
+msgstr "Небесно-блакитний"
+
+msgid "Turquoise"
+msgstr "Бірюзовий"
+
+msgid "Dark green"
+msgstr "Темно-зелений"
+
+msgid "Lime"
+msgstr "Лаймовий"
+
+msgid "Dark red"
+msgstr "Темно-червоний"
+
+msgid "Brown"
+msgstr "Коричневий"
+
+msgid "Bronze"
+msgstr "Бронзовий"
+
+msgid "Beige"
+msgstr "Бежевий"
+
+msgid "Gold"
+msgstr "Золотий"
+
+msgid "Lavender"
+msgstr "Лавандовий"
+
+msgid "Anthracite"
+msgstr "Антрацитовий"
+
+msgid "Cream"
+msgstr "Кремовий"
+
+msgid "Steel blue"
+msgstr "Сталево-синій"
+
+msgid "Ice blue"
+msgstr "Крижано-блакитний"
+
+msgid "Cyan"
+msgstr "Ціан"
+
+msgid "Petrol"
+msgstr "Темно-бірюзовий"
+
+msgid "Mint"
+msgstr "М'ятний"
+
+msgid "Emerald"
+msgstr "Смарагдовий"
+
+msgid "Burgundy"
+msgstr "Бордовий"
+
+msgid "Coral"
+msgstr "Кораловий"
+
+msgid "Amber"
+msgstr "Бурштиновий"
+
+msgid "Copper"
+msgstr "Мідний"
+
+msgid "Plum"
+msgstr "Сливовий"
+
+msgid "Magenta"
+msgstr "Пурпуровий"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Колір фону та його непрозорість."
+
+msgid ""
+"How strong and how high the reflection below the logo is (of the logo "
+"height)."
+msgstr "Сила та висота відображення під логотипом (від висоти логотипа)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Зсуває логотип угору (-) або вниз (+), від висоти пікона."
+
+msgid ""
+"The room around the logo, of the picon size; \"as the background\" uses the "
+"room of the template. The logo is placed without its transparent edges: "
+"every logo of the set fills the same room."
+msgstr ""
+"Простір навколо логотипа, від розміру пікона; «як фон» використовує простір "
+"шаблону. Логотип розміщується без прозорих країв: кожен логотип набору "
+"заповнює однаковий простір."
+
+msgid "Remove a white background:"
+msgstr "Прибрати білий фон:"
+
+msgid "without white background"
+msgstr "без білого фону"
+
+msgid "dark parts light"
+msgstr "темні частини світлі"
+
+msgid ""
+"Logos on a white background (often logos of IPTV providers) get a "
+"transparent background: then they get the background, mirror and glass of "
+"the style like transparent logos."
+msgstr ""
+"Логотипи на білому фоні (часто логотипи IPTV-провайдерів) отримують прозорий"
+" фон: тоді вони отримують фон, дзеркало та скло стилю, як прозорі логотипи."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Вибрати пікон для %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr ""
+"Спершу скопіюйте пікон червоною кнопкою (або виберіть його через MENU)."
+
+#, python-format
+msgid ""
+"IPTV logos loaded: %d\n"
+"Without logo: %d\n"
+"Errors: %d"
+msgstr ""
+"Завантажено IPTV-логотипів: %d\n"
+"Без логотипа: %d\n"
+"Помилки: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "IPTV-логотипи: %d з %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "ВЛІВО / ВПРАВО: сторінка"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Завантажити логотип цього IPTV-каналу"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Завантажити логотипи IPTV-каналів без пікона (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Немає IPTV-каналу провайдера Xtream Codes без пікона."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Зберегти пікони всіх каналів як ..."
+
+#, python-format
+msgid ""
+"Load the logos of %d IPTV channels into %s?\n"
+"EXIT stops the download."
+msgstr ""
+"Завантажити логотипи IPTV-каналів (%d) у %s?\n"
+"EXIT зупиняє завантаження."
+
+msgid "Stopping..."
+msgstr "Зупинка..."
+
+msgid "Other picon folder"
+msgstr "Інша папка піконів"
+
+msgid "Other folder ..."
+msgstr "Інша папка ..."
+
+msgid "Picon folder"
+msgstr "Папка піконів"
+
+msgid "Graphic of your own"
+msgstr "Власна графіка"
+
+msgid "none found"
+msgstr "нічого не знайдено"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Satin"
+msgstr "Сатин"
+
+msgid "High gloss"
+msgstr "Глянець"
+
+msgid "Metallic"
+msgstr "Металік"
+
+msgid "Chrome"
+msgstr "Хром"
+
+msgid "Linear gradient"
+msgstr "Лінійний градієнт"
+
+msgid "Radial gradient"
+msgstr "Радіальний градієнт"
+
+msgid "Mother of pearl"
+msgstr "Перламутр"
+
+msgid "Holographic"
+msgstr "Голографічний"
+
+msgid "Chameleon"
+msgstr "Хамелеон"
+
+msgid "Brushed"
+msgstr "Шліфований"
+
+msgid "Linen"
+msgstr "Льон"
+
+msgid "Leather"
+msgstr "Шкіра"
+
+msgid "Hammered"
+msgstr "Кований"
+
+msgid "Mosaic"
+msgstr "Мозаїка"
+
+msgid "Honeycomb"
+msgstr "Стільники"
+
+msgid "Dots"
+msgstr "Крапки"
+
+msgid "Stripes"
+msgstr "Смуги"
+
+msgid "Checkered"
+msgstr "Клітинка"
+
+msgid "Glitter"
+msgstr "Блискітки"
+
+msgid "Rust"
+msgstr "Іржа"
+
+msgid "Patina"
+msgstr "Патина"
+
+msgid "Square"
+msgstr "Прямі кути"
+
+msgid "Rounded"
+msgstr "Заокруглена"
+
+msgid "Chamfered"
+msgstr "Скошена"
+
+msgid "Notched"
+msgstr "З вирізами"
+
+msgid "Pillow"
+msgstr "Подушка"
+
+msgid "Barrel"
+msgstr "Бочка"
+
+msgid "Squircle"
+msgstr "Суперелліпс"
+
+msgid "Two corners"
+msgstr "Два кути"
+
+msgid "Hexagon"
+msgstr "Шестикутник"
+
+msgid "Slanted"
+msgstr "Похила"
+
+msgid "automatic"
+msgstr "автоматично"
+
+msgid "Shadow"
+msgstr "Тінь"
+
+msgid "Glow (neon)"
+msgstr "Світіння (неон)"
+
+msgid "Relief"
+msgstr "Рельєф"
+
+msgid "Dark parts light"
+msgstr "Темні частини світлі"
+
+msgid "Light parts dark"
+msgstr "Світлі частини темні"
+
+msgid "Line"
+msgstr "Лінія"
+
+msgid "3D edge"
+msgstr "3D-край"
+
+msgid "Vignette"
+msgstr "Віньєтка"
+
+msgid "Frame"
+msgstr "Рамка"
+
+msgid "Logo contrast"
+msgstr "Контраст логотипа"
+
+msgid "Picons of the channels"
+msgstr "Пікони каналів"
+
+msgid "Previous picon"
+msgstr "Назад"
+
+msgid "Next picon"
+msgstr "Вперед"
+
+msgid "Page"
+msgstr "Гортати"
+
+msgid "Multi view"
+msgstr "Мультиперегляд"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Graphic:"
+msgstr "Графіка:"
+
+msgid "Finish:"
+msgstr "Покриття:"
+
+msgid "Second colour:"
+msgstr "Другий колір:"
+
+msgid "Texture:"
+msgstr "Текстура:"
+
+msgid "Vignette:"
+msgstr "Віньєтка:"
+
+msgid "Logo"
+msgstr "Логотип"
+
+msgid "Logo effect:"
+msgstr "Ефект логотипа:"
+
+msgid "Glow colour:"
+msgstr "Колір світіння:"
+
+msgid "Logo contrast:"
+msgstr "Контраст логотипа:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Також пікони з власним фоном:"
+
+msgid "Glass graphic:"
+msgstr "Графіка скла:"
+
+msgid "Shape and frame"
+msgstr "Форма та рамка"
+
+msgid "Shape:"
+msgstr "Форма:"
+
+msgid "Strength:"
+msgstr "Сила:"
+
+msgid "Round the corners:"
+msgstr "Заокруглити кути:"
+
+msgid "Frame:"
+msgstr "Рамка:"
+
+msgid "Frame width:"
+msgstr "Ширина рамки:"
+
+msgid "Frame colour:"
+msgstr "Колір рамки:"
+
+msgid "Frame finish:"
+msgstr "Покриття рамки:"
+
+msgid "Second frame colour:"
+msgstr "Другий колір рамки:"
+
+msgid "Frame opacity:"
+msgstr "Непрозорість рамки:"
+
+msgid "Output"
+msgstr "Вивід"
+
+msgid ""
+"Finish: the surface of the colour (satin, high gloss, metallic and chrome "
+"for gold, silver and bronze, gradients, mother of pearl, holographic, "
+"chameleon). Made on the receiver, for every colour and picon size."
+msgstr ""
+"Покриття: поверхня кольору (сатин, глянець, металік і хром для золотого, "
+"сріблястого та бронзового, градієнти, перламутр, голографічне, хамелеон). "
+"Створюється на ресивері, для будь-якого кольору та розміру піконів."
+
+msgid ""
+"A frame inside the edge of the picon, along its shape, with a colour, finish"
+" and opacity of its own; the logo is placed inside it. Also for picons with "
+"a background of their own."
+msgstr ""
+"Рамка всередині краю пікона, уздовж його форми, із власним кольором, "
+"покриттям і непрозорістю; логотип розміщується всередині неї. Також для "
+"піконів із власним фоном."
+
+msgid ""
+"PNG files in /etc/enigma2/PiconManager/backgrounds and "
+"/etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the "
+"picon size."
+msgstr ""
+"PNG-файли в /etc/enigma2/PiconManager/backgrounds і "
+"/etc/enigma2/PiconManager/glass (або файли E2Piconizer), масштабовані до "
+"розміру піконів."
+
+msgid ""
+"The picon the preview shows. Picons of the channels: the picons of the "
+"channels of your bouquets in this set, yellow / blue or CH- / CH+ page "
+"through them, key 0 shows 4 or 6 at a time."
+msgstr ""
+"Пікон, який показує попередній перегляд. Пікони каналів: пікони каналів "
+"ваших букетів у цьому наборі, жовта / синя кнопка або CH- / CH+ гортають їх,"
+" кнопка 0 показує 4 або 6 одночасно."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Колір: однотонний фон із покриттям і текстурою."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Глянець разом з ефектом скла дають подвійний блиск."
+
+msgid ""
+"The second colour of a gradient or of the chameleon; automatic: a lighter "
+"shade (another hue for the chameleon)."
+msgstr ""
+"Другий колір градієнта або хамелеона; автоматично: світліший відтінок (для "
+"хамелеона — інший тон)."
+
+msgid ""
+"A texture or pattern on the colour: brushed, linen, leather, hammered, "
+"mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With "
+"fewer colors the picons get larger with a texture."
+msgstr ""
+"Текстура або візерунок на кольорі: шліфований, льон, шкіра, кований, "
+"мозаїка, стільники, крапки, смуги, клітинка, блискітки, іржа, патина. Із "
+"меншою кількістю кольорів пікони з текстурою стають більшими."
+
+msgid ""
+"The background darker to its edges (along the shape): the logo stands out."
+msgstr "Фон темніший до країв (уздовж форми): логотип виділяється."
+
+msgid ""
+"Shadow: a soft shadow below the logo. Glow: a neon light around the logo in "
+"a colour of its own. Relief: the logo raised, with light and shadow edges. "
+"These take some time for every picon."
+msgstr ""
+"Тінь: м'яка тінь під логотипом. Світіння: неонове світло навколо логотипа "
+"власного кольору. Рельєф: опуклий логотип зі світлими та темними краями. Це "
+"займає певний час для кожного пікона."
+
+msgid "The colour of the glow around the logo."
+msgstr "Колір світіння навколо логотипа."
+
+msgid ""
+"Dark parts light: black and dark grey text and outlines of a logo get white "
+"on a dark background. Light parts dark: white and light grey text gets dark "
+"on a light background. Automatic: as the background is. Coloured parts stay "
+"as they are, also text in a coloured box of the logo."
+msgstr ""
+"Темні частини світлі: чорний і темно-сірий текст та контури логотипа стають "
+"білими на темному фоні. Світлі частини темні: білий і світло-сірий текст "
+"стає темним на світлому фоні. Автоматично: залежно від фону. Кольорові "
+"частини залишаються без змін, також текст у кольоровій рамці логотипа."
+
+msgid ""
+"Picons with a background of their own get the mirror effect too: the whole "
+"picon gets smaller and is reflected, on the background of the style (or "
+"transparent)."
+msgstr ""
+"Пікони з власним фоном теж отримують ефект дзеркала: увесь пікон зменшується"
+" та відображається на фоні стилю (або прозорому)."
+
+msgid ""
+"A glass graphic over the picon; \"as the background\" uses the one of the "
+"template."
+msgstr "Графіка скла поверх пікона; «як фон» використовує графіку шаблону."
+
+msgid ""
+"With a frame or a shape the room counts from the inside of the frame; the "
+"logo never gets cut by the shape."
+msgstr ""
+"З рамкою або формою відступ відраховується від внутрішнього краю рамки; "
+"форма ніколи не обрізає логотип."
+
+msgid ""
+"The shape of the picon: rounded, chamfered, notched corners, pillow (sides "
+"pressed in), barrel (sides bulging), squircle, two corners, hexagon, "
+"slanted. For picons on a background and for picons with a background of "
+"their own; outside the shape the picon is transparent (the skin shows "
+"there)."
+msgstr ""
+"Форма пікона: заокруглені, скошені кути, кути з вирізами, подушка (боки "
+"втиснуті), бочка (боки опуклі), суперелліпс, два кути, шестикутник, похила. "
+"Для піконів на фоні та для піконів із власним фоном; поза формою пікон "
+"прозорий (там видно скін)."
+
+msgid ""
+"How strong the shape is: the radius or size of the corners, how far the "
+"sides bend."
+msgstr ""
+"Наскільки виражена форма: радіус або розмір кутів, наскільки вигинаються "
+"боки."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Гострі кути подушки та бочки заокруглено."
+
+msgid ""
+"Line: a flat frame. 3D edge: a raised frame, lit from the top left. The "
+"template \"transparent frame\" has a frame of its own."
+msgstr ""
+"Лінія: пласка рамка. 3D-край: опукла рамка, освітлена зліва згори. Шаблон "
+"«transparent frame» має власну рамку."
+
+msgid "Gradients can show slight steps then."
+msgstr "Тоді на градієнтах можуть бути помітні легкі сходинки."
+
+msgid "No picons of the channels"
+msgstr "Немає піконів каналів"
+
+msgid "Single view"
+msgstr "Один пікон"
+
+msgid ""
+"This picon has a background of its own: it gets only the shape, the frame "
+"and (when chosen) the mirror effect."
+msgstr ""
+"Цей пікон має власний фон: він отримує лише форму, рамку та (якщо вибрано) "
+"ефект дзеркала."
+
+msgid ""
+"The background is for transparent picons (logos without a background of "
+"their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own keep it; shape and "
+"frame apply to them too."
+msgstr ""
+"Фон призначений для прозорих піконів (логотипів без власного фону, напр. "
+"прозорих наборів picons/picons і PiconsUpdater). Пікони з власним фоном "
+"зберігають його; форма та рамка застосовуються і до них."
+
+msgid ""
+"A reflection below the logo, for transparent picons (logos without a "
+"background of their own). Picons with a background of their own get it with "
+"\"Also picons with a background of their own\"."
+msgstr ""
+"Відображення під логотипом для прозорих піконів (логотипів без власного "
+"фону). Пікони з власним фоном отримують його з параметром «Також пікони з "
+"власним фоном»."
+
+msgid ""
+"The picons of this set have a background of their own: they keep it. Shape, "
+"frame, size and fewer colours apply to them, the mirror effect with \"Also "
+"picons with a background of their own\"."
+msgstr ""
+"Пікони цього набору мають власний фон: вони його зберігають. Форма, рамка, "
+"розмір і менше кольорів застосовуються до них, ефект дзеркала — з параметром"
+" «Також пікони з власним фоном»."
+
+msgid "partly for this set (background of its own)"
+msgstr "частково для цього набору (власний фон)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (каналів: %d, без пікона: %d)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(букетів: %d)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Пікон, який уже має стиль піконів, отримає його вдруге."
+
+msgid "After"
+msgstr "Після"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Усі канали / лише без пікона / лише нестандартні пікони"
+
+msgid "Before"
+msgstr "До"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Редактор піконів букетів із групуванням за букетами:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Виберіть зображення (PNG, JPG ...), напр. на USB-флешці. Його буде масштабовано до розміру піконів папки."
+
+msgid "Copy the picon of the channel"
+msgstr "Копіювати пікон каналу"
+
+msgid "Delete the picon of the channel"
+msgstr "Видалити пікон каналу"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Помилка: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "ЗЕЛЕНА зберігає цей пікон для каналу як власний пікон: завантаження його не замінюють."
+
+msgid "Give this picon the picon style"
+msgstr "Застосувати до цього пікона стиль піконів"
+
+msgid "Go to bouquet"
+msgstr "Перейти до букета"
+
+msgid "Grid view"
+msgstr "Вигляд сіткою"
+
+msgid "Grid view / list view"
+msgstr "Вигляд сіткою / списком"
+
+msgid "Group by bouquets on / off"
+msgstr "Групування за букетами увімк. / вимк."
+
+msgid "Group by bouquets: off"
+msgstr "Групування за букетами: вимк."
+
+msgid "Group by bouquets: on"
+msgstr "Групування за букетами: увімк."
+
+msgid "It is an own picon."
+msgstr "Це власний пікон."
+
+msgid "List view"
+msgstr "Вигляд списком"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Позначити як власний пікон (завантаження збережуть його)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Ще: вибрати або знайти пікон, стиль піконів, власне зображення, скасування, букети, пошук"
+
+msgid "Next bouquet"
+msgstr "Наступний букет"
+
+msgid "Next channel without picon"
+msgstr "Наступний канал без пікона"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Канал не знайдено: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Жоден канал цього букета не показано (фільтр)."
+
+msgid "No picon found for this channel."
+msgstr "Пікон для цього каналу не знайдено."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Нестандартних піконів: %d"
+
+msgid "Odd:"
+msgstr "Нестандартний:"
+
+msgid "Only odd picons"
+msgstr "Нестандартні"
+
+msgid "Own picon: downloads keep it"
+msgstr "Власний пікон: завантаження збережуть його"
+
+msgid "Own picon: remove the mark"
+msgstr "Власний пікон: зняти позначку"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Збережено власних піконів: %d"
+
+msgid "Picon of all sources"
+msgstr "Пікон з усіх джерел"
+
+msgid "Picon style for one picon"
+msgstr "Стиль піконів для одного пікона"
+
+msgid "Picons of all sources"
+msgstr "Пікони з усіх джерел"
+
+msgid "Picture of your own"
+msgstr "Власне зображення"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Власне зображення для %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Попередній букет"
+
+msgid "Save the copied picon for the channel"
+msgstr "Зберегти скопійований пікон для каналу"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Шукати знову: %s"
+
+msgid "Search channel"
+msgstr "Пошук каналу"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Шукати пікон %s в усіх джерелах"
+
+msgid "Set of the picon folder"
+msgstr "Набір папки піконів"
+
+msgid "Source:"
+msgstr "Джерело:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "Редактор піконів букетів показує кожен букет з його каналами (канал із кількох букетів — у кожному з них). Кнопка EPG у редакторі теж перемикає це."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "Пікон каналу шукається в наборі папки піконів, наборах PiconBrowser, PiconsUpdater і логотипах OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Цей файл не є зображенням."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Скасувати: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Скасовано: %s"
+
+msgid "With style"
+msgstr "Зі стилем"
+
+msgid "Without style"
+msgstr "Без стилю"
+
+msgid "another size"
+msgstr "інший розмір"
+
+msgid "broken (no PNG picture)"
+msgstr "пошкоджений (не PNG-зображення)"
+
+msgid "not transparent"
+msgstr "непрозорий"
+
+msgid "transparent"
+msgstr "прозорий"
+
+msgid "very small"
+msgstr "дуже малий"
+
+msgid "Every channel has a picon."
+msgstr "Кожен канал має пікон."
+
+msgid ""
+"No odd picons: every picon has the usual size and transparency, none is "
+"broken or very small."
+msgstr ""
+"Нестандартних піконів немає: кожен пікон має звичайний розмір і прозорість, "
+"жоден не пошкоджений і не надто малий."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Масштабовано з %s до розміру піконів теки"
+
+msgid "Picon style for this picon"
+msgstr "Стиль пікона для цього пікона"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Цей стиль лише для цього пікона: ваші налаштування стилю піконів не змінюються."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "Замінити пікон %s логотипом IPTV-каналу?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "Пікон не можна зберегти для скасування (немає місця?). Все одно видалити?"
+
+msgid "The picon the preview shows."
+msgstr "Пікон, який показує попередній перегляд."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "Експортовано стилів: %d до %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "Імпортовано стилів: %d."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s не є файлом стилю."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d наборів)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Після пошуку каналів або зміни букетів повідомлення називає нові канали букетів завантаження, які не мають пікона в папці піконів; «так» відкриває редактор піконів букетів з каналами без пікона."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Усі букети"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Видалити стиль..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "Видалити стиль \"%s\"?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Помилка запису %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Експортувати стилі"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Імпортувати стилі"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Завантажити стиль:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: зберегти, завантажити, експортувати та імпортувати стилі."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Назва стилю"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Нові канали без пікона: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Немає файлів стилів (%s...json) у %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Не використовується (немає на цьому ресивері, замість цього значення за замовчуванням): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Повідомляти про нові канали без пікона:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "Відкрити редактор піконів букетів?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Стилі піконів"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "Замінити стиль \"%s\"?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Зберегти стиль як..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Набори папки піконів"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Набори папки піконів: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Стиль \"%s\" збережено."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "Папка піконів містить пікони кількох наборів, кожен для своїх букетів (завантаження для деяких букетів зберігає набір і стиль інших). Оновлення папок піконів завантажує кожен набір для його букетів; канал, що входить до кількох із них, отримує пікон найновішого набору."

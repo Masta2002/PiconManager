@@ -5,6 +5,70 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.7 - 2026-12-11
+
+- Picon style: 25 more colours (anthracite, silver, cream, steel blue, sky blue, ice blue, cyan, petrol, turquoise,
+  mint, dark green, emerald, lime, dark red, burgundy, coral, amber, brown, copper, bronze, beige, gold, plum,
+  lavender, magenta), 42 in all.
+- Picon style editor in sections (background, logo, shape and frame, output). The settings of earlier versions are
+  taken over; the downloaded picons stay valid as long as nothing is changed.
+- Background colour: finish (satin, high gloss, metallic, chrome, linear or radial gradient, mother-of-pearl,
+  holographic, chameleon), second colour for gradients and chameleon, structure (brushed, linen, leather, hammered,
+  mosaic, honeycomb, dots, stripes, check, glitter, rust, patina) and vignette.
+- Background and glass effect: a graphic of your own in its own row.
+- Logo: effect shadow, glow (with colour) or relief; logo contrast "dark parts light", "light parts dark" or
+  automatic (replaces "Dark logo parts light"); the reflection can also be used for picons with their own
+  background.
+- Shape: square, rounded, chamfered, notched, pillow, barrel, squircle, two corners, hexagon and slanted, with
+  strength and rounded corners for pillow and barrel. "Rounded corners" becomes the shape "Rounded".
+- Frame: line or 3D edge with width, colour, finish, second colour and opacity. Shape and frame also apply to picons
+  with their own background; the logo keeps its distance from the inner edge of the frame.
+- Style preview: page through the picons of the bouquet channels (yellow/blue or CH-/CH+) and multi view with 4 or
+  6 picons (key 0).
+- Group *OwnerPlugins*: the SNP logos of [OwnerPlugins/logos](https://github.com/OwnerPlugins/logos) (Lululla),
+  about 40000, mostly 220x132 transparent.
+- "Not older than X days" no longer hides the logo sets (PiconsUpdater, OwnerPlugins, PiconBrowser): they change
+  seldom and are loaded by their lists anyway.
+- Main screen: the preview shows "Please wait..." while it loads and a note when there is no preview picon
+  (before: an empty field).
+- Key icons (0, MENU, EPG, INFO, HELP, CH) in one look, without the soft shadow that showed as a dark rim over the
+  TV picture; they and the colour button rings now scale with the skin (sharp and round in full HD / WQHD, in line
+  with the button texts). Button texts fit in all languages.
+- The channel overview is now called bouquet picon editor.
+- Bouquet picon editor grouped by bouquets (EPG key or setting): a line per bouquet with the number of channels and of
+  those without picon, TV bouquets first, then radio; a channel in several bouquets is shown in each of them ("in 3
+  bouquets"). CH+/CH- jump to the next / previous bouquet, MENU "Go to bouquet" and "Search channel".
+- Bouquet picon editor: own picons. A picon saved in the overview (inserted, chosen, from all sources, styled, picture
+  of your own) is marked as own picon (blue in the list); the download and the update of the picon folders keep it
+  and do not replace or remove it, nor the picon of the channel in the other name formats (before: a picon replaced
+  by hand came back with the next download). MENU marks a picon as own picon or removes the mark.
+- Bouquet picon editor: MENU "Search the picon in all sources": the picon of the channel in the set of the picon folder,
+  the PiconBrowser sets, PiconsUpdater and OwnerPlugins, in the picon style and the picon size of the folder, to page
+  through; GREEN takes one. Key 0 shows 4, 9 or 16 sources side by side (UP / DOWN: the row above / below).
+- Bouquet picon editor: MENU "Give this picon the picon style" and "Picture of your own" (PNG, JPG ... e.g. from a USB
+  stick, scaled to the picon size, with or without the picon style), each with a before / after preview. BLUE chooses
+  there and in "Picons of all sources" a picon style for this picon only; the picon style settings stay as they are.
+- Bouquet picon editor: grid view with 12 picons (key 0); YELLOW switches between all channels, only those without picon
+  and only odd picons (broken, very small, another size than most, not transparent among transparent ones).
+- Bouquet picon editor: undo. Every change of the overview can be taken back (MENU "Undo"), the last 30 changes; the
+  old picons are kept in /var/lib/PiconManager/undo (about 20 MB at most), not in the picon folder.
+- Picon style: MENU saves the style under a name, loads and deletes saved styles (/etc/enigma2/PiconManager/styles)
+  and exports / imports them (piconmanager_style_*.json in /media/hdd, /media/usb or /tmp) to pass them on.
+- Sets per bouquet: a download for some bouquets keeps the set and picon style of the other bouquets of the picon
+  folder. The update of the picon folders loads every set for the channels of its bouquets (a channel in several of
+  them gets the newest set); before, it loaded only the last set for all bouquets. More > "Sets of the picon folder"
+  lists them.
+- Download: when channels got no picon, the result asks to open the bouquet picon editor with the channels without
+  picon (to search and assign their picons); the list stays in missing_picons.txt.
+- New channels without picon: after a channel scan or a change of the bouquets a message names the new channels of
+  the download bouquets that have no picon; yes opens the bouquet picon editor with them (setting, on).
+- Files left by an interrupted write (crash, power cut) are removed at the next start of the editor or a download.
+- The picon folder holds only picons: the helper files (version list, set marker, sets per bouquet, own picons, the
+  list of the channels without picon) are kept in /etc/enigma2/PiconManager/folders/<picon folder>; those of earlier
+  versions are moved there.
+- The screens follow a change of the GUI resolution (HD, Full HD, WQHD) without a restart of the box.
+- Translations: Spanish, Turkish, Russian, Ukrainian, Czech, Slovak, Hungarian and Greek new.
+
 ## 2.7.6 - 2026-12-09
 
 - Picon style: four new backgrounds in satin metal with two soft light spots: gold spotlight, silver spotlight,
@@ -190,6 +254,8 @@ on OK there).
 - IPTV services: the picon name without the stream URL.
 - List of the picons not found (`/tmp/picon_dl_err`, debug setting).
 - The second picon server (piconmanager.de) removed.
+- 2017-08-01: port for DreamOS (zombi): DreamOS skin, picon folders /media/usb|sdcard|network/piconpool and /data;
+  otherwise the functions of 2.4.
 - 2022-01-07: added to oe-alliance-plugins with a Python 3 fix by jbleyel; 2022-01-08 crash fixes by MrServo;
   settings opened with MENU.
 

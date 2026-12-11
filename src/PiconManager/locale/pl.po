@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 20:14+0200\n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
 "PO-Revision-Date: 2026-10-07 20:14+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -184,6 +184,7 @@ msgstr "OK"
 #: ../plugin.py:1560 ../plugin.py:1568
 msgid "OK and exit"
 msgstr "OK i wyjdź"
+
 #: ../plugin.py:1444
 msgid "Operation completed!"
 msgstr "Operacja zakończona!"
@@ -362,6 +363,7 @@ msgstr "Listy kanałów:"
 #, python-format
 msgid "%d of %d"
 msgstr "%d z %d"
+
 #: ../plugin.py:1876
 msgid "Radio"
 msgstr "Radio"
@@ -495,8 +497,8 @@ msgid "The channels without picon are listed in %s"
 msgstr "Kanały bez pikony są wymienione w %s"
 
 #: ../plugin.py:1770 ../plugin.py:2050
-msgid "Channel overview"
-msgstr "Przegląd kanałów"
+msgid "Bouquet picon editor"
+msgstr "Edytor pikon list kanałów"
 
 #: ../plugin.py:1953
 msgid "Service reference"
@@ -555,10 +557,6 @@ msgstr "Skopiowano:"
 #: ../plugin.py:2161
 msgid "This channel has no picon."
 msgstr "Ten kanał nie ma pikony."
-
-#: ../plugin.py:2172
-msgid "Copy a picon with the red button first."
-msgstr "Najpierw skopiuj pikonę czerwonym przyciskiem."
 
 #: ../plugin.py:2180
 #, python-format
@@ -649,12 +647,13 @@ msgid "Show only the picon sets of this color depth."
 msgstr "Pokaż tylko zestawy pikon o tej głębi kolorów."
 
 #: ../plugin.py:2635
-msgid "Show only the picon sets updated within the last X days (0: all)."
-msgstr "Pokaż tylko zestawy pikon zaktualizowane w ciągu ostatnich X dni (0: wszystkie)."
+msgid "Show only the picon sets updated within the last X days (0: all). The logo sets are always shown."
+msgstr "Pokaż tylko zestawy pikon zaktualizowane w ciągu ostatnich X dni (0: wszystkie). Zestawy logo są zawsze pokazywane."
 
 #: ../plugin.py:2636
 msgid "Yes: the filters above are kept for the next start. No: they apply until the plugin is closed."
 msgstr "Tak: powyższe filtry zostaną zachowane do następnego uruchomienia. Nie: obowiązują do zamknięcia wtyczki."
+
 #: ../plugin.py:2644
 msgid "Stream (IPTV) channels get no picons, and removing unused picons leaves theirs alone."
 msgstr "Kanały strumieniowe (IPTV) nie otrzymują pikon, a usuwanie nieużywanych pikon pomija ich pikony."
@@ -742,13 +741,10 @@ msgstr "Styl pikon:"
 #: ../plugin.py:1223
 msgid "not for this set (background of its own)"
 msgstr "nie dla tego zestawu (własne tło)"
+
 #: ../plugin.py:2770
 msgid "With the style"
 msgstr "Ze stylem"
-
-#: ../plugin.py:2772
-msgid "Background and mirror effect: only for transparent picons (logos without a background of their own, e.g. the transparent sets of picons/picons and the PiconsUpdater). Picons with a background of their own stay as they are."
-msgstr "Tło i efekt lustra: tylko dla przezroczystych pikon (logo bez własnego tła, np. przezroczyste zestawy z picons/picons i PiconsUpdater). Pikony z własnym tłem pozostają bez zmian."
 
 #: ../plugin.py:2773
 msgid "Fewer colors: for every set, the picons need much less space (pngquant, it gets installed when needed)."
@@ -761,10 +757,6 @@ msgstr "Styl jest nadawany pikonom podczas pobierania. Inny styl pobiera wszystk
 #: ../plugin.py:2777
 msgid "Save"
 msgstr "Zapisz"
-
-#: ../plugin.py:2804
-msgid "The picons of this set have a background of their own: they get no background and no mirror effect (fewer colors works)."
-msgstr "Pikony tego zestawu mają własne tło: nie otrzymują tła ani efektu lustra (mniej kolorów działa)."
 
 #: ../plugin.py:2806
 msgid "The picons of this set are transparent: they get the style."
@@ -851,12 +843,14 @@ msgid "The picon folders are being updated in the background. Please try again l
 msgstr "Foldery pikon są aktualizowane w tle. Spróbuj ponownie później."
 
 #: ../plugin.py:2022
+#, python-format
 msgid ""
 "Only %s free in the picon folder, the picons need about %s.\n"
 "Download anyway?"
 msgstr ""
 "Tylko %s wolnego miejsca w folderze pikon, pikony potrzebują ok. %s.\n"
 "Pobrać mimo to?"
+
 #: ../plugin.py:3340
 msgid "no picons to load"
 msgstr "brak pikon do pobrania"
@@ -870,6 +864,7 @@ msgid "cancelled"
 msgstr "anulowano"
 
 #: ../plugin.py:3365
+#, python-format
 msgid "%d loaded, %d unchanged, %d not found"
 msgstr "pobrano: %d, bez zmian: %d, nie znaleziono: %d"
 
@@ -886,8 +881,8 @@ msgid "Drive not mounted"
 msgstr "Dysk nie jest zamontowany"
 
 #: ../plugin.py:1364
-msgid "Background, mirror effect, picon size and fewer colors for the picons, with a before / after preview. The style is given to the picons while downloading."
-msgstr "Tło, efekt lustra, rozmiar pikon i mniej kolorów, z podglądem przed / po. Styl jest nadawany pikonom podczas pobierania."
+msgid "Background (colour with finish and texture, template or graphic of your own), logo effects, mirror and glass effect, shape and frame, picon size and fewer colors, with a before / after preview of the picons of the channels. The style is given to the picons while downloading."
+msgstr "Tło (kolor z wykończeniem i fakturą, szablon lub własna grafika), efekty logo, efekt lustra i szkła, kształt i ramka, rozmiar pikon i mniej kolorów, z podglądem przed / po pikon kanałów. Styl jest nadawany pikonom podczas pobierania."
 
 #: ../plugin.py:1366
 msgid "The bouquets whose channels get picons: all or the ones you choose."
@@ -898,14 +893,15 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Każdy folder pikon, do którego wtyczka pobrała zestaw, dostaje nowe i zmienione pikony swojego zestawu, w swoim stylu (kilka folderów pikon openATV, każdy z własnym zestawem). Regularnie robi to Harmonogram (Menu > Timery > Harmonogram): funkcja \"PiconManager: aktualizuj foldery pikon\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with the picon the receiver shows for it, channels without picon in red. Copy the picon of a channel and save it for another one (also from another picon folder), delete the picon of a channel. MENU: choose a picon of the folder, load the logos of IPTV channels, save all picons in another name format."
-msgstr "Każdy kanał z list kanałów z pikoną, którą odbiornik dla niego pokazuje, kanały bez pikony na czerwono. Kopiowanie pikony kanału i zapisywanie jej dla innego (także z innego folderu pikon), usuwanie pikony kanału. MENU: wybór pikony z folderu, pobieranie logo kanałów IPTV, zapis wszystkich pikon w innym formacie nazw."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, IPTV logos, go to bouquet, search channel, other name format."
+msgstr "Każdy kanał z list kanałów z jego pikoną: bez pikony na czerwono, własne pikony na niebiesko (pobieranie je zachowa). Kopiowanie, wstawianie i usuwanie pikon, cofanie ostatnich zmian. EPG: pogrupowane według list kanałów, CH+ / CH-: następna lista. 0: widok siatki. Żółty: tylko bez pikony lub tylko nietypowe pikony. OK: następny kanał bez pikony. MENU: szukanie pikony we wszystkich źródłach, styl pikony dla jednej pikony, własny obraz, oznaczenie jako własna, logo IPTV, przejście do listy kanałów, szukanie kanału, inny format nazw."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
 msgstr "Wyświetla pikony w folderze, których nie używa żaden kanał, i usuwa je lub przenosi do podfolderu \"removed\"."
 
 #: ../plugin.py:2184
+#, python-format
 msgid "Download failed (network or drive): %d"
 msgstr "Pobieranie nieudane (sieć lub dysk): %d"
 
@@ -936,9 +932,6 @@ msgstr "Siła odbicia:"
 
 msgid "Reflection height:"
 msgstr "Wysokość odbicia:"
-
-msgid "Rounded corners:"
-msgstr "Zaokrąglone rogi:"
 
 msgid "rounded corners"
 msgstr "zaokrąglone rogi"
@@ -1012,17 +1005,83 @@ msgstr "Fioletowy"
 msgid "Pink"
 msgstr "Różowy"
 
+msgid "Silver"
+msgstr "Srebrny"
+
+msgid "Sky blue"
+msgstr "Błękitny"
+
+msgid "Turquoise"
+msgstr "Turkusowy"
+
+msgid "Dark green"
+msgstr "Ciemnozielony"
+
+msgid "Lime"
+msgstr "Limonkowy"
+
+msgid "Dark red"
+msgstr "Ciemnoczerwony"
+
+msgid "Brown"
+msgstr "Brązowy"
+
+msgid "Bronze"
+msgstr "Brąz"
+
+msgid "Beige"
+msgstr "Beżowy"
+
+msgid "Gold"
+msgstr "Złoty"
+
+msgid "Lavender"
+msgstr "Lawendowy"
+
+msgid "Anthracite"
+msgstr "Antracytowy"
+
+msgid "Cream"
+msgstr "Kremowy"
+
+msgid "Steel blue"
+msgstr "Stalowoniebieski"
+
+msgid "Ice blue"
+msgstr "Lodowy niebieski"
+
+msgid "Cyan"
+msgstr "Cyjan"
+
+msgid "Petrol"
+msgstr "Morski"
+
+msgid "Mint"
+msgstr "Miętowy"
+
+msgid "Emerald"
+msgstr "Szmaragdowy"
+
+msgid "Burgundy"
+msgstr "Burgundowy"
+
+msgid "Coral"
+msgstr "Koralowy"
+
+msgid "Amber"
+msgstr "Bursztynowy"
+
+msgid "Copper"
+msgstr "Miedziany"
+
+msgid "Plum"
+msgstr "Śliwkowy"
+
+msgid "Magenta"
+msgstr "Magenta"
+
 msgid "The colour of the background and how opaque it is."
 msgstr "Kolor tła i stopień jego krycia."
-
-msgid "The picon the preview shows."
-msgstr "Picon pokazywany w podglądzie."
-
-msgid "Colour: a background in one colour. Graphics of your own: PNG files in /etc/enigma2/PiconManager/backgrounds (or those of E2Piconizer), scaled to the picon size."
-msgstr "Kolor: tło w jednym kolorze. Własne grafiki: pliki PNG w /etc/enigma2/PiconManager/backgrounds (lub te z E2Piconizer), skalowane do rozmiaru picon."
-
-msgid "A glass graphic over the picon; \"as the background\" uses the one of the template. Graphics of your own: PNG files in /etc/enigma2/PiconManager/glass (or those of E2Piconizer)."
-msgstr "Grafika szkła nad piconem; \"jak tło\" używa grafiki szablonu. Własne grafiki: pliki PNG w /etc/enigma2/PiconManager/glass (lub te z E2Piconizer)."
 
 msgid "How strong and how high the reflection below the logo is (of the logo height)."
 msgstr "Siła i wysokość odbicia pod logo (wysokości logo)."
@@ -1030,17 +1089,11 @@ msgstr "Siła i wysokość odbicia pod logo (wysokości logo)."
 msgid "Moves the logo up (-) or down (+), of the picon height."
 msgstr "Przesuwa logo w górę (-) lub w dół (+), wysokości picon."
 
-msgid "Rounded corners, the radius of the picon height: for picons on a background and for picons with a background of their own."
-msgstr "Zaokrąglone rogi, promień wysokości picon: dla picon na tle i dla picon z własnym tłem."
-
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "Margines wokół logo, rozmiaru picon; \"jak tło\" używa marginesu szablonu. Logo jest umieszczane bez przezroczystych krawędzi: każde logo zestawu wypełnia to samo miejsce."
 
 msgid "Remove a white background:"
 msgstr "Usuń białe tło:"
-
-msgid "Dark logo parts light:"
-msgstr "Rozjaśnij ciemne części:"
 
 msgid "without white background"
 msgstr "bez białego tła"
@@ -1050,9 +1103,6 @@ msgstr "ciemne części jasne"
 
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Logo na białym tle (często logo dostawców IPTV) otrzymują przezroczyste tło: potem otrzymują tło, odbicie i szkło stylu jak przezroczyste logo."
-
-msgid "Black and dark grey text and outlines of a logo get white on a dark background (or on the dark skin without a background), coloured parts stay as they are. Logos with a white panel of their own stay as they are."
-msgstr "Czarny i ciemnoszary tekst oraz kontury logo stają się białe na ciemnym tle (lub bez tła na ciemnym skinie), kolorowe części pozostają bez zmian. Logo z własną białą powierzchnią pozostają bez zmian."
 
 #, python-format
 msgid "Choose a picon for %s"
@@ -1100,3 +1150,630 @@ msgstr "Inny folder ..."
 
 msgid "Picon folder"
 msgstr "Folder pikon"
+
+msgid "Graphic of your own"
+msgstr "Własna grafika"
+
+msgid "none found"
+msgstr "nie znaleziono"
+
+msgid "None"
+msgstr "Brak"
+
+msgid "Satin"
+msgstr "Satyna"
+
+msgid "High gloss"
+msgstr "Wysoki połysk"
+
+msgid "Metallic"
+msgstr "Metaliczny"
+
+msgid "Chrome"
+msgstr "Chrom"
+
+msgid "Linear gradient"
+msgstr "Gradient liniowy"
+
+msgid "Radial gradient"
+msgstr "Gradient radialny"
+
+msgid "Mother of pearl"
+msgstr "Masa perłowa"
+
+msgid "Holographic"
+msgstr "Holograficzny"
+
+msgid "Chameleon"
+msgstr "Kameleon"
+
+msgid "Brushed"
+msgstr "Szczotkowany"
+
+msgid "Linen"
+msgstr "Len"
+
+msgid "Leather"
+msgstr "Skóra"
+
+msgid "Hammered"
+msgstr "Młotkowany"
+
+msgid "Mosaic"
+msgstr "Mozaika"
+
+msgid "Honeycomb"
+msgstr "Plaster miodu"
+
+msgid "Dots"
+msgstr "Kropki"
+
+msgid "Stripes"
+msgstr "Paski"
+
+msgid "Checkered"
+msgstr "Kratka"
+
+msgid "Glitter"
+msgstr "Brokat"
+
+msgid "Rust"
+msgstr "Rdza"
+
+msgid "Patina"
+msgstr "Patyna"
+
+msgid "Square"
+msgstr "Prostokątny"
+
+msgid "Rounded"
+msgstr "Zaokrąglony"
+
+msgid "Chamfered"
+msgstr "Ścięty"
+
+msgid "Notched"
+msgstr "Wcięty"
+
+msgid "Pillow"
+msgstr "Poduszka"
+
+msgid "Barrel"
+msgstr "Wypukły"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "Dwa rogi"
+
+msgid "Hexagon"
+msgstr "Sześciokąt"
+
+msgid "Slanted"
+msgstr "Ukośny"
+
+msgid "automatic"
+msgstr "automatycznie"
+
+msgid "Shadow"
+msgstr "Cień"
+
+msgid "Glow (neon)"
+msgstr "Poświata (neon)"
+
+msgid "Relief"
+msgstr "Relief"
+
+msgid "Dark parts light"
+msgstr "Ciemne części jasne"
+
+msgid "Light parts dark"
+msgstr "Jasne części ciemne"
+
+msgid "Line"
+msgstr "Linia"
+
+msgid "3D edge"
+msgstr "Krawędź 3D"
+
+msgid "Vignette"
+msgstr "Winieta"
+
+msgid "Frame"
+msgstr "Ramka"
+
+msgid "Logo contrast"
+msgstr "Kontrast logo"
+
+msgid "Picons of the channels"
+msgstr "Picony kanałów"
+
+msgid "Previous picon"
+msgstr "Poprzedni picon"
+
+msgid "Next picon"
+msgstr "Następny picon"
+
+msgid "Page"
+msgstr "Przewijaj"
+
+msgid "Multi view"
+msgstr "Widok wielokrotny"
+
+msgid "Background"
+msgstr "Tło"
+
+msgid "Graphic:"
+msgstr "Grafika:"
+
+msgid "Finish:"
+msgstr "Wykończenie:"
+
+msgid "Second colour:"
+msgstr "Drugi kolor:"
+
+msgid "Texture:"
+msgstr "Faktura:"
+
+msgid "Vignette:"
+msgstr "Winieta:"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo effect:"
+msgstr "Efekt logo:"
+
+msgid "Glow colour:"
+msgstr "Kolor poświaty:"
+
+msgid "Logo contrast:"
+msgstr "Kontrast logo:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Także picony z własnym tłem:"
+
+msgid "Glass graphic:"
+msgstr "Grafika szkła:"
+
+msgid "Shape and frame"
+msgstr "Kształt i ramka"
+
+msgid "Shape:"
+msgstr "Kształt:"
+
+msgid "Strength:"
+msgstr "Siła:"
+
+msgid "Round the corners:"
+msgstr "Zaokrąglij rogi:"
+
+msgid "Frame:"
+msgstr "Ramka:"
+
+msgid "Frame width:"
+msgstr "Szerokość ramki:"
+
+msgid "Frame colour:"
+msgstr "Kolor ramki:"
+
+msgid "Frame finish:"
+msgstr "Wykończenie ramki:"
+
+msgid "Second frame colour:"
+msgstr "Drugi kolor ramki:"
+
+msgid "Frame opacity:"
+msgstr "Krycie ramki:"
+
+msgid "Output"
+msgstr "Wyjście"
+
+msgid "Finish: the surface of the colour (satin, high gloss, metallic and chrome for gold, silver and bronze, gradients, mother of pearl, holographic, chameleon). Made on the receiver, for every colour and picon size."
+msgstr "Wykończenie: powierzchnia koloru (satyna, wysoki połysk, metaliczny i chrom dla złota, srebra i brązu, gradienty, masa perłowa, holograficzny, kameleon). Tworzone na odbiorniku, dla każdego koloru i rozmiaru piconu."
+
+msgid "A frame inside the edge of the picon, along its shape, with a colour, finish and opacity of its own; the logo is placed inside it. Also for picons with a background of their own."
+msgstr "Ramka wewnątrz krawędzi piconu, wzdłuż jego kształtu, z własnym kolorem, wykończeniem i kryciem; logo jest umieszczane w niej. Także dla piconów z własnym tłem."
+
+msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
+msgstr "Pliki PNG w /etc/enigma2/PiconManager/backgrounds i /etc/enigma2/PiconManager/glass (lub te z E2Piconizer), skalowane do rozmiaru piconu."
+
+msgid "The picon the preview shows. Picons of the channels: the picons of the channels of your bouquets in this set, yellow / blue or CH- / CH+ page through them, key 0 shows 4 or 6 at a time."
+msgstr "Picon pokazywany w podglądzie. Picony kanałów: picony kanałów z twoich bukietów w tym zestawie, żółty / niebieski lub CH- / CH+ przewija, klawisz 0 pokazuje 4 lub 6 naraz."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Kolor: tło w jednym kolorze, z wykończeniem i fakturą."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Wysoki połysk i efekt szkła razem dają podwójny połysk."
+
+msgid "The second colour of a gradient or of the chameleon; automatic: a lighter shade (another hue for the chameleon)."
+msgstr "Drugi kolor gradientu lub kameleona; automatycznie: jaśniejszy odcień (inna barwa dla kameleona)."
+
+msgid "A texture or pattern on the colour: brushed, linen, leather, hammered, mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With fewer colors the picons get larger with a texture."
+msgstr "Faktura lub wzór na kolorze: szczotkowany, len, skóra, młotkowany, mozaika, plaster miodu, kropki, paski, kratka, brokat, rdza, patyna. Przy mniejszej liczbie kolorów picony z fakturą są większe."
+
+msgid "The background darker to its edges (along the shape): the logo stands out."
+msgstr "Tło ciemniejsze ku krawędziom (wzdłuż kształtu): logo się wyróżnia."
+
+msgid "Shadow: a soft shadow below the logo. Glow: a neon light around the logo in a colour of its own. Relief: the logo raised, with light and shadow edges. These take some time for every picon."
+msgstr "Cień: miękki cień pod logo. Poświata: światło neonowe wokół logo we własnym kolorze. Relief: logo wypukłe, z jasnymi i ciemnymi krawędziami. Zajmują trochę czasu dla każdego piconu."
+
+msgid "The colour of the glow around the logo."
+msgstr "Kolor poświaty wokół logo."
+
+msgid "Dark parts light: black and dark grey text and outlines of a logo get white on a dark background. Light parts dark: white and light grey text gets dark on a light background. Automatic: as the background is. Coloured parts stay as they are, also text in a coloured box of the logo."
+msgstr "Ciemne części jasne: czarny i ciemnoszary tekst oraz kontury logo stają się białe na ciemnym tle. Jasne części ciemne: biały i jasnoszary tekst staje się ciemny na jasnym tle. Automatycznie: zależnie od tła. Kolorowe części zostają bez zmian, także tekst w kolorowym polu logo."
+
+msgid "Picons with a background of their own get the mirror effect too: the whole picon gets smaller and is reflected, on the background of the style (or transparent)."
+msgstr "Picony z własnym tłem też dostają odbicie: cały picon jest pomniejszany i odbijany, na tle stylu (lub przezroczystym)."
+
+msgid "A glass graphic over the picon; \"as the background\" uses the one of the template."
+msgstr "Grafika szkła nad piconem; \"jak tło\" używa tej z szablonu."
+
+msgid "With a frame or a shape the room counts from the inside of the frame; the logo never gets cut by the shape."
+msgstr "Z ramką lub kształtem odstęp liczy się od wewnętrznej krawędzi ramki; logo nigdy nie jest przycinane przez kształt."
+
+msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
+msgstr "Kształt piconu: rogi zaokrąglone, ścięte, wcięte, poduszka (boki wklęsłe), wypukły (boki wybrzuszone), squircle, dwa rogi, sześciokąt, ukośny. Dla piconów na tle i piconów z własnym tłem; poza kształtem picon jest przezroczysty (widać tam skórkę)."
+
+msgid "How strong the shape is: the radius or size of the corners, how far the sides bend."
+msgstr "Jak mocny jest kształt: promień lub rozmiar rogów, jak bardzo wyginają się boki."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Ostre rogi poduszki i kształtu wypukłego zaokrąglone."
+
+msgid "Line: a flat frame. 3D edge: a raised frame, lit from the top left. The template \"transparent frame\" has a frame of its own."
+msgstr "Linia: płaska ramka. Krawędź 3D: wypukła ramka oświetlona z lewej góry. Szablon \"transparent frame\" ma własną ramkę."
+
+msgid "Gradients can show slight steps then."
+msgstr "Gradienty mogą wtedy pokazywać lekkie schodki."
+
+msgid "No picons of the channels"
+msgstr "Brak piconów kanałów"
+
+msgid "Single view"
+msgstr "Widok pojedynczy"
+
+msgid "This picon has a background of its own: it gets only the shape, the frame and (when chosen) the mirror effect."
+msgstr "Ten picon ma własne tło: dostaje tylko kształt, ramkę i (jeśli wybrano) odbicie."
+
+msgid "The background is for transparent picons (logos without a background of their own, e.g. the transparent sets of picons/picons and the PiconsUpdater). Picons with a background of their own keep it; shape and frame apply to them too."
+msgstr "Tło jest dla przezroczystych piconów (loga bez własnego tła, np. przezroczyste sety picons/picons i PiconsUpdater). Picony z własnym tłem zachowują je; kształt i ramka dotyczą także ich."
+
+msgid "A reflection below the logo, for transparent picons (logos without a background of their own). Picons with a background of their own get it with \"Also picons with a background of their own\"."
+msgstr "Odbicie pod logo, dla przezroczystych piconów (loga bez własnego tła). Picony z własnym tłem otrzymują je z opcją \"Także picony z własnym tłem\"."
+
+msgid "The picons of this set have a background of their own: they keep it. Shape, frame, size and fewer colours apply to them, the mirror effect with \"Also picons with a background of their own\"."
+msgstr "Picony tego zestawu mają własne tło: zachowują je. Kształt, ramka, rozmiar i redukcja kolorów dotyczą także ich, efekt lustra z opcją \"Także picony z własnym tłem\"."
+
+msgid "partly for this set (background of its own)"
+msgstr "częściowo dla tego zestawu (własne tło)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (kanały: %d, bez pikony: %d)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(na listach kanałów: %d)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Pikona, która ma już styl pikon, otrzyma go drugi raz."
+
+msgid "After"
+msgstr "Po"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Wszystkie kanały / tylko bez pikony / tylko nietypowe pikony"
+
+msgid "Before"
+msgstr "Przed"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Edytor pikon pogrupowany według list kanałów:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Wybierz obraz (PNG, JPG ...), np. z pendrive'a USB. Zostanie przeskalowany do rozmiaru pikon w folderze."
+
+msgid "Copy the picon of the channel"
+msgstr "Kopiuj pikonę kanału"
+
+msgid "Delete the picon of the channel"
+msgstr "Usuń pikonę kanału"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Błąd: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "ZIELONY zapisuje tę pikonę jako własną pikonę kanału: pobieranie jej nie zastąpi."
+
+msgid "Give this picon the picon style"
+msgstr "Nadaj tej pikonie styl pikon"
+
+msgid "Go to bouquet"
+msgstr "Przejdź do listy kanałów"
+
+msgid "Grid view"
+msgstr "Widok siatki"
+
+msgid "Grid view / list view"
+msgstr "Widok siatki / widok listy"
+
+msgid "Group by bouquets on / off"
+msgstr "Grupowanie wg list kanałów wł. / wył."
+
+msgid "Group by bouquets: off"
+msgstr "Grupowanie wg list kanałów: wył."
+
+msgid "Group by bouquets: on"
+msgstr "Grupowanie wg list kanałów: wł."
+
+msgid "It is an own picon."
+msgstr "To jest własna pikona."
+
+msgid "List view"
+msgstr "Widok listy"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Oznacz jako własną pikonę (pobieranie ją zachowa)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Więcej: wybierz lub wyszukaj pikonę, styl pikon, własny obraz, cofnij, listy kanałów, szukaj"
+
+msgid "Next bouquet"
+msgstr "Następna lista kanałów"
+
+msgid "Next channel without picon"
+msgstr "Następny kanał bez pikony"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Nie znaleziono kanału: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Żaden kanał tej listy nie jest wyświetlany (filtr)."
+
+msgid "No picon found for this channel."
+msgstr "Nie znaleziono pikony dla tego kanału."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Nietypowe pikony: %d"
+
+msgid "Odd:"
+msgstr "Nietypowe:"
+
+msgid "Only odd picons"
+msgstr "Tylko nietypowe"
+
+msgid "Own picon: downloads keep it"
+msgstr "Własna pikona: pobieranie ją zachowa"
+
+msgid "Own picon: remove the mark"
+msgstr "Własna pikona: usuń oznaczenie"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Zachowane własne pikony: %d"
+
+msgid "Picon of all sources"
+msgstr "Pikona ze wszystkich źródeł"
+
+msgid "Picon style for one picon"
+msgstr "Styl dla jednej pikony"
+
+msgid "Picons of all sources"
+msgstr "Pikony ze wszystkich źródeł"
+
+msgid "Picture of your own"
+msgstr "Własny obraz"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Własny obraz dla %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Poprzednia lista kanałów"
+
+msgid "Save the copied picon for the channel"
+msgstr "Zapisz skopiowaną pikonę dla kanału"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Szukaj ponownie: %s"
+
+msgid "Search channel"
+msgstr "Szukaj kanału"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Szukaj pikony dla %s we wszystkich źródłach"
+
+msgid "Set of the picon folder"
+msgstr "Zestaw folderu pikon"
+
+msgid "Source:"
+msgstr "Źródło:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "Edytor pikon pokazuje każdą listę kanałów z jej kanałami (kanał z kilku list pojawia się w każdej z nich). Przycisk EPG edytora również to przełącza."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "Pikona kanału jest wyszukiwana w zestawie folderu pikon, w zestawach PiconBrowser, w PiconsUpdater i w logo OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Ten plik nie jest obrazem."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Cofnij: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Cofnięto: %s"
+
+msgid "With style"
+msgstr "Ze stylem"
+
+msgid "Without style"
+msgstr "Bez stylu"
+
+msgid "another size"
+msgstr "inny rozmiar"
+
+msgid "broken (no PNG picture)"
+msgstr "uszkodzona (nie obraz PNG)"
+
+msgid "not transparent"
+msgstr "nieprzezroczysta"
+
+msgid "transparent"
+msgstr "przezroczysta"
+
+msgid "very small"
+msgstr "bardzo mała"
+
+msgid "Every channel has a picon."
+msgstr "Każdy kanał ma pikonę."
+
+msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
+msgstr "Brak nietypowych pikon: każda pikona ma zwykły rozmiar i przezroczystość, żadna nie jest uszkodzona ani bardzo mała."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Przeskalowano z %s do rozmiaru pikon folderu"
+
+msgid "Picon style for this picon"
+msgstr "Styl pikony dla tej pikony"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Ten styl dotyczy tylko tej pikony: twoje ustawienia stylu pikon pozostają bez zmian."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "Zastąpić pikonę %s logo kanału IPTV?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "Nie można zapamiętać pikony do cofnięcia (brak miejsca?). Usunąć mimo to?"
+
+msgid "The picon the preview shows."
+msgstr "Picon pokazywany w podglądzie."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "Wyeksportowano %d stylów do %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "Zaimportowano %d stylów."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s nie jest plikiem stylu."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d zestawów)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Po wyszukiwaniu kanałów lub zmianie list kanałów komunikat podaje nowe kanały z list pobierania, które nie mają pikony w folderze pikon; tak otwiera edytor pikon list kanałów z kanałami bez pikony."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Wszystkie listy kanałów"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Usuń styl..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "Usunąć styl \"%s\"?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Błąd zapisu %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Eksportuj style"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Importuj style"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Wczytaj styl:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: zapisz, wczytaj, eksportuj i importuj style."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Nazwa stylu"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Nowe kanały bez pikony: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Brak plików stylów (%s...json) w %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Nieużywane (brak na tym odbiorniku, zamiast tego wartość domyślna): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Zgłaszaj nowe kanały bez pikony:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "Otworzyć edytor pikon list kanałów?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Style pikon"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "Zastąpić styl \"%s\"?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Zapisz styl jako..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Zestawy folderu pikon"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Zestawy folderu pikon: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Zapisano styl \"%s\"."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "Folder pikon zawiera pikony kilku zestawów, każdy dla swoich list kanałów (pobieranie dla niektórych list zachowuje zestaw i styl pozostałych). Aktualizacja folderów pikon wczytuje każdy zestaw dla jego list; kanał występujący w kilku z nich dostaje pikonę z najnowszego zestawu."

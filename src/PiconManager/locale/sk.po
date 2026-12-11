@@ -1,0 +1,1993 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PiconManager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconManager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:25+0100\n"
+"PO-Revision-Date: 2026-12-11 12:00+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: Slovak\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
+#: ../plugin.py:891
+msgid "All"
+msgstr "Všetko"
+
+#: ../plugin.py:1342 ../plugin.py:1481 ../plugin.py:1554 ../plugin.py:1559
+#: ../plugin.py:1569
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: ../plugin.py:1291
+msgid "Cancel download"
+msgstr "Zrušiť sťahovanie"
+
+#: ../plugin.py:775
+msgid "Channels:"
+msgstr "Kanály:"
+
+#: ../plugin.py:1477
+msgid "Choose Picon folder"
+msgstr "Vyberte priečinok piconov"
+
+#: ../plugin.py:500 ../plugin.py:1583
+msgid "Color depth: "
+msgstr "Farebná hĺbka: "
+
+#: ../plugin.py:1582
+msgid "Creator"
+msgstr "Autor"
+
+#: ../plugin.py:496
+msgid "Creator: "
+msgstr "Autor: "
+
+#: ../plugin.py:1343
+msgid "Delete"
+msgstr "Zmazať"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Delete %d unused picons?"
+msgstr "Zmazať %d nepoužívaných piconov?"
+
+#: ../plugin.py:1445
+#, python-brace-format
+msgid "Deleted: {}"
+msgstr "Zmazané: {}"
+
+#: ../plugin.py:1056
+msgid "Do you want to download the selected picons?"
+msgstr "Chcete stiahnuť vybrané picony?"
+
+#: ../plugin.py:1179
+msgid "Download Completed"
+msgstr "Sťahovanie dokončené"
+
+#: ../plugin.py:1118
+msgid "Download Progress"
+msgstr "Priebeh sťahovania"
+
+#: ../plugin.py:1179 ../plugin.py:1183
+msgid "Download cancelled"
+msgstr "Sťahovanie zrušené"
+
+#: ../plugin.py:513 ../plugin.py:546 ../plugin.py:1285
+msgid "Download picons"
+msgstr "Stiahnuť picony"
+
+#: ../plugin.py:1183
+msgid "Downloads completed"
+msgstr "Sťahovania dokončené"
+
+#: ../plugin.py:1072
+msgid "Error creating folder:"
+msgstr "Chyba pri vytváraní priečinka:"
+
+#: ../plugin.py:581
+msgid "Error selecting path:"
+msgstr "Chyba pri výbere cesty:"
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Errors: %d"
+msgstr "Chyby: %d"
+
+#: ../plugin.py:1446
+#, python-brace-format
+msgid "Errors: {}"
+msgstr "Chyby: {}"
+
+#: ../plugin.py:521
+msgid "Exit"
+msgstr "Koniec"
+
+#: ../plugin.py:720
+msgid "Free space:"
+msgstr "Voľné miesto:"
+
+#: ../plugin.py:725
+#, python-brace-format
+msgid "Free space: error - {error}"
+msgstr "Voľné miesto: chyba - {error}"
+
+#: ../plugin.py:1355
+msgid "Invalid path!"
+msgstr "Neplatná cesta!"
+
+#: ../plugin.py:795
+msgid "Loading, please wait..."
+msgstr "Načítava sa, čakajte prosím..."
+
+#: ../plugin.py:82
+msgid "Manage your Picons"
+msgstr "Správa vašich piconov"
+
+#: ../plugin.py:541
+msgid "More selections"
+msgstr "Ďalšie filtre"
+
+#: ../plugin.py:542
+msgid "Next Group"
+msgstr "Ďalšia skupina"
+
+#: ../plugin.py:534
+msgid "Next color depth"
+msgstr "Ďalšia farebná hĺbka"
+
+#: ../plugin.py:530
+msgid "Next picon creator"
+msgstr "Ďalší autor piconov"
+
+#: ../plugin.py:532
+msgid "Next picon size"
+msgstr "Ďalšia veľkosť piconov"
+
+#: ../plugin.py:705
+msgid "No Write Permissions!"
+msgstr "Chýba oprávnenie na zápis!"
+
+#: ../plugin.py:978
+msgid "No picons available in selected list"
+msgstr "Vo vybranom zozname nie sú žiadne picony"
+
+#: ../plugin.py:1409 ../plugin.py:1410
+msgid "No picons to delete"
+msgstr "Žiadne picony na zmazanie"
+
+#: ../plugin.py:934
+msgid "No search results, please change filter options..."
+msgstr "Žiadne výsledky, zmeňte prosím filtre..."
+
+#: ../plugin.py:1584
+msgid "Not older than X days:"
+msgstr "Nie staršie ako X dní:"
+
+#: ../plugin.py:502
+msgid "Not older than X days: "
+msgstr "Nie staršie ako X dní: "
+
+#: ../plugin.py:1480 ../plugin.py:1553
+msgid "OK"
+msgstr "OK"
+
+#: ../plugin.py:1560 ../plugin.py:1568
+msgid "OK and exit"
+msgstr "OK a koniec"
+
+#: ../plugin.py:1444
+msgid "Operation completed!"
+msgstr "Operácia dokončená!"
+
+#: ../plugin.py:487 ../plugin.py:1338
+msgid "Picon folder: "
+msgstr "Priečinok piconov: "
+
+#: ../plugin.py:81
+msgid "PiconManager"
+msgstr "PiconManager"
+
+#: ../plugin.py:1552
+msgid "PiconManager - Settings"
+msgstr "PiconManager - Nastavenia"
+
+#: ../plugin.py:1412
+#, python-brace-format
+msgid "Picons found: {}"
+msgstr "Nájdené picony: {}"
+
+#: ../plugin.py:491 ../plugin.py:1166
+msgid "Picons loaded: "
+msgstr "Načítané picony: "
+
+#: ../plugin.py:492 ../plugin.py:1167
+msgid "Picons not found: "
+msgstr "Nenájdené picony: "
+
+#: ../plugin.py:1407
+#, python-brace-format
+msgid "Picons to be deleted: {}"
+msgstr "Picony na zmazanie: {}"
+
+#: ../plugin.py:543
+msgid "Previous Group"
+msgstr "Predchádzajúca skupina"
+
+#: ../plugin.py:533
+msgid "Previous color depth"
+msgstr "Predchádzajúca farebná hĺbka"
+
+#: ../plugin.py:529
+msgid "Previous picon creator"
+msgstr "Predchádzajúci autor piconov"
+
+#: ../plugin.py:531
+msgid "Previous picon size"
+msgstr "Predchádzajúca veľkosť piconov"
+
+#: ../plugin.py:490
+msgid "Reading Channels..."
+msgstr "Načítavajú sa kanály..."
+
+#: ../plugin.py:1339
+msgid "Reading Picons..."
+msgstr "Načítavajú sa picony..."
+
+#: ../plugin.py:1587
+msgid "Remember permanently?"
+msgstr "Zapamätať natrvalo?"
+
+#: ../plugin.py:515
+msgid "Remove unused picons"
+msgstr "Odstrániť nepoužívané picony"
+
+#: ../plugin.py:1585
+msgid "Save service name picons (SNP) as:"
+msgstr "Uložiť picony podľa názvu kanála (SNP) ako:"
+
+#: ../plugin.py:1978
+msgid "Exclude IPTV channels:"
+msgstr "Vylúčiť IPTV kanály:"
+
+#: ../plugin.py:1980
+msgid "Include channels hidden by parental control:"
+msgstr "Zahrnúť kanály skryté rodičovskou kontrolou:"
+
+#: ../plugin.py:1605
+msgid "Delete all picons"
+msgstr "Zmazať všetky picony"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Delete all %d picons in %s?"
+msgstr "Zmazať všetkých %d piconov v %s?"
+
+#: ../plugin.py:1782
+msgid "New folder"
+msgstr "Nový priečinok"
+
+#: ../plugin.py:1808
+msgid "Enter Picon Dir:"
+msgstr "Zadajte priečinok piconov:"
+
+#: ../plugin.py:1815
+msgid "Invalid folder name!"
+msgstr "Neplatný názov priečinka!"
+
+#: ../plugin.py:97
+msgid "No"
+msgstr "Nie"
+
+#: ../plugin.py:97
+msgid "Yes, to the enigma2 log"
+msgstr "Áno, do logu enigma2"
+
+#: ../plugin.py:97
+#, python-format
+msgid "Yes, to file %s"
+msgstr "Áno, do súboru %s"
+
+#: ../plugin.py:1990
+msgid "Debug log:"
+msgstr "Debug log:"
+
+#: ../plugin.py:1992
+msgid "Maximum log file size"
+msgstr "Maximálna veľkosť log súboru"
+
+#: ../plugin.py:116
+msgid "all bouquets"
+msgstr "všetkých buketov"
+
+#: ../plugin.py:116
+msgid "as for the download"
+msgstr "ako pri sťahovaní"
+
+#: ../plugin.py:1963
+msgid "Filter of the picon list"
+msgstr "Filter zoznamu piconov"
+
+#: ../plugin.py:1973
+msgid "Download"
+msgstr "Stiahnuť"
+
+#: ../plugin.py:1986
+msgid "Keep the picons of the channels of:"
+msgstr "Ponechať picony kanálov z:"
+
+#: ../plugin.py:1989
+msgid "Other"
+msgstr "Ostatné"
+
+#: ../plugin.py:109
+msgid "VTi name"
+msgstr "Názov VTi"
+
+#: ../plugin.py:1688
+#, python-format
+msgid "Move %d unused picons to %s?"
+msgstr "Presunúť %d nepoužívaných piconov do %s?"
+
+#: ../plugin.py:1709
+#, python-format
+msgid "Move all %d picons to %s?"
+msgstr "Presunúť všetkých %d piconov do %s?"
+
+#: ../plugin.py:1242
+msgid ""
+"No channels found in the bouquets.\n"
+"Create a bouquet with your channels or check the bouquets, IPTV and radio in the settings (MENU)."
+msgstr ""
+"V buketoch sa nenašli žiadne kanály.\n"
+"Vytvorte buket s vašimi kanálmi alebo skontrolujte bukety, IPTV a rádio v nastaveniach (MENU)."
+
+#: ../plugin.py:1868
+msgid "Choose the bouquets"
+msgstr "Vyberte bukety"
+
+#: ../plugin.py:1977
+msgid "Bouquets:"
+msgstr "Bukety:"
+
+#: ../plugin.py:1976
+#, python-format
+msgid "%d of %d"
+msgstr "%d z %d"
+
+#: ../plugin.py:1876
+msgid "Radio"
+msgstr "Rádio"
+
+#: ../plugin.py:1881
+msgid "All / none"
+msgstr "Všetky / žiadne"
+
+#: ../plugin.py:1084
+msgid "Last download:"
+msgstr "Posledné sťahovanie:"
+
+#: ../plugin.py:1981
+msgid "Download all picons of the set (not only the bouquet channels):"
+msgstr "Stiahnuť všetky picony sady (nielen kanály z buketov):"
+
+#: ../plugin.py:1979
+msgid "Exclude radio channels:"
+msgstr "Vylúčiť rozhlasové kanály:"
+
+#: ../plugin.py:1982
+msgid "Download only new and changed picons:"
+msgstr "Sťahovať iba nové a zmenené picony:"
+
+#: ../plugin.py:1987
+msgid "Move removed picons to the subfolder \"removed\":"
+msgstr "Presunúť odstránené picony do podpriečinka \"removed\":"
+
+#: ../plugin.py:1422
+#, python-format
+msgid "Unchanged: %d"
+msgstr "Nezmenené: %d"
+
+#: ../plugin.py:1563
+#, python-format
+msgid "unchanged: %d"
+msgstr "nezmenené: %d"
+
+#: ../plugin.py:1746
+#, python-format
+msgid "Moved to %s: %d"
+msgstr "Presunuté do %s: %d"
+
+#: ../plugin.py:1579
+msgid "Select Server:"
+msgstr "Vyberte server:"
+
+#: ../plugin.py:512 ../plugin.py:545
+msgid "Select drive"
+msgstr "Vyberte disk"
+
+#: ../plugin.py:514 ../plugin.py:547
+msgid "Select path"
+msgstr "Vyberte cestu"
+
+#: ../plugin.py:605
+msgid "Select service for preferred picon"
+msgstr "Vyberte kanál pre picon"
+
+#: ../plugin.py:108
+msgid "Service name (SNP)"
+msgstr "Názov kanála (SNP)"
+
+#: ../plugin.py:108
+msgid "Service reference (all images)"
+msgstr "Referencia služby (všetky image)"
+
+#: ../plugin.py:544
+msgid "Set / clear standard Picon"
+msgstr "Nastaviť / zrušiť štandardný picon"
+
+#: ../plugin.py:494
+msgid "Show group: "
+msgstr "Zobraziť skupinu: "
+
+#: ../plugin.py:520
+msgid "Show random Picon"
+msgstr "Zobraziť náhodný picon"
+
+#: ../plugin.py:1581
+msgid "Size"
+msgstr "Veľkosť"
+
+#: ../plugin.py:498
+msgid "Size: "
+msgstr "Veľkosť: "
+
+#: ../plugin.py:1185
+#, python-format
+msgid "Skipped: %d"
+msgstr "Preskočené: %d"
+
+#: ../plugin.py:1258
+msgid "Sorry, service is temporarily unavailable"
+msgstr "Služba je dočasne nedostupná"
+
+#: ../plugin.py:504
+msgid "Standard picon: "
+msgstr "Štandardný picon: "
+
+#: ../plugin.py:1183
+#, python-format
+msgid "Success: %d"
+msgstr "Úspešné: %d"
+
+#: ../plugin.py:553 ../plugin.py:1334
+msgid "V"
+msgstr "V"
+
+#: ../plugin.py:1065
+msgid "is not installed."
+msgstr "nie je nainštalovaný."
+
+#: ../plugin.py:1082
+msgid "loading"
+msgstr "Sťahovanie piconov"
+
+#: ../plugin.py:1300
+#, python-brace-format
+msgid "{done} of {total} - loaded: {loaded}, not found: {notfound}"
+msgstr "{done} z {total} - stiahnuté: {loaded}, nenájdené: {notfound}"
+
+#: ../plugin.py:1571
+#, python-format
+msgid "Symlinks: %d"
+msgstr "Symlinky: %d"
+
+#: ../plugin.py:1573
+#, python-format
+msgid "The channels without picon are listed in %s"
+msgstr "Kanály bez piconu sú uvedené v %s"
+
+#: ../plugin.py:1770 ../plugin.py:2050
+msgid "Bouquet picon editor"
+msgstr "Editor piconov buketov"
+
+#: ../plugin.py:1953
+msgid "Service reference"
+msgstr "Referencia služby"
+
+#: ../plugin.py:2058
+msgid "Copy picon"
+msgstr "Kopírovať picon"
+
+#: ../plugin.py:2059
+msgid "Insert picon"
+msgstr "Vložiť picon"
+
+#: ../plugin.py:2060 ../plugin.py:2094
+msgid "Only without picon"
+msgstr "Iba bez piconu"
+
+#: ../plugin.py:2061
+msgid "Delete picon"
+msgstr "Zmazať picon"
+
+#: ../plugin.py:2093
+#, python-format
+msgid "Channels: %d, without picon: %d"
+msgstr "Kanály: %d, bez piconu: %d"
+
+#: ../plugin.py:2094
+msgid "All channels"
+msgstr "Všetky kanály"
+
+#: ../plugin.py:2105
+msgid "symlink"
+msgstr "symlink"
+
+#: ../plugin.py:2108 ../plugin.py:2136
+msgid "no picon"
+msgstr "bez piconu"
+
+#: ../plugin.py:2125
+msgid "Bouquet:"
+msgstr "Buket:"
+
+#: ../plugin.py:2128
+msgid "Picon:"
+msgstr "Picon:"
+
+#: ../plugin.py:2134 ../plugin.py:2206
+#, python-format
+msgid "%d channels use this picon"
+msgstr "%d kanálov používa tento picon"
+
+#: ../plugin.py:2138
+msgid "Copied:"
+msgstr "Skopírované:"
+
+#: ../plugin.py:2161
+msgid "This channel has no picon."
+msgstr "Tento kanál nemá picon."
+
+#: ../plugin.py:2180
+#, python-format
+msgid "Save the picon of %s for %s?"
+msgstr "Uložiť picon kanála %s pre %s?"
+
+#: ../plugin.py:2195
+#, python-format
+msgid "Error saving %s"
+msgstr "Chyba pri ukladaní %s"
+
+#: ../plugin.py:2204
+#, python-format
+msgid "Delete the picon %s?"
+msgstr "Zmazať picon %s?"
+
+#: ../plugin.py:2222
+#, python-format
+msgid "Error deleting %s"
+msgstr "Chyba pri mazaní %s"
+
+#: ../plugin.py:2233
+msgid "Save the picons of all channels as:"
+msgstr "Uložiť picony všetkých kanálov ako:"
+
+#: ../plugin.py:2242
+#, python-format
+msgid ""
+"Save the picons of %d channels as \"%s\"?\n"
+"Picon files no channel needs afterwards are deleted."
+msgstr ""
+"Uložiť picony %d kanálov ako \"%s\"?\n"
+"Súbory piconov, ktoré potom žiadny kanál nepotrebuje, sa zmažú."
+
+#: ../plugin.py:2248
+msgid "Please wait..."
+msgstr "Čakajte prosím..."
+
+#: ../plugin.py:2256
+#, python-format
+msgid ""
+"Picons saved: %d\n"
+"Removed: %d\n"
+"Errors: %d"
+msgstr ""
+"Uložené picony: %d\n"
+"Odstránené: %d\n"
+"Chyby: %d"
+
+#: ../plugin.py:2474
+msgid "Skip the bouquet \"Last Scanned\":"
+msgstr "Preskočiť buket \"Naposledy vyhľadané\":"
+
+#: ../plugin.py:2479
+msgid "Save a picon several channels share once (symlinks):"
+msgstr "Spoločný picon viacerých kanálov uložiť iba raz (symlinky):"
+
+#: ../plugin.py:1767
+msgid "Hide window"
+msgstr "Skryť okno"
+
+#: ../plugin.py:2481
+msgid "For the download:"
+msgstr "Pre sťahovanie:"
+
+#: ../plugin.py:874
+msgid "Help"
+msgstr "Pomocník"
+
+#: ../plugin.py:2630
+msgid "The server the list of the picon sets comes from."
+msgstr "Server, z ktorého pochádza zoznam sád piconov."
+
+#: ../plugin.py:2631
+msgid ""
+"Show only the picon sets of this group (satellite, cable, terrestrial)."
+msgstr ""
+"Zobraziť iba sady piconov tejto skupiny (satelit, kábel, terestriálne)."
+
+#: ../plugin.py:2632
+msgid "Show only the picon sets of this picon size."
+msgstr "Zobraziť iba sady piconov tejto veľkosti."
+
+#: ../plugin.py:2633
+msgid "Show only the picon sets of this creator."
+msgstr "Zobraziť iba sady piconov tohto autora."
+
+#: ../plugin.py:2634
+msgid "Show only the picon sets of this color depth."
+msgstr "Zobraziť iba sady piconov tejto farebnej hĺbky."
+
+#: ../plugin.py:2635
+msgid ""
+"Show only the picon sets updated within the last X days (0: all). The logo "
+"sets are always shown."
+msgstr ""
+"Zobraziť iba sady piconov aktualizované za posledných X dní (0: všetky). "
+"Sady s logami sa zobrazujú vždy."
+
+#: ../plugin.py:2636
+msgid ""
+"Yes: the filters above are kept for the next start. No: they apply until the"
+" plugin is closed."
+msgstr ""
+"Áno: filtre vyššie zostanú aj pre ďalšie spustenie. Nie: platia, kým sa "
+"plugin nezatvorí."
+
+#: ../plugin.py:2644
+msgid ""
+"Stream (IPTV) channels get no picons, and removing unused picons leaves "
+"theirs alone."
+msgstr ""
+"Stream (IPTV) kanály nedostanú picony a pri odstraňovaní nepoužívaných "
+"piconov sa ich picony ponechajú."
+
+#: ../plugin.py:2645
+msgid "The radio bouquets get no picons."
+msgstr "Rozhlasové bukety nedostanú picony."
+
+#: ../plugin.py:2646
+msgid "The channels found by the last scan get no picons."
+msgstr "Kanály nájdené posledným vyhľadávaním nedostanú picony."
+
+#: ../plugin.py:2647
+msgid ""
+"Channels the parental control hides in the channel list get picons too."
+msgstr ""
+"Kanály, ktoré rodičovská kontrola skrýva v zozname kanálov, dostanú tiež "
+"picony."
+
+#: ../plugin.py:2648
+msgid "Every picon of the set, also for channels that are in no bouquet."
+msgstr "Každý picon sady, aj pre kanály, ktoré nie sú v žiadnom bukete."
+
+#: ../plugin.py:2649
+msgid ""
+"When the same set is in the folder already, unchanged picons are only "
+"checked with the server, not loaded again."
+msgstr ""
+"Ak je rovnaká sada už v priečinku, nezmenené picony sa iba overia so "
+"serverom a znova sa nesťahujú."
+
+#: ../plugin.py:2650
+msgid ""
+"The file names picons of sets by channel name are saved under. The service "
+"reference works with every image."
+msgstr ""
+"Názvy súborov, pod ktorými sa ukladajú picony zo sád podľa názvu kanála. "
+"Referencia služby funguje s každým image."
+
+#: ../plugin.py:2651
+msgid ""
+"Channels sharing a picon get a link to one file instead of a copy each."
+msgstr ""
+"Kanály s rovnakým piconom dostanú odkaz na jeden súbor namiesto vlastnej "
+"kópie."
+
+#: ../plugin.py:2654
+msgid ""
+"The picons of these channels count as used when removing unused picons."
+msgstr ""
+"Picony týchto kanálov sa pri odstraňovaní nepoužívaných piconov považujú za "
+"používané."
+
+#: ../plugin.py:2655
+msgid ""
+"Removed picons are moved to the subfolder \"removed\" of the picon folder "
+"instead of deleted."
+msgstr ""
+"Odstránené picony sa namiesto zmazania presunú do podpriečinka \"removed\" "
+"priečinka piconov."
+
+#: ../plugin.py:2658
+msgid ""
+"A log of the downloads with times: into the enigma2 log or into a file."
+msgstr "Záznam sťahovaní s časmi: do logu enigma2 alebo do súboru."
+
+#: ../plugin.py:2661
+msgid "A bigger log file is renamed to <file>.1 and a new one is started."
+msgstr "Väčší log súbor sa premenuje na <súbor>.1 a začne sa nový."
+
+#: ../plugin.py:2749
+msgid "Picon style"
+msgstr "Štýl piconov"
+
+#: ../plugin.py:2751
+msgid "Background:"
+msgstr "Pozadie:"
+
+#: ../plugin.py:2752
+msgid "Mirror effect:"
+msgstr "Efekt zrkadlenia:"
+
+#: ../plugin.py:2753
+msgid "Reduce colors (smaller files):"
+msgstr "Znížiť počet farieb (menšie súbory):"
+
+#: ../plugin.py:2774
+msgid "pngquant is needed to reduce the colors. Install it now?"
+msgstr "Na zníženie počtu farieb je potrebný pngquant. Nainštalovať teraz?"
+
+#: ../plugin.py:381
+msgid "mirror effect"
+msgstr "efekt zrkadlenia"
+
+#: ../plugin.py:383
+msgid "256 colors"
+msgstr "256 farieb"
+
+#: ../plugin.py:384
+msgid "off"
+msgstr "vypnuté"
+
+#: ../plugin.py:1221
+msgid "Picon style:"
+msgstr "Štýl piconov:"
+
+#: ../plugin.py:1223
+msgid "not for this set (background of its own)"
+msgstr "nie pre túto sadu (vlastné pozadie)"
+
+#: ../plugin.py:2770
+msgid "With the style"
+msgstr "So štýlom"
+
+#: ../plugin.py:2773
+msgid ""
+"Fewer colors: for every set, the picons need much less space (pngquant, it "
+"gets installed when needed)."
+msgstr ""
+"Menej farieb: pre každú sadu, picony zaberú oveľa menej miesta (pngquant, "
+"nainštaluje sa podľa potreby)."
+
+#: ../plugin.py:2774
+msgid ""
+"The style is given to the picons when they are downloaded. Another style "
+"loads all picons of the set again."
+msgstr ""
+"Štýl sa piconom pridelí pri sťahovaní. Iný štýl znova stiahne všetky picony "
+"sady."
+
+#: ../plugin.py:2777
+msgid "Save"
+msgstr "Uložiť"
+
+#: ../plugin.py:2806
+msgid "The picons of this set are transparent: they get the style."
+msgstr "Picony tejto sady sú priehľadné: dostanú štýl."
+
+#: ../plugin.py:2808
+msgid "No preview picon of this set."
+msgstr "Žiadny ukážkový picon tejto sady."
+
+#: ../plugin.py:2809
+msgid "Set:"
+msgstr "Sada:"
+
+#: ../plugin.py:169
+msgid "as the set"
+msgstr "ako sada"
+
+#: ../plugin.py:2761
+msgid "Picon of the channel"
+msgstr "Picon kanála"
+
+#: ../plugin.py:2763
+msgid "Sample picon of the set"
+msgstr "Vzorový picon sady"
+
+#: ../plugin.py:2764
+msgid "Transparent logo"
+msgstr "Priehľadné logo"
+
+#: ../plugin.py:2770
+msgid "Picon size:"
+msgstr "Veľkosť piconov:"
+
+#: ../plugin.py:2772
+msgid "Preview picon:"
+msgstr "Ukážkový picon:"
+
+#: ../plugin.py:2788
+msgid ""
+"Picon size: the picons are scaled to this size (e.g. smaller picons for a "
+"small skin)."
+msgstr ""
+"Veľkosť piconov: picony sa prispôsobia tejto veľkosti (napr. menšie picony "
+"pre malý skin)."
+
+#: ../plugin.py:1246
+msgid "More"
+msgstr "Viac"
+
+#: ../plugin.py:1283
+msgid ""
+"More: remove unused picons, picon style, bouquets, update the picon folders"
+msgstr ""
+"Viac: odstrániť nepoužívané picony, štýl piconov, bukety, aktualizovať "
+"priečinky piconov"
+
+#: ../plugin.py:1334
+msgid "Update the picon folders now"
+msgstr "Aktualizovať priečinky piconov teraz"
+
+#: ../plugin.py:1365
+msgid ""
+"No picon folder holds a set downloaded with this version of the plugin."
+msgstr ""
+"Žiadny priečinok piconov neobsahuje sadu stiahnutú touto verziou pluginu."
+
+#: ../plugin.py:1369
+msgid "A download runs already."
+msgstr "Sťahovanie už prebieha."
+
+#: ../plugin.py:1371
+msgid "Updating the picon folders..."
+msgstr "Aktualizujú sa priečinky piconov..."
+
+#: ../plugin.py:1376
+msgid "error"
+msgstr "chyba"
+
+#: ../plugin.py:1380
+msgid "Picon folders updated"
+msgstr "Priečinky piconov aktualizované"
+
+#: ../plugin.py:1775
+msgid "Update available:"
+msgstr "Dostupná aktualizácia:"
+
+#, python-format
+msgid "Update available: %d picons"
+msgstr "Dostupná aktualizácia: %d piconov"
+
+#: ../plugin.py:1931
+msgid ""
+"The picon folders are being updated in the background. Please try again "
+"later."
+msgstr "Priečinky piconov sa aktualizujú na pozadí. Skúste to prosím neskôr."
+
+#: ../plugin.py:2022
+#, python-format
+msgid ""
+"Only %s free in the picon folder, the picons need about %s.\n"
+"Download anyway?"
+msgstr ""
+"V priečinku piconov je voľných iba %s, picony potrebujú asi %s.\n"
+"Stiahnuť aj tak?"
+
+#: ../plugin.py:3340
+msgid "no picons to load"
+msgstr "žiadne picony na stiahnutie"
+
+#: ../plugin.py:3346
+msgid "not enough space"
+msgstr "nedostatok miesta"
+
+#: ../plugin.py:3359
+msgid "cancelled"
+msgstr "zrušené"
+
+#: ../plugin.py:3365
+#, python-format
+msgid "%d loaded, %d unchanged, %d not found"
+msgstr "%d stiahnutých, %d nezmenených, %d nenájdených"
+
+#: ../plugin.py:3394
+msgid "PiconManager: update the picon folders"
+msgstr "PiconManager: aktualizovať priečinky piconov"
+
+#: ../plugin.py:1603
+msgid "blue button"
+msgstr "modré tlačidlo"
+
+#: ../plugin.py:1540
+msgid "Drive not mounted"
+msgstr "Disk nie je pripojený"
+
+#: ../plugin.py:1364
+msgid ""
+"Background (colour with finish and texture, template or graphic of your "
+"own), logo effects, mirror and glass effect, shape and frame, picon size and "
+"fewer colors, with a before / after preview of the picons of the channels. "
+"The style is given to the picons while downloading."
+msgstr ""
+"Pozadie (farba s povrchom a textúrou, šablóna alebo vlastná grafika), efekty "
+"loga, zrkadlový a sklenený efekt, tvar a rámik, veľkosť piconov a menej "
+"farieb, s náhľadom pred / po na piconoch kanálov. Štýl sa piconom pridelí "
+"pri sťahovaní."
+
+#: ../plugin.py:1366
+msgid "The bouquets whose channels get picons: all or the ones you choose."
+msgstr "Bukety, ktorých kanály dostanú picony: všetky alebo vybrané."
+
+#: ../plugin.py:1368
+msgid ""
+"Every picon folder the plugin downloaded a set into gets the new and changed"
+" picons of its set, in its picon style (several picon folders of openATV "
+"each with its own set). The Scheduler (Menu > Timers > Scheduler) does it "
+"regularly: function \"PiconManager: update the picon folders\"."
+msgstr ""
+"Každý priečinok piconov, do ktorého plugin stiahol sadu, dostane nové a "
+"zmenené picony svojej sady vo svojom štýle piconov (viac priečinkov piconov "
+"v openATV, každý s vlastnou sadou). Pravidelne to robí Plánovač (Menu > "
+"Časovače > Plánovač): funkcia \"PiconManager: aktualizovať priečinky "
+"piconov\"."
+
+#: ../plugin.py:1367
+msgid ""
+"Every channel of the bouquets with its picon: without picon in red, own "
+"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
+"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
+"view. Yellow: only without picon or only odd picons. OK: next channel "
+"without picon. MENU: search the picon in all sources, picon style for one "
+"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"channel, other name format."
+msgstr ""
+"Každý kanál buketov so svojím piconom: bez piconu červenou, vlastné picony "
+"modrou (sťahovanie ich zachová). Kopírovanie, vkladanie a mazanie piconov, "
+"vrátenie posledných zmien. EPG: zoskupené podľa buketov, CH+ / CH-: ďalší "
+"buket. 0: mriežka. Žltá: iba bez piconu alebo iba neštandardné picony. OK: "
+"ďalší kanál bez piconu. MENU: hľadať picon vo všetkých zdrojoch, štýl piconu "
+"pre jeden picon, vlastný obrázok, označenie ako vlastný, logá IPTV, prejsť "
+"na buket, hľadať kanál, iný formát názvov."
+
+#: ../plugin.py:1369
+msgid ""
+"Lists the picons of the picon folder no channel uses and deletes them or "
+"moves them to the subfolder \"removed\"."
+msgstr ""
+"Zobrazí picony v priečinku piconov, ktoré nepoužíva žiadny kanál, a zmaže "
+"ich alebo ich presunie do podpriečinka \"removed\"."
+
+#: ../plugin.py:2184
+#, python-format
+msgid "Download failed (network or drive): %d"
+msgstr "Sťahovanie zlyhalo (sieť alebo disk): %d"
+
+#: ../plugin.py:3479
+msgid "skipped"
+msgstr "preskočené"
+
+msgid "Colour"
+msgstr "Farba"
+
+msgid "Colour:"
+msgstr "Farba:"
+
+msgid "Opacity:"
+msgstr "Krytie:"
+
+msgid "Glass effect:"
+msgstr "Sklenený efekt:"
+
+msgid "Padding:"
+msgstr "Odsadenie loga:"
+
+msgid "Logo up / down:"
+msgstr "Logo hore / dole:"
+
+msgid "Reflection strength:"
+msgstr "Sila odrazu:"
+
+msgid "Reflection height:"
+msgstr "Výška odrazu:"
+
+msgid "rounded corners"
+msgstr "zaoblené rohy"
+
+msgid "glass effect"
+msgstr "sklenený efekt"
+
+msgid "as the background"
+msgstr "ako pozadie"
+
+msgid "own"
+msgstr "vlastné"
+
+msgid "weak"
+msgstr "slabé"
+
+msgid "medium"
+msgstr "stredné"
+
+msgid "strong"
+msgstr "silné"
+
+msgid "Black"
+msgstr "Čierna"
+
+msgid "Dark grey"
+msgstr "Tmavosivá"
+
+msgid "Grey"
+msgstr "Sivá"
+
+msgid "Light grey"
+msgstr "Svetlosivá"
+
+msgid "White"
+msgstr "Biela"
+
+msgid "Midnight blue"
+msgstr "Polnočná modrá"
+
+msgid "Navy"
+msgstr "Námornícka modrá"
+
+msgid "Royal blue"
+msgstr "Kráľovská modrá"
+
+msgid "Teal"
+msgstr "Modrozelená"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Olive"
+msgstr "Olivová"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Wine red"
+msgstr "Vínová"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Yellow"
+msgstr "Žltá"
+
+msgid "Violet"
+msgstr "Fialová"
+
+msgid "Pink"
+msgstr "Ružová"
+
+msgid "Silver"
+msgstr "Strieborná"
+
+msgid "Sky blue"
+msgstr "Nebeská modrá"
+
+msgid "Turquoise"
+msgstr "Tyrkysová"
+
+msgid "Dark green"
+msgstr "Tmavozelená"
+
+msgid "Lime"
+msgstr "Limetková"
+
+msgid "Dark red"
+msgstr "Tmavočervená"
+
+msgid "Brown"
+msgstr "Hnedá"
+
+msgid "Bronze"
+msgstr "Bronzová"
+
+msgid "Beige"
+msgstr "Béžová"
+
+msgid "Gold"
+msgstr "Zlatá"
+
+msgid "Lavender"
+msgstr "Levanduľová"
+
+msgid "Anthracite"
+msgstr "Antracitová"
+
+msgid "Cream"
+msgstr "Krémová"
+
+msgid "Steel blue"
+msgstr "Oceľovomodrá"
+
+msgid "Ice blue"
+msgstr "Ľadovomodrá"
+
+msgid "Cyan"
+msgstr "Azúrová"
+
+msgid "Petrol"
+msgstr "Petrolejová"
+
+msgid "Mint"
+msgstr "Mätová"
+
+msgid "Emerald"
+msgstr "Smaragdová"
+
+msgid "Burgundy"
+msgstr "Bordová"
+
+msgid "Coral"
+msgstr "Koralová"
+
+msgid "Amber"
+msgstr "Jantárová"
+
+msgid "Copper"
+msgstr "Medená"
+
+msgid "Plum"
+msgstr "Slivková"
+
+msgid "Magenta"
+msgstr "Purpurová"
+
+msgid "The colour of the background and how opaque it is."
+msgstr "Farba pozadia a jeho krytie."
+
+msgid ""
+"How strong and how high the reflection below the logo is (of the logo "
+"height)."
+msgstr "Aký silný a aký vysoký je odraz pod logom (z výšky loga)."
+
+msgid "Moves the logo up (-) or down (+), of the picon height."
+msgstr "Posunie logo nahor (-) alebo nadol (+), z výšky piconu."
+
+msgid ""
+"The room around the logo, of the picon size; \"as the background\" uses the "
+"room of the template. The logo is placed without its transparent edges: "
+"every logo of the set fills the same room."
+msgstr ""
+"Priestor okolo loga, z veľkosti piconu; \"ako pozadie\" použije priestor zo "
+"šablóny. Logo sa umiestni bez svojich priehľadných okrajov: každé logo sady "
+"vyplní rovnaký priestor."
+
+msgid "Remove a white background:"
+msgstr "Odstrániť biele pozadie:"
+
+msgid "without white background"
+msgstr "bez bieleho pozadia"
+
+msgid "dark parts light"
+msgstr "tmavé časti svetlé"
+
+msgid ""
+"Logos on a white background (often logos of IPTV providers) get a "
+"transparent background: then they get the background, mirror and glass of "
+"the style like transparent logos."
+msgstr ""
+"Logá na bielom pozadí (často logá IPTV poskytovateľov) dostanú priehľadné "
+"pozadie: potom dostanú pozadie, zrkadlenie a sklo štýlu ako priehľadné logá."
+
+#, python-format
+msgid "Choose a picon for %s"
+msgstr "Vyberte picon pre %s"
+
+msgid "Copy a picon with the red button first (or choose one with MENU)."
+msgstr ""
+"Najprv skopírujte picon červeným tlačidlom (alebo ho vyberte cez MENU)."
+
+#, python-format
+msgid ""
+"IPTV logos loaded: %d\n"
+"Without logo: %d\n"
+"Errors: %d"
+msgstr ""
+"Stiahnuté IPTV logá: %d\n"
+"Bez loga: %d\n"
+"Chyby: %d"
+
+#, python-format
+msgid "IPTV logos: %d of %d"
+msgstr "IPTV logá: %d z %d"
+
+msgid "LEFT / RIGHT: page"
+msgstr "VĽAVO / VPRAVO: strana"
+
+msgid "Load the logo of this IPTV channel"
+msgstr "Stiahnuť logo tohto IPTV kanála"
+
+#, python-format
+msgid "Load the logos of the IPTV channels without picon (%d)"
+msgstr "Stiahnuť logá IPTV kanálov bez piconu (%d)"
+
+msgid "No IPTV channel of an Xtream Codes provider without picon."
+msgstr "Žiadny IPTV kanál poskytovateľa Xtream Codes bez piconu."
+
+msgid "Save the picons of all channels as ..."
+msgstr "Uložiť picony všetkých kanálov ako ..."
+
+#, python-format
+msgid ""
+"Load the logos of %d IPTV channels into %s?\n"
+"EXIT stops the download."
+msgstr ""
+"Stiahnuť logá %d IPTV kanálov do %s?\n"
+"EXIT zastaví sťahovanie."
+
+msgid "Stopping..."
+msgstr "Zastavuje sa..."
+
+msgid "Other picon folder"
+msgstr "Iný priečinok piconov"
+
+msgid "Other folder ..."
+msgstr "Iný priečinok ..."
+
+msgid "Picon folder"
+msgstr "Priečinok piconov"
+
+msgid "Graphic of your own"
+msgstr "Vlastná grafika"
+
+msgid "none found"
+msgstr "nič sa nenašlo"
+
+msgid "None"
+msgstr "Žiadny"
+
+msgid "Satin"
+msgstr "Satén"
+
+msgid "High gloss"
+msgstr "Vysoký lesk"
+
+msgid "Metallic"
+msgstr "Metalíza"
+
+msgid "Chrome"
+msgstr "Chróm"
+
+msgid "Linear gradient"
+msgstr "Lineárny prechod"
+
+msgid "Radial gradient"
+msgstr "Kruhový prechod"
+
+msgid "Mother of pearl"
+msgstr "Perleť"
+
+msgid "Holographic"
+msgstr "Holografický"
+
+msgid "Chameleon"
+msgstr "Chameleón"
+
+msgid "Brushed"
+msgstr "Brúsený"
+
+msgid "Linen"
+msgstr "Ľan"
+
+msgid "Leather"
+msgstr "Koža"
+
+msgid "Hammered"
+msgstr "Tepaný"
+
+msgid "Mosaic"
+msgstr "Mozaika"
+
+msgid "Honeycomb"
+msgstr "Včelí plást"
+
+msgid "Dots"
+msgstr "Bodky"
+
+msgid "Stripes"
+msgstr "Pruhy"
+
+msgid "Checkered"
+msgstr "Kockovaný"
+
+msgid "Glitter"
+msgstr "Trblietky"
+
+msgid "Rust"
+msgstr "Hrdza"
+
+msgid "Patina"
+msgstr "Patina"
+
+msgid "Square"
+msgstr "Hranatý"
+
+msgid "Rounded"
+msgstr "Zaoblený"
+
+msgid "Chamfered"
+msgstr "Skosený"
+
+msgid "Notched"
+msgstr "Vrúbkovaný"
+
+msgid "Pillow"
+msgstr "Vankúš"
+
+msgid "Barrel"
+msgstr "Súdkovitý"
+
+msgid "Squircle"
+msgstr "Squircle"
+
+msgid "Two corners"
+msgstr "Dva rohy"
+
+msgid "Hexagon"
+msgstr "Šesťuholník"
+
+msgid "Slanted"
+msgstr "Šikmý"
+
+msgid "automatic"
+msgstr "automaticky"
+
+msgid "Shadow"
+msgstr "Tieň"
+
+msgid "Glow (neon)"
+msgstr "Žiara (neón)"
+
+msgid "Relief"
+msgstr "Reliéf"
+
+msgid "Dark parts light"
+msgstr "Tmavé časti svetlé"
+
+msgid "Light parts dark"
+msgstr "Svetlé časti tmavé"
+
+msgid "Line"
+msgstr "Čiara"
+
+msgid "3D edge"
+msgstr "3D hrana"
+
+msgid "Vignette"
+msgstr "Vineta"
+
+msgid "Frame"
+msgstr "Rámik"
+
+msgid "Logo contrast"
+msgstr "Kontrast loga"
+
+msgid "Picons of the channels"
+msgstr "Picony kanálov"
+
+msgid "Previous picon"
+msgstr "Späť"
+
+msgid "Next picon"
+msgstr "Ďalej"
+
+msgid "Page"
+msgstr "Listovať"
+
+msgid "Multi view"
+msgstr "Viac piconov"
+
+msgid "Background"
+msgstr "Pozadie"
+
+msgid "Graphic:"
+msgstr "Grafika:"
+
+msgid "Finish:"
+msgstr "Povrch:"
+
+msgid "Second colour:"
+msgstr "Druhá farba:"
+
+msgid "Texture:"
+msgstr "Textúra:"
+
+msgid "Vignette:"
+msgstr "Vineta:"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo effect:"
+msgstr "Efekt loga:"
+
+msgid "Glow colour:"
+msgstr "Farba žiary:"
+
+msgid "Logo contrast:"
+msgstr "Kontrast loga:"
+
+msgid "Also picons with a background of their own:"
+msgstr "Aj picony s vlastným pozadím:"
+
+msgid "Glass graphic:"
+msgstr "Sklenená grafika:"
+
+msgid "Shape and frame"
+msgstr "Tvar a rámik"
+
+msgid "Shape:"
+msgstr "Tvar:"
+
+msgid "Strength:"
+msgstr "Sila:"
+
+msgid "Round the corners:"
+msgstr "Zaobliť rohy:"
+
+msgid "Frame:"
+msgstr "Rámik:"
+
+msgid "Frame width:"
+msgstr "Šírka rámika:"
+
+msgid "Frame colour:"
+msgstr "Farba rámika:"
+
+msgid "Frame finish:"
+msgstr "Povrch rámika:"
+
+msgid "Second frame colour:"
+msgstr "Druhá farba rámika:"
+
+msgid "Frame opacity:"
+msgstr "Krytie rámika:"
+
+msgid "Output"
+msgstr "Výstup"
+
+msgid ""
+"Finish: the surface of the colour (satin, high gloss, metallic and chrome "
+"for gold, silver and bronze, gradients, mother of pearl, holographic, "
+"chameleon). Made on the receiver, for every colour and picon size."
+msgstr ""
+"Povrch: úprava farby (satén, vysoký lesk, metalíza a chróm pre zlatú, "
+"striebornú a bronzovú, prechody, perleť, holografický, chameleón). Vytvára "
+"sa v prijímači, pre každú farbu a veľkosť piconu."
+
+msgid ""
+"A frame inside the edge of the picon, along its shape, with a colour, finish"
+" and opacity of its own; the logo is placed inside it. Also for picons with "
+"a background of their own."
+msgstr ""
+"Rámik vo vnútri okraja piconu, pozdĺž jeho tvaru, s vlastnou farbou, "
+"povrchom a krytím; logo sa umiestni dovnútra. Aj pre picony s vlastným "
+"pozadím."
+
+msgid ""
+"PNG files in /etc/enigma2/PiconManager/backgrounds and "
+"/etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the "
+"picon size."
+msgstr ""
+"PNG súbory v /etc/enigma2/PiconManager/backgrounds a "
+"/etc/enigma2/PiconManager/glass (alebo tie z E2Piconizer), prispôsobené "
+"veľkosti piconu."
+
+msgid ""
+"The picon the preview shows. Picons of the channels: the picons of the "
+"channels of your bouquets in this set, yellow / blue or CH- / CH+ page "
+"through them, key 0 shows 4 or 6 at a time."
+msgstr ""
+"Picon, ktorý zobrazuje ukážka. Picony kanálov: picony kanálov vašich buketov"
+" v tejto sade, žlté / modré tlačidlo alebo CH- / CH+ listujú, tlačidlo 0 "
+"zobrazí 4 alebo 6 naraz."
+
+msgid "Colour: a background in one colour, with a finish and a texture."
+msgstr "Farba: pozadie v jednej farbe, s povrchom a textúrou."
+
+msgid "High gloss and a glass effect together give a double gloss."
+msgstr "Vysoký lesk a sklenený efekt spolu dávajú dvojitý lesk."
+
+msgid ""
+"The second colour of a gradient or of the chameleon; automatic: a lighter "
+"shade (another hue for the chameleon)."
+msgstr ""
+"Druhá farba prechodu alebo chameleónu; automaticky: svetlejší odtieň (pri "
+"chameleóne iný farebný tón)."
+
+msgid ""
+"A texture or pattern on the colour: brushed, linen, leather, hammered, "
+"mosaic, honeycomb, dots, stripes, checkered, glitter, rust, patina. With "
+"fewer colors the picons get larger with a texture."
+msgstr ""
+"Textúra alebo vzor na farbe: brúsený, ľan, koža, tepaný, mozaika, včelí "
+"plást, bodky, pruhy, kockovaný, trblietky, hrdza, patina. So znížením počtu "
+"farieb budú picony s textúrou väčšie."
+
+msgid ""
+"The background darker to its edges (along the shape): the logo stands out."
+msgstr "Pozadie je smerom k okrajom tmavšie (pozdĺž tvaru): logo vynikne."
+
+msgid ""
+"Shadow: a soft shadow below the logo. Glow: a neon light around the logo in "
+"a colour of its own. Relief: the logo raised, with light and shadow edges. "
+"These take some time for every picon."
+msgstr ""
+"Tieň: jemný tieň pod logom. Žiara: neónové svetlo okolo loga vo vlastnej "
+"farbe. Reliéf: vystúpené logo so svetlými a tmavými hranami. Tieto efekty "
+"zaberú pri každom picone trochu času."
+
+msgid "The colour of the glow around the logo."
+msgstr "Farba žiary okolo loga."
+
+msgid ""
+"Dark parts light: black and dark grey text and outlines of a logo get white "
+"on a dark background. Light parts dark: white and light grey text gets dark "
+"on a light background. Automatic: as the background is. Coloured parts stay "
+"as they are, also text in a coloured box of the logo."
+msgstr ""
+"Tmavé časti svetlé: čierny a tmavosivý text a obrysy loga sa na tmavom "
+"pozadí zmenia na biele. Svetlé časti tmavé: biely a svetlosivý text sa na "
+"svetlom pozadí zmení na tmavý. Automaticky: podľa pozadia. Farebné časti "
+"zostanú bez zmeny, aj text vo farebnom poli loga."
+
+msgid ""
+"Picons with a background of their own get the mirror effect too: the whole "
+"picon gets smaller and is reflected, on the background of the style (or "
+"transparent)."
+msgstr ""
+"Picony s vlastným pozadím dostanú tiež efekt zrkadlenia: celý picon sa "
+"zmenší a zrkadlí, na pozadí štýlu (alebo priehľadne)."
+
+msgid ""
+"A glass graphic over the picon; \"as the background\" uses the one of the "
+"template."
+msgstr "Sklenená grafika nad piconom; \"ako pozadie\" použije tú zo šablóny."
+
+msgid ""
+"With a frame or a shape the room counts from the inside of the frame; the "
+"logo never gets cut by the shape."
+msgstr ""
+"S rámikom alebo tvarom sa odsadenie počíta od vnútorného okraja rámika; tvar"
+" logo nikdy neoreže."
+
+msgid ""
+"The shape of the picon: rounded, chamfered, notched corners, pillow (sides "
+"pressed in), barrel (sides bulging), squircle, two corners, hexagon, "
+"slanted. For picons on a background and for picons with a background of "
+"their own; outside the shape the picon is transparent (the skin shows "
+"there)."
+msgstr ""
+"Tvar piconu: zaoblené, skosené, vrúbkované rohy, vankúš (strany vtlačené), "
+"súdkovitý (strany vypuklé), squircle, dva rohy, šesťuholník, šikmý. Pre "
+"picony na pozadí a pre picony s vlastným pozadím; mimo tvaru je picon "
+"priehľadný (je tam vidieť skin)."
+
+msgid ""
+"How strong the shape is: the radius or size of the corners, how far the "
+"sides bend."
+msgstr "Sila tvaru: polomer alebo veľkosť rohov, ako veľmi sa strany ohýbajú."
+
+msgid "The pointed corners of the pillow and the barrel rounded."
+msgstr "Ostré rohy vankúša a súdkovitého tvaru zaoblené."
+
+msgid ""
+"Line: a flat frame. 3D edge: a raised frame, lit from the top left. The "
+"template \"transparent frame\" has a frame of its own."
+msgstr ""
+"Čiara: plochý rámik. 3D hrana: vystúpený rámik, osvetlený zľava zhora. "
+"Šablóna \"transparent frame\" má vlastný rámik."
+
+msgid "Gradients can show slight steps then."
+msgstr "Na prechodoch potom môžu byť viditeľné mierne stupne."
+
+msgid "No picons of the channels"
+msgstr "Žiadne picony kanálov"
+
+msgid "Single view"
+msgstr "Jeden picon"
+
+msgid ""
+"This picon has a background of its own: it gets only the shape, the frame "
+"and (when chosen) the mirror effect."
+msgstr ""
+"Tento picon má vlastné pozadie: dostane iba tvar, rámik a (ak je zvolený) "
+"efekt zrkadlenia."
+
+msgid ""
+"The background is for transparent picons (logos without a background of "
+"their own, e.g. the transparent sets of picons/picons and the "
+"PiconsUpdater). Picons with a background of their own keep it; shape and "
+"frame apply to them too."
+msgstr ""
+"Pozadie je pre priehľadné picony (logá bez vlastného pozadia, napr. "
+"priehľadné sady z picons/picons a PiconsUpdater). Picony s vlastným pozadím "
+"si ho ponechajú; tvar a rámik platia aj pre ne."
+
+msgid ""
+"A reflection below the logo, for transparent picons (logos without a "
+"background of their own). Picons with a background of their own get it with "
+"\"Also picons with a background of their own\"."
+msgstr ""
+"Odraz pod logom, pre priehľadné picony (logá bez vlastného pozadia). Picony "
+"s vlastným pozadím ho dostanú s \"Aj picony s vlastným pozadím\"."
+
+msgid ""
+"The picons of this set have a background of their own: they keep it. Shape, "
+"frame, size and fewer colours apply to them, the mirror effect with \"Also "
+"picons with a background of their own\"."
+msgstr ""
+"Picony tejto sady majú vlastné pozadie: ponechajú si ho. Tvar, rámik, "
+"veľkosť a menej farieb platia aj pre ne, efekt zrkadlenia s \"Aj picony s "
+"vlastným pozadím\"."
+
+msgid "partly for this set (background of its own)"
+msgstr "čiastočne pre túto sadu (vlastné pozadie)"
+
+#, python-format
+msgid "%s (%d channels, %d without picon)"
+msgstr "%s (kanálov: %d, bez piconu: %d)"
+
+#, python-format
+msgid "(in %d bouquets)"
+msgstr "(buketov: %d)"
+
+msgid "A picon that has the picon style already gets it a second time."
+msgstr "Picon, ktorý už štýl piconov má, ho dostane druhýkrát."
+
+msgid "After"
+msgstr "Po"
+
+msgid "All channels / only without picon / only odd picons"
+msgstr "Všetky kanály / iba bez piconu / iba neštandardné picony"
+
+msgid "Before"
+msgstr "Pred"
+
+msgid "Bouquet picon editor grouped by bouquets:"
+msgstr "Editor piconov buketov zoskupený podľa buketov:"
+
+msgid "Choose a picture (PNG, JPG ...), e.g. on a USB stick. It is scaled to the picon size of the folder."
+msgstr "Vyberte obrázok (PNG, JPG ...), napr. na USB kľúči. Prispôsobí sa veľkosti piconov priečinka."
+
+msgid "Copy the picon of the channel"
+msgstr "Kopírovať picon kanála"
+
+msgid "Delete the picon of the channel"
+msgstr "Zmazať picon kanála"
+
+#, python-format
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+msgid "GREEN saves this picon for the channel as your own picon: downloads do not replace it."
+msgstr "ZELENÁ uloží tento picon pre kanál ako vlastný picon: sťahovanie ho nenahradí."
+
+msgid "Give this picon the picon style"
+msgstr "Použiť na tento picon štýl piconov"
+
+msgid "Go to bouquet"
+msgstr "Prejsť na buket"
+
+msgid "Grid view"
+msgstr "Mriežka"
+
+msgid "Grid view / list view"
+msgstr "Mriežka / zoznam"
+
+msgid "Group by bouquets on / off"
+msgstr "Zoskupenie podľa buketov zap. / vyp."
+
+msgid "Group by bouquets: off"
+msgstr "Zoskupenie podľa buketov: vypnuté"
+
+msgid "Group by bouquets: on"
+msgstr "Zoskupenie podľa buketov: zapnuté"
+
+msgid "It is an own picon."
+msgstr "Je to vlastný picon."
+
+msgid "List view"
+msgstr "Zoznam"
+
+msgid "Mark as own picon (downloads keep it)"
+msgstr "Označiť ako vlastný picon (sťahovanie ho zachová)"
+
+msgid "More: choose or search a picon, picon style, picture of your own, undo, bouquets, search"
+msgstr "Ďalšie: vybrať alebo nájsť picon, štýl piconov, vlastný obrázok, späť, bukety, hľadanie"
+
+msgid "Next bouquet"
+msgstr "Ďalší buket"
+
+msgid "Next channel without picon"
+msgstr "Ďalší kanál bez piconu"
+
+#, python-format
+msgid "No channel found: %s"
+msgstr "Kanál sa nenašiel: %s"
+
+msgid "No channel of this bouquet is shown (filter)."
+msgstr "Žiadny kanál tohto buketu sa nezobrazuje (filter)."
+
+msgid "No picon found for this channel."
+msgstr "Pre tento kanál sa nenašiel žiadny picon."
+
+#, python-format
+msgid "Odd picons: %d"
+msgstr "Neštandardné picony: %d"
+
+msgid "Odd:"
+msgstr "Neštandardný:"
+
+msgid "Only odd picons"
+msgstr "Iba neštandardné"
+
+msgid "Own picon: downloads keep it"
+msgstr "Vlastný picon: sťahovanie ho zachová"
+
+msgid "Own picon: remove the mark"
+msgstr "Vlastný picon: zrušiť označenie"
+
+#, python-format
+msgid "Own picons kept: %d"
+msgstr "Zachované vlastné picony: %d"
+
+msgid "Picon of all sources"
+msgstr "Picon zo všetkých zdrojov"
+
+msgid "Picon style for one picon"
+msgstr "Štýl piconov pre jeden picon"
+
+msgid "Picons of all sources"
+msgstr "Picony zo všetkých zdrojov"
+
+msgid "Picture of your own"
+msgstr "Vlastný obrázok"
+
+#, python-format
+msgid "Picture of your own for %s (USB ...)"
+msgstr "Vlastný obrázok pre %s (USB ...)"
+
+msgid "Previous bouquet"
+msgstr "Predchádzajúci buket"
+
+msgid "Save the copied picon for the channel"
+msgstr "Uložiť skopírovaný picon pre kanál"
+
+#, python-format
+msgid "Search again: %s"
+msgstr "Hľadať znova: %s"
+
+msgid "Search channel"
+msgstr "Hľadať kanál"
+
+#, python-format
+msgid "Search the picon of %s in all sources"
+msgstr "Hľadať picon %s vo všetkých zdrojoch"
+
+msgid "Set of the picon folder"
+msgstr "Sada priečinka piconov"
+
+msgid "Source:"
+msgstr "Zdroj:"
+
+msgid "The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."
+msgstr "Editor piconov buketov ukazuje každý buket s jeho kanálmi (kanál vo viacerých buketoch je v každom z nich). Tlačidlo EPG v editore to tiež prepína."
+
+msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
+msgstr "Picon kanála sa hľadá v sade priečinka piconov, v sadách PiconBrowser, v PiconsUpdater a v logách OwnerPlugins."
+
+msgid "This file is no picture."
+msgstr "Tento súbor nie je obrázok."
+
+#, python-format
+msgid "Undo: %s"
+msgstr "Späť: %s"
+
+#, python-format
+msgid "Undone: %s"
+msgstr "Vrátené: %s"
+
+msgid "With style"
+msgstr "So štýlom"
+
+msgid "Without style"
+msgstr "Bez štýlu"
+
+msgid "another size"
+msgstr "iná veľkosť"
+
+msgid "broken (no PNG picture)"
+msgstr "poškodený (nie je obrázok PNG)"
+
+msgid "not transparent"
+msgstr "nepriehľadný"
+
+msgid "transparent"
+msgstr "priehľadný"
+
+msgid "very small"
+msgstr "veľmi malý"
+
+msgid "Every channel has a picon."
+msgstr "Každý kanál má picon."
+
+msgid ""
+"No odd picons: every picon has the usual size and transparency, none is "
+"broken or very small."
+msgstr ""
+"Žiadne neštandardné picony: každý picon má obvyklú veľkosť a priehľadnosť, "
+"žiadny nie je poškodený ani veľmi malý."
+
+#, python-format
+msgid "Scaled from %s to the picon size of the folder"
+msgstr "Preškálované z %s na veľkosť piconov priečinka"
+
+msgid "Picon style for this picon"
+msgstr "Štýl piconu pre tento picon"
+
+msgid "This style is only for this picon: your picon style settings stay as they are."
+msgstr "Tento štýl platí len pre tento picon: vaše nastavenia štýlu piconov zostávajú bez zmeny."
+
+#, python-format
+msgid "Replace the picon of %s with the logo of the IPTV channel?"
+msgstr "Nahradiť picon %s logom IPTV kanála?"
+
+msgid "The picon can not be noted for undo (no space?). Delete it anyway?"
+msgstr "Picon nemožno uložiť na vrátenie späť (nie je miesto?). Napriek tomu zmazať?"
+
+msgid "The picon the preview shows."
+msgstr "Picon, ktorý zobrazuje ukážka."
+
+#: ../plugin.py:5771
+#, python-format
+msgid "%d styles exported to %s (%s...json)."
+msgstr "%d štýlov exportovaných do %s (%s...json)."
+
+#: ../plugin.py:5790
+#, python-format
+msgid "%d styles imported."
+msgstr "%d štýlov importovaných."
+
+#: ../plugin.py:5738
+#, python-format
+msgid "%s is no style file."
+msgstr "%s nie je súbor štýlu."
+
+#: ../plugin.py:2429
+#, python-format
+msgid "(+%d sets)"
+msgstr "(+%d sád)"
+
+#: ../plugin.py:5878
+msgid "After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."
+msgstr "Po vyhľadávaní kanálov alebo zmene buketov správa uvedie nové kanály sťahovaných buketov, ktoré nemajú picon v priečinku piconov; áno otvorí editor piconov buketov s kanálmi bez piconu."
+
+#: ../plugin.py:946
+msgid "All bouquets"
+msgstr "Všetky bukety"
+
+#: ../plugin.py:5706 ../plugin.py:5751
+msgid "Delete a style..."
+msgstr "Zmazať štýl..."
+
+#: ../plugin.py:5750
+#, python-format
+msgid "Delete the style \"%s\"?"
+msgstr "Zmazať štýl \"%s\"?"
+
+#: ../plugin.py:5730
+#, python-format
+msgid "Error writing %s:"
+msgstr "Chyba pri zápise %s:"
+
+#: ../plugin.py:5707
+msgid "Export the styles"
+msgstr "Exportovať štýly"
+
+#: ../plugin.py:5708
+msgid "Import styles"
+msgstr "Importovať štýly"
+
+#: ../plugin.py:5704
+msgid "Load style:"
+msgstr "Načítať štýl:"
+
+#: ../plugin.py:5451
+msgid "MENU: save, load, export and import styles."
+msgstr "MENU: uložiť, načítať, exportovať a importovať štýly."
+
+#: ../plugin.py:5712
+msgid "Name of the style"
+msgstr "Názov štýlu"
+
+#: ../plugin.py:6201
+#, python-format
+msgid "New channels without picon: %d"
+msgstr "Nové kanály bez piconu: %d"
+
+#: ../plugin.py:5792
+#, python-format
+msgid "No style files (%s...json) in %s."
+msgstr "Žiadne súbory štýlov (%s...json) v %s."
+
+#: ../plugin.py:5745
+#, python-format
+msgid "Not used (not on this receiver, the default instead): %s"
+msgstr "Nepoužité (na tomto prijímači nie je, namiesto toho predvolená hodnota): %s"
+
+#: ../plugin.py:5878
+msgid "Note new channels without picon:"
+msgstr "Hlásiť nové kanály bez piconu:"
+
+#: ../plugin.py:6202
+msgid "Open the bouquet picon editor?"
+msgstr "Otvoriť editor piconov buketov?"
+
+#: ../plugin.py:5709
+msgid "Picon styles"
+msgstr "Štýly piconov"
+
+#: ../plugin.py:5721
+#, python-format
+msgid "Replace the style \"%s\"?"
+msgstr "Nahradiť štýl \"%s\"?"
+
+#: ../plugin.py:5703
+msgid "Save style as..."
+msgstr "Uložiť štýl ako..."
+
+#: ../plugin.py:1864
+msgid "Sets of the picon folder"
+msgstr "Sady priečinka piconov"
+
+#: ../plugin.py:4895
+#, python-format
+msgid "Sets of the picon folder: %d"
+msgstr "Sady priečinka piconov: %d"
+
+#: ../plugin.py:5733
+#, python-format
+msgid "Style \"%s\" saved."
+msgstr "Štýl \"%s\" uložený."
+
+#: ../plugin.py:1865
+msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
+msgstr "Priečinok piconov obsahuje picony viacerých sád, každú pre jej bukety (sťahovanie pre niektoré bukety ponechá sadu a štýl ostatných). Aktualizácia priečinkov piconov načíta každú sadu pre jej bukety; kanál vo viacerých z nich dostane picon najnovšej sady."

@@ -5,6 +5,74 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.7 - 2026-12-11
+
+- Picon-Stil: 25 weitere Farben (Anthrazit, Silber, Creme, Stahlblau, Himmelblau, Eisblau, Cyan, Petrol, Türkis,
+  Mint, Dunkelgrün, Smaragdgrün, Hellgrün, Dunkelrot, Bordeaux, Koralle, Bernstein, Braun, Kupfer, Bronze, Beige,
+  Gold, Pflaume, Lavendel, Magenta), 42 insgesamt.
+- Picon-Stil-Editor in Abschnitten (Hintergrund, Logo, Form und Rahmen, Ausgabe). Die Einstellungen früherer
+  Versionen werden übernommen; die geladenen Picons bleiben gültig, solange nichts geändert wird.
+- Hintergrundfarbe: Finish (Satin, Hochglanz, Metallic, Chrom, Verlauf linear oder radial, Perlmutt, Holografisch,
+  Chamäleon), zweite Farbe für Verläufe und Chamäleon, Struktur (gebürstet, Leinen, Leder, gehämmert, Mosaik, Waben,
+  Punkte, Streifen, Karo, Glitzer, Rost, Patina) und Vignette.
+- Hintergrund und Glas-Effekt: eigene Grafik in einer eigenen Zeile.
+- Logo: Effekt Schatten, Leuchten (mit Farbe) oder Relief; Logo-Kontrast "Dunkle Teile hell", "Helle Teile dunkel"
+  oder automatisch (ersetzt "Dunkle Logoteile aufhellen"); die Spiegelung geht auch für Picons mit eigenem Hintergrund.
+- Form: eckig, abgerundet, abgeschrägt, eingekerbt, Kissen, bauchig, Squircle, zwei Ecken, Sechseck und schräg,
+  mit Stärke und runden Ecken für Kissen und bauchig. "Abgerundete Ecken" wird zur Form "Abgerundet".
+- Rahmen: Linie oder 3D-Kante mit Breite, Farbe, Finish, zweiter Farbe und Deckkraft. Form und Rahmen gelten auch
+  für Picons mit eigenem Hintergrund; das Logo hält Abstand zum inneren Rand des Rahmens.
+- Stil-Vorschau: durch die Picons der Bouquet-Sender blättern (Gelb/Blau oder CH-/CH+) und Mehrfachansicht mit 4
+  oder 6 Picons (Taste 0).
+- Gruppe *OwnerPlugins*: die SNP-Logos von [OwnerPlugins/logos](https://github.com/OwnerPlugins/logos) (Lululla),
+  etwa 40000, meist 220x132 transparent.
+- "Nicht älter als X Tage" blendet die Logo-Sets (PiconsUpdater, OwnerPlugins, PiconBrowser) nicht mehr aus: sie
+  ändern sich selten und werden ohnehin über ihre Listen geladen.
+- Hauptfenster: die Vorschau zeigt beim Laden "Bitte warten..." und einen Hinweis, wenn es kein Vorschau-Picon gibt
+  (vorher: ein leeres Feld).
+- Tasten-Symbole (0, MENU, EPG, INFO, HELP, CH) einheitlich, ohne den weichen Schatten, der über dem TV-Bild als
+  dunkler Rand zu sehen war; sie und die Ringe der Farbtasten skalieren jetzt mit dem Skin (scharf und rund in Full HD
+  / WQHD, auf einer Linie mit den Tastentexten). Die Tastentexte passen in allen Sprachen.
+- Die Senderübersicht heißt jetzt Bouquet-Picons-Editor.
+- Bouquet-Picons-Editor nach Bouquets gruppiert (Taste EPG oder Einstellung): eine Zeile je Bouquet mit der Zahl der Sender
+  und der ohne Picon, erst die TV-, dann die Radio-Bouquets; ein Sender in mehreren Bouquets steht in jedem davon
+  („in 3 Bouquets“). CH+/CH- springen zum nächsten / vorigen Bouquet, MENU „Zum Bouquet springen“ und „Sender suchen“.
+- Bouquet-Picons-Editor: eigene Picons. Ein in der Übersicht gespeichertes Picon (eingefügt, ausgewählt, aus allen Quellen,
+  mit Stil, eigenes Bild) ist als eigenes Picon markiert (blau in der Liste); der Download und die Aktualisierung der
+  Picon-Ordner behalten es und ersetzen oder löschen es nicht, auch nicht das Picon des Senders in den anderen
+  Namensformaten (vorher kam ein von Hand ersetztes Picon mit dem nächsten Download zurück). Über MENU wird ein Picon
+  als eigenes markiert oder die Markierung entfernt.
+- Bouquet-Picons-Editor: MENU „Picon in allen Quellen suchen“: das Picon des Senders im Set des Picon-Ordners, in den
+  PiconBrowser-Sets, bei PiconsUpdater und OwnerPlugins, im Picon-Stil und in der Picon-Größe des Ordners zum
+  Durchblättern; GRÜN übernimmt eins. Taste 0 zeigt 4, 9 oder 16 Quellen nebeneinander (OBEN / UNTEN: die Reihe darüber /
+  darunter).
+- Bouquet-Picons-Editor: MENU „Picon-Stil auf dieses Picon anwenden“ und „Eigenes Bild“ (PNG, JPG … z. B. vom USB-Stick,
+  auf die Picon-Größe skaliert, mit oder ohne Picon-Stil), jeweils mit Vorher-/Nachher-Vorschau. BLAU wählt dort und in
+  „Picons aus allen Quellen“ einen Picon-Stil nur für dieses Picon; die Picon-Stil-Einstellungen bleiben, wie sie sind.
+- Bouquet-Picons-Editor: Rasteransicht mit 12 Picons (Taste 0); GELB wechselt zwischen allen Sendern, nur denen ohne Picon
+  und nur auffälligen Picons (defekt, sehr klein, andere Größe als die meisten, nicht transparent unter
+  transparenten).
+- Bouquet-Picons-Editor: Rückgängig. Jede Änderung der Übersicht lässt sich zurücknehmen (MENU „Rückgängig“), die letzten 30;
+  die alten Picons liegen in /var/lib/PiconManager/undo (höchstens etwa 20 MB), nicht im Picon-Ordner.
+- Picon-Stil: MENU speichert den Stil unter einem Namen, lädt und löscht gespeicherte Stile
+  (/etc/enigma2/PiconManager/styles) und exportiert / importiert sie (piconmanager_style_*.json in /media/hdd,
+  /media/usb oder /tmp) zum Weitergeben.
+- Set pro Bouquet: ein Download für einige Bouquets behält Set und Picon-Stil der anderen Bouquets des Picon-Ordners.
+  Die Aktualisierung der Picon-Ordner lädt jedes Set für die Sender seiner Bouquets (ein Sender in mehreren davon
+  bekommt das neueste Set); vorher lud sie nur das letzte Set für alle Bouquets. Mehr > „Sets des Picon-Ordners“ zeigt
+  sie an.
+- Download: bekommen Sender kein Picon, fragt das Ergebnis, ob der Bouquet-Picons-Editor mit den Sendern ohne Picon
+  geöffnet werden soll (um ihre Picons zu suchen und zuzuweisen); die Liste bleibt in missing_picons.txt.
+- Neue Sender ohne Picon: nach einem Sendersuchlauf oder einer Änderung der Bouquets nennt eine Meldung die neuen
+  Sender der Download-Bouquets ohne Picon; Ja öffnet den Bouquet-Picons-Editor mit ihnen (Einstellung, an).
+- Dateien eines unterbrochenen Schreibvorgangs (Absturz, Stromausfall) werden beim nächsten Start des Editors oder
+  eines Downloads entfernt.
+- Im Picon-Ordner liegen nur Picons: die Hilfsdateien (Versionsliste, Set-Markierung, Sets pro Bouquet, eigene Picons,
+  die Liste der Sender ohne Picon) liegen in /etc/enigma2/PiconManager/folders/<Picon-Ordner>; die früherer Versionen
+  werden dorthin verschoben.
+- Die Bildschirme passen sich einer geänderten GUI-Auflösung (HD, Full HD, WQHD) ohne Neustart der Box an.
+- Übersetzungen: Spanisch, Türkisch, Russisch, Ukrainisch, Tschechisch, Slowakisch, Ungarisch und Griechisch neu.
+
 ## 2.7.6 - 2026-12-09
 
 - Picon-Stil: vier neue Hintergründe in satiniertem Metall mit zwei weichen Lichtflecken: gold spotlight, silver
@@ -200,6 +268,8 @@ Absturz bei OK).
 - IPTV-Dienste: der Picon-Name ohne die Stream-URL.
 - Liste der nicht gefundenen Picons (`/tmp/picon_dl_err`, Debug-Einstellung).
 - Der zweite Picon-Server (piconmanager.de) entfernt.
+- 2017-08-01: Portierung für DreamOS (zombi): DreamOS-Skin, Picon-Ordner /media/usb|sdcard|network/piconpool und
+  /data; sonst die Funktionen von 2.4.
 - 2022-01-07: in oe-alliance-plugins aufgenommen, mit einer Python-3-Korrektur von jbleyel; 2022-01-08
   Absturzkorrekturen von MrServo; Einstellungen mit MENU geöffnet.
 
