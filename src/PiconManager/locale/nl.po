@@ -579,17 +579,13 @@ msgid "Error deleting %s"
 msgstr "Fout bij verwijderen van %s"
 
 #: ../plugin.py:2233
-msgid "Save the picons of all channels as:"
-msgstr "Picons van alle zenders opslaan als:"
+msgid "Rename the picons into the name format:"
+msgstr "Picons hernoemen naar het naamformaat:"
 
 #: ../plugin.py:2242
 #, python-format
-msgid ""
-"Save the picons of %d channels as \"%s\"?\n"
-"Picon files no channel needs afterwards are deleted."
-msgstr ""
-"De picons van %d zenders opslaan als \"%s\"?\n"
-"Piconbestanden die daarna geen zender meer nodig heeft, worden verwijderd."
+msgid "Rename the picons of %d channels into \"%s\"?\nPicon files no channel needs afterwards are deleted."
+msgstr "De picons van %d zenders hernoemen naar \"%s\"?\nPiconbestanden die daarna geen zender meer nodig heeft, worden verwijderd."
 
 #: ../plugin.py:2248
 msgid "Please wait..."
@@ -947,8 +943,8 @@ msgid "Every picon folder the plugin downloaded a set into gets the new and chan
 msgstr "Elke piconmap waarin de plugin een set heeft gedownload krijgt de nieuwe en gewijzigde picons van zijn set, in zijn piconstijl (meerdere piconmappen van openATV, elk met een eigen set). De PowerTimer (Menu > Timers > PowerTimers) doet dit regelmatig: functie \"PiconManager: piconmappen bijwerken\"."
 
 #: ../plugin.py:1367
-msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, IPTV logos, go to bouquet, search channel, other name format."
-msgstr "Elke zender van de favorietenlijsten met zijn picon: zonder picon in rood, eigen picons in blauw (downloads behouden ze). Picons kopiëren, invoegen en verwijderen, de laatste wijzigingen ongedaan maken. EPG: gegroepeerd per favorietenlijst, CH+ / CH-: volgende favorietenlijst. 0: rasterweergave. Geel: alleen zonder picon of alleen afwijkende picons. OK: volgende zender zonder picon. MENU: de picon in alle bronnen zoeken, piconstijl voor één picon, eigen afbeelding, markering als eigen picon, IPTV-logo's, naar favorietenlijst gaan, zender zoeken, ander naamformaat."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
+msgstr "Elke zender van de favorietenlijsten met zijn picon: zonder picon in rood, eigen picons in blauw (downloads behouden ze). Picons kopiëren, invoegen en verwijderen, de laatste wijzigingen ongedaan maken. EPG: gegroepeerd per favorietenlijst, CH+ / CH-: volgende favorietenlijst. 0: rasterweergave. Geel: alleen zonder picon of alleen afwijkende picons. OK: volgende zender zonder picon. MENU: de picon in alle bronnen zoeken, piconstijl voor één picon, eigen afbeelding, markering als eigen picon, tekstpicons, IPTV-logo's, naar favorietenlijst gaan, zender zoeken."
 
 #: ../plugin.py:1369
 msgid "Lists the picons of the picon folder no channel uses and deletes them or moves them to the subfolder \"removed\"."
@@ -1186,8 +1182,8 @@ msgstr "De logo's van IPTV-zenders zonder picon laden (%d)"
 msgid "No IPTV channel of an Xtream Codes provider without picon."
 msgstr "Geen IPTV-zender van een Xtream Codes-aanbieder zonder picon."
 
-msgid "Save the picons of all channels as ..."
-msgstr "De picons van alle zenders opslaan als ..."
+msgid "Rename the picons into another name format ..."
+msgstr "Picons hernoemen naar een ander naamformaat ..."
 
 #, python-format
 msgid "Load the logos of %d IPTV channels into %s?\nEXIT stops the download."
@@ -1831,3 +1827,355 @@ msgstr "Stijl \"%s\" opgeslagen."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "De piconmap bevat de picons van meerdere sets, elk voor zijn eigen favorietenlijsten (een download voor sommige lijsten behoudt set en stijl van de andere). Het bijwerken van de piconmappen laadt elke set voor zijn lijsten; een kanaal dat in meerdere ervan staat krijgt de picon van de nieuwste set."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s is nu de picon van %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Een lijn onder elke regel van de naam."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Een lange zendernaam wordt over hoogstens zoveel regels verdeeld."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Een zachte schaduw rechtsonder de letters."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Een dunne omlijning rond de letters (donker rond lichte tekst, licht rond donkere tekst): leesbaar op elk deel van de achtergrond."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Na een download krijgen de zenders zonder enige picon in de piconmap hun naam als picon, in de piconstijl. Een latere download vervangt een tekstpicon wanneer de set een picon voor de zender heeft."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Picon toewijzen"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Aan een zender toewijzen"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automatisch: witte tekst op een donkere achtergrond, donkere tekst op een lichte."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Achtergrond uit de picons van een map..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Achtergrond van de picons: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Achtergrond van de picons: even geduld..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Vet en cursief voor elk lettertype (vet: dikkere letters, cursief: schuine letters)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Map met de picons van een set (voor de achtergrond)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Letterstijl:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Lettertype:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Letters:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Hoogstens regels:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Geen achtergrond gevonden: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Omlijning:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "De picon van %s vervangen door %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "%s opslaan voor de zender:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Schaduw:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Tekstkleur:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Tekstpicon"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Tekstpicon voor %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Tekstpicons"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Tekstpicons voor zenders zonder picon:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Tekstpicons voor de zenders zonder picon (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Tekstpicons: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Tekstpicons: %d van %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Hoogstens tekstgrootte:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "De zendernaam zoals in de zenderlijst of in hoofdletters."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Het lettertype van de tekstpicons: automatisch neemt een vet lettertype van het image. Eigen lettertypen (.ttf, .otf) horen in /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "De grootste letters, ten opzichte van de piconhoogte: een korte naam wordt niet als enorm blok getoond."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Onderstreept:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "zoals in de zenderlijst"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "vet"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "vet cursief"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "heeft een picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "cursief"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normaal"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "hoofdletters"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "Achtergrond %s gemaakt uit %d van %d picons en gekozen als eigen afbeelding.\nWaar de logo's van de set hem bedekken, is hij aangevuld uit de omgeving (%d %%). De marge moet daarvoor misschien worden aangepast."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Tekstpicons (de zendernaam in de piconstijl) voor %d zenders zonder picon in %s?\nEen download vervangt een tekstpicon wanneer de set een picon voor de zender heeft."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Tekstpicons gemaakt: %d\nFouten: %d"
+
+msgid "Create text picons:"
+msgstr "Tekstpicons maken:"
+
+msgid "only for missing picons"
+msgstr "alleen voor ontbrekende picons"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Ja: een download maakt een set tekstpicons (de zendernamen in de piconstijl) voor alle zenders in plaats van de picons van de set te laden; eigen picons blijven. Alleen voor ontbrekende picons: na een download krijgen de zenders zonder picon er een."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Tekstpicons (de zendernaam in de piconstijl) voor de %d zenders van de favorietenlijsten in %s?\nDe picons van de set worden niet geladen (piconstijl: tekstpicons maken)."
+
+msgid "Channel list menu"
+msgstr "Menu van de zenderlijst"
+
+msgid "Extensions menu"
+msgstr "Uitbreidingenmenu"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Menu van de zenderlijst en uitbreidingenmenu"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Picon-editor van de favorietenlijsten ook in:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "De picon-editor van de favorietenlijsten opent ook vanuit het menu van de zenderlijst (bij de daar gemarkeerde zender) of vanuit het uitbreidingenmenu (bij de zender die speelt)."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Picon-editor van de favorietenlijsten: naar de zender schakelen:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "De zender onder de cursor speelt (na een seconde); bij afsluiten komt de zender van daarvoor terug."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Een ZIP-bestand (één bestand, ook voor de pc) of een map met de picons."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Zoals in de piconmap, of de picon van elke zender van de favorietenlijsten onder zijn naam in een naamformaat: bijv. voor een ander image of een set op zendernaam. Meerdere zenders met dezelfde naam: de picon van de eerste."
+
+msgid "Back up"
+msgstr "Back-up maken"
+
+msgid "Back up as:"
+msgstr "Back-up als:"
+
+msgid "Back up the picons"
+msgstr "Back-up van de picons"
+
+msgid "Back up to:"
+msgstr "Back-up naar:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "Alle picons van de piconmap, of alleen de picons die de zenders van de favorietenlijsten tonen."
+
+msgid "File names:"
+msgstr "Bestandsnamen:"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Folder with the backups"
+msgstr "Map met de back-ups"
+
+msgid "Lists of the channels (CSV):"
+msgstr "Lijsten van de zenders (CSV):"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Geen picons in %s."
+
+msgid "No picons to back up."
+msgstr "Geen picons om te back-uppen."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "Niet genoeg vrije ruimte in %s."
+
+msgid "Other folder..."
+msgstr "Andere map..."
+
+#, python-format
+msgid "Picons backed up: %d\nErrors: %d"
+msgstr "Picons geback-upt: %d\nFouten: %d"
+
+#, python-format
+msgid "Picons restored: %d\nErrors: %d"
+msgstr "Picons hersteld: %d\nFouten: %d"
+
+msgid "Picons:"
+msgstr "Picons:"
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Herstellen: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Zendernaam UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "De map waarin de back-up wordt opgeslagen (OK: kiezen). De back-up heet picons_<map>_<datum en tijd>."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "De picons van de piconmap in een ZIP-bestand of een map (bijv. op USB of de harde schijf): zoals ze zijn of onder de namen van een ander naamformaat (voor een ander image), naar keuze met lijsten van de zenders met en zonder picon (CSV voor een spreadsheet)."
+
+msgid "ZIP file"
+msgstr "ZIP-bestand"
+
+msgid "all picons of the folder"
+msgstr "alle picons van de map"
+
+msgid "as in the picon folder"
+msgstr "zoals in de piconmap"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv en picons-no-name.csv met zender, picon, orbitpositie, favorietenlijst en servicereferentie: de zenders met picon, zonder picon en zonder bestandsnaam in het naamformaat."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "de picons van de zenders van de favorietenlijsten"
+
+msgid "Renames the picons of the picon folder into another name format: the picon every channel of the bouquets shows is saved under its name in that format (service reference for every image, SNP, utf8snp or VTi name). Picon files no channel needs afterwards are deleted, own picons keep their mark."
+msgstr "Hernoemt de picons van de piconmap naar een ander naamformaat: de picon die elke zender van de favorietenlijsten toont, wordt onder zijn naam in dat formaat opgeslagen (servicereferentie voor elk image, SNP, utf8snp of VTi-naam). Piconbestanden die daarna geen zender meer nodig heeft, worden verwijderd, eigen picons houden hun markering."
+
+msgid "Add a source (address or path) ..."
+msgstr "Bron toevoegen (adres of pad) ..."
+
+msgid "Remove a source ..."
+msgstr "Bron verwijderen ..."
+
+msgid "Address (http / https) or path of a picon archive or folder:"
+msgstr "Adres (http / https) of pad van een piconarchief of -map:"
+
+msgid "An address (http / https) or a path (/...) please."
+msgstr "Graag een adres (http / https) of een pad (/...)."
+
+msgid "Reading %s ..."
+msgstr "%s lezen ..."
+
+msgid "The picons of the channels of the bouquets: %d"
+msgstr "De picons van de zenders van de favorietenlijsten: %d"
+
+msgid "All picons: %d"
+msgstr "Alle picons: %d"
+
+msgid "%d picons into %s:"
+msgstr "%d picons naar %s:"
+
+msgid "Too many picons for the undo: this change can not be undone."
+msgstr "Te veel picons om ongedaan te maken: deze wijziging kan niet ongedaan worden gemaakt."
+
+msgid "%s is needed for this archive. Install it now?"
+msgstr "Voor dit archief is %s nodig. Nu installeren?"
+
+msgid "Load / restore picons ..."
+msgstr "Picons laden / herstellen ..."
+
+msgid "Picons out of a backup of the plugin (ZIP file or folder), an archive of another tool, a picon package or a source of your own (address or path): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. All picons or only those of the channels of the bouquets (saved as the setting \"Save as\" says); picons with the same name are replaced, own picons stay as they are. The bouquet picon editor can undo it. Own sources can also be written on the PC into /etc/enigma2/PiconManager/sources.txt, one per line (with a name for the list: Name | address)."
+msgstr "Picons uit een back-up van de plugin (ZIP-bestand of map), een archief van een andere tool, een piconpakket of een eigen bron (adres of pad): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. Alle picons of alleen die van de zenders van de favorietenlijsten (opgeslagen zoals de instelling \"Opslaan als\" zegt); picons met dezelfde naam worden vervangen, eigen picons blijven zoals ze zijn. De picon-editor van de favorietenlijsten kan het ongedaan maken. Eigen bronnen kunnen ook op de pc in /etc/enigma2/PiconManager/sources.txt worden gezet, één per regel (met een naam voor de lijst: Naam | adres)."
