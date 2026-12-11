@@ -2002,3 +2002,209 @@ msgstr "\"%s\" stili kaydedildi."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Picon klasörü, her biri kendi buketleri için olmak üzere birden fazla setin piconlarını içerir (bazı buketler için indirme, diğerlerinin setini ve stilini korur). Picon klasörlerinin güncellenmesi her seti kendi buketleri için yükler; birden fazlasında bulunan bir kanal en yeni setin piconunu alır."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s artık %s kanalının picon'u."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Adın her satırının altında bir çizgi."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Uzun bir kanal adı en fazla bu kadar satıra bölünür."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Harflerin sağ altında yumuşak bir gölge."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Harflerin çevresinde ince bir kontur (açık yazının çevresinde koyu, koyu yazının çevresinde açık): arka planın her yerinde okunur."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Bir indirmeden sonra picon klasöründe hiç picon'u olmayan kanallar, picon stilinde, adlarını picon olarak alır. Set kanal için bir picon içerdiğinde sonraki bir indirme metin picon'unu değiştirir."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Picon ata"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Bir kanala ata"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Otomatik: koyu arka planda beyaz yazı, açık arka planda koyu yazı."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Bir klasörün picon'larından arka plan..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Picon'ların arka planı: %%%d"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Picon'ların arka planı: lütfen bekleyin..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Her yazı tipi için kalın ve italik (kalın: daha kalın harfler, italik: eğik harfler)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Bir setin picon'larını içeren klasör (arka planı için)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Yazı stili:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Yazı tipi:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Harfler:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "En fazla satır:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Arka plan bulunamadı: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Kontur:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "%s kanalının picon'u %s ile değiştirilsin mi?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "%s dosyasını kanal için kaydet:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Gölge:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Yazı rengi:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Metin picon'u"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "%s için metin picon'u"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Metin picon'ları"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Picon'u olmayan kanallar için metin picon'ları:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Picon'u olmayan kanallar için metin picon'ları (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Metin picon'ları: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Metin picon'ları: %d / %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "En fazla yazı boyutu:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Kanal adı kanal listesindeki gibi ya da büyük harflerle."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Metin picon'larının yazı tipi: otomatik, imajın kalın bir yazı tipini kullanır. Kendi yazı tipleriniz (.ttf, .otf) /etc/enigma2/PiconManager/fonts klasörüne konur."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Picon yüksekliğine göre en büyük harfler: kısa bir ad dev bir blok olarak gösterilmez."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Altı çizili:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "kanal listesindeki gibi"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "kalın"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "kalın italik"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "picon'u var"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "italik"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normal"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "büyük harf"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "%s arka planı %d / %d picon'dan oluşturuldu ve kendi grafiğiniz olarak seçildi.\nSetin logolarının kapattığı yerler çevreden dolduruldu (%%%d). Bunun için kenar boşluğunun değiştirilmesi gerekebilir."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Picon'u olmayan %d kanal için metin picon'ları (picon stilinde kanal adı) oluşturulsun mu? Klasör: %s\nSet kanal için bir picon içerdiğinde bir indirme metin picon'unu değiştirir."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Oluşturulan metin picon'ları: %d\nHatalar: %d"
+
+msgid "Create text picons:"
+msgstr "Metin picon'ları oluştur:"
+
+msgid "only for missing picons"
+msgstr "yalnızca eksik picon'lar için"
+
+msgid "Yes: a download makes a set of text picons, the channel names in the picon style, for all channels of the bouquets (the picons of the set are not loaded, own picons are kept, the bouquet picon editor can undo it). Only for missing picons: after a download the channels without any picon get their name as a picon; a later download replaces a text picon when the set has a picon for the channel."
+msgstr "Evet: bir indirme, buketlerin tüm kanalları için picon stilinde kanal adlarından oluşan bir metin picon seti oluşturur (setin picon'ları yüklenmez, özel picon'lar korunur, buket picon düzenleyici bunu geri alabilir). Yalnızca eksik picon'lar için: bir indirmeden sonra picon'u olmayan kanallar adlarını picon olarak alır; set kanal için bir picon içerdiğinde sonraki bir indirme metin picon'unu değiştirir."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Buketlerin %d kanalı için metin picon'ları (picon stilinde kanal adı) oluşturulsun mu? Klasör: %s\nSetin picon'ları yüklenmez (picon stili: metin picon'ları oluştur)."
