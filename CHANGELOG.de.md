@@ -5,6 +5,32 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.8 - 2026-12-12
+
+- Text-Picons: der Sendername als Picon, für Sender, für die keine Quelle ein Logo hat (Feeds, kleine Regionalsender,
+  IPTV ohne Logo). Der Name wird auf bis zu 3 Zeilen umbrochen und so groß wie möglich gesetzt, im Picon-Stil (helle
+  Schrift auf dunklem, dunkle auf hellem Hintergrund). Bouquet-Picons-Editor: MENU „Text-Picon für ...“ (Vorher /
+  Nachher, BLAU ein anderer Stil) und „Text-Picons für die Sender ohne Picon“; Einstellung „Text-Picons für Sender ohne
+  Picon“: nach einem Download bekommen die Sender ganz ohne Picon eines. Ein Text-Picon ist kein eigenes Picon: ein
+  späterer Download ersetzt es, wenn das Set ein Picon für den Sender hat. Einstellungen, Abschnitt „Text-Picons“:
+  Schriftart (automatisch, die Schriften des Images und des Skins, eigene Schriften in
+  /etc/enigma2/PiconManager/fonts), Textfarbe (automatisch oder eine der Stil-Farben), fett / kursiv (für jede
+  Schrift), unterstrichen, Kontur, Schatten, Großbuchstaben, höchstens so viele Zeilen, höchstens diese Schriftgröße.
+- Picon-Stil: MENU „Hintergrund aus den Picons eines Ordners...“: der Hintergrund eines Picon-Sets aus seinen Picons
+  gewonnen (je Pixel die Farbe, in der die meisten Picons übereinstimmen; in der Mitte unter den Logos die Farbe, die
+  die meisten von bis zu 240 Picons dort haben und die den Hintergrund ringsum fortsetzt), als eigene Grafik in
+  /etc/enigma2/PiconManager/backgrounds gespeichert und ausgewählt; neue Picons bekommen so den Look eines Sets, das
+  nicht mehr gepflegt wird.
+- Picon-Stil: fünf neue Hintergründe, so aus freien Picon-Sets gewonnen, 500x300: blue_waves, dark_stone_frame,
+  film_strip_light, film_strip_stars, neon_frame.
+- Unbenutzte Picons entfernen: BLAU „Einem Sender zuweisen“: das Picon wird das Picon eines Senders (auf seinen
+  Service-Referenz-Namen umbenannt, danach ein eigenes Picon, rückgängig im Bouquet-Picons-Editor); die Sender, die dem
+  Picon-Namen am ähnlichsten sind, zuerst, die ohne Picon vor denen mit einem (vor dem Ersetzen eines Picons eine
+  Frage), „Sender suchen“ mit der Tastatur.
+- Übersetzungen: die neuen Texte in allen 13 Sprachen. locale/updatepot.sh wie bei ServiceApp / E2iPlayer: keine
+  geratenen (fuzzy) Übersetzungen, keine Quellzeilen-Verweise, Prüfung mit msgfmt -c (die po-Dateien sortiert erst
+  sein nächster Lauf).
+
 ## 2.7.7 - 2026-12-11
 
 - Picon-Stil: 25 weitere Farben (Anthrazit, Silber, Creme, Stahlblau, Himmelblau, Eisblau, Cyan, Petrol, Türkis,
@@ -235,12 +261,13 @@ Korrekturen (Code-Review)
 
 ## 2.6.0 - 2025 / 2026
 
-Recode von Lululla (Belfagor2005), Versionsangabe 2.6-r0 (2025-05); erster Tag v2.6.0, als das Plugin sein eigenes
-Repository bekam (oe-alliance-plugins/PiconManager, 2026-04-01).
+Recode von Lululla (Belfagor2005), Recode-Datum 2025-03-28, gepostet als "PiconManager (mod) V 2.5-r5"
+(2025-05-02), Versionsangabe 2.6-r0 (2025-05-11); erster Tag v2.6.0, als das Plugin sein eigenes Repository bekam
+(oe-alliance-plugins/PiconManager, 2026-04-01).
 - Fortschrittsbalken beim Download, Download und Zähler korrigiert.
-- Picons mit OK anzeigen, Picon-Pfad gesetzt und gespeichert.
+- Picons mit OK anzeigen (setScale(1) in der Vorschau), Picon-Pfad gesetzt und gespeichert.
 - Unbenutzte Picons entfernen.
-- Skin-Korrekturen, Prüfungen ohne Groß-/Kleinschreibung.
+- Skin-Korrekturen, Prüfungen ohne Groß-/Kleinschreibung, Behandlung von Symlinks, Prüfung von Sonderzeichen.
 - Ohne das Modul `six` (nur Python 3), Absturzkorrekturen (2025-10).
 
 ## 2.5 - 2022-06-21 ... 2025-05
@@ -298,12 +325,14 @@ den Feeds von VTi und openATV.
   `creatorname` / `creator`, `sizename` / `size`, `bitname` / `bit`.
 - V2.0-r0 (2015-02-08, shadowrider und plnick): zwei Picon-Server (vuplus-support.org und piconmanager.de von
   Tekram3456, synchronisiert): ist der gewählte nicht erreichbar, wird der andere genommen; Server auch mit OK
-  wählbar (Pakete ohne Neustart geladen), Debug-Log ein / aus, Filter bleiben bei CH+ / CH- erhalten.
-- V1.1-r0 (2015-01-20): Serverumzug.
+  wählbar (Pakete ohne Neustart geladen), Debug-Log ein / aus, Filter bleiben bei CH+ / CH- erhalten, deutsche
+  Übersetzung angepasst. Picon-Uploader legen ihrem Paket eine 00_picon_info.txt mit dem Datum des letzten Updates
+  in der ersten Zeile bei.
+- V1.1-r0 (2015-01-20): Serverumzug auf den Webspace von Tekram3456.
 - V1.0-r0 / r1 (2015-01-14 / 17): Einstellungen (MENU) mit Filtern für Größe, Farbtiefe und Ersteller, mit
   "dauerhaft merken" gespeichert; Standard-Picon (EPG / INFO) ohne Neustart, wird angezeigt, wenn das Set es hat, OK
   zeigt weitere zufällige Picons; Meldung "Server temporarily unavailable", mehr Übersetzungen; Absturz bei leeren
-  Listen und bei GRÜN behoben.
+  Listen und bei GRÜN behoben; neue Tasten-Symbole für HELP, MENU, INFO und CH+ / CH- (maggy).
 - V0.2-r2 ... r4 (2015-01-06 ... 12): neue Picon-Pakete (Kabel BW), Versionsanzeige, bessere Suche in
   "Gruppe anzeigen", Update-Fehler behoben.
 - 2015-01-04: wieder online mit neuem Webspace (gesponsert von logos2), neue URL.
@@ -314,6 +343,7 @@ den Feeds von VTi und openATV.
   bauten NaseDC und shadowrider das Plugin für einen neuen Server um: erstes IPK "PiconManager by VTi" (0.1),
   Vorschau immer angezeigt, Liste zwischengespeichert; Absturz auf DMM-Receivern beim Beenden behoben. Ab 2014-12-26
   im openATV-Feed.
-- 2014-08-19: einfalls PiconManager (2014-08-20 Slider im Skin angepasst): lädt die Picons der Sender aus
+- 2014-08-15: einfalls PiconManager als Beta (2014-08-16 Übersetzung Deutsch / Englisch und kleine optische
+  Anpassungen, 2014-08-20 Slider im Skin angepasst): lädt die Picons der Sender aus
   Picon-Paketen, die freiwillige Helfer aktuell halten (Sets von Stefanbenno6, Linuxlover2012 und anderen); ROT
   Laufwerk, GRÜN Download, GELB / BLAU Ordner wählen / anlegen, OK Vorschau, CH+ / CH- Gruppe, HELP.
