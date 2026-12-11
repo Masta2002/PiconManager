@@ -1,0 +1,260 @@
+"""The background of a picon set, taken from its picons: the picons of a set share one background, only the logo
+differs. Per pixel the colour most of the picons agree on is the background there (the logos differ from picon to
+picon); in the middle, where nearly every logo is, the colour the most of many more picons have (the logos there
+differ from each other too); a pixel still without one is filled from its neighbours. The result is a graphic of
+your own for the picon style, so new picons get the look of the set (needs Pillow)."""
+from collections import Counter
+from heapq import heappop, heappush
+from os import listdir
+from os.path import basename, join, realpath
+from re import sub
+
+try:
+	from PIL import Image, ImageChops
+except ImportError:
+	Image = None
+
+from . import _
+from .overviewtools import pngHeader
+
+SAMPLE_MAX = 48  # picons for the edges (spread over the set): enough for the logos to differ, fast on a receiver
+SAMPLE_MIDDLE = 240  # picons for the middle (at most 255: counted in 8 bit images)
+CANDIDATES = 16  # picons whose colours in the middle are the candidates there (one of them nearly always without logo)
+MIDDLE_AGREE = 0.03  # share of the picons (at least 4) with the colour of a pixel in the middle for it to be the background
+MIDDLE_STEP = 48  # most summed channel difference of a pixel in the middle to a known neighbour (the background is continuous)
+SAMPLE_MIN = 8  # fewer picons of one size: no background can be told apart from the logos
+QUANT = 0xF0  # colours compared in 16 steps per channel (the colours of an 8 bit set differ a little per picon)
+TRANSPARENT_MEAN = 40  # mean alpha below this: a transparent set (the logos have no background to take)
+MAX_PIXELS = 800 * 480  # larger picons: too slow and too much memory on a receiver
+
+
+class NoBackground(Exception):
+	pass
+
+
+def samplePicons(folder, most=SAMPLE_MIDDLE):
+	"""(size, files, picons of that size) of the picons of the folder: the size most of them have, at most most
+	files spread over them (symlinks to the same picon once)."""
+	seen = set()
+	bySize = {}
+	try:
+		names = sorted(x for x in listdir(folder) if x.lower().endswith(".png"))
+	except OSError:
+		names = []
+	for name in names:
+		path = join(folder, name)
+		real = realpath(path)
+		if real in seen:
+			continue
+		seen.add(real)
+		size = pngHeader(path)
+		if size and size[0] > 0 and size[1] > 0:
+			bySize.setdefault(size, []).append(path)
+	if not bySize:
+		return None, [], 0
+	size, files = max(bySize.items(), key=lambda x: len(x[1]))
+	return size, _spread(files, most), len(files)
+
+
+def _spread(files, most):
+	step = max(1, len(files) / most)
+	return [files[int(i * step)] for i in range(min(most, len(files)))]
+
+
+def extractBackground(files, size, cancelled=None, progress=None):
+	"""(RGBA background, share of the pixels filled from their neighbours) of the picon files of size (the first
+	SAMPLE_MAX spread over them for the edges, all for the middle); raises NoBackground when there are too few picons
+	or the set is transparent (runs in a thread)."""
+	if Image is None:
+		raise NoBackground(_("Pillow is missing"))
+	width, height = size
+	if width * height > MAX_PIXELS:
+		raise NoBackground(_("the picons are too large (%s)") % f"{width}x{height}")
+	edgeFiles = _spread(files, SAMPLE_MAX)
+	images = [x for x in (_load(x, size) for x in edgeFiles) if x]
+	if len(images) < SAMPLE_MIN:
+		raise NoBackground(_("only %(count)d picons of the size %(size)s, %(need)d are needed") % {"count": len(images), "size": f"{width}x{height}", "need": SAMPLE_MIN})
+	if sum(_meanAlpha(x) for x in images) / len(images) < TRANSPARENT_MEAN:  # before the work
+		raise NoBackground(_("the picons of the set are transparent"))
+	data = [x.tobytes() for x in images]
+	keys = [x.point(lambda v: v & QUANT) for x in images]  # point() in C: once per picon
+	quantized = [x.tobytes() for x in keys]
+	count = len(images)
+	pixels = bytearray(width * height * 4)
+	known = bytearray(width * height)
+	# 1. the edges: the pixels most of the picons agree on (outside the logos)
+	_agree(data, quantized, _same(keys), count, max(3, count // 2), pixels, known, width, height, cancelled,
+		progress and (lambda y: progress(y, 2 * height)))
+	del data, quantized, images, keys
+	# 2. the middle: the colour the most of many picons have (a common logo colour, white text, is at another place in
+	# every logo; the background is the same in all picons without a logo there)
+	_middle(files, size, pixels, known, cancelled, progress and (lambda n, total: progress(height + n * height // total, 2 * height)))
+	background = Image.frombytes("RGBA", size, bytes(pixels))
+	filled = _fill(background, known, width, height)
+	if _meanAlpha(background) < TRANSPARENT_MEAN:
+		raise NoBackground(_("the picons of the set are transparent"))
+	return background, filled / (width * height)
+
+
+def _meanAlpha(image):
+	return sum(i * n for i, n in enumerate(image.getchannel("A").histogram())) / (image.size[0] * image.size[1])
+
+
+def _same(keys):
+	"""Bytes per pixel, not 0 where all the images have the same colour (in C: most pixels outside the logos)."""
+	low = high = keys[0]
+	for key in keys[1:]:
+		low, high = ImageChops.darker(low, key), ImageChops.lighter(high, key)
+	bands = ImageChops.difference(low, high).split()
+	differ = bands[0]
+	for band in bands[1:]:
+		differ = ImageChops.lighter(differ, band)
+	return differ.point(lambda v: 0 if v else 1).tobytes()
+
+
+def _load(path, size):
+	try:
+		image = Image.open(path).convert("RGBA")
+	except Exception:
+		return None
+	return image if image.size == size else None
+
+
+def _agree(data, quantized, same, count, need, pixels, known, width, height, cancelled, progress):
+	"""Set the pixels at least need of the picons agree on (in the colour of the most; same: where all do)."""
+	for y in range(height):
+		if cancelled and cancelled():
+			raise NoBackground(_("cancelled"))
+		for x in range(width):
+			offset = (y * width + x) * 4
+			end = offset + 4
+			if same[y * width + x]:
+				pixels[offset:end] = bytes(sum(d[offset + c] for d in data) // count for c in range(4))
+				known[y * width + x] = 1
+				continue
+			keys = [quantized[i][offset:end] for i in range(count)]
+			key, agreed = Counter(keys).most_common(1)[0]
+			if agreed < need:
+				continue
+			members = [data[i][offset:end] for i, k in enumerate(keys) if k == key]
+			pixels[offset:end] = bytes(sum(m[c] for m in members) // agreed for c in range(4))
+			known[y * width + x] = 1
+		if progress and y % 8 == 0:
+			progress(y)
+
+
+def _middle(files, size, pixels, known, cancelled, progress):
+	"""Set the unknown pixels to a colour (of the CANDIDATES first picons) at least MIDDLE_AGREE of the picons have
+	there: counted per candidate in 8 bit images, every picon read once (Pillow, in C)."""
+	width, height = size
+	unknown = Image.frombytes("L", size, bytes(0 if x else 255 for x in known))
+	box = unknown.getbbox()
+	if not box:
+		return
+	files = files[:SAMPLE_MIDDLE]
+	candidates = []
+	counts = []
+	for n, path in enumerate(files):
+		if cancelled and cancelled():
+			raise NoBackground(_("cancelled"))
+		image = _load(path, size)
+		if image is None:
+			continue
+		image = image.crop(box)
+		key = image.point(lambda v: v & QUANT)
+		if len(candidates) < CANDIDATES:
+			candidates.append((image, key))
+			counts.append(Image.new("L", key.size, 0))
+		for i, (_image, candidate) in enumerate(candidates):
+			bands = ImageChops.difference(key, candidate).split()
+			total = bands[0]
+			for band in bands[1:]:
+				total = ImageChops.add(total, band)
+			counts[i] = ImageChops.add(counts[i], total.point(lambda v: 0 if v else 1))
+		if progress and n % 8 == 0:
+			progress(n, len(files))
+	if not candidates:
+		return
+	need = max(4, int(len(files) * MIDDLE_AGREE + 0.5))
+	counts = [x.tobytes() for x in counts]
+	values = [x[0].tobytes() for x in candidates]
+	keys = [x[1].tobytes() for x in candidates]
+	cropWidth, cropHeight = box[2] - box[0], box[3] - box[1]
+	options = {}  # unknown pixel: the colours at least need picons have there, the most first
+	for i in range(cropWidth * cropHeight):
+		x, y = box[0] + i % cropWidth, box[1] + i // cropWidth
+		if known[y * width + x]:
+			continue
+		groups = {}  # candidates of the same colour (16 steps): its exact colour the one most of them have
+		for k, count in enumerate(counts):
+			if count[i] >= need:
+				groups.setdefault(keys[k][i * 4:i * 4 + 4], [count[i], []])[1].append(values[k][i * 4:i * 4 + 4])
+		if groups:
+			options[(x, y)] = sorted(((n, Counter(exact).most_common(1)[0][0]) for n, exact in groups.values()), reverse=True)
+	# from the edges inwards: the colour the most picons have that fits a known neighbour (the background is continuous:
+	# white text of the logos on a dark background is not), the pixel with the most picons for its colour first (the
+	# background grows before a rarer logo colour next to a light part of it can; a pixel no colour fits is filled
+	# from its neighbours later)
+	heap = []
+
+	def offer(xy):
+		around = [pixels[(ny * width + nx) * 4:(ny * width + nx) * 4 + 4] for nx, ny in _around(xy, known, width, height)]
+		for count, colour in options[xy]:
+			if any(sum(abs(colour[c] - a[c]) for c in range(4)) <= MIDDLE_STEP for a in around):
+				heappush(heap, (-count, xy, colour))
+				return
+
+	for xy in options:
+		offer(xy)
+	while heap:
+		_count, xy, colour = heappop(heap)
+		if xy not in options:  # set already (offered again when a neighbour became known)
+			continue
+		x, y = xy
+		pixels[(y * width + x) * 4:(y * width + x) * 4 + 4] = colour
+		known[y * width + x] = 1
+		del options[xy]
+		for n in _neighbours(xy, width, height):
+			if n in options:
+				offer(n)
+
+
+def _neighbours(xy, width, height):
+	x, y = xy
+	return [(nx, ny) for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= nx < width and 0 <= ny < height]
+
+
+def _around(xy, known, width, height):
+	return [(nx, ny) for nx, ny in _neighbours(xy, width, height) if known[ny * width + nx]]
+
+
+def _fill(image, known, width, height):
+	"""Fill the pixels no colour was agreed on with the mean of their known neighbours, from the edge of the gap
+	inwards; returns how many were filled."""
+	pixels = image.load()
+	missing = [(x, y) for y in range(height) for x in range(width) if not known[y * width + x]]
+	filled = len(missing)
+	while missing:
+		done = []
+		rest = []
+		for x, y in missing:
+			around = [pixels[nx, ny] for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1), (x - 1, y - 1), (x + 1, y - 1), (x - 1, y + 1), (x + 1, y + 1))
+				if 0 <= nx < width and 0 <= ny < height and known[ny * width + nx]]
+			if around:
+				done.append((x, y, tuple(sum(p[c] for p in around) // len(around) for c in range(4))))
+			else:
+				rest.append((x, y))
+		if not done:  # no known pixel at all
+			break
+		for x, y, value in done:  # after the pass: a pass grows the known part by one pixel on every side
+			pixels[x, y] = value
+			known[y * width + x] = 1
+		missing = rest
+	return filled
+
+
+def backgroundName(folder, size):
+	"""The file name of the background of the picons of folder: set_<folder>_<width>x<height>.png (the characters a
+	graphic name in the style tag may have)."""
+	name = sub(r"[^A-Za-z0-9._-]+", "_", basename(realpath(folder).rstrip("/")) or "picons").strip("._-") or "picons"
+	return f"set_{name[:40]}_{size[0]}x{size[1]}.png"

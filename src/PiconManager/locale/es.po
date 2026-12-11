@@ -579,17 +579,13 @@ msgid "Error deleting %s"
 msgstr "Error al borrar %s"
 
 #: ../plugin.py:2233
-msgid "Save the picons of all channels as:"
-msgstr "Guardar los picons de todos los canales como:"
+msgid "Rename the picons into the name format:"
+msgstr "Renombrar los picons al formato de nombres:"
 
 #: ../plugin.py:2242
 #, python-format
-msgid ""
-"Save the picons of %d channels as \"%s\"?\n"
-"Picon files no channel needs afterwards are deleted."
-msgstr ""
-"¿Guardar los picons de %d canales como \"%s\"?\n"
-"Se borrarán los archivos de picon que ya no necesite ningún canal."
+msgid "Rename the picons of %(count)d channels into \"%(name)s\"?\nPicon files no channel needs afterwards are deleted."
+msgstr "¿Renombrar los picons de %(count)d canales a \"%(name)s\"?\nLos archivos de picon que ya ningún canal necesita se borran."
 
 #: ../plugin.py:2248
 msgid "Please wait..."
@@ -974,22 +970,8 @@ msgstr ""
 "\"PiconManager: actualizar las carpetas de picons\"."
 
 #: ../plugin.py:1367
-msgid ""
-"Every channel of the bouquets with its picon: without picon in red, own "
-"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
-"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
-"view. Yellow: only without picon or only odd picons. OK: next channel "
-"without picon. MENU: search the picon in all sources, picon style for one "
-"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
-"channel, other name format."
-msgstr ""
-"Cada canal de los bouquets con su picon: sin picon en rojo, picons propios "
-"en azul (las descargas los conservan). Copiar, insertar y eliminar picons, "
-"deshacer los últimos cambios. EPG: agrupado por bouquet, CH+ / CH-: bouquet "
-"siguiente. 0: vista cuadrícula. Amarillo: solo sin picon o solo picons "
-"anómalos. OK: siguiente canal sin picon. MENU: buscar el picon en todas las "
-"fuentes, estilo de picon para un picon, imagen propia, marca de picon "
-"propio, logos IPTV, ir al bouquet, buscar canal, otro formato de nombre."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
+msgstr "Cada canal de los bouquets con su picon: sin picon en rojo, picons propios en azul (las descargas los conservan). Copiar, insertar y eliminar picons, deshacer los últimos cambios. EPG: agrupado por bouquet, CH+ / CH-: bouquet siguiente. 0: vista cuadrícula. Amarillo: solo sin picon o solo picons anómalos. OK: siguiente canal sin picon. MENU: buscar el picon en todas las fuentes, estilo de picon para un picon, imagen propia, marca de picon propio, picons de texto, logos IPTV, ir al bouquet, buscar canal."
 
 #: ../plugin.py:1369
 msgid ""
@@ -1255,8 +1237,8 @@ msgstr "Cargar los logos de los canales IPTV sin picon (%d)"
 msgid "No IPTV channel of an Xtream Codes provider without picon."
 msgstr "Ningún canal IPTV de un proveedor Xtream Codes sin picon."
 
-msgid "Save the picons of all channels as ..."
-msgstr "Guardar los picons de todos los canales como ..."
+msgid "Rename the picons into another name format ..."
+msgstr "Renombrar los picons a otro formato de nombres ..."
 
 #, python-format
 msgid ""
@@ -2012,3 +1994,388 @@ msgstr "Estilo \"%s\" guardado."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "La carpeta de picons tiene los picons de varios sets, cada uno para sus bouquets (una descarga para algunos bouquets conserva el set y el estilo de los demás). La actualización de las carpetas de picons carga cada set para sus bouquets; un canal presente en varios de ellos recibe el picon del set más reciente."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%(picon)s is the picon of %(channel)s now."
+msgstr "%(picon)s es ahora el picon de %(channel)s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Una línea bajo cada línea del nombre."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Un nombre de canal largo se reparte en como máximo este número de líneas."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Una sombra suave abajo a la derecha de las letras."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Un contorno fino alrededor de las letras (oscuro alrededor de texto claro, claro alrededor de texto oscuro): legible en cualquier parte del fondo."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Asignar picon"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Asignar a un canal"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automático: texto blanco sobre fondo oscuro, texto oscuro sobre fondo claro."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Fondo a partir de los picons de una carpeta..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Fondo de los picons: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Fondo de los picons: espere, por favor..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Negrita y cursiva para cualquier fuente (negrita: letras más gruesas, cursiva: letras inclinadas)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Carpeta con los picons de un set (para su fondo)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Estilo de fuente:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Fuente:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Letras:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Líneas como máximo:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "No se encontró fondo: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Contorno:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %(channel)s with %(picon)s?"
+msgstr "¿Sustituir el picon de %(channel)s por %(picon)s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Guardar %s para el canal:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Sombra:"
+
+#: ../plugin.py:6304
+msgid "Text colour:"
+msgstr "Color del texto:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Picon de texto"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Picon de texto para %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Picons de texto"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Picons de texto para los canales sin picon (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Picons de texto: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %(done)d of %(total)d"
+msgstr "Picons de texto: %(done)d de %(total)d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Tamaño del texto como máximo:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "El nombre del canal como en la lista de canales o en mayúsculas."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "La fuente de los picons de texto: automático usa una fuente en negrita de la imagen. Las fuentes propias (.ttf, .otf) van en /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Las letras más grandes, respecto a la altura del picon: un nombre corto no se muestra como un bloque enorme."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Subrayado:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "como en la lista de canales"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "negrita"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "negrita cursiva"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "tiene un picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "cursiva"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normal"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "mayúsculas"
+
+#, python-format
+msgid "Background %(name)s made of %(used)d of %(total)d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%(percent)d %%). The padding may need a change for it."
+msgstr "Fondo %(name)s creado a partir de %(used)d de %(total)d picons y elegido como gráfico propio.\nDonde lo cubren los logos del set, se ha completado con el entorno (%(percent)d %%). Puede que haya que cambiar el margen."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %(count)d channels without picon in %(folder)s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "¿Picons de texto (el nombre del canal con el estilo de picon) para %(count)d canales sin picon en %(folder)s?\nUna descarga sustituye un picon de texto cuando el set tiene un picon para el canal."
+
+#, python-format
+msgid "Text picons made: %(made)d\nErrors: %(failed)d"
+msgstr "Picons de texto creados: %(made)d\nErrores: %(failed)d"
+
+msgid "Create text picons:"
+msgstr "Crear picons de texto:"
+
+msgid "only for missing picons"
+msgstr "solo para picons que faltan"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Sí: una descarga crea un set de picons de texto (los nombres de los canales en el estilo de picon) para todos los canales en lugar de cargar los picons del set; los picons propios se conservan. Solo para picons que faltan: tras una descarga los canales sin picon reciben uno."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %(count)d channels of the bouquets in %(folder)s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "¿Picons de texto (el nombre del canal en el estilo de picon) para los %(count)d canales de los bouquets en %(folder)s?\nLos picons del set no se cargan (estilo de picon: crear picons de texto)."
+
+msgid "Channel list menu"
+msgstr "Menú de la lista de canales"
+
+msgid "Extensions menu"
+msgstr "Menú de extensiones"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Menú de la lista de canales y menú de extensiones"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Editor de picons de bouquets también en:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "El editor de picons de bouquets también se abre desde el menú de la lista de canales (en el canal marcado allí) o desde el menú de extensiones (en el canal que se reproduce)."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Editor de picons de bouquets: cambiar al canal:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "El canal bajo el cursor se reproduce (tras un segundo); al salir vuelve el canal de antes."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Un archivo ZIP (un solo archivo, también para el PC) o una carpeta con los picons."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Como en la carpeta de picons, o el picon de cada canal de los bouquets con su nombre en un formato de nombres: p. ej. para otra imagen o un set por nombre de canal. Varios canales con el mismo nombre: el picon del primero."
+
+msgid "Back up"
+msgstr "Copiar"
+
+msgid "Back up as:"
+msgstr "Copiar como:"
+
+msgid "Back up the picons"
+msgstr "Copia de seguridad de los picons"
+
+msgid "Back up to:"
+msgstr "Copiar en:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "Todos los picons de la carpeta de picons, o solo los picons que muestran los canales de los bouquets."
+
+msgid "File names:"
+msgstr "Nombres de archivo:"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Folder with the backups"
+msgstr "Carpeta con las copias de seguridad"
+
+msgid "Lists of the channels (CSV):"
+msgstr "Listas de los canales (CSV):"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Ningún picon en %s."
+
+msgid "No picons to back up."
+msgstr "Ningún picon para copiar."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "No hay suficiente espacio libre en %s."
+
+msgid "Other folder..."
+msgstr "Otra carpeta..."
+
+#, python-format
+msgid "Picons backed up: %(saved)d\nErrors: %(failed)d"
+msgstr "Picons copiados: %(saved)d\nErrores: %(failed)d"
+
+#, python-format
+msgid "Picons restored: %(restored)d\nErrors: %(failed)d"
+msgstr "Picons restaurados: %(restored)d\nErrores: %(failed)d"
+
+msgid "Picons:"
+msgstr "Picons:"
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Restaurar: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Nombre del canal UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "La carpeta donde se guarda la copia (OK: elegirla). La copia se llama picons_<carpeta>_<fecha y hora>."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "Los picons de la carpeta de picons en un archivo ZIP o una carpeta (p. ej. en USB o el disco duro): tal como están o con los nombres de otro formato de nombres (para otra imagen), opcionalmente con listas de los canales con y sin picon (CSV para una hoja de cálculo)."
+
+msgid "ZIP file"
+msgstr "Archivo ZIP"
+
+msgid "all picons of the folder"
+msgstr "todos los picons de la carpeta"
+
+msgid "as in the picon folder"
+msgstr "como en la carpeta de picons"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv y picons-no-name.csv con canal, picon, posición orbital, bouquet y referencia de servicio: los canales con picon, sin picon y sin nombre de archivo en el formato de nombres."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "los picons de los canales de los bouquets"
+
+msgid "Renames the picons of the picon folder into another name format: the picon every channel of the bouquets shows is saved under its name in that format (service reference for every image, SNP, utf8snp or VTi name). Picon files no channel needs afterwards are deleted, own picons keep their mark."
+msgstr "Renombra los picons de la carpeta de picons a otro formato de nombres: el picon que muestra cada canal de los bouquets se guarda con su nombre en ese formato (referencia de servicio para cualquier imagen, SNP, utf8snp o nombre VTi). Los archivos de picon que ya ningún canal necesita se borran, los picons propios conservan su marca."
+
+msgid "Add a source (address or path) ..."
+msgstr "Añadir una fuente (dirección o ruta) ..."
+
+msgid "Remove a source ..."
+msgstr "Quitar una fuente ..."
+
+msgid "Address (http / https) or path of a picon archive or folder:"
+msgstr "Dirección (http / https) o ruta de un archivo o carpeta de picons:"
+
+msgid "An address (http / https) or a path (/...) please."
+msgstr "Una dirección (http / https) o una ruta (/...), por favor."
+
+msgid "Reading %s ..."
+msgstr "Leyendo %s ..."
+
+msgid "The picons of the channels of the bouquets: %d"
+msgstr "Los picons de los canales de los bouquets: %d"
+
+msgid "All picons: %d"
+msgstr "Todos los picons: %d"
+
+msgid "%(count)d picons into %(folder)s:"
+msgstr "%(count)d picons en %(folder)s:"
+
+msgid "Too many picons for the undo: this change can not be undone."
+msgstr "Demasiados picons para deshacer: este cambio no se puede deshacer."
+
+msgid "%s is needed for this archive. Install it now?"
+msgstr "Para este archivo se necesita %s. ¿Instalarlo ahora?"
+
+msgid "Load / restore picons ..."
+msgstr "Cargar / restaurar picons ..."
+
+msgid "Picons out of a backup of the plugin (ZIP file or folder), an archive of another tool, a picon package or a source of your own (address or path): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. All picons or only those of the channels of the bouquets (saved as the setting \"Save as\" says); picons with the same name are replaced, own picons stay as they are. The bouquet picon editor can undo it. Own sources can also be written on the PC into /etc/enigma2/PiconManager/sources.txt, one per line (with a name for the list: Name | address)."
+msgstr "Picons de una copia de seguridad del plugin (archivo ZIP o carpeta), de un archivo de otra herramienta, de un paquete de picons o de una fuente propia (dirección o ruta): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. Todos los picons o solo los de los canales de los bouquets (guardados como indica el ajuste \"Guardar como\"); los picons con el mismo nombre se reemplazan, los picons propios se quedan como están. El editor de picons de bouquets puede deshacerlo. Las fuentes propias también se pueden escribir desde el PC en /etc/enigma2/PiconManager/sources.txt, una por línea (con un nombre para la lista: Nombre | dirección)."
+
+#, python-format
+msgid "%s did not finish in time"
+msgstr "%s no terminó a tiempo"
+
+msgid "Pillow is missing"
+msgstr "Falta Pillow"
+
+#, python-format
+msgid "The sources could not be saved: %s"
+msgstr "No se pudieron guardar las fuentes: %s"
+
+msgid "This image can not read zstd archives (needs Python 3.14)."
+msgstr "Esta imagen no puede leer archivos zstd (necesita Python 3.14)."
+
+msgid "broken package"
+msgstr "paquete dañado"
+
+#, python-format
+msgid "incomplete download (%(size)d of %(total)d bytes)"
+msgstr "descarga incompleta (%(size)d de %(total)d bytes)"
+
+msgid "no picon data in the package"
+msgstr "no hay datos de picons en el paquete"
+
+msgid "no picons"
+msgstr "ningún picon"
+
+#, python-format
+msgid "only %(count)d picons of the size %(size)s, %(need)d are needed"
+msgstr "solo %(count)d picons del tamaño %(size)s, se necesitan %(need)d"
+
+#, python-format
+msgid "the picons are too large (%s)"
+msgstr "los picons son demasiado grandes (%s)"
+
+msgid "the picons of the set are transparent"
+msgstr "los picons del conjunto son transparentes"
+
+msgid "unknown kind of archive"
+msgstr "tipo de archivo desconocido"

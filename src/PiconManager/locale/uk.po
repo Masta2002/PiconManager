@@ -578,17 +578,13 @@ msgid "Error deleting %s"
 msgstr "Помилка видалення %s"
 
 #: ../plugin.py:2233
-msgid "Save the picons of all channels as:"
-msgstr "Зберегти пікони всіх каналів як:"
+msgid "Rename the picons into the name format:"
+msgstr "Перейменувати пікони у формат назв:"
 
 #: ../plugin.py:2242
 #, python-format
-msgid ""
-"Save the picons of %d channels as \"%s\"?\n"
-"Picon files no channel needs afterwards are deleted."
-msgstr ""
-"Зберегти пікони каналів (%d) як «%s»?\n"
-"Файли піконів, які потім не потрібні жодному каналу, буде видалено."
+msgid "Rename the picons of %(count)d channels into \"%(name)s\"?\nPicon files no channel needs afterwards are deleted."
+msgstr "Перейменувати пікони %(count)d каналів у \"%(name)s\"?\nФайли піконів, які потім не потрібні жодному каналу, видаляються."
 
 #: ../plugin.py:2248
 msgid "Please wait..."
@@ -963,22 +959,8 @@ msgstr ""
 "регулярно: функція «PiconManager: оновити папки піконів»."
 
 #: ../plugin.py:1367
-msgid ""
-"Every channel of the bouquets with its picon: without picon in red, own "
-"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
-"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
-"view. Yellow: only without picon or only odd picons. OK: next channel "
-"without picon. MENU: search the picon in all sources, picon style for one "
-"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
-"channel, other name format."
-msgstr ""
-"Кожен канал букетів зі своїм піконом: без пікона червоним, власні пікони "
-"синім (завантаження збережуть їх). Копіювати, вставляти й видаляти пікони, "
-"скасовувати останні зміни. EPG: за букетами, CH+ / CH-: наступний букет. 0: "
-"вигляд сіткою. Жовта: лише без пікона або лише нестандартні пікони. OK: "
-"наступний канал без пікона. MENU: пошук пікона в усіх джерелах, стиль пікона "
-"для одного пікона, власне зображення, позначка «власний», логотипи IPTV, "
-"перейти до букета, пошук каналу, інший формат імен."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
+msgstr "Кожен канал букетів зі своїм піконом: без пікона червоним, власні пікони синім (завантаження збережуть їх). Копіювати, вставляти й видаляти пікони, скасовувати останні зміни. EPG: за букетами, CH+ / CH-: наступний букет. 0: вигляд сіткою. Жовта: лише без пікона або лише нестандартні пікони. OK: наступний канал без пікона. MENU: пошук пікона в усіх джерелах, стиль пікона для одного пікона, власне зображення, позначка «власний», текстові пікони, логотипи IPTV, перейти до букета, пошук каналу."
 
 #: ../plugin.py:1369
 msgid ""
@@ -1240,8 +1222,8 @@ msgstr "Завантажити логотипи IPTV-каналів без пі�
 msgid "No IPTV channel of an Xtream Codes provider without picon."
 msgstr "Немає IPTV-каналу провайдера Xtream Codes без пікона."
 
-msgid "Save the picons of all channels as ..."
-msgstr "Зберегти пікони всіх каналів як ..."
+msgid "Rename the picons into another name format ..."
+msgstr "Перейменувати пікони в інший формат назв ..."
 
 #, python-format
 msgid ""
@@ -1993,3 +1975,388 @@ msgstr "Стиль \"%s\" збережено."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Папка піконів містить пікони кількох наборів, кожен для своїх букетів (завантаження для деяких букетів зберігає набір і стиль інших). Оновлення папок піконів завантажує кожен набір для його букетів; канал, що входить до кількох із них, отримує пікон найновішого набору."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%(picon)s is the picon of %(channel)s now."
+msgstr "%(picon)s тепер пікон каналу %(channel)s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Лінія під кожним рядком назви."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Довга назва каналу переноситься не більше ніж на стільки рядків."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "М'яка тінь праворуч униз від літер."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Тонкий контур навколо літер (темний навколо світлого тексту, світлий навколо темного): читається на будь-якій частині фону."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Призначити пікон"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Призначити каналу"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Автоматично: білий текст на темному фоні, темний текст на світлому."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Фон із піконів папки..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Фон піконів: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Фон піконів: будь ласка, зачекайте..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Жирний і курсив для будь-якого шрифту (жирний: товстіші літери, курсив: нахилені літери)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Папка з піконами набору (для його фону)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Накреслення:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Шрифт:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Літери:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Не більше рядків:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Фон не знайдено: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Контур:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %(channel)s with %(picon)s?"
+msgstr "Замінити пікон каналу %(channel)s на %(picon)s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Зберегти %s для каналу:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Тінь:"
+
+#: ../plugin.py:6304
+msgid "Text colour:"
+msgstr "Колір тексту:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Текстовий пікон"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Текстовий пікон для %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Текстові пікони"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Текстові пікони для каналів без пікона (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Текстові пікони: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %(done)d of %(total)d"
+msgstr "Текстові пікони: %(done)d з %(total)d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Не більше розміру тексту:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Назва каналу як у списку каналів або великими літерами."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Шрифт текстових піконів: автоматично береться жирний шрифт образу. Власні шрифти (.ttf, .otf) кладіть у /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Найбільші літери, від висоти пікона: коротка назва не показується величезним блоком."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Підкреслення:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "як у списку каналів"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "жирний"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "жирний курсив"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "має пікон"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "курсив"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "звичайний"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "великі літери"
+
+#, python-format
+msgid "Background %(name)s made of %(used)d of %(total)d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%(percent)d %%). The padding may need a change for it."
+msgstr "Фон %(name)s створено з %(used)d з %(total)d піконів і вибрано як власну графіку.\nТам, де його закривають логотипи набору, його заповнено з оточення (%(percent)d %%). Можливо, потрібно змінити відступ."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %(count)d channels without picon in %(folder)s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Текстові пікони (назва каналу в стилі піконів) для %(count)d каналів без пікона в %(folder)s?\nЗавантаження замінює текстовий пікон, коли набір має пікон для каналу."
+
+#, python-format
+msgid "Text picons made: %(made)d\nErrors: %(failed)d"
+msgstr "Створено текстових піконів: %(made)d\nПомилок: %(failed)d"
+
+msgid "Create text picons:"
+msgstr "Створювати текстові пікони:"
+
+msgid "only for missing picons"
+msgstr "лише для відсутніх піконів"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Так: завантаження створює набір текстових піконів (назви каналів у стилі піконів) для всіх каналів замість завантаження піконів набору; власні пікони зберігаються. Лише для відсутніх піконів: після завантаження канали без пікона отримують його."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %(count)d channels of the bouquets in %(folder)s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Текстові пікони (назва каналу в стилі піконів) для %(count)d каналів букетів у %(folder)s?\nПікони набору не завантажуються (стиль піконів: створювати текстові пікони)."
+
+msgid "Channel list menu"
+msgstr "Меню списку каналів"
+
+msgid "Extensions menu"
+msgstr "Меню розширень"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Меню списку каналів і меню розширень"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Редактор піконів букетів також у:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "Редактор піконів букетів відкривається також з меню списку каналів (на позначеному там каналі) або з меню розширень (на поточному каналі)."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Редактор піконів букетів: перемикати на канал:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "Канал під курсором відтворюється (через секунду); при виході повертається попередній канал."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Файл ZIP (один файл, і для ПК) або папка з піконами."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Як у папці піконів, або пікон кожного каналу букетів під його назвою у форматі назв: наприклад, для іншого іміджу чи набору за назвою каналу. Кілька каналів з однаковою назвою: пікон першого."
+
+msgid "Back up"
+msgstr "Зберегти"
+
+msgid "Back up as:"
+msgstr "Зберегти як:"
+
+msgid "Back up the picons"
+msgstr "Резервна копія піконів"
+
+msgid "Back up to:"
+msgstr "Зберегти в:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "Усі пікони папки піконів або лише пікони, які показують канали букетів."
+
+msgid "File names:"
+msgstr "Назви файлів:"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Folder with the backups"
+msgstr "Папка з резервними копіями"
+
+msgid "Lists of the channels (CSV):"
+msgstr "Списки каналів (CSV):"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Немає піконів у %s."
+
+msgid "No picons to back up."
+msgstr "Немає піконів для збереження."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "Недостатньо вільного місця в %s."
+
+msgid "Other folder..."
+msgstr "Інша папка..."
+
+#, python-format
+msgid "Picons backed up: %(saved)d\nErrors: %(failed)d"
+msgstr "Піконів збережено: %(saved)d\nПомилок: %(failed)d"
+
+#, python-format
+msgid "Picons restored: %(restored)d\nErrors: %(failed)d"
+msgstr "Піконів відновлено: %(restored)d\nПомилок: %(failed)d"
+
+msgid "Picons:"
+msgstr "Пікони:"
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Відновлення: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Назва каналу UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "Папка, в яку зберігається резервна копія (OK: вибрати). Копія отримує назву picons_<папка>_<дата і час>."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "Пікони папки піконів у файл ZIP або папку (наприклад, на USB чи жорсткий диск): як є або під назвами іншого формату назв (для іншого іміджу), за вибором зі списками каналів з піконом і без нього (CSV для електронної таблиці)."
+
+msgid "ZIP file"
+msgstr "Файл ZIP"
+
+msgid "all picons of the folder"
+msgstr "усі пікони папки"
+
+msgid "as in the picon folder"
+msgstr "як у папці піконів"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv і picons-no-name.csv з каналом, піконом, орбітальною позицією, букетом і референсом сервісу: канали з піконом, без пікона і без назви файлу у форматі назв."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "пікони каналів букетів"
+
+msgid "Renames the picons of the picon folder into another name format: the picon every channel of the bouquets shows is saved under its name in that format (service reference for every image, SNP, utf8snp or VTi name). Picon files no channel needs afterwards are deleted, own picons keep their mark."
+msgstr "Перейменовує пікони папки піконів в інший формат назв: пікон, який показує кожен канал букетів, зберігається під його назвою в цьому форматі (референс сервісу для будь-якого іміджу, SNP, utf8snp або назва VTi). Файли піконів, які потім не потрібні жодному каналу, видаляються, власні пікони зберігають свою позначку."
+
+msgid "Add a source (address or path) ..."
+msgstr "Додати джерело (адреса або шлях) ..."
+
+msgid "Remove a source ..."
+msgstr "Видалити джерело ..."
+
+msgid "Address (http / https) or path of a picon archive or folder:"
+msgstr "Адреса (http / https) або шлях архіву чи папки піконів:"
+
+msgid "An address (http / https) or a path (/...) please."
+msgstr "Вкажіть адресу (http / https) або шлях (/...)."
+
+msgid "Reading %s ..."
+msgstr "Читання %s ..."
+
+msgid "The picons of the channels of the bouquets: %d"
+msgstr "Пікони каналів букетів: %d"
+
+msgid "All picons: %d"
+msgstr "Усі пікони: %d"
+
+msgid "%(count)d picons into %(folder)s:"
+msgstr "%(count)d піконів у %(folder)s:"
+
+msgid "Too many picons for the undo: this change can not be undone."
+msgstr "Забагато піконів для скасування: цю зміну не можна скасувати."
+
+msgid "%s is needed for this archive. Install it now?"
+msgstr "Для цього архіву потрібен %s. Встановити зараз?"
+
+msgid "Load / restore picons ..."
+msgstr "Завантажити / відновити пікони ..."
+
+msgid "Picons out of a backup of the plugin (ZIP file or folder), an archive of another tool, a picon package or a source of your own (address or path): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. All picons or only those of the channels of the bouquets (saved as the setting \"Save as\" says); picons with the same name are replaced, own picons stay as they are. The bouquet picon editor can undo it. Own sources can also be written on the PC into /etc/enigma2/PiconManager/sources.txt, one per line (with a name for the list: Name | address)."
+msgstr "Пікони з резервної копії плагіна (ZIP-файл або папка), архіву іншого інструмента, пакета піконів або власного джерела (адреса чи шлях): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. Усі пікони або лише пікони каналів букетів (збережені так, як задає налаштування \"Зберігати як\"); пікони з тією ж назвою замінюються, власні пікони залишаються як є. Редактор піконів букетів може це скасувати. Власні джерела можна також вписати з ПК у /etc/enigma2/PiconManager/sources.txt, по одному в рядку (з назвою для списку: Назва | адреса)."
+
+#, python-format
+msgid "%s did not finish in time"
+msgstr "%s не завершився вчасно"
+
+msgid "Pillow is missing"
+msgstr "Відсутній Pillow"
+
+#, python-format
+msgid "The sources could not be saved: %s"
+msgstr "Не вдалося зберегти джерела: %s"
+
+msgid "This image can not read zstd archives (needs Python 3.14)."
+msgstr "Цей імідж не читає архіви zstd (потрібен Python 3.14)."
+
+msgid "broken package"
+msgstr "пошкоджений пакет"
+
+#, python-format
+msgid "incomplete download (%(size)d of %(total)d bytes)"
+msgstr "неповне завантаження (%(size)d з %(total)d байтів)"
+
+msgid "no picon data in the package"
+msgstr "у пакеті немає даних піконів"
+
+msgid "no picons"
+msgstr "немає піконів"
+
+#, python-format
+msgid "only %(count)d picons of the size %(size)s, %(need)d are needed"
+msgstr "лише %(count)d піконів розміру %(size)s, потрібно %(need)d"
+
+#, python-format
+msgid "the picons are too large (%s)"
+msgstr "пікони завеликі (%s)"
+
+msgid "the picons of the set are transparent"
+msgstr "пікони набору прозорі"
+
+msgid "unknown kind of archive"
+msgstr "невідомий вид архіву"
