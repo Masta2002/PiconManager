@@ -5,6 +5,36 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.8 - 2026-12-12
+
+- Text picons: the channel name as a picon, for channels no source has a logo for (feeds, small regional channels,
+  IPTV without a logo). The name is wrapped into up to 3 lines and as large as it fits, in the picon style (light text
+  on a dark background, dark text on a light one). Bouquet picon editor: MENU "Text picon for ..." (before / after,
+  BLUE another style) and "Text picons for the channels without picon" (not the IPTV channels while the downloads
+  leave IPTV out). Picon style, section "Text picons" (saved,
+  exported and imported with the styles; the preview shows text picons while one of its options is selected):
+  "Create text picons" yes: a download makes a complete set of text picons for all channels of the bouquets instead
+  of loading the picons of the set (own picons are kept, the bouquet picon editor can undo it); only for missing
+  picons: after a download the channels without any picon get one. A text picon is no own picon: a later download
+  replaces it when the set has a picon for the channel. Font (automatic, the fonts of the image and of the skin,
+  fonts of your own in /etc/enigma2/PiconManager/fonts), text colour (automatic or one of the style colours), bold /
+  italic (for every font), underline, outline, shadow, upper case, lines at most, text size at most.
+- Picon style: MENU "Background from the picons of a folder...": the background of a picon set taken from its
+  picons (per pixel the colour most picons agree on; in the middle, under the logos, the colour most of up to 240
+  picons have there that continues the background around it), saved as a graphic of your own in
+  /etc/enigma2/PiconManager/backgrounds and chosen; new picons get the look of a set that is no longer updated.
+- Picon style: five new backgrounds taken from free picon sets this way, 500x300: blue_waves, dark_stone_frame,
+  film_strip_light, film_strip_stars, neon_frame.
+- Remove unused picons: BLUE "Assign to a channel": the picon becomes the picon of a channel (renamed to its service
+  reference name, an own picon afterwards, undo in the bouquet picon editor); the channels most like the picon name
+  first, those without a picon before those with one (a question before replacing a picon), IPTV channels marked
+  "(IPTV)" (after the others while the downloads leave IPTV out), "Search channel" with the keyboard.
+- Settings: "Bouquet picon editor also in" the menu of the channel list (the editor starts at the channel marked
+  there) and / or the extensions menu (at the channel that plays). "Bouquet picon editor: switch to the channel":
+  the channel under the cursor plays after a second of rest; on exit the channel of before comes back.
+- Translations: the new texts in all 13 languages. locale/updatepot.sh as in ServiceApp / E2iPlayer: no guessed
+  (fuzzy) translations, no source line references, msgfmt -c check (the po files are sorted by its next run).
+
 ## 2.7.7 - 2026-12-11
 
 - Picon style: 25 more colours (anthracite, silver, cream, steel blue, sky blue, ice blue, cyan, petrol, turquoise,
@@ -221,12 +251,13 @@ Translations: Polish, Dutch and French new, Italian completed.
 
 ## 2.6.0 - 2025 / 2026
 
-Recode by Lululla (Belfagor2005), version string 2.6-r0 (2025-05); first tag v2.6.0 when the plugin got its own
-repository (oe-alliance-plugins/PiconManager, 2026-04-01).
+Recode by Lululla (Belfagor2005), recode date 2025-03-28, posted as "PiconManager (mod) V 2.5-r5" (2025-05-02),
+version string 2.6-r0 (2025-05-11); first tag v2.6.0 when the plugin got its own repository
+(oe-alliance-plugins/PiconManager, 2026-04-01).
 - Progress bar on download, download and counter fixed.
-- Show picons on OK, picon path set and saved.
+- Show picons on OK (setScale(1) in the preview), picon path set and saved.
 - Remove unused picons.
-- Skin fixes, case-insensitive checks.
+- Skin fixes, case-insensitive checks, symlink handling, special characters checked.
 - Without the `six` module (Python 3 only), crash fixes (2025-10).
 
 ## 2.5 - 2022-06-21 ... 2025-05
@@ -283,11 +314,13 @@ feeds of VTi and openATV.
   `sizename` / `size`, `bitname` / `bit`.
 - V2.0-r0 (2015-02-08, shadowrider and plnick): two picon servers (vuplus-support.org and piconmanager.de of
   Tekram3456, kept in sync): when the chosen one is not reachable, the other one is used; server also chosen with OK
-  (packages loaded without a restart), debug log on / off, filters stay on CH+ / CH-.
-- V1.1-r0 (2015-01-20): server move.
+  (packages loaded without a restart), debug log on / off, filters stay on CH+ / CH-, German translation adapted.
+  Picon uploaders put a 00_picon_info.txt with the date of the last update in its first line into their package.
+- V1.1-r0 (2015-01-20): server move to the web space of Tekram3456.
 - V1.0-r0 / r1 (2015-01-14 / 17): settings (MENU) with filters for size, color depth and creator, kept with
   "remember"; standard picon (EPG / INFO) without a restart, shown when the set has it, OK shows more random picons;
-  message "Server temporarily unavailable", more translations; crash with empty lists and on GREEN fixed.
+  message "Server temporarily unavailable", more translations; crash with empty lists and on GREEN fixed; new
+  key icons for HELP, MENU, INFO and CH+ / CH- (maggy).
 - V0.2-r2 ... r4 (2015-01-06 ... 12): new picon packages (Kabel BW), version shown, better search in "show group",
   update error fixed.
 - 2015-01-04: online again with new web space (sponsored by logos2), new URL.
@@ -296,6 +329,7 @@ feeds of VTi and openATV.
 - 2014-12-24 / 25: the HTTP access to the old picon server was blocked (2014-12-21); with the consent of einfall,
   NaseDC and shadowrider rebuilt the plugin for a new server: first IPK "PiconManager by VTi" (0.1), preview always
   shown, list cached; crash on DMM receivers on exit fixed. In the openATV feed from 2014-12-26.
-- 2014-08-19: einfall's PiconManager (2014-08-20 slider of the skin adapted): downloads the picons of the channels
+- 2014-08-15: einfall's PiconManager as a beta (2014-08-16 translation German / English and small changes of the
+  look, 2014-08-20 slider of the skin adapted): downloads the picons of the channels
   from picon packages that volunteers keep up to date (sets of Stefanbenno6, Linuxlover2012 and others); RED drive,
   GREEN download, YELLOW / BLUE choose / create the folder, OK preview, CH+ / CH- group, HELP.
