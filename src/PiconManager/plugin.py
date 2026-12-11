@@ -49,6 +49,7 @@ from enigma import (
 )
 from Screens.ChannelSelection import SimpleChannelSelection, service_types_radio, service_types_tv
 from Screens.ChoiceBox import ChoiceBox
+from Screens.LocationBox import LocationBox
 from Screens.HelpMenu import HelpableScreen
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
@@ -66,7 +67,7 @@ from Components.Pixmap import Pixmap
 from Components.ProgressBar import ProgressBar
 from Components.SelectionList import SelectionEntryComponent, SelectionList
 from Plugins.Plugin import PluginDescriptor
-from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS
+from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_FONTS, SCOPE_PLUGINS
 
 # Local/project-specific
 from ServiceReference import ServiceReference
@@ -89,9 +90,11 @@ from .overviewtools import (
 	setProtected, undoLast, PROTECTED_FILE
 )
 from .piconstyle import (
-	BACKGROUNDS, GLASSES, NO_STYLE, SIZES, Style, applyStyle, isTransparent, logoOnlyParts, logoStyled, mirrorToken, ownGraphics, parseStyleTag, pixelSize,
-	reduceTool, shaped, styleActive, styleAvailable, styleFailed, styleTag
+	BACKGROUNDS, GLASSES, GRAPHIC_DIRS, NO_STYLE, SIZES, Style, applyStyle, backgroundDark, isTransparent, logoOnlyParts, logoStyled, mirrorToken, ownGraphics,
+	parseStyleTag, pixelSize, reduceTool, shaped, styleActive, styleAvailable, styleFailed, styleTag
 )
+from .setbackground import NoBackground, backgroundName, extractBackground, samplePicons
+from .textpicons import DARK, FONT_DIRS, LIGHT, findFont, textLogo
 from .piconeffects import FINISHES_COLOR2, SHAPES_ROUND
 
 
@@ -186,6 +189,7 @@ config.plugins.piconmanager.skip_lastscanned = ConfigYesNo(default=False)  # dow
 # download / bouquet picon editor: a picon several channels share is saved once, the other channels get a symlink to it
 config.plugins.piconmanager.symlinks = ConfigYesNo(default=True)
 config.plugins.piconmanager.notify_missing = ConfigYesNo(default=True)  # a note of new channels without picon (MissingPiconWatch)
+config.plugins.piconmanager.text_picons = ConfigYesNo(default=False)  # text picons for the channels a download found no picon for
 config.plugins.piconmanager.overview_groups = ConfigYesNo(default=False)  # bouquet picon editor grouped by bouquets (EPG key)
 config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
 config.plugins.piconmanager.lastdownloadset = ConfigText(default="", fixed_size=False)  # and the picon set it loaded
@@ -1084,7 +1088,7 @@ def protectedServices(extensions, skipped=(), only=None):
 
 
 LOGGED_SETTINGS = ("savetopath", "server", "selected", "creator", "size", "bit", "alter", "saving", "skipped_bouquets",
-	"exclude_iptv", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "notify_missing", "unused_scope", "move_unused",
+	"exclude_iptv", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "notify_missing", "text_picons", "unused_scope", "move_unused",
 	"style_enabled", "background", "bg_color", "bg_opacity", "mirror", "mirror_strength", "mirror_size", "glass", "padding", "offset", "corners",
 	"nowhite", "brighten", "reduce_colors", "style_size", "spicon", "lastdownload", "logsize")
 
@@ -2813,6 +2817,34 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		if self.notFound:
 			log(f"not found ({len(self.notFound)}):\n" + "\n".join(f"  {x}" for x in sorted(self.notFound, key=str.lower)))
 		offerEditor = bool(self.notFound) and not self.cancelled
+		rows = self.textRows() if offerEditor and config.plugins.piconmanager.text_picons.value else []
+		if rows:
+			self.keyLocked = True  # no other download while the text picons are made
+			d = threads.deferToThread(makeTextPicons, self.piconfolder, rows, self.style, None, lambda: self.closed)
+			d.addBoth(self.downloadTextsMade, message, offerEditor, dialog)
+			return
+		self.finishDownload(message, offerEditor, dialog)
+
+	def textRows(self):
+		"""(serviceref, servicename) of the channels the download found no picon for that have no picon in the folder."""
+		channels = [(x[0], x[1]) for x in self.chlist if refKey(x[0]) in self.notFoundRefs]
+		missing = channelsWithoutPicon(self.piconfolder, channels)
+		return [x for x in channels if refKey(x[0]) in missing]
+
+	def downloadTextsMade(self, result, message, offerEditor, dialog):
+		self.keyLocked = False
+		if isinstance(result, Failure):
+			log(f"ERROR text picons: {result.getTraceback()}")
+		else:
+			log(f"text picons after the download: {result}")
+			message += "\n" + _("Text picons: %d") % result["made"]
+		if self.closed:
+			if dialog:
+				dialog.close()
+			return
+		self.finishDownload(message, offerEditor, dialog)
+
+	def finishDownload(self, message, offerEditor, dialog):
 		if dialog:
 			# no modal screen can be opened while the progress dialog closes: progressDialogClosed shows the result
 			self.finishedMessage = (message, offerEditor)
@@ -3616,6 +3648,90 @@ def restyleJob(source, path, style, size):
 	if size and style.size not in SIZES:
 		fitPicon(path, size)
 	return done
+
+
+_textFont = []  # the font file of the text picons (looked up once)
+
+
+def textFont():
+	if not _textFont:
+		_textFont.append(findFont((resolveFilename(SCOPE_FONTS),) + FONT_DIRS))
+		log(f"text picons: font {_textFont[0] or 'of Pillow'}")
+	return _textFont[0]
+
+
+def textPiconJob(name, path, size, style, styled=True):
+	"""The channel name as a picon of size at path, with the picon style when styled (light text on a dark
+	background and the skin, dark text on a light one): a note for the log, None without a name (runs in a thread).
+	The file time is 0: a download replaces the text picon when the set has a picon for the channel (an older file
+	than the one of the server, see downloadJob; it is no own picon)."""
+	styled = styled and styleActive(style)
+	dark = backgroundDark(style, size[0], size[1], fetchData) if styled else True
+	logo = textLogo(cleanServiceName(name), size, LIGHT if dark else DARK, textFont())
+	if logo is None:
+		return None
+	logo.save(path, "PNG")
+	done = applyStyle(path, style, fetchData, True) if styled else ""
+	utime(path, (0, 0))
+	return done
+
+
+def makeTextPicons(folder, rows, style, progress=None, cancelled=None):
+	"""Text picons (service reference names, in the picon style) for the channels rows (serviceref, servicename,
+	...), one per picon name. Returns {"made", "failed", "skipped"}; progress(done, total) (runs in a thread)."""
+	size = pixelSize(style.size) or folderPiconSize(folder) or (220, 132)
+	result = {"made": 0, "failed": 0, "skipped": 0}
+	targets = {}
+	for row in rows:
+		target = piconTargetName("ref", row[0], row[1])
+		if target and target not in targets and cleanServiceName(row[1] or ""):
+			targets[target] = row[1]
+	shown = 0
+	for index, (target, name) in enumerate(sorted(targets.items()), 1):
+		if cancelled and cancelled():
+			result["skipped"] += 1
+			continue
+		path = join(folder, target)
+		tmp = f"{path}.{get_ident()}.text"
+		try:
+			done = textPiconJob(name, tmp, size, style)
+			if done is None:
+				result["failed"] += 1
+				continue
+			replace(tmp, path)  # a symlink at path is replaced, not the picon it points to
+			log(f"text picon {target} ({name})" + (f": {done}" if done else ""))
+			result["made"] += 1
+		except Exception as e:
+			with suppress(OSError):
+				remove(tmp)
+			log(f"text picon {target} ({name}): failed ({e})")
+			result["failed"] += 1
+		if progress and (index == len(targets) or monotonic() - shown >= 0.5):
+			shown = monotonic()
+			progress(index, len(targets))
+	return result
+
+
+def setBackgroundJob(folder, progress=None, cancelled=None):
+	"""The background of the picons of folder as a graphic of your own: (file name, picons of the set, picons
+	looked at, share filled from the neighbours); raises NoBackground (runs in a thread)."""
+	size, files, total = samplePicons(folder)
+	if not files:
+		raise NoBackground("no picons")
+	image, filled = extractBackground(files, size, cancelled, progress)
+	name = backgroundName(folder, size)
+	target = GRAPHIC_DIRS["backgrounds"][0]
+	makedirs(target, exist_ok=True)
+	path = join(target, name)
+	tmp = f"{path}.{get_ident()}.part"
+	try:
+		image.save(tmp, "PNG")
+		replace(tmp, path)
+	finally:
+		with suppress(OSError):
+			remove(tmp)
+	log(f"set background {path} from {len(files)} of {total} picons of {folder} ({size[0]}x{size[1]}), {filled:.0%} filled from the neighbours")
+	return name, total, len(files), filled
 
 
 piconClipboard = {}  # the picon the bouquet picon editor copied (RED): path, channel name; kept while enigma2 runs
@@ -4645,9 +4761,10 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 	def targetOf(self, row):
 		return piconTargetName("ref", row[0], row[1])
 
-	def savePicon(self, row, source, label, link=False):
+	def savePicon(self, row, source, label, link=False, protect=True):
 		"""Save source as the picon of the channel with its service reference name (the renderers look for it first),
-		a symlink with link; noted for undo, an own picon afterwards. True when saved."""
+		a symlink with link; noted for undo, an own picon afterwards (not with protect False: a text picon, a download
+		replaces it). True when saved."""
 		target = self.targetOf(row)
 		if not target:
 			return False
@@ -4658,7 +4775,7 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 		ok = (linkPicon(source, path) or islink(path) or samePicon(path, source)) if link else copyPicon(source, path)
 		log(f"overview: {source} -> {path} ({row[1]}): {'ok' if ok else 'failed'}")
 		if ok:
-			if not setProtected(self.folder, target):
+			if not setProtected(self.folder, target, protect):
 				self.session.open(MessageBox, _("Error saving %s") % dataPath(self.folder, PROTECTED_FILE), MessageBox.TYPE_ERROR)
 		else:
 			if recorded:
@@ -4775,6 +4892,8 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 			if row[3]:
 				choices.append((_("Give this picon the picon style"), self.restyle))
 			choices.append((_("Picture of your own for %s (USB ...)") % name, self.ownPicture))
+			if cleanServiceName(row[1] or ""):
+				choices.append((_("Text picon for %s") % name, self.textPicon))
 			if row[3]:
 				choices.append((_("Own picon: remove the mark") if row[3] in self.protected else _("Mark as own picon (downloads keep it)"), self.toggleProtected))
 			if xtreamStream(row[0]):
@@ -4790,6 +4909,8 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 		choices.append((_("List view") if self.grid else _("Grid view"), self.toggleGrid))
 		iptv = [x for x in self.rows if not x[3] and xtreamStream(x[0])]
 		choices.append((_("Load the logos of the IPTV channels without picon (%d)") % len(iptv), lambda: self.askLogos(iptv)))
+		texts = list({refKey(x[0]): x for x in self.rows if not x[3] and cleanServiceName(x[1] or "")}.values())
+		choices.append((_("Text picons for the channels without picon (%d)") % len(texts), lambda: self.askTextPicons(texts)))
 		if any(x[3] for x in self.rows):
 			choices.append((_("Save the picons of all channels as ..."), self.askConvert))
 		self.session.openWithCallback(lambda answer: answer and answer[1](), ChoiceBox, title=_("Bouquet picon editor"), list=choices)
@@ -4854,6 +4975,65 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 			remove(preview)
 		self.session.openWithCallback(lambda path: path and self.savePicon(row, path, _("Picture of your own") + f": {row[1]}"), PiconCompareScreen,
 			_("Picture of your own"), row[1], before, make, f"{basename(source)} -> {folderSize[0]}x{folderSize[1]}", canToggle=True, styleSource=preview)
+
+	def textPicon(self):
+		"""The name of the channel as its picon, before / after (BLUE: another style for it); no own picon: a download
+		replaces it when the set has a picon for the channel."""
+		row = self.currentRow()
+		if not row:
+			return
+		folderSize = folderPiconSize(self.folder) or (220, 132)
+		before = join(self.folder, row[3]) if row[3] else None
+		preview = join(picon_tmp_dir, "text_picon.png")  # without a style: the preview of BLUE
+
+		def make(style, styled, path):
+			size = pixelSize(style.size) if styled else None
+			note = textPiconJob(row[1], path, size or folderSize, style, styled)
+			if note is not None and not exists(preview):
+				textPiconJob(row[1], preview, folderSize, NO_STYLE, False)
+			return note
+
+		with suppress(OSError):
+			remove(preview)
+		self.session.openWithCallback(lambda path: path and self.savePicon(row, path, _("Text picon") + f": {row[1]}", protect=False), PiconCompareScreen,
+			_("Text picon"), row[1], before, make, f"{folderSize[0]}x{folderSize[1]}", canToggle=True, styleSource=preview)
+
+	def askTextPicons(self, rows):
+		if not rows:
+			self.session.open(MessageBox, _("Every channel has a picon."), MessageBox.TYPE_INFO, timeout=5)
+			return
+		self.session.openWithCallback(lambda ok: ok and self.makeTexts(rows), MessageBox,
+			_("Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel.") % (len(rows), self.folder),
+			MessageBox.TYPE_YESNO, default=False)
+
+	def makeTexts(self, rows):
+		"""Text picons for the channels rows, noted for undo as one change (EXIT stops)."""
+		self.setEditing(False)
+		self["logoActions"].setEnabled(True)
+		self.logosCancelled = False
+		self["count"].setText(_("Please wait..."))
+		log(f"----- overview: text picons of {len(rows)} channels into {self.folder}")
+		targets = list(dict.fromkeys(x for x in (self.targetOf(row) for row in rows) if x))
+		self.textUndo = recordChange(self.folder, _("Text picons: %d") % len(targets), targets)
+
+		def progress(done, total):
+			reactor.callFromThread(lambda: self.closed or self["count"].setText(_("Text picons: %d of %d") % (done, total)))
+
+		d = threads.deferToThread(makeTextPicons, self.folder, list(rows), currentStyle(), progress, lambda: self.logosCancelled)
+		d.addCallbacks(self.textsMade, self.logosFailed)
+
+	def textsMade(self, result):
+		log(f"----- overview: text picons: {result}")
+		if self.textUndo and not result["made"]:
+			undoLast(self.folder)  # nothing changed: no undo entry
+		if self.closed:
+			return
+		self.logosDone()
+		self.scan()
+		text = _("Text picons made: %d\nErrors: %d") % (result["made"], result["failed"])
+		if result["skipped"]:
+			text += "\n" + _("cancelled")
+		self.session.open(MessageBox, text, MessageBox.TYPE_INFO, timeout=10)
 
 	# IPTV logos
 
@@ -5352,6 +5532,7 @@ class PiconStyleScreen(ConfigListScreen, Screen):
 		lastValues of the style chosen for this picon before (the editor goes on from it)."""
 		Screen.__init__(self, session)
 		self.closed = False  # see PiconManagerScreen.closed
+		self.extracting = False  # the background of a picon set is made (MENU)
 		pm = config.plugins.piconmanager
 		self.oneOff = oneOff
 		self.previewUrls = (previewFile, None, "") if previewFile else previewUrls or (None, None, "")
@@ -5811,7 +5992,55 @@ class PiconStyleScreen(ConfigListScreen, Screen):
 			choices.append((_("Delete a style..."), self.askDeleteStyle))
 			choices.append((_("Export the styles"), self.exportStyles))
 		choices.append((_("Import styles"), self.importStyles))
+		if styleAvailable() and not self.extracting:
+			choices.append((_("Background from the picons of a folder..."), self.askSetFolder))
 		self.session.openWithCallback(lambda choice: choice and choice[1](), ChoiceBox, title=_("Picon styles"), list=choices)
+
+	# the background of a picon set as a graphic of your own (setbackground.py)
+
+	def askSetFolder(self):
+		start = config.plugins.piconmanager.savetopath.value
+		self.session.openWithCallback(self.setFolderChosen, LocationBox, text=_("Folder with the picons of a set (for its background)"),
+			currDir=start if isdir(start) else "/media/")
+
+	def setFolderChosen(self, folder):
+		if not folder or self.closed:
+			return
+		self.extracting = True
+		self["setinfo"].setText(_("Background of the picons: please wait..."))
+		log(f"set background from {folder}")
+
+		def progress(done, total):
+			reactor.callFromThread(lambda: self.closed or self["setinfo"].setText(_("Background of the picons: %d %%") % (100 * done // max(1, total))))
+
+		d = threads.deferToThread(setBackgroundJob, folder, progress, lambda: self.closed)
+		d.addCallbacks(self.setBackgroundMade, self.setBackgroundFailed)
+
+	def setBackgroundMade(self, result):
+		self.extracting = False
+		if self.closed:
+			return
+		self["setinfo"].setText(self.setState)
+		name, total, used, filled = result
+		pm = config.plugins.piconmanager
+		self.refreshGraphics()
+		pm.style_enabled.value = True
+		pm.background.value = "file"
+		pm.bg_file.value = name
+		self.sourceChanged()
+		self.showHelp()
+		self.session.open(MessageBox, _("Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it.") % (name[:-4], used, total, round(filled * 100)), MessageBox.TYPE_INFO)
+
+	def setBackgroundFailed(self, failure):
+		self.extracting = False
+		if self.closed:
+			return
+		self["setinfo"].setText(self.setState)
+		if failure.check(NoBackground):
+			log(f"set background: {failure.getErrorMessage()}")
+		else:
+			log(f"ERROR set background: {failure.getTraceback()}")
+		self.session.open(MessageBox, _("No background found: %s") % failure.getErrorMessage(), MessageBox.TYPE_ERROR)
 
 	def askStyleName(self):
 		self.session.openWithCallback(self.styleNamed, VirtualKeyBoard, title=_("Name of the style"), text=styleSummary())
@@ -5980,6 +6209,7 @@ class pm_conf(ConfigListScreen, Screen, HelpableScreen):
 		entry(_("Download only new and changed picons:"), pm.only_changed, _("When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."))
 		entry(_("Save service name picons (SNP) as:"), pm.snpsave, _("The file names picons of sets by channel name are saved under. The service reference works with every image."))
 		entry(_("Save a picon several channels share once (symlinks):"), pm.symlinks, _("Channels sharing a picon get a link to one file instead of a copy each."))
+		entry(_("Text picons for channels without picon:"), pm.text_picons, _("After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."))
 		entry(_("Note new channels without picon:"), pm.notify_missing, _("After a channel scan or a change of the bouquets a message names the new channels of the download bouquets that have no picon in the picon folder; yes opens the bouquet picon editor with the channels without picon."))
 		entry(_("Bouquet picon editor grouped by bouquets:"), pm.overview_groups, _("The bouquet picon editor shows every bouquet with its channels (a channel in several bouquets in each of them). The EPG key of the editor switches it too."))
 
