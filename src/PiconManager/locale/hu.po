@@ -973,7 +973,7 @@ msgid ""
 "the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
 "view. Yellow: only without picon or only odd picons. OK: next channel "
 "without picon. MENU: search the picon in all sources, picon style for one "
-"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
+"picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search "
 "channel, other name format."
 msgstr ""
 "A csomagok minden csatornája a piconjával: picon nélkül pirossal, saját "
@@ -982,7 +982,7 @@ msgstr ""
 "szerint csoportosítva, CH+ / CH-: következő csomag. 0: rácsnézet. Sárga: "
 "csak picon nélküliek vagy csak szokatlan piconok. OK: következő picon "
 "nélküli csatorna. MENU: a picon keresése minden forrásban, picon stílus egy "
-"piconra, saját kép, saját jelölés, IPTV logók, ugrás csomagra, csatorna "
+"piconra, saját kép, saját jelölés, szöveges piconok, IPTV logók, ugrás csomagra, csatorna "
 "keresése, más névformátum."
 
 #: ../plugin.py:1369
@@ -2004,3 +2004,330 @@ msgstr "A(z) \"%s\" stílus mentve."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "A picon mappa több készlet piconjait tartalmazza, mindegyiket a saját csomagjaihoz (néhány csomag letöltése megtartja a többi készletét és stílusát). A picon mappák frissítése minden készletet a saját csomagjaihoz tölt be; a több csomagban szereplő csatorna a legújabb készlet piconját kapja."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s most már %s piconja."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Egy vonal a név minden sora alatt."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "A hosszú csatornanév legfeljebb ennyi sorba tördelődik."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Lágy árnyék a betűktől jobbra lefelé."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Vékony körvonal a betűk körül (sötét a világos szöveg körül, világos a sötét körül): a háttér minden részén olvasható."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Letöltés után a picon mappában egyáltalán piconnal nem rendelkező csatornák a nevüket kapják piconként, a picon stílusban. Egy későbbi letöltés lecseréli a szöveges piconot, ha a készletben van picon a csatornához."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Picon hozzárendelése"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Hozzárendelés egy csatornához"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automatikus: fehér szöveg sötét háttéren, sötét szöveg világoson."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Háttér egy mappa piconjaiból..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "A piconok háttere: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "A piconok háttere: kérem, várjon..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Félkövér és dőlt minden betűtípushoz (félkövér: vastagabb betűk, dőlt: ferde betűk)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Egy készlet piconjait tartalmazó mappa (a hátteréhez)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Betűstílus:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Betűtípus:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Betűk:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Legfeljebb sor:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Nem található háttér: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Körvonal:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Lecseréli %s piconját erre: %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "%s mentése a csatornához:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Árnyék:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Szövegszín:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Szöveges picon"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Szöveges picon ehhez: %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Szöveges piconok"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Szöveges piconok picon nélküli csatornákhoz:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Szöveges piconok a picon nélküli csatornákhoz (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Szöveges piconok: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Szöveges piconok: %d / %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Legfeljebb szövegméret:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "A csatorna neve a csatornalistában látható módon vagy nagybetűkkel."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "A szöveges piconok betűtípusa: az automatikus az image egy félkövér betűtípusát használja. A saját betűtípusok (.ttf, .otf) helye /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "A legnagyobb betűk a picon magasságához képest: egy rövid név nem jelenik meg óriási tömbként."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Aláhúzás:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "ahogy a csatornalistában"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "félkövér"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "félkövér dőlt"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "van piconja"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "dőlt"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normál"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "nagybetűk"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "A(z) %s háttér %d / %d piconból készült, és saját grafikaként kiválasztva.\nAhol a készlet logói takarják, a környezetből lett kitöltve (%d %%). Ehhez lehet, hogy módosítani kell a margót."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Szöveges piconok (a csatorna neve picon stílusban) %d picon nélküli csatornához itt: %s?\nEgy letöltés lecseréli a szöveges piconot, ha a készletben van picon a csatornához."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Elkészült szöveges piconok: %d\nHibák: %d"
+
+msgid "Create text picons:"
+msgstr "Szöveges piconok létrehozása:"
+
+msgid "only for missing picons"
+msgstr "csak a hiányzó piconokhoz"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Igen: a letöltés szöveges piconokból álló készletet hoz létre (a csatornák neve picon stílusban) az összes csatornához a készlet piconjai helyett; a saját piconok megmaradnak. Csak a hiányzó piconokhoz: letöltés után a picon nélküli csatornák kapnak egyet."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Szöveges piconok (a csatorna neve picon stílusban) a csomagok %d csatornájához itt: %s?\nA készlet piconjai nem töltődnek le (picon stílus: szöveges piconok létrehozása)."
+
+msgid "Channel list menu"
+msgstr "Csatornalista menü"
+
+msgid "Extensions menu"
+msgstr "Bővítmények menü"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Csatornalista menü és bővítmények menü"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Csomag picon szerkesztő ebben is:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "A csomag picon szerkesztő a csatornalista menüjéből (az ott kijelölt csatornánál) vagy a bővítmények menüből (a futó csatornánál) is megnyílik."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Csomag picon szerkesztő: átváltás a csatornára:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "A kurzor alatti csatorna fut (egy másodperc után); kilépéskor visszajön az előző csatorna."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Egy ZIP fájl (egyetlen fájl, PC-re is) vagy egy mappa a piconokkal."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Ahogy a picon mappában, vagy a csomagok minden csatornájának piconja a nevével egy névformátumban: pl. másik image-hez vagy csatornanév szerinti készlethez. Több azonos nevű csatorna: az első piconja."
+
+msgid "Back up"
+msgstr "Mentés"
+
+msgid "Back up as:"
+msgstr "Mentés mint:"
+
+msgid "Back up the picons"
+msgstr "Piconok mentése"
+
+msgid "Back up to:"
+msgstr "Mentés ide:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "A picon mappa összes piconja, vagy csak azok a piconok, amelyeket a csomagok csatornái mutatnak."
+
+msgid "File names:"
+msgstr "Fájlnevek:"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Folder with the backups"
+msgstr "Mappa a mentésekkel"
+
+msgid "Lists of the channels (CSV):"
+msgstr "A csatornák listái (CSV):"
+
+#, python-format
+msgid "No backup in %s"
+msgstr "Nincs mentés itt: %s"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Nincs picon itt: %s."
+
+msgid "No picons to back up."
+msgstr "Nincs mentendő picon."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "Nincs elég szabad hely itt: %s."
+
+msgid "Other folder..."
+msgstr "Másik mappa..."
+
+#, python-format
+msgid "Picons backed up: %d\nErrors: %d"
+msgstr "Mentett piconok: %d\nHibák: %d"
+
+#, python-format
+msgid "Picons restored: %d\nErrors: %d"
+msgstr "Visszaállított piconok: %d\nHibák: %d"
+
+msgid "Picons:"
+msgstr "Piconok:"
+
+msgid "Restore picons from a backup"
+msgstr "Piconok visszaállítása mentésből"
+
+#, python-format
+msgid "Restore the %d picons of %s into %s?\nPicons with the same name are replaced; the bouquet picon editor can undo it."
+msgstr "%d picon visszaállítása innen: %s, ide: %s?\nAz azonos nevű piconok lecserélődnek; a csomag picon szerkesztő visszavonhatja."
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Visszaállítás: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Csatornanév UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "A mappa, ahová a mentés kerül (OK: kiválasztás). A mentés neve picons_<mappa>_<dátum és idő>."
+
+msgid "The picons of a backup (ZIP file or folder, also a ZIP file of another tool) back into the picon folder; picons with the same name are replaced. The bouquet picon editor can undo it."
+msgstr "Egy mentés piconjai (ZIP fájl vagy mappa, más eszköz ZIP fájlja is) vissza a picon mappába; az azonos nevű piconok lecserélődnek. A csomag picon szerkesztő visszavonhatja."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "A picon mappa piconjai egy ZIP fájlba vagy mappába (pl. USB-re vagy merevlemezre): ahogy vannak, vagy egy másik névformátum neveivel (másik image-hez), igény szerint a piconnal rendelkező és picon nélküli csatornák listáival (CSV táblázatkezelőhöz)."
+
+msgid "ZIP file"
+msgstr "ZIP fájl"
+
+msgid "all picons of the folder"
+msgstr "a mappa összes piconja"
+
+msgid "as in the picon folder"
+msgstr "ahogy a picon mappában"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv és picons-no-name.csv csatornával, piconnal, orbitális pozícióval, csomaggal és szolgáltatás referenciával: a piconnal rendelkező, a picon nélküli és a névformátumban fájlnév nélküli csatornák."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "a csomagok csatornáinak piconjai"

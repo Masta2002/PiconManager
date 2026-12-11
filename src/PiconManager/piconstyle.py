@@ -38,6 +38,7 @@ BACKGROUNDS = {
 	"black_silver_3D": ("backgrounds/black_silver_3D.png", 0.78, None),
 	"blue": ("backgrounds/blue.png", 0.9, None),
 	"blue_elegance": ("backgrounds/blue_elegance.png", 0.9, None),
+	"blue_waves": ("backgrounds/blue_waves.png", 0.9, None),
 	"brushed_steel": ("backgrounds/brushed_steel.png", 0.9, None),
 	"carbon": ("backgrounds/carbon.png", 0.9, None),
 	"carbon_2": ("backgrounds/carbon_2.png", 0.9, None),
@@ -46,9 +47,12 @@ BACKGROUNDS = {
 	"dark_mesh": ("backgrounds/dark_mesh.png", 0.9, None),
 	"dark_silver_3D": ("backgrounds/dark.png", 0.78, None),
 	"dark_smoke": ("backgrounds/dark_smoke.png", 0.9, None),
+	"dark_stone_frame": ("backgrounds/dark_stone_frame.png", 0.82, None),
 	"dark_wood_aurora": ("backgrounds/dark_wood_aurora.png", 0.9, None),
 	"darkgrey": ("backgrounds/darkgrey.png", 0.9, None),
 	"espresso_glow": ("backgrounds/espresso_glow.png", 0.9, None),
+	"film_strip_light": ("backgrounds/film_strip_light.png", 0.76, None),
+	"film_strip_stars": ("backgrounds/film_strip_stars.png", 0.76, None),
 	"glossy": ("backgrounds/glossy.png", 0.9, None),
 	"gold_spotlight": ("backgrounds/gold_spotlight.png", 0.9, None),
 	"grey": ("backgrounds/grey.png", 0.9, None),
@@ -59,6 +63,7 @@ BACKGROUNDS = {
 	"mirror_glass": ("backgrounds/mirror_glass_bg.png", 0.9, "glass/mirror_glass.png"),
 	"mirror_glass_clean": ("backgrounds/mirror_glass_bg.png", 0.9, None),
 	"mirror_glass_wave": ("backgrounds/mirror_glas.png", 0.9, None),
+	"neon_frame": ("backgrounds/neon_frame.png", 0.82, None),
 	"petrol_glow": ("backgrounds/h900.png", 0.9, None),
 	"red": ("backgrounds/red.png", 0.9, "glass/mirror_glass.png"),
 	"reflection": ("backgrounds/reflection.png", 0.9, None),
@@ -499,6 +504,15 @@ def _background(style, width, height, fetch):
 			return None, 0, None, f"no graphic {background[5:]}"
 		return bg.resize((width, height), LANCZOS), LOGO_FACTOR, None, ""
 	return Image.new("RGBA", (width, height), (0, 0, 0, 0)), LOGO_FACTOR, None, ""
+
+
+def backgroundDark(style, width, height, fetch):
+	"""isDark() of the background of the style; True without one (the picon is shown on the dark skin) and when it
+	can not be loaded: the colour of the text of a text picon."""
+	if not style.background:
+		return True
+	canvas = _background(style, width, height, fetch)[0]
+	return True if canvas is None else isDark(canvas)
 
 
 def _glass(glass, foreground, fetch):
