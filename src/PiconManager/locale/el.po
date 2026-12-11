@@ -970,23 +970,8 @@ msgstr ""
 "\"PiconManager: ενημέρωση των φακέλων picon\"."
 
 #: ../plugin.py:1367
-msgid ""
-"Every channel of the bouquets with its picon: without picon in red, own "
-"picons in blue (downloads keep them). Copy, insert and delete picons, undo "
-"the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid "
-"view. Yellow: only without picon or only odd picons. OK: next channel "
-"without picon. MENU: search the picon in all sources, picon style for one "
-"picon, picture of your own, own mark, IPTV logos, go to bouquet, search "
-"channel, other name format."
-msgstr ""
-"Κάθε κανάλι των μπουκέτων με το picon του: χωρίς picon με κόκκινο, δικά σας "
-"picon με μπλε (οι λήψεις τα διατηρούν). Αντιγραφή, εισαγωγή και διαγραφή "
-"picon, αναίρεση των τελευταίων αλλαγών. EPG: ομαδοποίηση ανά μπουκέτο, CH+ / "
-"CH-: επόμενο μπουκέτο. 0: πλέγμα. Κίτρινο: μόνο χωρίς picon ή μόνο "
-"ασυνήθιστα picon. OK: επόμενο κανάλι χωρίς picon. MENU: αναζήτηση του picon "
-"σε όλες τις πηγές, στυλ picon για ένα picon, δική σας εικόνα, σήμανση ως "
-"δικό σας, λογότυπα IPTV, μετάβαση σε μπουκέτο, αναζήτηση καναλιού, άλλη "
-"μορφή ονομάτων."
+msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
+msgstr "Κάθε κανάλι των μπουκέτων με το picon του: χωρίς picon με κόκκινο, δικά σας picon με μπλε (οι λήψεις τα διατηρούν). Αντιγραφή, εισαγωγή και διαγραφή picon, αναίρεση των τελευταίων αλλαγών. EPG: ομαδοποίηση ανά μπουκέτο, CH+ / CH-: επόμενο μπουκέτο. 0: πλέγμα. Κίτρινο: μόνο χωρίς picon ή μόνο ασυνήθιστα picon. OK: επόμενο κανάλι χωρίς picon. MENU: αναζήτηση του picon σε όλες τις πηγές, στυλ picon για ένα picon, δική σας εικόνα, σήμανση ως δικό σας, picon κειμένου, λογότυπα IPTV, μετάβαση σε μπουκέτο, αναζήτηση καναλιού."
 
 #: ../plugin.py:1369
 msgid ""
@@ -2011,3 +1996,365 @@ msgstr "Το στυλ \"%s\" αποθηκεύτηκε."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "Ο φάκελος picon περιέχει τα picon πολλών σετ, το καθένα για τα μπουκέτα του (μια λήψη για ορισμένα μπουκέτα διατηρεί το σετ και το στυλ των άλλων). Η ενημέρωση των φακέλων picon φορτώνει κάθε σετ για τα μπουκέτα του· ένα κανάλι σε περισσότερα από ένα παίρνει το picon του νεότερου σετ."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "Το %s είναι τώρα το picon του %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Μια γραμμή κάτω από κάθε γραμμή του ονόματος."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Ένα μεγάλο όνομα καναλιού χωρίζεται σε το πολύ τόσες γραμμές."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Μια απαλή σκιά κάτω δεξιά από τα γράμματα."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Ένα λεπτό περίγραμμα γύρω από τα γράμματα (σκούρο γύρω από ανοιχτόχρωμο κείμενο, ανοιχτό γύρω από σκούρο): ευανάγνωστο σε κάθε σημείο του φόντου."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Μετά από μια λήψη, τα κανάλια χωρίς κανένα picon στον φάκελο picon παίρνουν το όνομά τους ως picon, στο στυλ picon. Μια μεταγενέστερη λήψη αντικαθιστά ένα picon κειμένου όταν το σετ έχει picon για το κανάλι."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Ανάθεση picon"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Ανάθεση σε κανάλι"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Αυτόματο: λευκό κείμενο σε σκούρο φόντο, σκούρο κείμενο σε ανοιχτό."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Φόντο από τα picon ενός φακέλου..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Φόντο των picon: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Φόντο των picon: παρακαλώ περιμένετε..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Έντονα και πλάγια για κάθε γραμματοσειρά (έντονα: πιο χοντρά γράμματα, πλάγια: κεκλιμένα γράμματα)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Φάκελος με τα picon ενός σετ (για το φόντο του)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Στυλ γραμματοσειράς:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Γραμματοσειρά:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Γράμματα:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Το πολύ γραμμές:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Δεν βρέθηκε φόντο: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Περίγραμμα:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Αντικατάσταση του picon του %s με το %s;"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Αποθήκευση του %s για το κανάλι:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Σκιά:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Χρώμα κειμένου:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Picon κειμένου"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Picon κειμένου για %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Picon κειμένου"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Picon κειμένου για κανάλια χωρίς picon:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Picon κειμένου για τα κανάλια χωρίς picon (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Picon κειμένου: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Picon κειμένου: %d από %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Το πολύ μέγεθος κειμένου:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Το όνομα του καναλιού όπως στη λίστα καναλιών ή με κεφαλαία."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Η γραμματοσειρά των picon κειμένου: το αυτόματο παίρνει μια έντονη γραμματοσειρά του image. Δικές σας γραμματοσειρές (.ttf, .otf) μπαίνουν στο /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Τα μεγαλύτερα γράμματα, ως προς το ύψος του picon: ένα σύντομο όνομα δεν εμφανίζεται ως τεράστιο μπλοκ."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Υπογράμμιση:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "όπως στη λίστα καναλιών"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "έντονα"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "έντονα πλάγια"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "έχει picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "πλάγια"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "κανονικά"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "κεφαλαία"
+
+#, python-format
+msgid "Background %s made of %d of %d picons and chosen as the graphic of your own.\nWhere the logos of the set cover it, it is filled from around (%d %%). The padding may need a change for it."
+msgstr "Το φόντο %s δημιουργήθηκε από %d από %d picon και επιλέχθηκε ως δικό σας γραφικό.\nΌπου το καλύπτουν τα λογότυπα του σετ, συμπληρώθηκε από τον περίγυρο (%d %%). Ίσως χρειάζεται αλλαγή του περιθωρίου."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for %d channels without picon in %s?\nA download replaces a text picon when the set has a picon for the channel."
+msgstr "Picon κειμένου (το όνομα του καναλιού στο στυλ picon) για %d κανάλια χωρίς picon στο %s;\nΜια λήψη αντικαθιστά ένα picon κειμένου όταν το σετ έχει picon για το κανάλι."
+
+#, python-format
+msgid "Text picons made: %d\nErrors: %d"
+msgstr "Δημιουργήθηκαν picon κειμένου: %d\nΣφάλματα: %d"
+
+msgid "Create text picons:"
+msgstr "Δημιουργία picon κειμένου:"
+
+msgid "only for missing picons"
+msgstr "μόνο για picon που λείπουν"
+
+msgid "Yes: a download makes a set of text picons (the channel names in the picon style) for all channels instead of loading the picons of the set; own picons are kept. Only for missing picons: after a download the channels without picon get one."
+msgstr "Ναι: μια λήψη δημιουργεί ένα σετ από picon κειμένου (τα ονόματα των καναλιών στο στυλ picon) για όλα τα κανάλια αντί να φορτώσει τα picon του σετ· τα δικά σας picon διατηρούνται. Μόνο για picon που λείπουν: μετά από μια λήψη τα κανάλια χωρίς picon παίρνουν ένα."
+
+#, python-format
+msgid "Text picons (the channel name in the picon style) for the %d channels of the bouquets in %s?\nThe picons of the set are not loaded (picon style: create text picons)."
+msgstr "Picon κειμένου (το όνομα του καναλιού στο στυλ picon) για τα %d κανάλια των μπουκέτων στο %s;\nΤα picon του σετ δεν φορτώνονται (στυλ picon: δημιουργία picon κειμένου)."
+
+msgid "Channel list menu"
+msgstr "Μενού λίστας καναλιών"
+
+msgid "Extensions menu"
+msgstr "Μενού επεκτάσεων"
+
+msgid "Channel list menu and extensions menu"
+msgstr "Μενού λίστας καναλιών και μενού επεκτάσεων"
+
+msgid "Bouquet picon editor also in:"
+msgstr "Επεξεργαστής picon μπουκέτων και στο:"
+
+msgid "The bouquet picon editor also opens from the menu of the channel list (at the channel marked there) or from the extensions menu (at the channel that plays)."
+msgstr "Ο επεξεργαστής picon μπουκέτων ανοίγει και από το μενού της λίστας καναλιών (στο κανάλι που είναι επιλεγμένο εκεί) ή από το μενού επεκτάσεων (στο κανάλι που παίζει)."
+
+msgid "Bouquet picon editor: switch to the channel:"
+msgstr "Επεξεργαστής picon μπουκέτων: αλλαγή στο κανάλι:"
+
+msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
+msgstr "Το κανάλι κάτω από τον κέρσορα παίζει (μετά από ένα δευτερόλεπτο)· στην έξοδο επιστρέφει το κανάλι που έπαιζε πριν."
+
+msgid "A ZIP file (one file, also for a PC) or a folder with the picons."
+msgstr "Ένα αρχείο ZIP (ένα αρχείο, και για υπολογιστή) ή ένας φάκελος με τα picon."
+
+msgid "As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."
+msgstr "Όπως στον φάκελο picon, ή το picon κάθε καναλιού των μπουκέτων με το όνομά του σε μια μορφή ονομάτων: π.χ. για άλλο image ή σετ κατά όνομα καναλιού. Πολλά κανάλια με το ίδιο όνομα: το picon του πρώτου."
+
+msgid "Back up"
+msgstr "Αντίγραφο ασφαλείας"
+
+msgid "Back up as:"
+msgstr "Αντίγραφο ως:"
+
+msgid "Back up the picons"
+msgstr "Αντίγραφο ασφαλείας των picon"
+
+msgid "Back up to:"
+msgstr "Αντίγραφο σε:"
+
+msgid "Every picon of the picon folder, or only the picons the channels of the bouquets show."
+msgstr "Όλα τα picon του φακέλου picon, ή μόνο τα picon που δείχνουν τα κανάλια των μπουκέτων."
+
+msgid "File names:"
+msgstr "Ονόματα αρχείων:"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Folder with the backups"
+msgstr "Φάκελος με τα αντίγραφα ασφαλείας"
+
+msgid "Lists of the channels (CSV):"
+msgstr "Λίστες των καναλιών (CSV):"
+
+#, python-format
+msgid "No backup in %s"
+msgstr "Κανένα αντίγραφο ασφαλείας στο %s"
+
+#, python-format
+msgid "No picons in %s."
+msgstr "Κανένα picon στο %s."
+
+msgid "No picons to back up."
+msgstr "Κανένα picon για αντίγραφο ασφαλείας."
+
+#, python-format
+msgid "Not enough free space in %s."
+msgstr "Δεν υπάρχει αρκετός ελεύθερος χώρος στο %s."
+
+msgid "Other folder..."
+msgstr "Άλλος φάκελος..."
+
+#, python-format
+msgid "Picons backed up: %d\nErrors: %d"
+msgstr "Picon σε αντίγραφο: %d\nΣφάλματα: %d"
+
+#, python-format
+msgid "Picons restored: %d\nErrors: %d"
+msgstr "Picon που επαναφέρθηκαν: %d\nΣφάλματα: %d"
+
+msgid "Picons:"
+msgstr "Picon:"
+
+msgid "Restore picons from a backup"
+msgstr "Επαναφορά picon από αντίγραφο ασφαλείας"
+
+#, python-format
+msgid "Restore: %s"
+msgstr "Επαναφορά: %s"
+
+msgid "Service name UTF-8 (utf8snp)"
+msgstr "Όνομα καναλιού UTF-8 (utf8snp)"
+
+msgid "The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."
+msgstr "Ο φάκελος όπου αποθηκεύεται το αντίγραφο (OK: επιλογή). Το αντίγραφο παίρνει το όνομα picons_<φάκελος>_<ημερομηνία και ώρα>."
+
+msgid "The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet)."
+msgstr "Τα picon του φακέλου picon σε ένα αρχείο ZIP ή σε φάκελο (π.χ. σε USB ή στον σκληρό δίσκο): όπως είναι ή με τα ονόματα άλλης μορφής ονομάτων (για άλλο image), προαιρετικά με λίστες των καναλιών με και χωρίς picon (CSV για υπολογιστικό φύλλο)."
+
+msgid "ZIP file"
+msgstr "Αρχείο ZIP"
+
+msgid "all picons of the folder"
+msgstr "όλα τα picon του φακέλου"
+
+msgid "as in the picon folder"
+msgstr "όπως στον φάκελο picon"
+
+msgid "picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."
+msgstr "picons-found.csv, picons-missing.csv και picons-no-name.csv με κανάλι, picon, τροχιακή θέση, μπουκέτο και αναφορά υπηρεσίας: τα κανάλια με picon, χωρίς picon και χωρίς όνομα αρχείου στη μορφή ονομάτων."
+
+msgid "the picons of the channels of the bouquets"
+msgstr "τα picon των καναλιών των μπουκέτων"
+
+msgid "Renames the picons of the picon folder into another name format: the picon every channel of the bouquets shows is saved under its name in that format (service reference for every image, SNP, utf8snp or VTi name). Picon files no channel needs afterwards are deleted, own picons keep their mark."
+msgstr "Μετονομάζει τα picon του φακέλου picon σε άλλη μορφή ονομάτων: το picon που δείχνει κάθε κανάλι των μπουκέτων αποθηκεύεται με το όνομά του σε αυτή τη μορφή (αναφορά υπηρεσίας για κάθε image, SNP, utf8snp ή όνομα VTi). Τα αρχεία picon που δεν χρειάζεται πια κανένα κανάλι διαγράφονται, τα δικά σας picon κρατούν τη σήμανσή τους."
+
+msgid "The picons of a backup back into the picon folder: a ZIP file or folder of the plugin, also archives of other tools and picon packages (zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar). All picons or only those of the channels of the bouquets; picons with the same name are replaced. The bouquet picon editor can undo it."
+msgstr "Τα picon ενός αντιγράφου ασφαλείας πίσω στον φάκελο picon: αρχείο ZIP ή φάκελος του πρόσθετου, επίσης αρχεία άλλων εργαλείων και πακέτα picon (zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar). Όλα τα picon ή μόνο αυτά των καναλιών των μπουκέτων· τα picon με το ίδιο όνομα αντικαθίστανται. Ο επεξεργαστής picon μπουκέτων μπορεί να το αναιρέσει."
+
+msgid "Picons from another source"
+msgstr "Picon από άλλη πηγή"
+
+msgid "Add a source (address or path) ..."
+msgstr "Προσθήκη πηγής (διεύθυνση ή διαδρομή) ..."
+
+msgid "Remove a source ..."
+msgstr "Αφαίρεση πηγής ..."
+
+msgid "Address (http / https) or path of a picon archive or folder:"
+msgstr "Διεύθυνση (http / https) ή διαδρομή αρχείου ή φακέλου picon:"
+
+msgid "An address (http / https) or a path (/...) please."
+msgstr "Παρακαλώ μια διεύθυνση (http / https) ή μια διαδρομή (/...)."
+
+msgid "Reading %s ..."
+msgstr "Ανάγνωση %s ..."
+
+msgid "The picons of the channels of the bouquets: %d"
+msgstr "Τα picon των καναλιών των μπουκέτων: %d"
+
+msgid "All picons: %d"
+msgstr "Όλα τα picon: %d"
+
+msgid "%d picons into %s:"
+msgstr "%d picon στο %s:"
+
+msgid "Too many picons for the undo: this change can not be undone."
+msgstr "Πάρα πολλά picon για αναίρεση: αυτή η αλλαγή δεν μπορεί να αναιρεθεί."
+
+msgid "%s is needed for this archive. Install it now?"
+msgstr "Για αυτό το αρχείο χρειάζεται το %s. Εγκατάσταση τώρα;"
+
+msgid "Picons out of a source of your own (address or path of an archive or folder, any of the archives above): only the picons of the channels of the bouquets (saved as the setting \"Save as\" says) or all. Own picons stay as they are; the bouquet picon editor can undo it."
+msgstr "Picon από μια δική σας πηγή (διεύθυνση ή διαδρομή αρχείου ή φακέλου, οποιοδήποτε από τα παραπάνω αρχεία): μόνο τα picon των καναλιών των μπουκέτων (αποθηκευμένα όπως λέει η ρύθμιση \"Αποθήκευση ως\") ή όλα. Τα δικά σας picon μένουν όπως είναι· ο επεξεργαστής picon μπουκέτων μπορεί να το αναιρέσει."
