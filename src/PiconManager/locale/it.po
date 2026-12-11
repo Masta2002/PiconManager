@@ -1780,3 +1780,184 @@ msgstr "Stile \"%s\" salvato."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "La cartella Picon contiene i Picon di più set, ognuno per i suoi bouquet (un download per alcuni bouquet mantiene set e stile degli altri). L'aggiornamento delle cartelle Picon carica ogni set per i suoi bouquet; un canale presente in più di essi riceve il Picon del set più recente."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s ora è il Picon di %s."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Una linea sotto ogni riga del nome."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "Un nome di canale lungo va a capo al massimo su questo numero di righe."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Un'ombra morbida in basso a destra delle lettere."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Un sottile contorno attorno alle lettere (scuro attorno al testo chiaro, chiaro attorno al testo scuro): leggibile su ogni parte dello sfondo."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Dopo un download i canali senza alcun Picon nella cartella dei Picon ricevono il loro nome come Picon, nello stile Picon. Un download successivo sostituisce un Picon di testo quando il set ha un Picon per il canale."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Assegna Picon"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Assegna a un canale"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automatico: testo bianco su sfondo scuro, testo scuro su sfondo chiaro."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Sfondo dai Picon di una cartella..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "Sfondo dei Picon: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "Sfondo dei Picon: attendere prego..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Grassetto e corsivo per ogni carattere (grassetto: lettere più spesse, corsivo: lettere inclinate)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Cartella con i Picon di un set (per il suo sfondo)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Stile del carattere:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Carattere:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Lettere:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Righe al massimo:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Nessuno sfondo trovato: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Contorno:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Sostituire il Picon di %s con %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "Salva %s per il canale:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Ombra:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Colore del testo:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Picon di testo"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Picon di testo per %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Picon di testo"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Picon di testo per i canali senza Picon:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Picon di testo per i canali senza Picon (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Picon di testo: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Picon di testo: %d di %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Dimensione del testo al massimo:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "Il nome del canale come nella lista canali o in maiuscolo."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "Il carattere dei Picon di testo: automatico usa un carattere grassetto dell'immagine. I propri caratteri (.ttf, .otf) vanno in /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "Le lettere più grandi, rispetto all'altezza del Picon: un nome corto non viene mostrato come un blocco enorme."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Sottolineato:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "come nella lista canali"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "grassetto"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "grassetto corsivo"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "ha un Picon"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "corsivo"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normale"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "maiuscolo"

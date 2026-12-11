@@ -1765,3 +1765,184 @@ msgstr ""
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr ""
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr ""
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr ""
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr ""
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr ""
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr ""
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr ""
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr ""
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr ""
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr ""
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr ""
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr ""
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr ""
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr ""
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr ""
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr ""
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr ""
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr ""
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr ""
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr ""
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr ""
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr ""
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr ""
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr ""
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr ""
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr ""
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr ""
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr ""
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr ""
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr ""
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr ""
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr ""
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr ""
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr ""
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr ""
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr ""
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr ""
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr ""
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr ""
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr ""
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr ""
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr ""
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr ""
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr ""

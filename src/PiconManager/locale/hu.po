@@ -2004,3 +2004,184 @@ msgstr "A(z) \"%s\" stílus mentve."
 #: ../plugin.py:1865
 msgid "The picon folder has the picons of several sets, each for its bouquets (a download for some bouquets keeps the set and style of the others). The update of the picon folders loads each set for its bouquets; a channel in several of them gets the picon of the newest set."
 msgstr "A picon mappa több készlet piconjait tartalmazza, mindegyiket a saját csomagjaihoz (néhány csomag letöltése megtartja a többi készletét és stílusát). A picon mappák frissítése minden készletet a saját csomagjaihoz tölt be; a több csomagban szereplő csatorna a legújabb készlet piconját kapja."
+
+#: ../plugin.py:3220
+#, python-format
+msgid "%s is the picon of %s now."
+msgstr "%s most már %s piconja."
+
+#: ../plugin.py:6306
+msgid "A line under every line of the name."
+msgstr "Egy vonal a név minden sora alatt."
+
+#: ../plugin.py:6310
+msgid "A long channel name is wrapped into up to this many lines."
+msgstr "A hosszú csatornanév legfeljebb ennyi sorba tördelődik."
+
+#: ../plugin.py:6308
+msgid "A soft shadow down to the right of the letters."
+msgstr "Lágy árnyék a betűktől jobbra lefelé."
+
+#: ../plugin.py:6307
+msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
+msgstr "Vékony körvonal a betűk körül (sötét a világos szöveg körül, világos a sötét körül): a háttér minden részén olvasható."
+
+#: ../plugin.py:6298
+msgid "After a download the channels without any picon in the picon folder get their name as a picon, in the picon style. A later download replaces a text picon when the set has a picon for the channel."
+msgstr "Letöltés után a picon mappában egyáltalán piconnal nem rendelkező csatornák a nevüket kapják piconként, a picon stílusban. Egy későbbi letöltés lecseréli a szöveges piconot, ha a készletben van picon a csatornához."
+
+#: ../plugin.py:3207
+msgid "Assign picon"
+msgstr "Picon hozzárendelése"
+
+#: ../plugin.py:3005
+msgid "Assign to a channel"
+msgstr "Hozzárendelés egy csatornához"
+
+#: ../plugin.py:6304
+msgid "Automatic: white text on a dark background, dark text on a light one."
+msgstr "Automatikus: fehér szöveg sötét háttéren, sötét szöveg világoson."
+
+#: ../plugin.py:6082
+msgid "Background from the picons of a folder..."
+msgstr "Háttér egy mappa piconjaiból..."
+
+#: ../plugin.py:6100
+#, python-format
+msgid "Background of the picons: %d %%"
+msgstr "A piconok háttere: %d %%"
+
+#: ../plugin.py:6096
+msgid "Background of the picons: please wait..."
+msgstr "A piconok háttere: kérem, várjon..."
+
+#: ../plugin.py:6305
+msgid "Bold and italic for every font (bold: thicker letters, italic: slanted letters)."
+msgstr "Félkövér és dőlt minden betűtípushoz (félkövér: vastagabb betűk, dőlt: ferde betűk)."
+
+#: ../plugin.py:6089
+msgid "Folder with the picons of a set (for its background)"
+msgstr "Egy készlet piconjait tartalmazó mappa (a hátteréhez)"
+
+#: ../plugin.py:6305
+msgid "Font style:"
+msgstr "Betűstílus:"
+
+#: ../plugin.py:6303
+msgid "Font:"
+msgstr "Betűtípus:"
+
+#: ../plugin.py:6309
+msgid "Letters:"
+msgstr "Betűk:"
+
+#: ../plugin.py:6310
+msgid "Lines at most:"
+msgstr "Legfeljebb sor:"
+
+#: ../plugin.py:6129
+#, python-format
+msgid "No background found: %s"
+msgstr "Nem található háttér: %s"
+
+#: ../plugin.py:6307
+msgid "Outline:"
+msgstr "Körvonal:"
+
+#: ../plugin.py:3199
+#, python-format
+msgid "Replace the picon of %s with %s?"
+msgstr "Lecseréli %s piconját erre: %s?"
+
+#: ../plugin.py:3187
+#, python-format
+msgid "Save %s for the channel:"
+msgstr "%s mentése a csatornához:"
+
+#: ../plugin.py:6308
+msgid "Shadow:"
+msgstr "Árnyék:"
+
+#: ../plugin.py:6304
+msgid "Text color:"
+msgstr "Szövegszín:"
+
+#: ../plugin.py:5084 ../plugin.py:5085
+msgid "Text picon"
+msgstr "Szöveges picon"
+
+#: ../plugin.py:4982
+#, python-format
+msgid "Text picon for %s"
+msgstr "Szöveges picon ehhez: %s"
+
+#: ../plugin.py:6302
+msgid "Text picons"
+msgstr "Szöveges piconok"
+
+#: ../plugin.py:6298
+msgid "Text picons for channels without picon:"
+msgstr "Szöveges piconok picon nélküli csatornákhoz:"
+
+#: ../plugin.py:4999
+#, python-format
+msgid "Text picons for the channels without picon (%d)"
+msgstr "Szöveges piconok a picon nélküli csatornákhoz (%d)"
+
+#: ../plugin.py:2851 ../plugin.py:5103
+#, python-format
+msgid "Text picons: %d"
+msgstr "Szöveges piconok: %d"
+
+#: ../plugin.py:5106
+#, python-format
+msgid "Text picons: %d of %d"
+msgstr "Szöveges piconok: %d / %d"
+
+#: ../plugin.py:6311
+msgid "Text size at most:"
+msgstr "Legfeljebb szövegméret:"
+
+#: ../plugin.py:6309
+msgid "The channel name as in the channel list or in upper case."
+msgstr "A csatorna neve a csatornalistában látható módon vagy nagybetűkkel."
+
+#: ../plugin.py:6303
+msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
+msgstr "A szöveges piconok betűtípusa: az automatikus az image egy félkövér betűtípusát használja. A saját betűtípusok (.ttf, .otf) helye /etc/enigma2/PiconManager/fonts."
+
+#: ../plugin.py:6311
+msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
+msgstr "A legnagyobb betűk a picon magasságához képest: egy rövid név nem jelenik meg óriási tömbként."
+
+#: ../plugin.py:6306
+msgid "Underline:"
+msgstr "Aláhúzás:"
+
+#: ../plugin.py:270
+msgid "as in the channel list"
+msgstr "ahogy a csatornalistában"
+
+#: ../plugin.py:266
+msgid "bold"
+msgstr "félkövér"
+
+#: ../plugin.py:266
+msgid "bold italic"
+msgstr "félkövér dőlt"
+
+#: ../plugin.py:3185
+msgid "has a picon"
+msgstr "van piconja"
+
+#: ../plugin.py:266
+msgid "italic"
+msgstr "dőlt"
+
+#: ../plugin.py:266
+msgid "normal"
+msgstr "normál"
+
+#: ../plugin.py:270
+msgid "upper case"
+msgstr "nagybetűk"
