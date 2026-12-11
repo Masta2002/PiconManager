@@ -501,6 +501,15 @@ def _background(style, width, height, fetch):
 	return Image.new("RGBA", (width, height), (0, 0, 0, 0)), LOGO_FACTOR, None, ""
 
 
+def backgroundDark(style, width, height, fetch):
+	"""isDark() of the background of the style; True without one (the picon is shown on the dark skin) and when it
+	can not be loaded: the colour of the text of a text picon."""
+	if not style.background:
+		return True
+	canvas = _background(style, width, height, fetch)[0]
+	return True if canvas is None else isDark(canvas)
+
+
 def _glass(glass, foreground, fetch):
 	"""The glass graphic over the picon: of the setting, else the foreground of the template; None without one."""
 	if glass == "none":

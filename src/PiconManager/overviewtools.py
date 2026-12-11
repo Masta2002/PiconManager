@@ -38,7 +38,7 @@ JOURNAL_FILE = "journal.json"
 UNDO_MAX = 30  # changes the journal keeps (older ones and their copies go)
 UNDO_MAX_BYTES = 20 * 1024 ** 2  # and the copies about at most (the oldest changes go, never the last one)
 # the interim files of a write (plugin, piconstyle, setindex, this module): replaced by the file when it is complete
-LEFTOVER_SUFFIXES = (".part", ".style", ".reduce", ".undo", ".link", ".iptv")
+LEFTOVER_SUFFIXES = (".part", ".style", ".reduce", ".undo", ".link", ".iptv", ".text")
 LEFTOVER_AGE = 600  # seconds: older interim files and trash copies were left by a crash (a running write is younger)
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 SMALL_BYTES = 300  # a picon file smaller than this is hardly a logo (an empty or a broken picon)
