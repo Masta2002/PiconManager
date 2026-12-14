@@ -5,6 +5,47 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.9 - 2026-12-14
+
+- Download window: the text picons for the channels without picon after a download show their progress and about
+  the time left (the window stood at 100 % meanwhile); RED cancels them (the window closed, the text picons went on).
+- Download window: the second line of a long set name was cut off.
+- Download window: about the time left of a download on the bar (sets with a file index; only the picons it really
+  loads count, not those missing in the set or unchanged).
+- Download: the jobs are put together in a thread (thousands of IPTV channels made the GUI busy for seconds).
+- Download result: what the channels got - picons loaded (unchanged, symlinks), no picon in the set, text picons made
+  and the channels still without any picon ("Success" / "Errors" before; the errors were the channels the set has no
+  picon for).
+- IPTV channels, new setting "IPTV channels: find the logo without country and tags" (off by default): a channel the
+  set has no logo for is looked up once more without the country in front and tags like HD, FHD, RAW, HEVC
+  ("DE | Sky Sport 2 FHD RAW" finds "Sky Sport 2"). For the logo sets, the SNP sets, the VTi "by name" sets and the
+  import of picons from an archive; the service reference sets have no names.
+- Import of picons from an archive (zip, rar, 7z, tar): the other spellings of a channel name too ("hd", country,
+  region, numbers as digits); a picon file several channels share gets the picon of the DVB channel.
+- IPTV entries of one event (a game with date or time) get no text picon.
+- Logo sets (PiconBrowser ...) also try the other spellings of a channel name the SNP sets try ("hd", country, region,
+  numbers as digits).
+- One download per picon file: IPTV bouquets reuse the satellite reference of a channel under another name, both
+  loaded another logo into the same file (the last one won). The channel with a logo goes first, a DVB channel before
+  IPTV ones; an IPTV channel without logo whose file another channel gets is no longer "not found".
+- Download: no log line for each channel without picon (the list follows at the end); thousands of them (IPTV) made
+  the GUI busy for a moment.
+- Picon style, background from the picons of a folder: a set with different backgrounds (e.g. Sky Go blue and
+  white) gave a mix of them (three or more: a white background, mostly filled from around). The picons are now sorted
+  into groups by the colours along their edges; with several groups, the group is chosen in a list with example
+  picons (file name with the group number). Logos up to the edge stay in their group; a set with a background per
+  channel gets "no common background".
+- Picon style, new setting "Logo in one colour" (white, black, a colour or automatic: white on a dark background,
+  black on a light one), like the white picon sets: white parts inside the coloured parts of a logo (white text in a red
+  box) become holes, a thin gap keeps the parts apart. For transparent picons; it replaces the logo contrast.
+- Picon style: stepping quickly through an option no longer queues a preview per step (the last one showed after
+  all the others, a minute and more with relief and glass); the lists of "Choose a picon" and of the background
+  groups had a tiny font in some skins.
+- Bouquet picon editor, text picon of one channel: the style chosen with BLUE is kept for the next text picons while
+  the editor is open (each one started with the style of the settings again).
+- Text picons have the file date 1.1.2000 (the time 0 they had showed no date in the Windows file manager); a download
+  still replaces them when the set has a picon for the channel.
+
 ## 2.7.8 - 2026-12-12
 
 - Text picons: the channel name as a picon, for channels no source has a logo for (feeds, small regional channels,

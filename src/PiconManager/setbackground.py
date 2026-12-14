@@ -26,10 +26,86 @@ SAMPLE_MIN = 8  # fewer picons of one size: no background can be told apart from
 QUANT = 0xF0  # colours compared in 16 steps per channel (the colours of an 8 bit set differ a little per picon)
 TRANSPARENT_MEAN = 40  # mean alpha below this: a transparent set (the logos have no background to take)
 MAX_PIXELS = 800 * 480  # larger picons: too slow and too much memory on a receiver
+GROUP_MAX = 600  # picons (spread over the set) sorted into groups by the colours along their edges
+GROUP_GRID = (16, 10)  # the picon scaled to these cells (mean colours): the cells along the edge are its signature
+GROUP_DIFF = 80  # most summed channel difference of the edge cells (at the GROUP_RANK share) within one group (3D sets tint the frame a little after the logo)
+GROUP_RANK = 0.1  # share of the edge cells compared: a logo up to the edge changes the others (most logos leave the corners)
+GROUP_LIMIT = 40  # more groups: the rest of the picons in none (a set with a background per channel)
+GROUP_SHARE = 0.03  # share of the picons a second group needs to be offered (logos up to the edge make small ones)
+GROUP_COVER = 0.5  # share of the picons the offered groups need together (less: a background per channel)
 
 
 class NoBackground(Exception):
 	pass
+
+
+def edgeSignature(image):
+	"""The mean colours (alpha premultiplied: transparent is one colour) of the cells along the edge of the image."""
+	cols, rows = GROUP_GRID
+	small = image.resize(GROUP_GRID, Image.BOX).tobytes()
+	cells = [(x, 0) for x in range(cols)] + [(x, rows - 1) for x in range(cols)] + [(0, y) for y in range(1, rows - 1)] + [(cols - 1, y) for y in range(1, rows - 1)]
+	signature = []
+	for x, y in cells:
+		r, g, b, a = small[(y * cols + x) * 4:(y * cols + x) * 4 + 4]
+		signature.append((r * a // 255, g * a // 255, b * a // 255, a))
+	return signature
+
+
+def edgeDistance(first, second):
+	"""How much two edge signatures differ: the difference of the cell at the GROUP_RANK share (the cells a logo
+	reaches differ more and are left out)."""
+	diffs = sorted(sum(abs(a[c] - b[c]) for c in range(4)) for a, b in zip(first, second))
+	return diffs[int(len(diffs) * GROUP_RANK)]
+
+
+def groupPicons(files, size, cancelled=None, progress=None):
+	"""The picon files of size in groups by the colours along their edges: [(files, mean edge colour RGBA)], the
+	largest first; the groups with too few picons (SAMPLE_MIN, GROUP_SHARE) are left out (runs in a thread)."""
+	if Image is None:
+		raise NoBackground(_("Pillow is missing"))
+	if size[0] * size[1] > MAX_PIXELS:
+		raise NoBackground(_("the picons are too large (%s)") % f"{size[0]}x{size[1]}")
+	groups = []  # [signature of the first picon, files, summed colours]
+	loaded = 0
+	for n, path in enumerate(files):
+		if cancelled and cancelled():
+			raise NoBackground(_("cancelled"))
+		image = _load(path, size)
+		if image is None:
+			continue
+		loaded += 1
+		signature = edgeSignature(image)
+		best = None
+		for group in groups:
+			distance = edgeDistance(signature, group[0])
+			if distance <= GROUP_DIFF and (best is None or distance < best[0]):
+				best = (distance, group)
+		if best:
+			group = best[1]
+		elif len(groups) < GROUP_LIMIT:
+			group = [signature, [], [0, 0, 0, 0]]
+			groups.append(group)
+		else:
+			continue
+		group[1].append(path)
+		ranked = sorted(signature, key=sum)
+		middle = ranked[len(ranked) // 2]  # the median cell: not a logo up to the edge
+		for c in range(4):
+			group[2][c] += middle[c]
+		if progress and n % 8 == 0:
+			progress(n, len(files))
+	if loaded < SAMPLE_MIN:
+		raise NoBackground(_("only %(count)d picons of the size %(size)s, %(need)d are needed") % {"count": loaded, "size": f"{size[0]}x{size[1]}", "need": SAMPLE_MIN})
+	need = max(SAMPLE_MIN, int(loaded * GROUP_SHARE + 0.5))
+	result = [(members, tuple(x // len(members) for x in total)) for _signature, members, total in groups if len(members) >= need]
+	if sum(len(x[0]) for x in result) < loaded * GROUP_COVER:
+		raise NoBackground(_("the picons of the set have no common background"))
+	return sorted(result, key=lambda x: -len(x[0]))
+
+
+def spreadFiles(files, most=SAMPLE_MIDDLE):
+	"""At most most of the files, spread over them."""
+	return _spread(files, most)
 
 
 def samplePicons(folder, most=SAMPLE_MIDDLE):
@@ -266,8 +342,8 @@ def _fill(image, known, width, height):
 	return filled
 
 
-def backgroundName(folder, size):
+def backgroundName(folder, size, group=0):
 	"""The file name of the background of the picons of folder: set_<folder>_<width>x<height>.png (the characters a
-	graphic name in the style tag may have)."""
+	graphic name in the style tag may have); group: the number of the chosen group of a set with several (_1, _2...)."""
 	name = sub(r"[^A-Za-z0-9._-]+", "_", basename(realpath(folder).rstrip("/")) or "picons").strip("._-") or "picons"
-	return f"set_{name[:40]}_{size[0]}x{size[1]}.png"
+	return f"set_{name[:40]}_{size[0]}x{size[1]}{f'_{group}' if group else ''}.png"

@@ -259,6 +259,12 @@ msgstr "Zapisz pikony wg nazwy kanału (SNP) jako:"
 msgid "Exclude IPTV channels:"
 msgstr "Pomiń kanały IPTV:"
 
+msgid "IPTV channels: find the logo without country and tags:"
+msgstr "Kanały IPTV: szukaj logo bez kraju i oznaczeń:"
+
+msgid "An IPTV channel the set has no logo for is looked up once more without the country in front and tags like HD, FHD, RAW or HEVC (\"DE | Sky Sport 2 FHD RAW\" finds \"Sky Sport 2\"). Now and then it is the logo of a similar channel."
+msgstr "Kanał IPTV, dla którego zestaw nie ma logo, jest szukany jeszcze raz bez kraju na początku i oznaczeń jak HD, FHD, RAW lub HEVC (\"DE | Sky Sport 2 FHD RAW\" znajduje \"Sky Sport 2\"). Czasem jest to logo podobnego kanału."
+
 #: ../plugin.py:1980
 msgid "Include channels hidden by parental control:"
 msgstr "Uwzględnij kanały ukryte przez kontrolę rodzicielską:"
@@ -1327,6 +1333,15 @@ msgstr "Kolor poświaty:"
 msgid "Logo contrast:"
 msgstr "Kontrast logo:"
 
+msgid "Logo in one colour:"
+msgstr "Logo w jednym kolorze:"
+
+msgid "logo in one colour"
+msgstr "logo w jednym kolorze"
+
+msgid "The logo in one colour, like the white picon sets: white parts inside the coloured parts of the logo (white text in a red box) become holes, a thin gap keeps the parts apart. Automatic: white on a dark background, black on a light one. For transparent picons (logos without a background of their own); it replaces the logo contrast."
+msgstr "Logo w jednym kolorze, jak białe zestawy piconów: białe części wewnątrz kolorowych części logo (biały tekst w czerwonej ramce) stają się otworami, cienka szczelina oddziela części. Automatycznie: białe na ciemnym tle, czarne na jasnym. Dla przezroczystych piconów (loga bez własnego tła); zastępuje kontrast logo."
+
 msgid "Also picons with a background of their own:"
 msgstr "Także picony z własnym tłem:"
 
@@ -1849,6 +1864,19 @@ msgstr "Najwyżej wierszy:"
 msgid "No background found: %s"
 msgstr "Nie znaleziono tła: %s"
 
+msgid "Choose the background"
+msgstr "Wybierz tło"
+
+#, python-format
+msgid "Group %(index)d: %(count)d picons"
+msgstr "Grupa %(index)d: %(count)d piconów"
+
+msgid "The picons of the set have different backgrounds. Choose the group whose background is to be taken: the picons beside are examples of the marked group."
+msgstr "Picony zestawu mają różne tła. Wybierz grupę, której tło ma zostać przejęte: picony obok to przykłady zaznaczonej grupy."
+
+msgid "the picons of the set have no common background"
+msgstr "picony zestawu nie mają wspólnego tła"
+
 #: ../plugin.py:6307
 msgid "Outline:"
 msgstr "Kontur:"
@@ -1894,10 +1922,26 @@ msgstr "Pikony tekstowe dla kanałów bez pikony (%d)"
 msgid "Text picons: %d"
 msgstr "Pikony tekstowe: %d"
 
+#, python-format
+msgid "Picons loaded: %d"
+msgstr "Pobrane picony: %d"
+
+#, python-format
+msgid "No picon in the set: %d"
+msgstr "Brak piconu w zestawie: %d"
+
+#, python-format
+msgid "Channels without picon: %d"
+msgstr "Kanały bez piconu: %d"
+
 #: ../plugin.py:5106
 #, python-format
 msgid "Text picons: %(done)d of %(total)d"
 msgstr "Pikony tekstowe: %(done)d z %(total)d"
+
+#, python-format
+msgid "about %s left"
+msgstr "pozostało ok. %s"
 
 #: ../plugin.py:6311
 msgid "Text size at most:"
