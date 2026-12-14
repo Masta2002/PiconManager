@@ -22,7 +22,7 @@ except ImportError:
 
 from .piconeffects import (
 	FINISHES, SHAPES, SHAPES_ROUND, TEXTURES, applyMask, background as effectBackground, darkenLight, frameLayer,
-	glowLayer, insideScale, neutralParts, relief, rgb, roundedRect, shadowLayer, shapeMask, vignette, vignetteFactor)
+	glowLayer, insideScale, monoLogo, neutralParts, relief, rgb, roundedRect, shadowLayer, shapeMask, vignette, vignetteFactor)
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 # the templates folder of the PiconManager repository: the backgrounds and glass effects of the PiconsUpdater and of
@@ -109,9 +109,10 @@ MIRROR_DEFAULT = ("2", "33")  # the mirror effect of version 2.7.4
 # background (piconeffects); vignette: the background darker to its edges; logofx: "" | "shadow" | "relief" |
 # "glow_RRGGBB"; mirrorall: the mirror effect also for picons with a background of their own; shape: "" (rounded with
 # corners) | one of SHAPES, its strength in corners (half the strength %: the radius of 2.7.5); shaperound: pointed
-# corners of the shape rounded; frame: "" | "<line|bevel>_<width %>_<RRGGBBAA>_<finish|flat>_<RRGGBB|auto>"
+# corners of the shape rounded; frame: "" | "<line|bevel>_<width %>_<RRGGBBAA>_<finish|flat>_<RRGGBB|auto>"; mono: the
+# logo in one colour, "" | RRGGBB | "auto" (white on a dark background, black on a light one; in the place of brighten)
 Style = namedtuple("Style", "background mirror reduce size corners padding offset glass nowhite brighten finish color2 texture vignette logofx "
-	"mirrorall shape shaperound frame", defaults=("", "", "", False, "", False, "", False, ""))
+	"mirrorall shape shaperound frame mono", defaults=("", "", "", False, "", False, "", False, "", ""))
 NO_STYLE = Style("", "", False, "", 0, "", 0, "", False, "")
 FRAME = re_compile(r"^(line|bevel)_(\d{1,2})_([0-9A-F]{8})_([a-z]+)_([0-9A-F]{6}|auto)$")
 HEX6 = re_compile(r"^[0-9A-F]{6}$")
@@ -162,9 +163,9 @@ def logoStyled(style):
 
 def logoOnlyParts(style):
 	"""True when the style has parts only transparent picons get: background (with mirrorall the picons with a
-	background of their own get it too), mirror without mirrorall, glass, logo effect."""
+	background of their own get it too), mirror without mirrorall, glass, logo effect, logo in one colour."""
 	mirrorAll = style.mirror and style.mirrorall
-	return bool((style.background and not mirrorAll) or (style.mirror and not mirrorAll) or (style.glass and style.glass != "none") or style.logofx)
+	return bool((style.background and not mirrorAll) or (style.mirror and not mirrorAll) or (style.glass and style.glass != "none") or style.logofx or style.mono)
 
 
 def shaped(style):
@@ -173,7 +174,7 @@ def shaped(style):
 
 
 def styleActive(style):
-	return bool(logoStyled(style) or style.reduce or style.size in SIZES or shaped(style) or style.nowhite or style.brighten)
+	return bool(logoStyled(style) or style.reduce or style.size in SIZES or shaped(style) or style.nowhite or style.brighten or style.mono)
 
 
 def _shapeTag(style):
@@ -196,7 +197,7 @@ def styleTag(style):
 		f"finish_{style.finish}" if style.finish else "", f"color2_{style.color2}" if style.color2 else "",
 		f"texture_{style.texture}" if style.texture else "", "vignette" if style.vignette else "",
 		f"fx_{style.logofx}" if style.logofx else "", "mirrorall" if style.mirrorall and style.mirror else "",
-		f"frame_{style.frame}" if style.frame else ""]
+		f"frame_{style.frame}" if style.frame else "", f"mono_{style.mono}" if style.mono else ""]
 	parts = [x for x in parts if x]
 	return "#" + ",".join(parts) if parts else ""
 
@@ -248,6 +249,8 @@ def parseStyleTag(url):
 			values[part] = True
 		elif part in ("fx_shadow", "fx_relief") or (part.startswith("fx_glow_") and HEX6.match(part[8:])):
 			values["logofx"] = part[3:]
+		elif part == "mono_auto" or (part.startswith("mono_") and HEX6.match(part[5:])):
+			values["mono"] = part[5:]
 		elif part.startswith("frame_") and FRAME.match(part[6:]):
 			values["frame"] = part[6:]
 		elif part.startswith("pad_") and _number(part[4:], 0, 40) is not None:
@@ -389,6 +392,11 @@ def removeWhite(image):
 	result = image.copy()
 	result.putalpha(ImageChops.subtract(a, ImageChops.lighter(area, fringe)))
 	return result, True
+
+
+def monoColor(mono, dark):
+	"""The colour (RRGGBB) of a logo in one colour: of the style, "auto": white on a dark background, else black."""
+	return mono if mono != "auto" else ("FFFFFF" if dark else "000000")
 
 
 def isDark(canvas):
@@ -553,7 +561,10 @@ def styleImage(logo, style, fetch, transparent=None):
 	factor *= logoRoom(style, width, height)
 	logo = autocrop(logo)
 	contrast = ""
-	if style.brighten and not own:
+	if style.mono and not own:  # in the place of the contrast
+		logo = monoLogo(logo, monoColor(style.mono, isDark(canvas)))
+		contrast = "mono"
+	elif style.brighten and not own:
 		dark = isDark(canvas)
 		if style.brighten in ("light", "auto") and dark:
 			logo, changed = brightenDark(logo)
@@ -627,7 +638,7 @@ def applyStyle(path, style, fetch, transparent=None):
 	times = stat(path)
 	done = []
 	changed = False
-	if Image is not None and (logoStyled(style) or style.size in SIZES or shaped(style) or style.nowhite or style.brighten):
+	if Image is not None and (logoStyled(style) or style.size in SIZES or shaped(style) or style.nowhite or style.brighten or style.mono):
 		try:
 			image = Image.open(path).convert("RGBA")
 			if transparent is None:
@@ -640,7 +651,9 @@ def applyStyle(path, style, fetch, transparent=None):
 			image, sizeNote = resizeImage(image, style.size)
 			styled, styleNote = styleImage(image, style, fetch, transparent)
 			result = image if styled is None else styled
-			if style.brighten in ("light", "auto") and styled is None and transparent and not logoStyled(style):  # on the dark skin
+			if style.mono and styled is None and transparent and not logoStyled(style):  # on the dark skin
+				result, styleNote = monoLogo(result, monoColor(style.mono, True)), "mono"
+			elif style.brighten in ("light", "auto") and styled is None and transparent and not logoStyled(style):  # on the dark skin
 				result, brightened = brightenDark(result)
 				styleNote = "brightened" if brightened else styleNote
 			cornersNote = ""

@@ -5,6 +5,50 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.9 - 2026-12-14
+
+- Download-Fenster: die Text-Picons für die Sender ohne Picon nach einem Download zeigen ihren Fortschritt und etwa
+  die restliche Zeit (das Fenster stand solange auf 100 %); ROT bricht sie ab (das Fenster ging zu, die Text-Picons
+  liefen weiter).
+- Download-Fenster: die zweite Zeile eines langen Set-Namens war abgeschnitten.
+- Download-Fenster: etwa die restliche Zeit eines Downloads auf dem Balken (Sets mit Dateiliste; es zählen nur die
+  Picons, die wirklich geladen werden, nicht die im Set fehlenden oder unveränderten).
+- Download: die Aufträge werden in einem Thread zusammengestellt (Tausende IPTV-Sender machten die GUI sekundenlang
+  beschäftigt).
+- Download-Ergebnis: was die Sender bekommen haben - Picons geladen (unverändert, Symlinks), kein Picon im Set,
+  Text-Picons erstellt und die Sender, die noch gar kein Picon haben (vorher "Erfolgreich" / "Fehler"; die Fehler waren
+  die Sender, für die das Set kein Picon hat).
+- IPTV-Sender, neue Einstellung "IPTV-Sender: Logo ohne Land und Zusätze suchen" (aus als Vorgabe): für einen Sender,
+  für den das Set kein Logo hat, wird noch einmal ohne das Land vorne und Zusätze wie HD, FHD, RAW, HEVC gesucht
+  ("DE | Sky Sport 2 FHD RAW" findet "Sky Sport 2"). Für die Logo-Sets, die SNP-Sets, die VTi-"by Name"-Sets und den
+  Import von Picons aus einem Archiv; die Service-Referenz-Sets haben keine Namen.
+- Import von Picons aus einem Archiv (zip, rar, 7z, tar): auch die anderen Schreibweisen eines Sendernamens ("hd", Land,
+  Region, Zahlen als Ziffern); eine Picon-Datei, die sich mehrere Sender teilen, bekommt das Picon des DVB-Senders.
+- IPTV-Einträge eines einzelnen Events (Spiel mit Datum oder Uhrzeit) bekommen kein Text-Picon.
+- Logo-Sets (PiconBrowser ...) probieren auch die anderen Schreibweisen eines Sendernamens wie die SNP-Sets ("hd",
+  Land, Region, Zahlen als Ziffern).
+- Ein Download pro Picon-Datei: IPTV-Bouquets nutzen die Sat-Referenz eines Senders unter anderem Namen, beide luden ein
+  anderes Logo in dieselbe Datei (das letzte gewann). Der Sender mit Logo kommt zuerst, ein DVB-Sender vor IPTV; ein
+  IPTV-Sender ohne Logo, dessen Datei ein anderer Sender bekommt, gilt nicht mehr als "nicht gefunden".
+- Download: keine Log-Zeile mehr für jeden Sender ohne Picon (die Liste folgt am Ende); Tausende davon (IPTV) machten
+  die GUI kurz beschäftigt.
+- Picon-Stil, Hintergrund aus den Picons eines Ordners: ein Set mit verschiedenen Hintergründen (z. B. Sky Go blau
+  und weiß) ergab eine Mischung (ab drei: ein weißer Hintergrund, größtenteils von außen aufgefüllt). Die Picons werden
+  jetzt nach den Farben an ihrem Rand in Gruppen sortiert; bei mehreren Gruppen wird die Gruppe in einer Liste mit
+  Beispiel-Picons gewählt (Dateiname mit der Gruppennummer). Logos bis an den Rand bleiben in ihrer Gruppe; ein Set
+  mit einem Hintergrund je Sender bekommt "kein gemeinsamer Hintergrund".
+- Picon-Stil, neue Einstellung "Logo in einer Farbe" (weiß, schwarz, eine Farbe oder automatisch: weiß auf dunklem
+  Hintergrund, schwarz auf hellem), wie die weißen Picon-Sets: weiße Teile innerhalb der farbigen Teile eines Logos
+  (weiße Schrift in einem roten Kasten) werden zu Löchern, eine dünne Fuge hält die Teile auseinander. Für transparente
+  Picons; ersetzt den Logo-Kontrast.
+- Picon-Stil: schnelles Durchschalten einer Option erzeugt nicht mehr pro Schritt eine Vorschau (die letzte kam erst
+  nach allen anderen, mit Relief und Glas eine Minute und mehr); die Listen von "Picon wählen" und der
+  Hintergrund-Gruppen hatten in manchen Skins eine winzige Schrift.
+- Bouquet-Picon-Editor, Text-Picon eines Senders: der mit BLAU gewählte Stil bleibt für die nächsten Text-Picons,
+  solange der Editor offen ist (jedes begann wieder mit dem Stil der Einstellungen).
+- Text-Picons haben das Dateidatum 1.1.2000 (die Zeit 0 zeigte im Windows-Dateimanager kein Datum); ein Download
+  ersetzt sie weiterhin, wenn das Set ein Picon für den Sender hat.
+
 ## 2.7.8 - 2026-12-12
 
 - Text-Picons: der Sendername als Picon, für Sender, für die keine Quelle ein Logo hat (Feeds, kleine Regionalsender,

@@ -553,3 +553,86 @@ def darkenLight(logo):
 		return logo, False
 	value = low.point(lambda v: max(20, min(60, int(20 + (255 - v) * 40 / 85))))  # lighter: darker
 	return Image.composite(Image.merge("RGBA", (value, value, value, a)), logo, light), True
+
+
+MONO_WHITE = 200  # neutral parts at least this light (in all channels) are the white of a logo
+MONO_NEUTRAL = 40  # most difference of the channels of a neutral pixel
+MONO_EDGE = 60  # colour step inside a logo that gets a seam
+MONO_SHAPE = 60  # height of the mask the shape of the coloured parts is worked out on
+
+
+def _hull(mask):
+	"""The points of the convex hull of the set pixels of mask (the ends of its rows, monotone chain)."""
+	data = mask.load()
+	box = mask.getbbox()
+	points = []
+	for y in range(box[1], box[3]):
+		row = [x for x in range(box[0], box[2]) if data[x, y]]
+		if row:
+			points += [(row[0], y), (row[-1], y)]
+	points = sorted(set(points))
+	if len(points) < 3:
+		return points * 2
+
+	def cross(o, a, b):
+		return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+	lower, upper = [], []
+	for point in points:
+		while len(lower) >= 2 and cross(lower[-2], lower[-1], point) <= 0:
+			lower.pop()
+		lower.append(point)
+	for point in reversed(points):
+		while len(upper) >= 2 and cross(upper[-2], upper[-1], point) <= 0:
+			upper.pop()
+		upper.append(point)
+	return lower[:-1] + upper[:-1]
+
+
+def monoLogo(logo, color):
+	"""The logo in one colour (RRGGBB): white parts inside the shape of its coloured parts (white text in a red box)
+	become holes, a colour step inside the logo a thin transparent seam (the parts stay apart), the rest gets the
+	colour. White parts outside of the coloured ones (text beside the logo) stay and get the colour too."""
+	width, height = logo.size
+	r, g, b, a = logo.split()
+	opaque = a.point(lambda v: 255 if v > 128 else 0)
+	high = ImageChops.lighter(ImageChops.lighter(r, g), b)
+	low = ImageChops.darker(ImageChops.darker(r, g), b)
+	neutral = ImageChops.subtract(high, low).point(lambda v: 255 if v < MONO_NEUTRAL else 0)
+	white = ImageChops.multiply(ImageChops.multiply(low.point(lambda v: 255 if v > MONO_WHITE else 0), neutral), opaque)
+	# the shape of the coloured parts: every part (touching ones joined) as its convex hull, worked out on the mask
+	# made small (MONO_SHAPE pixels high: the flood fill of Pillow is Python, a receiver took a second for 400x240)
+	coloured = ImageChops.subtract(opaque, white)
+	scale = max(1.0, min(width, height) / MONO_SHAPE)
+	small = (max(1, round(width / scale)), max(1, round(height / scale)))
+	work = coloured.resize(small, BILINEAR).point(lambda v: 255 if v >= 128 else 0)
+	work = work.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+	shape = Image.new("L", small, 0)
+	draw = ImageDraw.Draw(shape)
+	data = work.load()
+	least = max(3, round(30 / scale ** 2))  # smaller parts (specks) give no shape
+	for y in range(small[1]):
+		for x in range(small[0]):
+			if data[x, y] == 255:
+				ImageDraw.floodfill(work, (x, y), 100)
+				part = work.point(lambda v: 255 if v == 100 else 0)
+				box = part.getbbox()
+				if box and (box[2] - box[0]) * (box[3] - box[1]) >= least:
+					draw.polygon(_hull(part), fill=255)
+				work.paste(50, mask=part)
+	shape = shape.resize(logo.size, BILINEAR).point(lambda v: 255 if v >= 128 else 0)
+	holes = ImageChops.multiply(white, shape)
+	# seams: the colour steps inside the logo (not at its outer edge), a pixel wide per 90 pixels of picon
+	edges = None
+	blur = max(0.5, min(width, height) / 160)
+	soft = ImageFilter.GaussianBlur(blur)  # shading and gloss of a logo give no seams
+	for band in (r, g, b):
+		edge = band.filter(soft).filter(ImageFilter.FIND_EDGES)
+		edges = edge if edges is None else ImageChops.lighter(edges, edge)
+	seams = ImageChops.multiply(edges.point(lambda v: 255 if v > MONO_EDGE else 0), opaque.filter(ImageFilter.MinFilter(2 * round(2 * blur) + 1)))
+	seam = max(1, round(min(width, height) / 90))
+	if seam > 1:
+		seams = seams.filter(ImageFilter.MaxFilter(2 * (seam // 2) + 1))
+	cut = ImageChops.lighter(holes, ImageChops.multiply(seams, ImageChops.invert(holes.filter(ImageFilter.MaxFilter(3)))))
+	alpha = ImageChops.multiply(a, ImageChops.invert(cut.filter(ImageFilter.GaussianBlur(0.6))))
+	return Image.merge("RGBA", (*(Image.new("L", logo.size, c) for c in rgb(color)), alpha))
