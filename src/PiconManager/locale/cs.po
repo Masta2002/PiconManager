@@ -17,6 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Asi %(count)d souborů picon, image povoluje ve flash %(max)d."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Asi %(size)s, image povoluje ve flash %(max)s."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr "Volné místo: chyba - {error}"
 msgid "Invalid path!"
 msgstr "Neplatná cesta!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Ve flash by zůstalo volných méně než %s."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Načítání, čekejte prosím..."
@@ -167,6 +179,9 @@ msgstr "Žádné picony ke smazání"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Žádné výsledky, změňte prosím nastavení filtru..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Ve flash není dost volných záznamů souborů (inodů)."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -242,6 +257,9 @@ msgstr "Načítání kanálů..."
 msgid "Reading Picons..."
 msgstr "Načítání piconů..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Doporučeno: složka picon na HDD nebo USB disku (ČERVENÁ / ŽLUTÁ)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Zapamatovat trvale?"
@@ -292,6 +310,17 @@ msgstr "Neplatný název složky!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Ne"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Přesto uložit picony do flash?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Složka picon %s ještě neexistuje.\nVytvořit ji?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Složka picon %s je v interní flash přijímače."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

@@ -17,6 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr ""
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr ""
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr ""
 msgid "Invalid path!"
 msgstr ""
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr ""
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr ""
@@ -166,6 +178,9 @@ msgstr ""
 
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
+msgstr ""
+
+msgid "Not enough free file entries (inodes) in the flash."
 msgstr ""
 
 #: ../plugin.py:1584
@@ -242,6 +257,9 @@ msgstr ""
 msgid "Reading Picons..."
 msgstr ""
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr ""
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr ""
@@ -291,6 +309,17 @@ msgstr ""
 
 #: ../plugin.py:97
 msgid "No"
+msgstr ""
+
+msgid "Save the picons in the flash anyway?"
+msgstr ""
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr ""
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
 msgstr ""
 
 #: ../plugin.py:97

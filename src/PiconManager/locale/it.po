@@ -21,6 +21,14 @@ msgstr ""
 "X-Poedit-Basepath: ../src\n"
 "X-Poedit-SearchPath-0: plugin.py\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Circa %(count)d file picon, l'immagine ne consente %(max)d nella flash."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Circa %(size)s, l'immagine consente %(max)s nella flash."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -128,6 +136,10 @@ msgstr "Spazio libero: errore - {error}"
 msgid "Invalid path!"
 msgstr "Percorso non valido!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Nella flash resterebbero liberi meno di %s."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Caricamento, attendere prego..."
@@ -171,6 +183,9 @@ msgstr "Nessun Picon da eliminare"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Nessun risultato di ricerca, cambia le opzioni del filtro..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Non ci sono abbastanza voci di file libere (inode) nella flash."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -246,6 +261,9 @@ msgstr "Lettura dei canali..."
 msgid "Reading Picons..."
 msgstr "Lettura dei Picon..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Consigliato: una cartella picon su HDD o chiavetta USB (ROSSO / GIALLO)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Ricordare per sempre?"
@@ -296,6 +314,17 @@ msgstr "Nome cartella non valido!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "No"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Salvare comunque i picon nella flash?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "La cartella picon %s non esiste ancora.\nCrearla?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "La cartella picon %s si trova nella flash interna del ricevitore."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

@@ -1390,6 +1390,26 @@ def imagePiconPaths():
 	return paths
 
 
+def drivePresent(path):
+	"""False if the folder is on a drive (/media/xxx) that is not mounted."""
+	parts = path.split("/")
+	if len(parts) > 2 and parts[1] == "media":
+		return ismount("/".join(parts[:3]))
+	return True
+
+
+def drivePiconPaths():
+	"""The picon folders RED steps through: those of the image and PICON_PATHS, only on mounted drives and only
+	folders that exist or can be made in a folder that exists (/media/hdd/picon yes, /media/hdd/XPicons/picon only
+	with /media/hdd/XPicons); the download makes a folder that does not exist yet."""
+	paths = []
+	for path in imagePiconPaths() + list(PICON_PATHS):
+		path = path.rstrip("/")
+		if path and path not in paths and drivePresent(path) and (isdir(path) or isdir(dirname(path))):
+			paths.append(path)
+	return paths
+
+
 def readMarker(folder):
 	"""The set marker of a picon folder: {"url": set url with the style, "loaded": date of the download, "mode", "list",
 	"id", "size", "name"}; {} without a marker (older versions wrote only the url: "loaded" is the date of the file)."""
@@ -1446,25 +1466,120 @@ def newSetEntry(setUrl, mode, listUrl, setId, setSize, setName, bouquets):
 
 def freeBytes(path):
 	"""The free space of the drive of path (a folder not created yet: of the drive it will be on), None on errors."""
-	while not exists(path):
-		parent = dirname(path)
-		if parent == path:
-			break
-		path = parent
 	try:
-		fs = statvfs(path)
+		fs = statvfs(existingFolder(path))
 		return fs.f_frsize * fs.f_bavail
 	except OSError:
 		return None
 
 
-def neededBytes(jobs, setSize, style):
-	"""About the space the new picons of a download need (a replaced picon needs about the space it frees):
-	the pixels of the picon size, compressed to ~0.6 bytes a pixel (~0.25 with fewer colors), 1 MB to spare."""
+def piconBytes(setSize, style):
+	"""About the size of one picon: the pixels of the picon size, compressed to ~0.6 bytes a pixel (~0.25 with fewer
+	colors)."""
 	width, height = pixelSize(style.size) or pixelSize(setSize) or (220, 132)
-	perPicon = width * height * (0.25 if style.reduce else 0.6)
+	return width * height * (0.25 if style.reduce else 0.6)
+
+
+def neededBytes(jobs, setSize, style):
+	"""About the space the new picons of a download need (a replaced picon needs about the space it frees), 1 MB to
+	spare."""
 	new = sum(1 for job in jobs if job[0] and not exists(job[0][0][1]))
-	return int(new * perPicon) + 1024 ** 2
+	return int(new * piconBytes(setSize, style)) + 1024 ** 2
+
+
+# openATV's opkg picon guard (oe-alliance-core 0009-protect-picon-storage.patch) refuses picon packages into the
+# internal flash above these limits; PiconManager warns with the same limits and the user may save there anyway
+FLASH_MAX_FILES = 8000
+FLASH_MAX_BYTES = 10 * 1024 ** 2
+FLASH_RESERVE = 32 * 1024 ** 2  # free space that stays in the flash
+FLASH_INODE_RESERVE = 2048  # free file entries that stay in the flash (at least, or a tenth of all)
+NO_FLASH_TYPES = ("nfs", "nfs4", "cifs", "smb3", "smbfs", "fuse.sshfs", "tmpfs", "ramfs")  # network shares, RAM
+
+
+def existingFolder(path):
+	"""The folder itself or, not created yet, the folder it will be created in."""
+	while not exists(path):
+		parent = dirname(path)
+		if parent == path:
+			break
+		path = parent
+	return path
+
+
+def diskDevice(device):
+	"""True if the block device is a USB, SATA/IDE or NVMe drive or an SD card (as picon_disk() of the opkg guard);
+	the internal flash (ubifs, eMMC) and devices without a block device are not."""
+	from os import major, minor  # not on Windows (PC tests of the module)
+	path = f"/sys/dev/block/{major(device)}:{minor(device)}"
+	if not exists(path):
+		return False
+	path = realpath(path)
+	while path.startswith("/sys/devices/"):
+		with suppress(OSError):
+			subsystem = basename(readlink(join(path, "subsystem")))
+			if subsystem == "mmc":
+				try:
+					with open(join(path, "type")) as f:
+						return f.read().strip() in ("SD", "SDcombo")
+				except OSError:
+					return False
+			if subsystem in ("usb", "ata_port", "ide", "nvme"):
+				return True
+		if isdir(join(path, "ata_port")):  # libata: ata_port below ataN, not as an ancestor
+			return True
+		path = dirname(path)
+	return False
+
+
+def mountType(path):
+	"""The file system type of the mount that holds path ("" unknown)."""
+	path = realpath(path)
+	best = ("", "")
+	with suppress(OSError):
+		with open("/proc/mounts") as f:
+			for line in f:
+				parts = line.split()
+				if len(parts) < 3:
+					continue
+				point = parts[1].replace("\\040", " ")
+				if (path == point or path.startswith(point.rstrip("/") + "/")) and len(point) > len(best[0]):
+					best = (point, parts[2])
+	return best[1]
+
+
+def onFlash(path):
+	"""True if the folder (not created yet: the folder it will be created in) is in the internal flash of the
+	receiver: not on a drive or SD card, not a network share or in RAM."""
+	path = existingFolder(path)
+	try:
+		device = stat(path).st_dev
+	except OSError:
+		return False
+	return not diskDevice(device) and mountType(path) not in NO_FLASH_TYPES
+
+
+def flashWarning(path, files, totalBytes, newBytes):
+	"""The question for a download of files picons (totalBytes, newBytes of them new) into the internal flash when
+	it goes beyond the limits of openATV's opkg picon guard, "" when the folder is not in the flash or it does not."""
+	if not onFlash(path):
+		return ""
+	reasons = []
+	if files > FLASH_MAX_FILES:
+		reasons.append(_("About %(count)d picon files, the image allows %(max)d in the flash.") % {"count": files, "max": FLASH_MAX_FILES})
+	if totalBytes > FLASH_MAX_BYTES:
+		reasons.append(_("About %(size)s, the image allows %(max)s in the flash.") % {"size": formatBytes(totalBytes), "max": formatBytes(FLASH_MAX_BYTES)})
+	free = freeBytes(path)
+	if free is not None and free - newBytes < FLASH_RESERVE:
+		reasons.append(_("Less than %s would stay free in the flash.") % formatBytes(FLASH_RESERVE))
+	with suppress(OSError):
+		fs = statvfs(existingFolder(path))
+		if fs.f_files and fs.f_favail < files + max(FLASH_INODE_RESERVE, fs.f_files // 10):
+			reasons.append(_("Not enough free file entries (inodes) in the flash."))
+	if not reasons:
+		return ""
+	log(f"flash warning for {path}: {files} files, {formatBytes(totalBytes)}, {newBytes} bytes new: {len(reasons)} limits")
+	return (_("The picon folder %s is in the internal flash of the receiver.") % path + "\n" + "\n".join(reasons) + "\n\n"
+		+ _("Recommended: a picon folder on a HDD or USB stick (RED / YELLOW).") + "\n" + _("Save the picons in the flash anyway?"))
 
 
 def formatBytes(value):
@@ -3134,16 +3249,13 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 	def changeDrive(self):
 		if self.downloading:
 			return
-		paths = imagePiconPaths()
-		paths += [x for x in PICON_PATHS if x not in paths]
+		paths = drivePiconPaths()
+		if not paths:
+			self.keyYellow()
+			return
 		current = self.picondir.rstrip("/")
-		if current in paths:
-			idx = paths.index(current) + 1
-			if idx >= len(paths):  # after the last drive: let the user choose a folder
-				self.keyYellow()
-				return
-		else:
-			idx = 0
+		# after the last folder RED starts again with the first one (a folder not in the list: the first one)
+		idx = (paths.index(current) + 1) % len(paths) if current in paths else 0
 		self.picondir = paths[idx]
 		self.piconfolder = join(self.picondir, "")
 		self["piconpath2"].setText(self.piconfolder)
@@ -3153,10 +3265,7 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 
 	def drivePresent(self):
 		"""False if the picon folder is on a drive (/media/xxx) that is not mounted."""
-		parts = self.picondir.split("/")
-		if len(parts) > 2 and parts[1] == "media":
-			return ismount("/".join(parts[:3]))
-		return True
+		return drivePresent(self.picondir)
 
 	def downloadPicons(self, result=None):
 		if self.keyLocked or self.downloading:
@@ -3185,6 +3294,24 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 			txt = f"{self.picondir}\n{_('is not installed.')}"
 			self.session.open(MessageBox, txt, MessageBox.TYPE_INFO, timeout=3)
 			return
+		self.prepareDownload(textSet, current_item)
+
+	def prepareDownload(self, textSet, current_item, folderOk=False, flashOk=False):
+		"""The questions before a download: a picon folder that does not exist yet is created, a set of text picons
+		beyond the flash limits goes into the flash (a set download asks in jobsBuilt(), with the picons it loads)."""
+		if self.closed or self.keyLocked or self.downloading:
+			return
+		if not folderOk and not isdir(self.picondir):
+			self.session.openWithCallback(lambda create: create and self.prepareDownload(textSet, current_item, True, flashOk), MessageBox,
+				_("The picon folder %s does not exist yet.\nCreate it?") % self.picondir, MessageBox.TYPE_YESNO)
+			return
+		if textSet and not flashOk:
+			total = int(self.countchlist * piconBytes("", currentStyle()))
+			question = flashWarning(self.picondir, self.countchlist, total, total + 1024 ** 2)
+			if question:
+				self.session.openWithCallback(lambda save: save and self.prepareDownload(textSet, current_item, True, True), MessageBox,
+					question, MessageBox.TYPE_YESNO, default=False)
+				return
 
 		try:
 			makedirs(self.picondir, exist_ok=True)
@@ -3268,17 +3395,21 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 
 		needed = neededBytes(jobs, current_item[0][3][1], self.style)
 		free = freeBytes(self.picondir)
+		question = ""
 		if free is not None and free < needed:
 			log(f"not enough space: {formatBytes(free)} free, about {formatBytes(needed)} needed")
-
+			question = _("Only %s free in the picon folder, the picons need about %s.\nDownload anyway?") % (formatBytes(free), formatBytes(needed))
+		elif not self.conditional:  # an update of the set the folder holds: the user chose the flash before
+			total = int(len(jobs) * piconBytes(current_item[0][3][1], self.style))
+			question = flashWarning(self.picondir, len(jobs) + linkedCount, total, needed)
+		if question:
 			def answer(start):
 				if start and not self.closed:
 					self.runDownloads(jobs, current_item)
 				else:
 					self.cancelled = True
 					self.downloadFinished(None)
-			self.session.openWithCallback(answer, MessageBox, _("Only %s free in the picon folder, the picons need about %s.\nDownload anyway?")
-				% (formatBytes(free), formatBytes(needed)), MessageBox.TYPE_YESNO, default=False)
+			self.session.openWithCallback(answer, MessageBox, question, MessageBox.TYPE_YESNO, default=False)
 			return
 		self.runDownloads(jobs, current_item)
 

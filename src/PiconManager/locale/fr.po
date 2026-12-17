@@ -18,6 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Environ %(count)d fichiers de picons, l'image en permet %(max)d dans la flash."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Environ %(size)s, l'image en permet %(max)s dans la flash."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -125,6 +133,10 @@ msgstr "Espace libre : erreur - {error}"
 msgid "Invalid path!"
 msgstr "Chemin invalide !"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Il resterait moins de %s de libre dans la flash."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Chargement, veuillez patienter..."
@@ -168,6 +180,9 @@ msgstr "Aucun picon à supprimer"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Aucun résultat, veuillez modifier les filtres..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Pas assez d'entrées de fichier libres (inodes) dans la flash."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -243,6 +258,9 @@ msgstr "Lecture des chaînes..."
 msgid "Reading Picons..."
 msgstr "Lecture des picons..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Recommandé : un dossier de picons sur un disque dur ou une clé USB (ROUGE / JAUNE)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Mémoriser durablement ?"
@@ -293,6 +311,17 @@ msgstr "Nom de dossier invalide !"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Non"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Enregistrer quand même les picons dans la flash ?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Le dossier de picons %s n'existe pas encore.\nLe créer ?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Le dossier de picons %s se trouve dans la flash interne du récepteur."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

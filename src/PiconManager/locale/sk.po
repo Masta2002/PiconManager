@@ -17,6 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Asi %(count)d súborov picon, image povoľuje vo flash %(max)d."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Asi %(size)s, image povoľuje vo flash %(max)s."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr "Voľné miesto: chyba - {error}"
 msgid "Invalid path!"
 msgstr "Neplatná cesta!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Vo flash by zostalo voľných menej ako %s."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Načítava sa, čakajte prosím..."
@@ -167,6 +179,9 @@ msgstr "Žiadne picony na zmazanie"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Žiadne výsledky, zmeňte prosím filtre..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Vo flash nie je dosť voľných záznamov súborov (inódov)."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -242,6 +257,9 @@ msgstr "Načítavajú sa kanály..."
 msgid "Reading Picons..."
 msgstr "Načítavajú sa picony..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Odporúčané: priečinok picon na HDD alebo USB kľúči (ČERVENÁ / ŽLTÁ)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Zapamätať natrvalo?"
@@ -292,6 +310,17 @@ msgstr "Neplatný názov priečinka!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Nie"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Napriek tomu uložiť picony do flash?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Priečinok picon %s ešte neexistuje.\nVytvoriť ho?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Priečinok picon %s je v internej flash prijímača."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"
