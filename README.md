@@ -41,7 +41,7 @@ Open *PiconManager* in the plugin browser. Select a set in the list and press GR
 |---|---|
 | OK | Show another preview picon of the set |
 | GREEN | Download the picons of the selected set |
-| RED | Next picon folder (the picon paths of the image, then the usual drives) |
+| RED | Next picon folder (the picon paths of the image, then the usual drives; only mounted drives, after the last folder the first one again) |
 | YELLOW | Select or create the picon folder |
 | BLUE | More: bouquet picon editor, remove unused picons, picon style, bouquets, name format, back up, load / restore, update the picon folders |
 | MENU | Settings (filters, download, remover, log) |

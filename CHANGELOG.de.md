@@ -5,6 +5,20 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.10 - 2026-12-17
+
+- ROT "Laufwerk auswählen" bietet nur noch Picon-Ordner auf eingehängten Laufwerken an, die es gibt oder die sich in
+  einem vorhandenen Ordner anlegen lassen (ohne USB-Stick ging es auf /media/usb/picon, der Download brach dann mit
+  "ist nicht installiert" ab); nach dem letzten Ordner geht es wieder mit dem ersten weiter, ein Ordner, der nicht in
+  der Liste ist (z. B. auf einem abgezogenen Laufwerk), wechselt zum ersten.
+- Download (GRÜN): einen Picon-Ordner, den es noch nicht gibt, legt er erst nach einer Rückfrage an.
+- Download (GRÜN): Warnung, wenn der Picon-Ordner im internen Flash liegt und der Download die Grenzen überschreitet,
+  mit denen openATV Picon-Pakete (opkg) vom Flash fernhält: mehr als 8000 Dateien, mehr als 10 MB, weniger als 32 MB
+  blieben frei oder zu wenige freie Dateieinträge (Inodes). Empfohlen wird ein Ordner auf HDD oder USB-Stick, auf
+  Wunsch werden die Picons trotzdem im Flash gespeichert. Als Flash zählt wie bei opkg alles, was kein USB-, SATA-
+  oder NVMe-Laufwerk und keine SD-Karte ist (Netzwerkfreigaben und RAM nicht); ein Update des Sets, das der Ordner
+  schon hat, fragt nicht noch einmal.
+
 ## 2.7.9 - 2026-12-14
 
 - Download-Fenster: die Text-Picons für die Sender ohne Picon nach einem Download zeigen ihren Fortschritt und etwa

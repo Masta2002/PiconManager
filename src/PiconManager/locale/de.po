@@ -19,6 +19,14 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Etwa %(count)d Picon-Dateien, das Image erlaubt im Flash %(max)d."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Etwa %(size)s, das Image erlaubt im Flash %(max)s."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -126,6 +134,10 @@ msgstr "Freier Speicher: Fehler - {error}"
 msgid "Invalid path!"
 msgstr "Ungültiger Pfad!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Im Flash blieben weniger als %s frei."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Lade, bitte warten ..."
@@ -169,6 +181,9 @@ msgstr "Keine Picons zu löschen"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Keine Suchergebnisse , ändere bitte die Filteroptionen..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Zu wenige freie Dateieinträge (Inodes) im Flash."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -244,6 +259,9 @@ msgstr "Lese Kanäle..."
 msgid "Reading Picons..."
 msgstr "Lese Picons..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Empfohlen: ein Picon-Ordner auf HDD oder USB-Stick (ROT / GELB)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Dauerhaft merken?"
@@ -294,6 +312,17 @@ msgstr "Ungültiger Ordnername!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Nein"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Die Picons trotzdem im Flash speichern?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Der Picon-Ordner %s existiert noch nicht.\nAnlegen?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Der Picon-Ordner %s liegt im internen Flash des Receivers."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

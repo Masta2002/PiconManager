@@ -5,6 +5,19 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.7.10 - 2026-12-17
+
+- RED "Select drive" offers only picon folders on mounted drives that exist or can be made in a folder that exists
+  (it went to /media/usb/picon without a USB stick, the download then stopped with "is not installed"); after the
+  last folder it starts again with the first one, a folder not in the list (e.g. on a removed drive) goes to the
+  first one.
+- Download (GREEN): a picon folder that does not exist yet is created only after a question.
+- Download (GREEN): a warning when the picon folder is in the internal flash and the download goes beyond the limits
+  openATV keeps picon packages (opkg) out of the flash with: more than 8000 files, more than 10 MB, less than 32 MB
+  would stay free or too few free file entries (inodes). A folder on a HDD or USB stick is recommended, the picons are
+  saved in the flash anyway if the user wants. As with opkg the flash is everything that is no USB, SATA or NVMe
+  drive and no SD card (network shares and RAM not); an update of the set the folder holds does not ask again.
+
 ## 2.7.9 - 2026-12-14
 
 - Download window: the text picons for the channels without picon after a download show their progress and about

@@ -17,6 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Yaklaşık %(count)d picon dosyası, imaj flash'ta %(max)d dosyaya izin veriyor."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Yaklaşık %(size)s, imaj flash'ta %(max)s izin veriyor."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr "Boş alan: hata - {error}"
 msgid "Invalid path!"
 msgstr "Geçersiz yol!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Flash'ta %s'den az boş alan kalırdı."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Yükleniyor, lütfen bekleyin..."
@@ -167,6 +179,9 @@ msgstr "Silinecek picon yok"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Arama sonucu yok, lütfen filtre seçeneklerini değiştirin..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Flash'ta yeterli boş dosya girdisi (inode) yok."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -242,6 +257,9 @@ msgstr "Kanallar okunuyor..."
 msgid "Reading Picons..."
 msgstr "Picon'lar okunuyor..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Önerilen: HDD veya USB bellekte bir picon klasörü (KIRMIZI / SARI)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Kalıcı olarak hatırlansın mı?"
@@ -292,6 +310,17 @@ msgstr "Geçersiz klasör adı!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Hayır"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Piconlar yine de flash'a kaydedilsin mi?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Picon klasörü %s henüz yok.\nOluşturulsun mu?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Picon klasörü %s alıcının dahili flash belleğinde."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

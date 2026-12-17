@@ -18,6 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Ongeveer %(count)d picon-bestanden, het image staat er %(max)d toe in het flash."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Ongeveer %(size)s, het image staat %(max)s toe in het flash."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -125,6 +133,10 @@ msgstr "Vrije ruimte: fout - {error}"
 msgid "Invalid path!"
 msgstr "Ongeldig pad!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Er zou minder dan %s vrij blijven in het flash."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Laden, even geduld..."
@@ -168,6 +180,9 @@ msgstr "Geen picons om te verwijderen"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Geen zoekresultaten, wijzig a.u.b. de filteropties..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Niet genoeg vrije bestandsingangen (inodes) in het flash."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -243,6 +258,9 @@ msgstr "Zenders lezen..."
 msgid "Reading Picons..."
 msgstr "Picons lezen..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Aanbevolen: een picon-map op een HDD of USB-stick (ROOD / GEEL)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Blijvend onthouden?"
@@ -293,6 +311,17 @@ msgstr "Ongeldige mapnaam!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Nee"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "De picons toch in het flash opslaan?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "De picon-map %s bestaat nog niet.\nAanmaken?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "De picon-map %s staat in het interne flash van de ontvanger."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

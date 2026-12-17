@@ -15,6 +15,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Около %(count)d файлов пиконов, образ допускает во флеше %(max)d."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Около %(size)s, образ допускает во флеше %(max)s."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -122,6 +130,10 @@ msgstr "Свободно: ошибка - {error}"
 msgid "Invalid path!"
 msgstr "Неверный путь!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Во флеше осталось бы свободно меньше %s."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Загрузка, подождите..."
@@ -165,6 +177,9 @@ msgstr "Нет пиконов для удаления"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Ничего не найдено, измените параметры фильтра..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Во флеше недостаточно свободных файловых записей (inode)."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -240,6 +255,9 @@ msgstr "Чтение каналов..."
 msgid "Reading Picons..."
 msgstr "Чтение пиконов..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Рекомендуется: папка пиконов на HDD или USB-флешке (КРАСНАЯ / ЖЁЛТАЯ)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Запомнить навсегда?"
@@ -290,6 +308,17 @@ msgstr "Неверное имя папки!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Нет"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Всё равно сохранить пиконы во флеше?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Папка пиконов %s ещё не существует.\nСоздать её?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Папка пиконов %s находится во внутреннем флеше ресивера."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

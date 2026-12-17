@@ -17,6 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Kb. %(count)d picon fájl, az image a flash-ben %(max)d darabot enged."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Kb. %(size)s, az image a flash-ben %(max)s méretet enged."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr "Szabad hely: hiba - {error}"
 msgid "Invalid path!"
 msgstr "Érvénytelen útvonal!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "A flash-ben kevesebb mint %s maradna szabadon."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Betöltés, kérem várjon..."
@@ -167,6 +179,9 @@ msgstr "Nincs törlendő picon"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Nincs találat, kérem módosítsa a szűrőket..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Nincs elég szabad fájlbejegyzés (inode) a flash-ben."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -242,6 +257,9 @@ msgstr "Csatornák beolvasása..."
 msgid "Reading Picons..."
 msgstr "Piconok beolvasása..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Ajánlott: picon mappa HDD-n vagy USB kulcson (PIROS / SÁRGA)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Megjegyzi véglegesen?"
@@ -292,6 +310,17 @@ msgstr "Érvénytelen mappanév!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Nem"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Mégis a flash-be menti a piconokat?"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "A(z) %s picon mappa még nem létezik.\nLétrehozza?"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "A(z) %s picon mappa a vevő belső flash-ében van."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"

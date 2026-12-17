@@ -17,6 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-format
+msgid "About %(count)d picon files, the image allows %(max)d in the flash."
+msgstr "Περίπου %(count)d αρχεία picon, το image επιτρέπει %(max)d στη flash."
+
+#, python-format
+msgid "About %(size)s, the image allows %(max)s in the flash."
+msgstr "Περίπου %(size)s, το image επιτρέπει %(max)s στη flash."
+
 #: ../plugin.py:663 ../plugin.py:779 ../plugin.py:877 ../plugin.py:883
 #: ../plugin.py:891
 msgid "All"
@@ -124,6 +132,10 @@ msgstr "Ελεύθερος χώρος: σφάλμα - {error}"
 msgid "Invalid path!"
 msgstr "Μη έγκυρη διαδρομή!"
 
+#, python-format
+msgid "Less than %s would stay free in the flash."
+msgstr "Στη flash θα έμεναν ελεύθερα λιγότερα από %s."
+
 #: ../plugin.py:795
 msgid "Loading, please wait..."
 msgstr "Φόρτωση, παρακαλώ περιμένετε..."
@@ -167,6 +179,9 @@ msgstr "Δεν υπάρχουν picon για διαγραφή"
 #: ../plugin.py:934
 msgid "No search results, please change filter options..."
 msgstr "Κανένα αποτέλεσμα, αλλάξτε τις επιλογές φίλτρου..."
+
+msgid "Not enough free file entries (inodes) in the flash."
+msgstr "Δεν υπάρχουν αρκετές ελεύθερες εγγραφές αρχείων (inodes) στη flash."
 
 #: ../plugin.py:1584
 msgid "Not older than X days:"
@@ -242,6 +257,9 @@ msgstr "Ανάγνωση καναλιών..."
 msgid "Reading Picons..."
 msgstr "Ανάγνωση picon..."
 
+msgid "Recommended: a picon folder on a HDD or USB stick (RED / YELLOW)."
+msgstr "Συνιστάται: φάκελος picon σε HDD ή USB stick (ΚΟΚΚΙΝΟ / ΚΙΤΡΙΝΟ)."
+
 #: ../plugin.py:1587
 msgid "Remember permanently?"
 msgstr "Μόνιμη απομνημόνευση;"
@@ -292,6 +310,17 @@ msgstr "Μη έγκυρο όνομα φακέλου!"
 #: ../plugin.py:97
 msgid "No"
 msgstr "Όχι"
+
+msgid "Save the picons in the flash anyway?"
+msgstr "Να αποθηκευτούν τα picons στη flash παρ' όλα αυτά;"
+
+#, python-format
+msgid "The picon folder %s does not exist yet.\nCreate it?"
+msgstr "Ο φάκελος picon %s δεν υπάρχει ακόμα.\nΝα δημιουργηθεί;"
+
+#, python-format
+msgid "The picon folder %s is in the internal flash of the receiver."
+msgstr "Ο φάκελος picon %s βρίσκεται στην εσωτερική flash του δέκτη."
 
 #: ../plugin.py:97
 msgid "Yes, to the enigma2 log"
