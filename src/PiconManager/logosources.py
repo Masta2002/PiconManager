@@ -159,7 +159,6 @@ class LogoNames:
 		self.files = set()  # real logo names (without .png)
 		self.aliases = {}  # other spelling: logo name
 		self.srefs = {}  # SERVICE_REFERENCE (upper case, "_" separated, also shorter prefixes): logo name
-		self.prefixes = []
 		self.versions = {}  # file name (with .png): md5 / git sha, changes with the file (see setindex)
 		self.dirUrl = None  # the set the lists belong to (the variants of the PiconBrowser have other md5)
 
@@ -181,7 +180,6 @@ class LogoNames:
 			self.files = {x for x in fresh.files if x and "/" not in x and "\\" not in x and not x.startswith(".")}
 			self.aliases = {k: v for k, v in fresh.aliases.items() if v in self.files}
 			self.srefs = {k: v for k, v in fresh.srefs.items() if v in self.files}
-			self.prefixes = sorted((x for x in self.srefs if x.count("_") < 9), key=len, reverse=True)
 			self.versions = {k: v for k, v in fresh.versions.items() if k[:-4] in self.files}
 			self.dirUrl = dirUrl
 			self.loadedAt = monotonic()
@@ -208,7 +206,14 @@ class LogoNames:
 				fields[2] = "1"
 				candidates.append("_".join(fields))
 		logo = next((self.srefs[x] for x in candidates if x in self.srefs), None)
-		return logo or next((self.srefs[x] for x in self.prefixes if candidates[0].startswith(f"{x}_")), None)
+		if logo:
+			return logo
+		parts = candidates[0].split("_")
+		for end in range(min(len(parts) - 1, 9), 0, -1):  # the longest prefix first: a lookup per prefix, no list scan
+			prefix = "_".join(parts[:end])
+			if prefix in self.srefs:
+				return self.srefs[prefix]
+		return None
 
 	def byName(self, names):
 		"""The logo of the first of the channel names (utf8 / legacy SNP spellings) the source has; None without one."""

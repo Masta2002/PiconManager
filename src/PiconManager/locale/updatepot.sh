@@ -5,7 +5,7 @@
 # The following tools must be installed on your system and accessible from path
 # find, xgettext, sed (gsed on macOS), python, msguniq, msgmerge, msgattrib, msgfmt, msginit
 #
-# Run this script from within the po folder.
+# Run this script from within the locale folder.
 #
 # Author: Pr2 for OpenPLi Team, jbleyel
 # Version: 2.0
@@ -41,8 +41,7 @@ done
 python=$(command -v python3 || command -v python)
 
 #
-# Arguments to generate the pot and po files are not retrieved from the Makefile.
-# So if parameters are changed in Makefile please report the same changes in this script.
+# The arguments of xgettext / msgmerge are those of this script (no Makefile).
 #
 # Extract the plugin language domain from __init__.py or plugin.py
 PLUGIN_DOMAIN=$(grep -r "PluginLanguageDomain\s*=" .. | head -1 | $localgsed "s/.*PluginLanguageDomain\s*=\s*['\"]\\([^'\"]*\\)['\"].*/\\1/")
@@ -77,6 +76,14 @@ printf "Merging pot files to create: %s.pot\n" "$PLUGIN_DOMAIN"
 cat ${PLUGIN_DOMAIN}-py.pot ${PLUGIN_DOMAIN}-xml.pot | msguniq -s --no-wrap --no-location -o ${PLUGIN_DOMAIN}.pot -
 printf "remove temp pot files\n"
 rm -f ${PLUGIN_DOMAIN}-py.pot ${PLUGIN_DOMAIN}-xml.pot
+# a failed xgettext / msguniq gives no strings: the merge would drop every translation
+if ! grep -q '^msgid "..*"' "${PLUGIN_DOMAIN}.pot" 2>/dev/null; then
+	printf "No strings in %s.pot (xgettext or msguniq failed) - nothing changed.\n" "$PLUGIN_DOMAIN"
+	if [ -f "${PLUGIN_DOMAIN}.pot.bak" ]; then
+		mv "${PLUGIN_DOMAIN}.pot.bak" "${PLUGIN_DOMAIN}.pot"
+	fi
+	exit 1
+fi
 
 # if nothing but the auto-generated POT-Creation-Date line differs from the
 # previous pot, keep the previous one (no empty git diff); the languages are

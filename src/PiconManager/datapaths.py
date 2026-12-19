@@ -6,9 +6,10 @@ the list of the channels without picon) and the copies of the undo in UNDO_ROOT/
 The key of a folder is its real path (a symlinked folder and its target share the data). The files of earlier
 versions in the picon folder are moved over the first time a folder is used (migrate)."""
 from contextlib import suppress
-from os import listdir, makedirs, remove, rmdir
+from os import listdir, makedirs, remove, replace, rmdir
 from os.path import exists, isdir, join, realpath
 from shutil import move, rmtree
+from zlib import crc32
 
 DATA_ROOT = "/etc/enigma2/PiconManager/folders"
 UNDO_ROOT = "/var/lib/PiconManager/undo"
@@ -20,10 +21,35 @@ OLD_TRASH = ".piconmanager_trash"
 _migrated = set()
 
 
+def atomicWrite(path, text):
+	"""Write text (UTF-8) to path through path.part: a crash or a full drive leaves the old file, no half one (the
+	.part goes again); raises OSError."""
+	tmp = f"{path}.part"
+	try:
+		with open(tmp, "w", encoding="utf-8") as f:
+			f.write(text)
+		replace(tmp, path)
+	except OSError:
+		with suppress(OSError):
+			remove(tmp)
+		raise
+
+
 def folderKey(folder):
-	"""The name of the data folder of a picon folder: its real path, "/" as "_" ("_" doubled)."""
+	"""The name of the data folder of a picon folder: its real path, "/" as "_" ("_" doubled). A folder name that
+	starts or ends with "_" makes the key ambiguous (/a_/b and /a/_b give a___b): such a path gets a checksum of it."""
+	real = _realPath(folder)
+	key = _plainKey(real)
+	return f"{key}-{crc32(real.encode('utf-8')):08x}" if "/_" in real or "_/" in real else key
+
+
+def _realPath(folder):
 	real = realpath(folder.rstrip("/") or "/")
-	real = real.replace("\\", "/").replace(":", "")  # a Windows path in the PC tests
+	return real.replace("\\", "/").replace(":", "")  # a Windows path in the PC tests
+
+
+def _plainKey(real):
+	"""The key of versions before 2.8.0 (folderKey() without the checksum)."""
 	return real.strip("/").replace("_", "__").replace("/", "_") or "_"
 
 
@@ -54,6 +80,18 @@ def removeData(folder):
 			rmtree(path)
 
 
+def moveData(old, new):
+	"""The picon folder old was renamed to new: its helper files and undo copies go with it (the key is the path)."""
+	oldKey, newKey = folderKey(old), folderKey(new)
+	if oldKey == newKey:
+		return
+	for root in (DATA_ROOT, UNDO_ROOT):
+		source, target = join(root, oldKey), join(root, newKey)
+		if isdir(source) and not exists(target):
+			with suppress(OSError):
+				move(source, target)
+
+
 def migrate(folder):
 	"""Move the helper files of earlier versions out of the picon folder (once a folder and start; a file the data
 	folder has already wins, the old one goes)."""
@@ -64,6 +102,12 @@ def migrate(folder):
 	if not isdir(real):
 		return
 	key = folderKey(folder)
+	plain = _plainKey(_realPath(folder))
+	if plain != key:  # the data of an ambiguous path under its key of an earlier version
+		for root in (DATA_ROOT, UNDO_ROOT):
+			if isdir(join(root, plain)) and not exists(join(root, key)):
+				with suppress(OSError):
+					move(join(root, plain), join(root, key))
 	for name in OLD_FILES:
 		old = join(real, name)
 		if not exists(old):

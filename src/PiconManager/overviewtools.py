@@ -25,12 +25,12 @@ except ImportError:  # the bouquet picon editor works without Pillow, odd picons
 	Image = None
 
 try:
-	from .datapaths import dataFolder, dataPath, undoFolder
-	from .iptvlogos import hasTransparency, logoPicon
+	from .datapaths import atomicWrite, dataFolder, dataPath, undoFolder
+	from .iptvlogos import MAX_LOGO_PIXELS, hasTransparency, logoPicon
 	from .piconstyle import imageTransparent, resizeImage, PNG_MAGIC
 except ImportError:  # the tests load the module on its own
-	from datapaths import dataFolder, dataPath, undoFolder
-	from iptvlogos import hasTransparency, logoPicon
+	from datapaths import atomicWrite, dataFolder, dataPath, undoFolder
+	from iptvlogos import MAX_LOGO_PIXELS, hasTransparency, logoPicon
 	from piconstyle import imageTransparent, resizeImage, PNG_MAGIC
 
 PROTECTED_FILE = ".piconmanager_own"
@@ -64,10 +64,7 @@ def saveProtected(folder, names):
 				remove(path)
 			return True
 		makedirs(dataFolder(folder), exist_ok=True)
-		tmp = f"{path}.part"
-		with open(tmp, "w", encoding="utf-8") as f:
-			f.write("".join(f"{x}\n" for x in sorted(names)))
-		replace(tmp, path)
+		atomicWrite(path, "".join(f"{x}\n" for x in sorted(names)))
 		return True
 	except OSError:
 		return False
@@ -125,11 +122,7 @@ def readJournal(folder):
 
 
 def _writeJournal(folder, journal):
-	path = _journalPath(folder)
-	tmp = f"{path}.part"
-	with open(tmp, "w", encoding="utf-8") as f:
-		f.write(dumps(journal, ensure_ascii=False))
-	replace(tmp, path)
+	atomicWrite(_journalPath(folder), dumps(journal, ensure_ascii=False))
 
 
 def _dropCopies(folder, change):
@@ -303,14 +296,20 @@ def undoLast(folder):
 
 def pngHeader(path):
 	"""(width, height) of a PNG file from its header, None for anything else."""
+	info = pngInfo(path)
+	return info[:2] if info else None
+
+
+def pngInfo(path):
+	"""(width, height, bit depth, colour type) of a PNG file from its header, None for anything else."""
 	try:
 		with open(path, "rb") as f:
-			header = f.read(24)
+			header = f.read(26)
 	except OSError:
 		return None
-	if len(header) < 24 or header[:8] != PNG_MAGIC or header[12:16] != b"IHDR":
+	if len(header) < 26 or header[:8] != PNG_MAGIC or header[12:16] != b"IHDR":
 		return None
-	return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+	return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big"), header[24], header[25]
 
 
 def piconChecks(folder, names, cancelled=None):
@@ -330,7 +329,7 @@ def piconChecks(folder, names, cancelled=None):
 			try:
 				with Image.open(path) as image:
 					image.load()  # a broken file fails here, not at the header
-					transparent = imageTransparent(image.convert("RGBA"))
+					transparent = imageTransparent(image)  # reads the alpha of four pixels in any mode
 			except Exception:
 				size = None
 		result[name] = (size, transparent, fileSize)
@@ -367,6 +366,8 @@ def ownPicon(data, size, nowhite=False):
 	try:
 		image = Image.open(BytesIO(data))
 		image.draft("RGB", (width * 2, height * 2))  # a JPG of a camera is decoded smaller (memory of the box)
+		if image.size[0] * image.size[1] > MAX_LOGO_PIXELS:  # a PNG of that size: hundreds of MB
+			return None, None
 		image.load()
 		image = image.convert("RGBA")
 	except Exception:

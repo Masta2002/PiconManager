@@ -9,7 +9,7 @@ A symlink picon (picon packages link the service reference names to their logos)
 has them. pngProblem() checks a picon file (downloads too)."""
 from contextlib import suppress
 from os import environ, listdir, makedirs, remove, replace
-from os.path import basename, isdir, isfile, join
+from os.path import basename, isdir, isfile, islink, join
 from posixpath import dirname as memberDir, join as memberJoin, normpath
 from shutil import rmtree, which
 from subprocess import DEVNULL, PIPE, Popen, TimeoutExpired
@@ -286,7 +286,9 @@ def _toolList(path, kind, stop=None):
 				key, value = line.split(" = ", 1)
 				entry[key] = value
 			elif started and not line.strip() and entry:
-				if "Path" in entry and entry.get("Folder") != "+" and "D" not in entry.get("Attributes", "")[:1]:
+				size = entry.get("Size", "")
+				big = size.isdigit() and int(size) > MAX_PICON_BYTES  # never extracted: it could fill the drive
+				if "Path" in entry and entry.get("Folder") != "+" and "D" not in entry.get("Attributes", "")[:1] and not big:
 					members.append(entry["Path"])
 				entry = {}
 		return members
@@ -315,7 +317,7 @@ def _runTool(command, stop=None):
 		raise ArchiveError(str(e)) from None
 	if process.returncode not in (0, 1):  # 1: warnings
 		lines = errors.decode("utf-8", "replace").strip().splitlines()
-		raise ArchiveError(lines[-1] if lines else f"{command[0]} failed")
+		raise ArchiveError(lines[-1] if lines else _("%s failed") % command[0])
 	return output.decode("utf-8", "replace")
 
 
@@ -437,7 +439,9 @@ def _toolExtract(path, kind, folder, byMember, write, stop):
 					data = f.read(MAX_PICON_BYTES + 1)
 			except OSError:
 				continue  # counted as failed at the end
-			write(member, data, source)  # moved into place: the drive never holds the picons twice
+			# moved into place: the drive never holds the picons twice; a symlink of the archive is written as a file
+			# (moved, it would point anywhere)
+			write(member, data, None if islink(source) else source)
 	finally:
 		rmtree(tmp, ignore_errors=True)
 

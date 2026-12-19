@@ -191,7 +191,7 @@ def textLogo(name, size, color=LIGHT, fontPath=None, look=None, maxLines=MAX_LIN
 				grow = stroke - bold if layer == "outline" else 0
 				draw.rectangle((left - grow, y - grow, left + textWidth - 2 * stroke + grow, y + thick - 1 + grow), fill=edge if layer == "outline" else fill)
 	if look.italic:  # slanted to the right around the middle
-		letters = letters.transform(letters.size, Image.AFFINE, (1, SLANT, -SLANT * height / 2, 0, 1, 0), Image.BICUBIC)
+		letters = letters.transform(letters.size, getattr(Image, "Transform", Image).AFFINE, (1, SLANT, -SLANT * height / 2, 0, 1, 0), getattr(Image, "Resampling", Image).BICUBIC)
 	image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
 	if look.shadow:  # soft, down to the right
 		alpha = letters.getchannel("A").point(lambda v: v * 150 // 255)

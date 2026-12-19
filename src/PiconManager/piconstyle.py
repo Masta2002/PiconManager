@@ -1,5 +1,5 @@
-"""Picon styles after the download: the logo on a background (the templates of the PiconsUpdater, loaded from its
-repository when used, a colour or a graphic of your own), a mirror effect, a glass effect, rounded corners (all need
+"""Picon styles after the download: the logo on a background (the templates of the PiconsUpdater, loaded from the
+repository of the plugin when used, a colour or a graphic of your own), a mirror effect, a glass effect, rounded corners (all need
 Pillow), fewer colours (smaller files, needs pngquant: the octree of Pillow gives visible bands in colour
 gradients)."""
 from collections import namedtuple
@@ -125,9 +125,17 @@ def styleAvailable():
 	return Image is not None
 
 
+_pngquant = []  # its path once found (not looked up for every picon; not found: looked again, it can be installed)
+
+
 def reduceTool():
 	"""The tool that reduces the colours ("" when pngquant is not installed)."""
-	return "pngquant" if which("pngquant") else ""
+	if not _pngquant:
+		path = which("pngquant")
+		if not path:
+			return ""
+		_pngquant.append(path)
+	return "pngquant"
 
 
 def ownGraphics(kind):
@@ -284,16 +292,23 @@ FAILED_NOTES = ("failed:", "no template", "no graphic")  # applyStyle(): the sty
 
 
 def _template(url, fetch):
+	"""The template of url, loaded once; the download runs outside the lock (other picons are styled meanwhile, two
+	threads may load the same template once at the start: the same image)."""
 	with _lock:
 		failed = _templateErrors.get(url)
-		if url not in _templates or (_templates[url] is None and failed and monotonic() - failed[0] > TEMPLATE_RETRY):
-			try:
-				_templates[url] = Image.open(BytesIO(fetch(url))).convert("RGBA")
-				_templateErrors.pop(url, None)
-			except Exception as e:
-				_templates[url] = None
-				_templateErrors[url] = (monotonic(), str(e) or type(e).__name__)
-		return _templates[url]
+		if url in _templates and not (_templates[url] is None and failed and monotonic() - failed[0] > TEMPLATE_RETRY):
+			return _templates[url]
+	try:
+		image, error = Image.open(BytesIO(fetch(url))).convert("RGBA"), None
+	except Exception as e:
+		image, error = None, str(e) or type(e).__name__
+	with _lock:
+		_templates[url] = image
+		if error:
+			_templateErrors[url] = (monotonic(), error)
+		else:
+			_templateErrors.pop(url, None)
+	return image
 
 
 def _graphic(kind, name):
@@ -307,6 +322,8 @@ def _graphic(kind, name):
 		return None
 	with _lock:
 		if key not in _templates:
+			for old in [x for x in _templates if isinstance(x, tuple) and x[0] == path]:  # the graphic changed: drop the old one
+				del _templates[old]
 			try:
 				_templates[key] = Image.open(path).convert("RGBA")
 			except Exception:
@@ -430,8 +447,23 @@ def imageTransparent(image):
 	width, height = image.size
 	if width < 3 or height < 3:  # no edges to look at
 		return True
-	edges = [image.getpixel(x)[3] for x in ((width // 2, 1), (1, height // 2), (width - 2, height // 2), (width // 2, height - 2))]
+	if image.mode not in ("RGBA", "LA", "P", "RGB", "L"):
+		image = image.convert("RGBA")
+	edges = [_alpha(image, x) for x in ((width // 2, 1), (1, height // 2), (width - 2, height // 2), (width // 2, height - 2))]
 	return sum(1 for x in edges if x > 128) < 3
+
+
+def _alpha(image, xy):
+	"""The alpha of a pixel in the mode of the image (no RGBA copy of a whole palette picon for four pixels)."""
+	pixel = image.getpixel(xy)
+	if image.mode in ("RGBA", "LA"):
+		return pixel[-1]
+	transparency = image.info.get("transparency")
+	if image.mode == "P":
+		if isinstance(transparency, bytes):
+			return transparency[pixel] if pixel < len(transparency) else 255
+		return 0 if transparency == pixel else 255
+	return 0 if transparency is not None and transparency == pixel else 255  # RGB / L: one colour can be transparent
 
 
 def isTransparent(path):
@@ -632,7 +664,7 @@ def applyStyle(path, style, fetch, transparent=None):
 	Shape and rounded corners: for a picon on a background and a picon with a background of its own, not for a
 	transparent logo without a background; a frame for every picon. transparent: whether the picon is a transparent logo, when the caller knows it
 	better than imageTransparent() (an IPTV logo with a background of its own on a transparent picon)."""
-	reduce = style.reduce and which("pngquant")
+	reduce = style.reduce and reduceTool()
 	if not styleActive(style):
 		return ""
 	times = stat(path)
@@ -658,7 +690,8 @@ def applyStyle(path, style, fetch, transparent=None):
 				styleNote = "brightened" if brightened else styleNote
 			cornersNote = ""
 			onPicon = (styled is not None and style.background) or not transparent
-			if shaped(style) and not styleFailed(styleNote) and (onPicon or style.frame):
+			# no shape when the background failed; a missing glass graphic only leaves out the glass
+			if shaped(style) and not (styled is None and styleFailed(styleNote)) and (onPicon or style.frame):
 				if not style.frame and style.shape in ("", "rounded"):
 					result = roundCorners(result, style.corners)  # the rounded corners of 2.7.5, pixel for pixel
 					cornersNote = "corners"

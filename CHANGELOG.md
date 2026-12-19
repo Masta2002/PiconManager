@@ -5,6 +5,67 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.8.0 - 2026-12-20
+
+- Picon folder: without a folder chosen by the user the plugin takes the folder the image shows its picons from,
+  found again every time it opens (it was fixed at the start of enigma2: before a drive was mounted or a picon shown,
+  the flash folder, also when the picons were on the USB stick). The folder with the most picons when the image has
+  not shown a picon yet.
+- Picon folder: a chosen folder without picons while exactly one other folder holds picons of the channels: the
+  question to use that one (once).
+- YELLOW: all picon folders of the receiver in one list - automatic (the folder of the image), the folders with
+  picons of the channels and of the front display (count, drive, set), the usual folders a mounted drive can get and
+  the folder browser for any other folder. A note when several folders hold picons of the channels.
+- RED opens the bouquet picon editor (it stepped through the drives; YELLOW lists them now).
+- More: "Tidy up the picon folders" merges several picon folders into one: the picons the chosen folder does not have
+  are copied, the same file twice is no question, for a picon with the same name but another picture the user keeps
+  the one of the target folder, the newer one or chooses each one (both side by side). Then the other folders are
+  renamed to <folder>.merged-<date and time> (the image does not find them any more). Undo and delete these backup
+  folders in the same menu. Folders for the front display (piconlcd) are merged among themselves only; a folder
+  picon_lcd (openATV does not look for it) can be renamed to piconlcd. Free space and the flash limits are checked,
+  the picon paths of openATV's multi-path settings that named a merged folder can be changed to the target folder.
+- More: "Move the picon folder to another drive" moves a picon folder (e.g. out of the full flash) into the folder
+  picon (piconlcd) of another drive the image finds by itself; the set and the settings of the folder go with it. The
+  old folder is renamed to <folder>.merged-<date and time>: delete it at once or later, or undo the move, in "Tidy up
+  the picon folders". Deleting backup folders also removes a folder they leave empty (XPicons of XPicons/picon).
+- More: "Check the picons" shows, as the picon renderer of the image sees it, why channels of the bouquets have no
+  picon: broken picture, broken link, picon in another folder than the one the image shows (it stays with the first
+  folder it found a picon in) or in a folder it does not search, a file name it can never find (capital letters,
+  .PNG, characters like ? or :, a dot at the end, umlauts in another Unicode form), VTi names, a picon under an older
+  service reference (the channel moved), a picon in "removed". It repairs such file names (links and own picon marks
+  follow, nothing is overwritten), copies picons of moved channels to the new name, deletes broken links, puts
+  picons back from "removed" and writes the list of all channels to piconmanager-check.txt next to the log file. In
+  the bouquet picon editor MENU tells the same for one channel.
+- Front display: folders piconlcd are found and updated like the others; the first download into one suggests a
+  picon style for the display.
+- Update of the picon folders: a folder that is not there (drive not mounted, renamed by a merge) is left out.
+- Faster: the translations are looked up once (each text searched the language files on the drive again; the list of
+  a picon check with 9000 channels took 45 s, now the whole check takes 3 s).
+- Picon style "holographic": no dark corners on 220x88 and 400x160 picons; a missing glass graphic no longer drops
+  the shape and the frame; the finishes and textures no longer lighten the colour by one step.
+- The flash warning no longer comes for USB / HDD drives with NTFS or exFAT (ntfs-3g).
+- Backups in another name format: the free space check counts every copy (one picon file can be saved under several
+  names).
+- A failed download says so (it only stopped); a program for 7z / rar archives that could not be installed is not
+  asked for again and again; a 7z / rar member larger than a picon is never unpacked, a link in such an archive is
+  saved as a file.
+- Logos and own pictures larger than 4096 x 4096 pixels are not read (memory of the receiver).
+- Smaller fixes: palette PNGs show their real colour depth, the time left of a download is rounded (no "60 min"), the
+  note of new channels without picon waits for a drive that is not mounted yet, the log lists all picon style
+  options.
+- "Check the picons": the result is one window with the summary and the repairs below it (the summary was cut off
+  in the title of a list); the repairs run in the background; broken links and "removed" count files, not channels.
+- "Tidy up the picon folders": the menu shows the whole entry and the backup folders of a merge on the right.
+- Faster and the GUI no longer stops: the background of a picon set is found about 1.5 times faster, large IPTV
+  logos are made smaller first, the transparency of a picon is read without a copy of the whole picture, pngquant is
+  looked up once, a template is loaded without stopping the other picons. "Delete all picons", the note of new
+  channels without picon, the space check of a download, "Rename the picons into another name format" and the
+  checks of the bouquet picon editor work in the background; the folder choice reads every folder once.
+- By-name sets: "RTL Nitro", "BBC News", "VOX up" and other channels of their own no longer get the base logo
+  ("RTL", "BBC", "VOX") when the set has no picon for them.
+- Picon folders whose path has a folder name starting or ending with "_" get a data folder of their own (two such
+  paths could share one); the data moves over by itself.
+
 ## 2.7.10 - 2026-12-17
 
 - RED "Select drive" offers only picon folders on mounted drives that exist or can be made in a folder that exists
