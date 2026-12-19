@@ -7,13 +7,13 @@ or the bouquet files}. A channel in the bouquets of several sets gets the picon 
 (.piconmanager_set, plugin.py) holds the newest set as before: older versions and the screen read it; a sets file
 whose newest set is not the marker (an older version downloaded since) is not used. Without a sets file the
 marker is the one set of all bouquets."""
-from json import dump, load
-from os import remove, replace
+from json import dumps, load
+from os import remove
 
 try:
-	from .datapaths import dataPath
+	from .datapaths import atomicWrite, dataPath
 except ImportError:  # the tests load the module on its own
-	from datapaths import dataPath
+	from datapaths import atomicWrite, dataPath
 
 SETS_FILE = ".piconmanager_sets"
 SET_KEYS = ("url", "mode", "list", "id", "size", "name", "loaded")
@@ -51,17 +51,7 @@ def writeSets(folder, sets):
 		except FileNotFoundError:
 			pass
 		return
-	tmp = f"{path}.part"
-	try:
-		with open(tmp, "w", encoding="utf-8") as f:
-			dump({"sets": sets}, f, ensure_ascii=False, indent=1)
-		replace(tmp, path)
-	except OSError:
-		try:
-			remove(tmp)
-		except OSError:
-			pass
-		raise
+	atomicWrite(path, dumps({"sets": sets}, ensure_ascii=False, indent=1))
 
 
 def pruneSets(sets):
@@ -105,7 +95,8 @@ def addSet(sets, new):
 def remainingSets(sets, bouquets):
 	"""The sets while a download of another set or style for bouquets runs: those it replaces are gone (an
 	interrupted download leaves these bouquets without set, the update does not touch them)."""
-	return pruneSets(list(sets) + [{"url": "", "bouquets": bouquets}])[:-1]
+	running = {"url": "", "bouquets": bouquets}
+	return [x for x in pruneSets(list(sets) + [running]) if x is not running]  # not [:-1]: an empty bouquet list is pruned itself
 
 
 def ownedChannels(sets, channelsOf, key):

@@ -21,6 +21,7 @@ except ImportError:  # the tests load the module on its own
 # on the whole URL, not urlsplit(): a password may hold "#" or "?" (the bouquet has it URL-encoded)
 XTREAM_URL = re_compile(r"^(https?://[^/]+)/(?:live/)?([^/]+)/([^/]+)/(\d+)(?:\.(?:ts|m3u8))?$")
 LOGO_FACTOR = 0.9  # logo size of the picon size: like the logos of the picon sets, room for the style
+MAX_LOGO_PIXELS = 4096 * 4096  # larger images are not decoded (memory of the box)
 # Wikimedia thumbnails: a direct request gets only the standard widths (others: "400 Use thumbnail sizes listed on
 # https://w.wiki/GHai"), the logo URLs of the providers often have others (320px-...); a picon is at most 500 wide
 WIKIMEDIA_THUMB = re_compile(r"^(https?://(?:upload|thumb)\.wikimedia\.org/.+/thumb/.+/)(\d+)(px-[^/]+)$")
@@ -94,10 +95,16 @@ def logoPicon(data, size, nowhite=False):
 	often JPGs on white). (None, None) when it is no image Pillow can read (SVG ...)."""
 	try:
 		logo = Image.open(BytesIO(data))
+		if logo.size[0] * logo.size[1] > MAX_LOGO_PIXELS:  # a few KB of PNG can decode to hundreds of MB
+			return None, None
 		logo.load()
 	except Exception:
 		return None, None
 	logo = logo.convert("RGBA")
+	if logo.size[0] > size[0] * 4 or logo.size[1] > size[1] * 4:
+		# a large logo (IPTV providers: JPGs of 1000 px and more) at 4 times the picon at most: never needed larger,
+		# and removeWhite() grows a pixel per pass over the whole picture
+		logo.thumbnail((size[0] * 4, size[1] * 4), LANCZOS)
 	transparent = hasTransparency(logo)
 	if nowhite and not transparent:
 		cleared, removed = removeWhite(logo)

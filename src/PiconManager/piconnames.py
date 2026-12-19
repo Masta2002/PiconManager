@@ -5,7 +5,11 @@ FORBIDDEN = str.maketrans("", "", '><|:*=\\/?')  # characters a picon file name 
 UMLAUTS = (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("Ä", "Ae"), ("Ö", "Oe"), ("Ü", "Ue"), ("ß", "ss"), ("*", "star"), ("+", "plus"), ("&", "and"))
 SUFFIXES = ("hd", "uhd", "fhd", "4k", "austria", "oesterreich", "österreich", "deutschland", "nord", "sued", "süd")  # dropped from the end
 BASE_LOGOS = ("WDR", "NDR", "BR Fernsehen", "SR", "SWR", "MDR", "RTL", "SAT.1", "RBB", "VOX", "ORF2", "ORF1", "BBC", "CNN")
-OWN_LOGOS = ("gold", "emotion", "ii", "2", "zwei")  # "SAT.1 Gold", "RTL 2" ... are no regional variants
+# words that make a channel of its own, no regional variant of the base logo ("SAT.1 Gold", "RTL Nitro", "BBC News"):
+# its picon is not replaced by the base logo
+OWN_LOGOS = ("gold", "emotion", "ii", "2", "zwei", "nitro", "crime", "living", "passion", "up", "plus", "klub", "kockica",
+	"news", "world", "one", "two", "three", "four", "parliament", "alba", "scotland", "earth", "brit", "kids", "international",
+	"türk", "turk", "prima", "headline", "info", "alpha")
 
 
 def correctedFileName(s):

@@ -5,6 +5,73 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.8.0 - 2026-12-20
+
+- Picon-Ordner: Ohne vom Nutzer gewählten Ordner nimmt das Plugin den Ordner, aus dem das Image seine Picons zeigt,
+  und sucht ihn bei jedem Öffnen neu (er stand ab dem Start von enigma2 fest: vor dem Einhängen eines Laufwerks oder
+  dem ersten Picon der Flash-Ordner, auch wenn die Picons auf dem USB-Stick lagen). Hat das Image noch kein Picon
+  gezeigt, der Ordner mit den meisten Picons.
+- Picon-Ordner: Ein gewählter Ordner ohne Picons, während genau ein anderer Ordner Picons der Sender hat: einmal die
+  Frage, diesen zu verwenden.
+- GELB: alle Picon-Ordner der Box in einer Liste - automatisch (der Ordner des Images), die Ordner mit Picons der
+  Sender und des Frontdisplays (Anzahl, Laufwerk, Set), die üblichen Ordner, die ein eingehängtes Laufwerk bekommen
+  kann, und der Dateibrowser für jeden anderen Ordner. Ein Hinweis, wenn mehrere Ordner Picons der Sender haben.
+- ROT öffnet den Bouquet-Picons-Editor (es schaltete durch die Laufwerke; GELB listet sie jetzt).
+- Mehr: "Picon-Ordner aufräumen" führt mehrere Picon-Ordner in einem zusammen: Picons, die der gewählte Ordner nicht
+  hat, werden kopiert, dieselbe Datei doppelt ist keine Frage, bei einem Picon mit gleichem Namen, aber anderem Bild
+  behält der Nutzer das des Zielordners, das neuere oder wählt jedes einzeln (beide nebeneinander). Danach werden die
+  anderen Ordner in <Ordner>.merged-<Datum und Uhrzeit> umbenannt (das Image findet sie nicht mehr). Rückgängig machen
+  und diese Sicherungsordner löschen im selben Menü. Ordner fürs Frontdisplay (piconlcd) werden nur untereinander
+  zusammengeführt; ein Ordner picon_lcd (openATV sucht ihn nicht) kann in piconlcd umbenannt werden. Freier Platz und
+  die Flash-Grenzen werden geprüft, die Picon-Pfade der Multi-Path-Einstellungen von openATV, die einen
+  zusammengeführten Ordner nannten, können auf den Zielordner umgestellt werden.
+- Mehr: "Picon-Ordner auf ein anderes Laufwerk verschieben" verschiebt einen Picon-Ordner (z. B. aus dem vollen
+  Flash) in den Ordner picon (piconlcd) eines anderen Laufwerks, den das Image von selbst findet; Set und Einstellungen
+  des Ordners gehen mit. Der alte Ordner wird in <Ordner>.merged-<Datum und Uhrzeit> umbenannt: gleich oder später
+  löschen oder das Verschieben rückgängig machen in "Picon-Ordner aufräumen". Beim Löschen von Sicherungsordnern
+  verschwindet auch ein Ordner, den sie leer zurücklassen (XPicons von XPicons/picon).
+- Mehr: "Picons prüfen" zeigt aus Sicht des Picon-Renderers des Images, warum Sender der Bouquets kein Picon haben:
+  defektes Bild, kaputter Link, Picon in einem anderen Ordner als dem, aus dem das Image zeigt (es bleibt beim ersten
+  Ordner, in dem es ein Picon gefunden hat), oder in einem Ordner, in dem es nicht sucht, ein Dateiname, den es nie
+  findet (Großbuchstaben, .PNG, Zeichen wie ? oder :, ein Punkt am Ende, Umlaute in anderer Unicode-Form), VTi-Namen,
+  ein Picon unter einer älteren Service-Referenz (der Sender ist umgezogen), ein Picon in "removed". Es repariert
+  solche Dateinamen (Links und Markierungen eigener Picons ziehen mit, nichts wird überschrieben), kopiert Picons
+  umgezogener Sender unter den neuen Namen, löscht kaputte Links, legt Picons aus "removed" zurück und schreibt die
+  Liste aller Sender in piconmanager-check.txt neben der Logdatei. Im Bouquet-Picons-Editor sagt MENU dasselbe für
+  einen Sender.
+- Frontdisplay: Ordner piconlcd werden gefunden und aktualisiert wie die anderen; der erste Download in einen schlägt
+  einen Picon-Stil fürs Display vor.
+- Aktualisierung der Picon-Ordner: Ein Ordner, den es nicht gibt (Laufwerk nicht eingehängt, durch Zusammenführen
+  umbenannt), wird übersprungen.
+- Schneller: Die Übersetzungen werden einmal nachgeschlagen (jeder Text suchte die Sprachdateien erneut auf dem
+  Laufwerk; die Liste einer Picon-Prüfung mit 9000 Sendern brauchte 45 s, jetzt dauert die ganze Prüfung 3 s).
+- Picon-Stil "holografisch": keine dunklen Ecken mehr bei Picons 220x88 und 400x160; eine fehlende Glas-Grafik lässt
+  Form und Rahmen nicht mehr weg; Oberflächen und Texturen hellen die Farbe nicht mehr um eine Stufe auf.
+- Die Flash-Warnung kommt nicht mehr für USB- / HDD-Laufwerke mit NTFS oder exFAT (ntfs-3g).
+- Sicherung in einem anderen Namensformat: Die Prüfung des freien Platzes zählt jede Kopie (eine Picon-Datei kann
+  unter mehreren Namen gesichert werden).
+- Ein fehlgeschlagener Download sagt das (er brach nur ab); ein Programm für 7z- / rar-Archive, das sich nicht
+  installieren ließ, wird nicht immer wieder angeboten; ein 7z- / rar-Eintrag, größer als ein Picon, wird nie
+  entpackt, ein Link in so einem Archiv wird als Datei gespeichert.
+- Logos und eigene Bilder größer als 4096 x 4096 Pixel werden nicht gelesen (Speicher des Receivers).
+- Kleinere Korrekturen: Paletten-PNGs zeigen ihre echte Farbtiefe, die Restzeit eines Downloads wird gerundet (kein
+  "60 min"), der Hinweis auf neue Sender ohne Picon wartet auf ein noch nicht eingehängtes Laufwerk, das Log nennt
+  alle Optionen des Picon-Stils.
+- "Picons prüfen": das Ergebnis ist ein Fenster mit der Zusammenfassung und den Reparaturen darunter (die
+  Zusammenfassung war im Titel einer Liste abgeschnitten); die Reparaturen laufen im Hintergrund; kaputte Links und
+  "removed" zählen Dateien, nicht Sender.
+- "Picon-Ordner aufräumen": das Menü zeigt rechts den ganzen Eintrag und die Sicherungsordner eines Zusammenführens.
+- Schneller, und die Oberfläche bleibt nicht mehr stehen: der Hintergrund eines Picon-Sets wird etwa 1,5-mal
+  schneller gefunden, große IPTV-Logos werden zuerst verkleinert, die Transparenz eines Picons wird ohne Kopie des
+  ganzen Bildes gelesen, pngquant wird einmal gesucht, eine Vorlage lädt, ohne die anderen Picons aufzuhalten. "Alle
+  Picons löschen", der Hinweis auf neue Sender ohne Picon, die Platzprüfung eines Downloads, "Picons in ein anderes
+  Namensformat umbenennen" und die Prüfungen des Bouquet-Picon-Editors laufen im Hintergrund; die Ordnerauswahl liest
+  jeden Ordner nur einmal.
+- Sets nach Namen: "RTL Nitro", "BBC News", "VOX up" und andere eigene Sender bekommen nicht mehr das Basislogo
+  ("RTL", "BBC", "VOX"), wenn das Set kein Picon für sie hat.
+- Picon-Ordner, in deren Pfad ein Ordnername mit "_" beginnt oder endet, bekommen einen eigenen Datenordner (zwei
+  solche Pfade konnten sich einen teilen); die Daten ziehen von selbst um.
+
 ## 2.7.10 - 2026-12-17
 
 - ROT "Laufwerk auswählen" bietet nur noch Picon-Ordner auf eingehängten Laufwerken an, die es gibt oder die sich in

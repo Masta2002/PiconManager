@@ -7,7 +7,7 @@ the same function): a change of the look is made once. All sizes are relative to
 seeded (the same style gives the same picons on every download). Everything works on whole images with Pillow
 operations: Python loops only draw shapes, never go over the pixels (the receivers are slow)."""
 from colorsys import hsv_to_rgb, rgb_to_hsv
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 from random import Random
 
 try:
@@ -89,7 +89,7 @@ def shade(base, lmap):
 	"""base (RGB) lit by an L map: 128 keeps the colour, darker values darken it to black, lighter ones lighten it
 	to white (also visible on black). The one function behind finishes, textures and the frame bevel."""
 	low = lmap.point(lambda v: min(255, v * 2))
-	high = lmap.point(lambda v: max(0, v * 2 - 255))
+	high = lmap.point(lambda v: max(0, (v - 128) * 255 // 127))  # 128: 0 (v * 2 - 255 lightened it by 1), 255: 255
 	rgbImage = base.convert("RGB")
 	result = ImageChops.screen(ImageChops.multiply(rgbImage, Image.merge("RGB", (low,) * 3)), Image.merge("RGB", (high,) * 3))
 	if base.mode == "RGBA":
@@ -157,7 +157,10 @@ def finish(kind, color, color2, width, height):
 		base = Image.blend(flat(mix(color, (255, 255, 255), 0.55), width, height), cloud, 0.45)
 		return shade(base, gradientAngle(width, height, [(0, 150), (0.35, 128), (0.6, 150), (1, 112)], -20))
 	if kind == "holo":
-		bands = _rainbow().resize((width * 2, height * 2), BILINEAR)
+		# twice the size, larger where the turned picture would not cover the corners (220x88, 400x160)
+		turn = radians(28)
+		bands = _rainbow().resize((max(width * 2, int(width * cos(turn) + height * sin(turn)) + 2),
+			max(height * 2, int(width * sin(turn) + height * cos(turn)) + 2)), BILINEAR)
 		hues = _rotated(bands, 28, width, height)
 		base = Image.blend(hues, flat(color, width, height), 0.25)
 		return shade(base, gradientAngle(width, height, [(0, 120), (0.3, 170), (0.45, 120), (0.7, 150), (1, 100)], 30))

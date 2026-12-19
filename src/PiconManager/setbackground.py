@@ -42,7 +42,7 @@ class NoBackground(Exception):
 def edgeSignature(image):
 	"""The mean colours (alpha premultiplied: transparent is one colour) of the cells along the edge of the image."""
 	cols, rows = GROUP_GRID
-	small = image.resize(GROUP_GRID, Image.BOX).tobytes()
+	small = image.resize(GROUP_GRID, getattr(Image, "Resampling", Image).BOX).tobytes()
 	cells = [(x, 0) for x in range(cols)] + [(x, rows - 1) for x in range(cols)] + [(0, y) for y in range(1, rows - 1)] + [(cols - 1, y) for y in range(1, rows - 1)]
 	signature = []
 	for x, y in cells:
@@ -211,16 +211,23 @@ def _load(path, size):
 
 def _agree(data, quantized, same, count, need, pixels, known, width, height, cancelled, progress):
 	"""Set the pixels at least need of the picons agree on (in the colour of the most; same: where all do)."""
+	# where all agree (most of the picon): the mean of all, a channel at a time (zip and sum loop in C, the same
+	# integer mean as pixel by pixel), set through a mask; only the other pixels are counted one by one below
+	size = (width, height)
+	mean = bytearray(width * height * 4)
+	for c in range(4):
+		mean[c::4] = bytes(sum(values) // count for values in zip(*(d[c::4] for d in data)))
+	mask = Image.frombytes("L", size, bytes(255 if x else 0 for x in same))
+	pixels[:] = Image.composite(Image.frombytes("RGBA", size, bytes(mean)), Image.frombytes("RGBA", size, bytes(pixels)), mask).tobytes()
+	known[:] = bytes(1 if x else 0 for x in same)
+	del mean, mask
 	for y in range(height):
 		if cancelled and cancelled():
 			raise NoBackground(_("cancelled"))
-		for x in range(width):
-			offset = (y * width + x) * 4
+		row = y * width
+		for x in [i for i, x in enumerate(same[row:row + width]) if not x]:
+			offset = (row + x) * 4
 			end = offset + 4
-			if same[y * width + x]:
-				pixels[offset:end] = bytes(sum(d[offset + c] for d in data) // count for c in range(4))
-				known[y * width + x] = 1
-				continue
 			keys = [quantized[i][offset:end] for i in range(count)]
 			key, agreed = Counter(keys).most_common(1)[0]
 			if agreed < need:
