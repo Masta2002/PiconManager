@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:19+0100\n"
+"POT-Creation-Date: 2026-12-20 21:49+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Turkish\n"
@@ -141,6 +141,9 @@ msgstr "Renk üzerinde bir doku veya desen: fırçalanmış, keten, deri, dövme
 
 msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
 msgstr "Harflerin çevresinde ince bir kontur (açık yazının çevresinde koyu, koyu yazının çevresinde açık): arka planın her yerinde okunur."
+
+msgid "About"
+msgstr "Hakkında"
 
 #, python-format
 msgid "About %(count)d picon files, the image allows %(max)d in the flash."
@@ -317,6 +320,9 @@ msgstr "Bukalemun"
 msgid "Chamfered"
 msgstr "Pahlı"
 
+msgid "Changes"
+msgstr "Değişiklikler"
+
 msgid "Channel list menu"
 msgstr "Kanal listesi menüsü"
 
@@ -331,6 +337,9 @@ msgstr "Aynı picon'u paylaşan kanallar, her biri için bir kopya yerine tek bi
 
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Ebeveyn denetiminin kanal listesinde gizlediği kanallar da picon alır."
+
+msgid "Channels without picon"
+msgstr "Piconu olmayan kanallar"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -373,6 +382,12 @@ msgstr "Buketleri seçin"
 
 msgid "Chrome"
 msgstr "Krom"
+
+msgid "Clear log"
+msgstr "Günlüğü temizle"
+
+msgid "Clear the debug log?"
+msgstr "Hata ayıklama günlüğü temizlensin mi?"
 
 msgid "Close"
 msgstr "Kapat"
@@ -420,6 +435,10 @@ msgstr "Silinemedi:"
 msgid "Could not rename:"
 msgstr "Yeniden adlandırılamadı:"
 
+#, python-format
+msgid "Could not write %s"
+msgstr "%s yazılamadı"
+
 msgid "Cream"
 msgstr "Krem"
 
@@ -449,6 +468,9 @@ msgstr "Koyu kısımlar açık: bir logonun siyah ve koyu gri yazıları ve dı�
 
 msgid "Dark red"
 msgstr "Koyu kırmızı"
+
+msgid "Debug log"
+msgstr "Hata ayıklama günlüğü"
 
 msgid "Debug log:"
 msgstr "Hata ayıklama günlüğü:"
@@ -639,6 +661,10 @@ msgstr "İmajın bulamadığı dosya adı"
 msgid "File names:"
 msgstr "Dosya adları:"
 
+#, python-format
+msgid "Files: %d"
+msgstr "Dosyalar: %d"
+
 msgid "Filter of the picon list"
 msgstr "Picon listesi filtresi"
 
@@ -723,6 +749,10 @@ msgstr "Bukete git"
 
 msgid "Gold"
 msgstr "Altın"
+
+#, python-format
+msgid "Grabbing the TV picture: %s"
+msgstr "TV görüntüsü alınıyor: %s"
 
 msgid "Gradients can show slight steps then."
 msgstr "Geçişlerde o zaman hafif kademeler görünebilir."
@@ -811,6 +841,9 @@ msgstr "IPTV logoları: %d / %d"
 msgid "Ice blue"
 msgstr "Buz mavisi"
 
+msgid "Image"
+msgstr "İmaj"
+
 msgid "Import styles"
 msgstr "Stilleri içe aktar"
 
@@ -826,8 +859,14 @@ msgstr "\"removed\" alt klasöründe"
 msgid "Include channels hidden by parental control:"
 msgstr "Ebeveyn denetimiyle gizlenen kanalları dahil et:"
 
+msgid "Info: plugin, system, reports"
+msgstr "Bilgi: eklenti, sistem, raporlar"
+
 msgid "Insert picon"
 msgstr "Picon yapıştır"
+
+msgid "Internal flash"
+msgstr "Dahili flash"
 
 msgid "Invalid folder name!"
 msgstr "Geçersiz klasör adı!"
@@ -844,6 +883,9 @@ msgstr "Bu özel bir picon."
 #, python-format
 msgid "It shows the picons from %s."
 msgstr "Piconları %s içinden gösteriyor."
+
+msgid "Keep"
+msgstr "Sakla"
 
 msgid "Keep the newer picon"
 msgstr "Daha yeni piconu tut"
@@ -878,6 +920,9 @@ msgstr "Flash'ta %s'den az boş alan kalırdı."
 
 msgid "Letters:"
 msgstr "Harfler:"
+
+msgid "License"
+msgstr "Lisans"
 
 msgid "Light grey"
 msgstr "Açık gri"
@@ -964,8 +1009,14 @@ msgstr "Logo yukarı / aşağı:"
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Beyaz arka plan üzerindeki logolar (genellikle IPTV sağlayıcılarının logoları) saydam arka plan alır: ardından saydam logolar gibi stilin arka planını, yansımasını ve camını alırlar."
 
+msgid "Looks for the station logo in the picture of the channel playing now: about a minute of grabs of the top corners (the logo stands still while the picture moves). The bouquet picon editor then shows it as the picon of the channel, before / after like a picture of your own (BLUE: picon style, GREEN: save); LEFT / RIGHT: the other finds. Works best with solid logos in colour. Many channels show a white see-through logo: the picon gets its shape, not its colours. A score board or show logo that stands still can be taken for the logo."
+msgstr "Oynatılan kanalın görüntüsünde kanal logosunu arar: üst köşelerden yaklaşık bir dakika görüntü alınır (görüntü hareket ederken logo sabit kalır). Buket picon düzenleyici bunu kanalın piconu olarak gösterir, kendi resminiz gibi önce / sonra (MAVİ: picon stili, YEŞİL: kaydet); SOL / SAĞ: diğer bulgular. En iyi renkli, opak logolarla çalışır. Birçok kanal beyaz, yarı saydam bir logo gösterir: picon renklerini değil, şeklini alır. Sabit duran bir skor tablosu veya program logosu logo sanılabilir."
+
 msgid "MENU: save, load, export and import styles."
 msgstr "MENU: stilleri kaydet, yükle, dışa ve içe aktar."
+
+msgid "Made by"
+msgstr "Geliştirenler"
 
 msgid "Magenta"
 msgstr "Macenta"
@@ -991,6 +1042,9 @@ msgstr "Kanal piconlarının klasörlerini şuraya birleştir:"
 
 msgid "Merge the picon folders ..."
 msgstr "Picon klasörlerini birleştir ..."
+
+msgid "Merged"
+msgstr "Birleştirildi"
 
 #, python-format
 msgid "Merged into %s:"
@@ -1056,6 +1110,9 @@ msgstr "Picon klasörünü taşı"
 
 msgid "Move the picon folder to another drive"
 msgstr "Picon klasörünü başka bir sürücüye taşı"
+
+msgid "Moved"
+msgstr "Taşındı"
 
 #, python-format
 msgid "Moved to %s: %d"
@@ -1125,6 +1182,9 @@ msgstr "Arka plan bulunamadı: %s"
 msgid "No channel found: %s"
 msgstr "Kanal bulunamadı: %s"
 
+msgid "No channel is playing."
+msgstr "Oynatılan kanal yok."
+
 msgid "No channel of this bouquet is shown (filter)."
 msgstr "Bu buketin hiçbir kanalı gösterilmiyor (filtre)."
 
@@ -1134,6 +1194,9 @@ msgid ""
 msgstr ""
 "Buketlerde kanal bulunamadı.\n"
 "Kanallarınızla bir buket oluşturun veya ayarlarda (MENU) buketleri, IPTV ve radyoyu kontrol edin."
+
+msgid "No list: the last complete download found a picon for every channel (or there was none yet)."
+msgstr "Liste yok: son tam indirme her kanal için bir picon buldu (ya da henüz indirme olmadı)."
 
 msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
 msgstr "Farklı picon yok: her picon olağan boyutta ve saydamlıkta, hiçbiri bozuk veya çok küçük değil."
@@ -1173,8 +1236,14 @@ msgstr "Silinecek picon yok"
 msgid "No preview picon of this set."
 msgstr "Bu setin önizleme picon'u yok."
 
+msgid "No report yet: More > Check the picons writes it."
+msgstr "Henüz rapor yok: Daha fazla > Piconları denetle onu yazar."
+
 msgid "No search results, please change filter options..."
 msgstr "Arama sonucu yok, lütfen filtre seçeneklerini değiştirin..."
+
+msgid "No station logo found in the TV picture. Try again later: a still picture or a logo that is hidden for a while gives none."
+msgstr "TV görüntüsünde kanal logosu bulunamadı. Daha sonra tekrar deneyin: durağan bir görüntü veya bir süre gizlenen logo sonuç vermez."
 
 #, python-format
 msgid "No style files (%s...json) in %s."
@@ -1258,6 +1327,9 @@ msgstr "Turuncu"
 msgid "Other"
 msgstr "Diğer"
 
+msgid "Other finds"
+msgstr "Diğer bulgular"
+
 msgid "Other folder ..."
 msgstr "Başka klasör ..."
 
@@ -1287,6 +1359,9 @@ msgstr "Özel picon: işareti kaldır"
 msgid "Own picons kept: %d"
 msgstr "Korunan özel picon: %d"
 
+msgid "Own sources"
+msgstr "Kendi kaynaklar"
+
 msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
 msgstr "/etc/enigma2/PiconManager/backgrounds ve /etc/enigma2/PiconManager/glass içindeki PNG dosyaları (veya E2Piconizer'ınkiler), picon boyutuna ölçeklenir."
 
@@ -1312,8 +1387,17 @@ msgstr "Picon klasörü"
 msgid "Picon folder: "
 msgstr "Picon klasörü: "
 
+msgid "Picon folders"
+msgstr "Picon klasörleri"
+
 msgid "Picon folders updated"
 msgstr "Picon klasörleri güncellendi"
+
+msgid "Picon from the TV picture"
+msgstr "TV görüntüsünden picon"
+
+msgid "Picon from the TV picture (experimental)"
+msgstr "TV görüntüsünden picon (deneysel)"
 
 msgid "Picon of all sources"
 msgstr "Tüm kaynaklardan picon"
@@ -1328,6 +1412,9 @@ msgid ""
 msgstr ""
 "İmaj ayarlarının %(index)d. picon yolu %(old)s (birleştirildi, yeniden adlandırıldı).\n"
 "%(new)s olarak değiştirilsin mi?"
+
+msgid "Picon sets"
+msgstr "Picon setleri"
 
 msgid "Picon size:"
 msgstr "Picon boyutu:"
@@ -1435,6 +1522,10 @@ msgstr "Kendi arka planı olan picon'lar da ayna efekti alır: tüm picon küç�
 
 msgid "Picons:"
 msgstr "Picon'lar:"
+
+#, python-format
+msgid "Picons: %d"
+msgstr "Picon: %d"
 
 msgid "Picture of your own"
 msgstr "Kendi resminiz"
@@ -1572,6 +1663,9 @@ msgstr "%s picon'u IPTV kanalının logosuyla değiştirilsin mi?"
 msgid "Replace the style \"%s\"?"
 msgstr "\"%s\" stili değiştirilsin mi?"
 
+msgid "Reports"
+msgstr "Raporlar"
+
 msgid "Rest: the newer one"
 msgstr "Kalanlar: daha yeni olan"
 
@@ -1634,6 +1728,10 @@ msgid "Save the picons in the flash anyway?"
 msgstr "Piconlar yine de flash'a kaydedilsin mi?"
 
 #, python-format
+msgid "Saved: %s"
+msgstr "Kaydedildi: %s"
+
+#, python-format
 msgid "Scaled from %s to the picon size of the folder"
 msgstr "%s boyutundan klasörün picon boyutuna ölçeklendi"
 
@@ -1686,6 +1784,9 @@ msgstr "Önce picon stilini ayarla"
 
 msgid "Set:"
 msgstr "Set:"
+
+msgid "Sets and sources"
+msgstr "Setler ve kaynaklar"
 
 msgid "Sets of the picon folder"
 msgstr "Picon klasörünün setleri"
@@ -1770,6 +1871,9 @@ msgstr "Eğik"
 msgid "Sorry, service is temporarily unavailable"
 msgstr "Üzgünüz, sunucuya şu anda ulaşılamıyor"
 
+msgid "Source code"
+msgstr "Kaynak kod"
+
 msgid "Source:"
 msgstr "Kaynak:"
 
@@ -1801,9 +1905,15 @@ msgstr "Çizgiler"
 msgid "Style \"%s\" saved."
 msgstr "\"%s\" stili kaydedildi."
 
+msgid "Styles"
+msgstr "Stiller"
+
 #, python-format
 msgid "Symlinks: %d"
 msgstr "Symlink'ler: %d"
+
+msgid "System"
+msgstr "Sistem"
 
 msgid "Target folder"
 msgstr "Hedef klasör"
@@ -1869,6 +1979,9 @@ msgstr "En fazla yazı boyutu:"
 msgid "Texture:"
 msgstr "Doku:"
 
+msgid "Thanks to vuplus-support.org for the webspace of the picon sets."
+msgstr "Picon setlerinin web alanı için vuplus-support.org'a teşekkürler."
+
 msgid "The background darker to its edges (along the shape): the logo stands out."
 msgstr "Arka plan kenarlarına doğru koyulaşır (şekil boyunca): logo öne çıkar."
 
@@ -1887,14 +2000,23 @@ msgstr "Buket picon düzenleyici her buketi kanallarıyla gösterir (birden fazl
 msgid "The bouquets whose channels get picons: all or the ones you choose."
 msgstr "Kanalları picon alan buketler: tümü veya seçtikleriniz."
 
+msgid "The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."
+msgstr "Buket picon düzenleyicinin geri al ile geri alınabilen değişiklikleri ve Daha fazla > Picon klasörlerini düzenle içindeki birleştirmeler ve taşımalar."
+
 msgid "The channel name as in the channel list or in upper case."
 msgstr "Kanal adı kanal listesindeki gibi ya da büyük harflerle."
+
+msgid "The channel playing now is not in the bouquets."
+msgstr "Oynatılan kanal hiçbir bukette değil."
 
 msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
 msgstr "İmlecin altındaki kanal oynar (bir saniye sonra); çıkışta önceki kanal geri gelir."
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Son taramada bulunan kanallar picon almaz."
+
+msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
+msgstr "Son tam indirmenin picon bulamadığı kanallar (eklentinin picon klasörü)."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -1906,8 +2028,20 @@ msgstr "Arka planın rengi ve ne kadar opak olduğu."
 msgid "The colour of the glow around the logo."
 msgstr "Logonun etrafındaki parlamanın rengi."
 
+msgid "The debug log goes into the enigma2 log."
+msgstr "Hata ayıklama günlüğü enigma2 günlüğüne yazılır."
+
+msgid "The debug log is empty."
+msgstr "Hata ayıklama günlüğü boş."
+
+msgid "The debug log is off. Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Hata ayıklama günlüğü kapalı. Ayarlardan (MENU) açın: \"Hata ayıklama günlüğü\"."
+
 msgid "The download failed:"
 msgstr "İndirme başarısız oldu:"
+
+msgid "The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Eklentinin hata ayıklama günlüğünün sonu (zamanlarıyla indirmeler, ayarlar, hatalar). Ayarlardan (MENU) açın: \"Hata ayıklama günlüğü\"."
 
 msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
 msgstr "Kanal adına göre olan setlerin picon'larının kaydedildiği dosya adları. Servis referansı her imajla çalışır."
@@ -1948,6 +2082,9 @@ msgstr "İmaj %(total)d kanalın %(shown)d tanesinin piconunu gösteriyor."
 
 msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
 msgstr "Picon yüksekliğine göre en büyük harfler: kısa bir ad dev bir blok olarak gösterilmez."
+
+msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
+msgstr "Daha fazla > Piconları denetle'nin son sonucu: her kanal için imajın neden picon göstermediği."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2053,6 +2190,9 @@ msgstr "Yastık ve fıçının sivri köşeleri yuvarlatılır."
 msgid "The radio bouquets get no picons."
 msgstr "Radyo buketleri picon almaz."
 
+msgid "The receiver gave no TV picture (radio, no signal or an image without video grab)."
+msgstr "Alıcı TV görüntüsü vermedi (radyo, sinyal yok veya video yakalamayan bir imaj)."
+
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "Logonun etrafındaki boşluk, picon boyutuna göre; \"arka plan gibi\" şablonun boşluğunu kullanır. Logo saydam kenarları olmadan yerleştirilir: setin her logosu aynı alanı doldurur."
 
@@ -2061,6 +2201,9 @@ msgstr "Bir geçişin veya bukalemunun ikinci rengi; otomatik: daha açık bir t
 
 msgid "The server the list of the picon sets comes from."
 msgstr "Picon setleri listesinin geldiği sunucu."
+
+msgid "The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons."
+msgstr "Picon klasörünün setleri, buketleri ve picon stiliyle, ve Picon'ları yükle / geri yükle'nin kendi kaynakları."
 
 msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
 msgstr "Picon'un şekli: yuvarlatılmış, pahlı, çentikli köşeler, yastık (kenarlar içe basık), fıçı (kenarlar dışa şişkin), squircle, iki köşe, altıgen, eğik. Arka plan üzerindeki picon'lar ve kendi arka planı olan picon'lar için; şeklin dışında picon saydamdır (orada skin görünür)."
@@ -2185,6 +2328,9 @@ msgstr "VTi adı"
 
 msgid "VTi name format"
 msgstr "VTi ad biçimi"
+
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Eklentinin sürümü, lisansı ve kaynağı; alıcı, piconları ve boş alanıyla picon klasörleri ve ayarlar; raporlar: hata ayıklama günlüğü, son picon denetimi, piconu olmayan kanallar, değişiklikler ve düzenlemeler, setler ve kendi kaynaklar. SOL / SAĞ: sayfalar, SARI: başka bir rapor, YEŞİL: hepsi tek bir metin dosyasına (forum mesajı için), günlük dosyasının yanına, yoksa /tmp."
 
 msgid "Vignette"
 msgstr "Vinyet"
@@ -2337,6 +2483,9 @@ msgstr "picon yok"
 msgid "no picons to load"
 msgstr "indirilecek picon yok"
 
+msgid "none"
+msgstr "yok"
+
 msgid "none found"
 msgstr "hiçbiri bulunamadı"
 
@@ -2348,6 +2497,12 @@ msgstr "yeterli alan yok"
 
 msgid "not for this set (background of its own)"
 msgstr "bu set için değil (kendi arka planı var)"
+
+msgid "not found"
+msgstr "bulunamadı"
+
+msgid "not installed"
+msgstr "kurulu değil"
 
 msgid "not transparent"
 msgstr "saydam değil"

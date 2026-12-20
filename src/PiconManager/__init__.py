@@ -48,4 +48,4 @@ PICON_PATHS = [  # the usual picon folders (YELLOW offers those a mounted drive 
 ]
 
 
-__version__ = "2.8.0"
+__version__ = "2.8.1"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:19+0100\n"
+"POT-Creation-Date: 2026-12-20 21:49+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Greek\n"
@@ -141,6 +141,9 @@ msgstr "Μια υφή ή ένα μοτίβο πάνω στο χρώμα: βου�
 
 msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
 msgstr "Ένα λεπτό περίγραμμα γύρω από τα γράμματα (σκούρο γύρω από ανοιχτόχρωμο κείμενο, ανοιχτό γύρω από σκούρο): ευανάγνωστο σε κάθε σημείο του φόντου."
+
+msgid "About"
+msgstr "Σχετικά"
 
 #, python-format
 msgid "About %(count)d picon files, the image allows %(max)d in the flash."
@@ -317,6 +320,9 @@ msgstr "Χαμαιλέων"
 msgid "Chamfered"
 msgstr "Λοξοτμημένο"
 
+msgid "Changes"
+msgstr "Αλλαγές"
+
 msgid "Channel list menu"
 msgstr "Μενού λίστας καναλιών"
 
@@ -331,6 +337,9 @@ msgstr "Τα κανάλια που μοιράζονται ένα picon παίρ�
 
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Τα κανάλια που κρύβει ο γονικός έλεγχος στη λίστα καναλιών παίρνουν επίσης picon."
+
+msgid "Channels without picon"
+msgstr "Κανάλια χωρίς picon"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -373,6 +382,12 @@ msgstr "Επιλογή μπουκέτων"
 
 msgid "Chrome"
 msgstr "Χρώμιο"
+
+msgid "Clear log"
+msgstr "Καθαρισμός log"
+
+msgid "Clear the debug log?"
+msgstr "Καθαρισμός του log αποσφαλμάτωσης;"
 
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -420,6 +435,10 @@ msgstr "Δεν ήταν δυνατή η διαγραφή:"
 msgid "Could not rename:"
 msgstr "Δεν μετονομάστηκαν:"
 
+#, python-format
+msgid "Could not write %s"
+msgstr "Αδύνατη η εγγραφή του %s"
+
 msgid "Cream"
 msgstr "Κρεμ"
 
@@ -449,6 +468,9 @@ msgstr "Σκούρα μέρη ανοιχτά: τα μαύρα και σκούρ�
 
 msgid "Dark red"
 msgstr "Σκούρο κόκκινο"
+
+msgid "Debug log"
+msgstr "Log αποσφαλμάτωσης"
 
 msgid "Debug log:"
 msgstr "Log αποσφαλμάτωσης:"
@@ -639,6 +661,10 @@ msgstr "Όνομα αρχείου που το image δεν βρίσκει"
 msgid "File names:"
 msgstr "Ονόματα αρχείων:"
 
+#, python-format
+msgid "Files: %d"
+msgstr "Αρχεία: %d"
+
 msgid "Filter of the picon list"
 msgstr "Φίλτρο της λίστας picon"
 
@@ -723,6 +749,10 @@ msgstr "Μετάβαση σε μπουκέτο"
 
 msgid "Gold"
 msgstr "Χρυσό"
+
+#, python-format
+msgid "Grabbing the TV picture: %s"
+msgstr "Λήψη της εικόνας TV: %s"
 
 msgid "Gradients can show slight steps then."
 msgstr "Οι διαβαθμίσεις μπορεί τότε να δείχνουν ελαφριά σκαλοπάτια."
@@ -811,6 +841,9 @@ msgstr "Λογότυπα IPTV: %d από %d"
 msgid "Ice blue"
 msgstr "Παγωμένο μπλε"
 
+msgid "Image"
+msgstr "Image"
+
 msgid "Import styles"
 msgstr "Εισαγωγή στυλ"
 
@@ -826,8 +859,14 @@ msgstr "Στον υποφάκελο \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Συμπερίληψη καναλιών κρυμμένων από τον γονικό έλεγχο:"
 
+msgid "Info: plugin, system, reports"
+msgstr "Πληροφορίες: πρόσθετο, σύστημα, αναφορές"
+
 msgid "Insert picon"
 msgstr "Επικόλληση picon"
+
+msgid "Internal flash"
+msgstr "Εσωτερική flash"
 
 msgid "Invalid folder name!"
 msgstr "Μη έγκυρο όνομα φακέλου!"
@@ -844,6 +883,9 @@ msgstr "Είναι δικό σας picon."
 #, python-format
 msgid "It shows the picons from %s."
 msgstr "Δείχνει τα picons από %s."
+
+msgid "Keep"
+msgstr "Κράτηση"
 
 msgid "Keep the newer picon"
 msgstr "Διατήρηση του νεότερου picon"
@@ -878,6 +920,9 @@ msgstr "Στη flash θα έμεναν ελεύθερα λιγότερα από 
 
 msgid "Letters:"
 msgstr "Γράμματα:"
+
+msgid "License"
+msgstr "Άδεια"
 
 msgid "Light grey"
 msgstr "Ανοιχτό γκρι"
@@ -964,8 +1009,14 @@ msgstr "Λογότυπο πάνω / κάτω:"
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Τα λογότυπα σε λευκό φόντο (συχνά λογότυπα παρόχων IPTV) παίρνουν διάφανο φόντο: έτσι παίρνουν το φόντο, τον καθρέφτη και το γυαλί του στυλ όπως τα διάφανα λογότυπα."
 
+msgid "Looks for the station logo in the picture of the channel playing now: about a minute of grabs of the top corners (the logo stands still while the picture moves). The bouquet picon editor then shows it as the picon of the channel, before / after like a picture of your own (BLUE: picon style, GREEN: save); LEFT / RIGHT: the other finds. Works best with solid logos in colour. Many channels show a white see-through logo: the picon gets its shape, not its colours. A score board or show logo that stands still can be taken for the logo."
+msgstr "Αναζητά το λογότυπο του καναλιού στην εικόνα του καναλιού που παίζει: περίπου ένα λεπτό λήψεις των πάνω γωνιών (το λογότυπο μένει ακίνητο ενώ η εικόνα κινείται). Ο επεξεργαστής picon των μπουκέτων το δείχνει μετά ως picon του καναλιού, πριν / μετά όπως μια δική σας εικόνα (ΜΠΛΕ: στυλ picon, ΠΡΑΣΙΝΟ: αποθήκευση)· ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: τα άλλα ευρήματα. Λειτουργεί καλύτερα με συμπαγή έγχρωμα λογότυπα. Πολλά κανάλια δείχνουν λευκό διάφανο λογότυπο: το picon παίρνει το σχήμα του, όχι τα χρώματά του. Ένας ακίνητος πίνακας σκορ ή λογότυπο εκπομπής μπορεί να ληφθεί για το λογότυπο."
+
 msgid "MENU: save, load, export and import styles."
 msgstr "MENU: αποθήκευση, φόρτωση, εξαγωγή και εισαγωγή στυλ."
+
+msgid "Made by"
+msgstr "Δημιουργήθηκε από"
 
 msgid "Magenta"
 msgstr "Ματζέντα"
@@ -991,6 +1042,9 @@ msgstr "Συγχώνευση των φακέλων με picons καναλιών 
 
 msgid "Merge the picon folders ..."
 msgstr "Συγχώνευση των φακέλων picon ..."
+
+msgid "Merged"
+msgstr "Συγχωνεύτηκε"
 
 #, python-format
 msgid "Merged into %s:"
@@ -1056,6 +1110,9 @@ msgstr "Μετακίνηση του φακέλου picons"
 
 msgid "Move the picon folder to another drive"
 msgstr "Μετακίνηση του φακέλου picon σε άλλο δίσκο"
+
+msgid "Moved"
+msgstr "Μετακινήθηκε"
 
 #, python-format
 msgid "Moved to %s: %d"
@@ -1125,6 +1182,9 @@ msgstr "Δεν βρέθηκε φόντο: %s"
 msgid "No channel found: %s"
 msgstr "Δεν βρέθηκε κανάλι: %s"
 
+msgid "No channel is playing."
+msgstr "Δεν αναπαράγεται κανένα κανάλι."
+
 msgid "No channel of this bouquet is shown (filter)."
 msgstr "Δεν εμφανίζεται κανένα κανάλι αυτού του μπουκέτου (φίλτρο)."
 
@@ -1134,6 +1194,9 @@ msgid ""
 msgstr ""
 "Δεν βρέθηκαν κανάλια στα μπουκέτα.\n"
 "Δημιουργήστε ένα μπουκέτο με τα κανάλια σας ή ελέγξτε τα μπουκέτα, το IPTV και το ραδιόφωνο στις ρυθμίσεις (MENU)."
+
+msgid "No list: the last complete download found a picon for every channel (or there was none yet)."
+msgstr "Χωρίς λίστα: η τελευταία πλήρης λήψη βρήκε picon για κάθε κανάλι (ή δεν έγινε ακόμα καμία)."
 
 msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
 msgstr "Κανένα ασυνήθιστο picon: κάθε picon έχει το συνηθισμένο μέγεθος και διαφάνεια, κανένα δεν είναι κατεστραμμένο ή πολύ μικρό."
@@ -1173,8 +1236,14 @@ msgstr "Δεν υπάρχουν picon για διαγραφή"
 msgid "No preview picon of this set."
 msgstr "Δεν υπάρχει picon προεπισκόπησης για αυτό το σετ."
 
+msgid "No report yet: More > Check the picons writes it."
+msgstr "Δεν υπάρχει ακόμα αναφορά: τη γράφει το Περισσότερα > Έλεγχος των picons."
+
 msgid "No search results, please change filter options..."
 msgstr "Κανένα αποτέλεσμα, αλλάξτε τις επιλογές φίλτρου..."
+
+msgid "No station logo found in the TV picture. Try again later: a still picture or a logo that is hidden for a while gives none."
+msgstr "Δεν βρέθηκε λογότυπο καναλιού στην εικόνα TV. Δοκιμάστε αργότερα: μια ακίνητη εικόνα ή ένα λογότυπο κρυμμένο για λίγο δεν δίνει κανένα."
 
 #, python-format
 msgid "No style files (%s...json) in %s."
@@ -1258,6 +1327,9 @@ msgstr "Πορτοκαλί"
 msgid "Other"
 msgstr "Άλλο"
 
+msgid "Other finds"
+msgstr "Άλλα ευρήματα"
+
 msgid "Other folder ..."
 msgstr "Άλλος φάκελος ..."
 
@@ -1287,6 +1359,9 @@ msgstr "Δικό σας picon: αφαίρεση σήμανσης"
 msgid "Own picons kept: %d"
 msgstr "Διατηρήθηκαν δικά σας picon: %d"
 
+msgid "Own sources"
+msgstr "Δικές σας πηγές"
+
 msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
 msgstr "Αρχεία PNG στο /etc/enigma2/PiconManager/backgrounds και στο /etc/enigma2/PiconManager/glass (ή αυτά του E2Piconizer), κλιμακωμένα στο μέγεθος του picon."
 
@@ -1312,8 +1387,17 @@ msgstr "Φάκελος picon"
 msgid "Picon folder: "
 msgstr "Φάκελος picon: "
 
+msgid "Picon folders"
+msgstr "Φάκελοι picon"
+
 msgid "Picon folders updated"
 msgstr "Οι φάκελοι picon ενημερώθηκαν"
+
+msgid "Picon from the TV picture"
+msgstr "Picon από την εικόνα TV"
+
+msgid "Picon from the TV picture (experimental)"
+msgstr "Picon από την εικόνα TV (πειραματικό)"
 
 msgid "Picon of all sources"
 msgstr "Picon από όλες τις πηγές"
@@ -1328,6 +1412,9 @@ msgid ""
 msgstr ""
 "Η διαδρομή picon %(index)d των ρυθμίσεων του image είναι %(old)s (συγχωνεύτηκε, μετονομάστηκε).\n"
 "Αλλαγή σε %(new)s;"
+
+msgid "Picon sets"
+msgstr "Σετ picon"
 
 msgid "Picon size:"
 msgstr "Μέγεθος picon:"
@@ -1435,6 +1522,10 @@ msgstr "Τα picon με δικό τους φόντο παίρνουν κι αυ�
 
 msgid "Picons:"
 msgstr "Picon:"
+
+#, python-format
+msgid "Picons: %d"
+msgstr "Picons: %d"
 
 msgid "Picture of your own"
 msgstr "Δική σας εικόνα"
@@ -1572,6 +1663,9 @@ msgstr "Αντικατάσταση του picon του %s με το λογότυ
 msgid "Replace the style \"%s\"?"
 msgstr "Αντικατάσταση του στυλ \"%s\";"
 
+msgid "Reports"
+msgstr "Αναφορές"
+
 msgid "Rest: the newer one"
 msgstr "Υπόλοιπα: το νεότερο"
 
@@ -1634,6 +1728,10 @@ msgid "Save the picons in the flash anyway?"
 msgstr "Να αποθηκευτούν τα picons στη flash παρ' όλα αυτά;"
 
 #, python-format
+msgid "Saved: %s"
+msgstr "Αποθηκεύτηκε: %s"
+
+#, python-format
 msgid "Scaled from %s to the picon size of the folder"
 msgstr "Κλιμάκωση από %s στο μέγεθος picon του φακέλου"
 
@@ -1686,6 +1784,9 @@ msgstr "Πρώτα ρύθμιση του στυλ picon"
 
 msgid "Set:"
 msgstr "Σετ:"
+
+msgid "Sets and sources"
+msgstr "Σετ και πηγές"
 
 msgid "Sets of the picon folder"
 msgstr "Σετ του φακέλου picon"
@@ -1770,6 +1871,9 @@ msgstr "Κεκλιμένο"
 msgid "Sorry, service is temporarily unavailable"
 msgstr "Ο διακομιστής δεν είναι προσωρινά διαθέσιμος"
 
+msgid "Source code"
+msgstr "Πηγαίος κώδικας"
+
 msgid "Source:"
 msgstr "Πηγή:"
 
@@ -1801,9 +1905,15 @@ msgstr "Ρίγες"
 msgid "Style \"%s\" saved."
 msgstr "Το στυλ \"%s\" αποθηκεύτηκε."
 
+msgid "Styles"
+msgstr "Στυλ"
+
 #, python-format
 msgid "Symlinks: %d"
 msgstr "Symlinks: %d"
+
+msgid "System"
+msgstr "Σύστημα"
 
 msgid "Target folder"
 msgstr "Φάκελος προορισμού"
@@ -1869,6 +1979,9 @@ msgstr "Το πολύ μέγεθος κειμένου:"
 msgid "Texture:"
 msgstr "Υφή:"
 
+msgid "Thanks to vuplus-support.org for the webspace of the picon sets."
+msgstr "Ευχαριστούμε το vuplus-support.org για τον χώρο των σετ picon."
+
 msgid "The background darker to its edges (along the shape): the logo stands out."
 msgstr "Το φόντο σκουραίνει προς τις άκρες (κατά μήκος του σχήματος): το λογότυπο ξεχωρίζει."
 
@@ -1887,14 +2000,23 @@ msgstr "Ο επεξεργαστής picon μπουκέτων δείχνει κά
 msgid "The bouquets whose channels get picons: all or the ones you choose."
 msgstr "Τα μπουκέτα των οποίων τα κανάλια παίρνουν picon: όλα ή όσα επιλέξετε."
 
+msgid "The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."
+msgstr "Οι αλλαγές του Επεξεργαστή picon μπουκέτων που μπορεί να αναιρέσει η αναίρεση, και οι συγχωνεύσεις και μετακινήσεις του Περισσότερα > Τακτοποίηση φακέλων picon."
+
 msgid "The channel name as in the channel list or in upper case."
 msgstr "Το όνομα του καναλιού όπως στη λίστα καναλιών ή με κεφαλαία."
+
+msgid "The channel playing now is not in the bouquets."
+msgstr "Το κανάλι που παίζει δεν είναι σε κανένα μπουκέτο."
 
 msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
 msgstr "Το κανάλι κάτω από τον κέρσορα παίζει (μετά από ένα δευτερόλεπτο)· στην έξοδο επιστρέφει το κανάλι που έπαιζε πριν."
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Τα κανάλια της τελευταίας σάρωσης δεν παίρνουν picon."
+
+msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
+msgstr "Τα κανάλια για τα οποία η τελευταία πλήρης λήψη δεν βρήκε picon (φάκελος picon του πρόσθετου)."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -1906,8 +2028,20 @@ msgstr "Το χρώμα του φόντου και πόσο αδιαφανές �
 msgid "The colour of the glow around the logo."
 msgstr "Το χρώμα της λάμψης γύρω από το λογότυπο."
 
+msgid "The debug log goes into the enigma2 log."
+msgstr "Το log αποσφαλμάτωσης γράφεται στο log του enigma2."
+
+msgid "The debug log is empty."
+msgstr "Το log αποσφαλμάτωσης είναι άδειο."
+
+msgid "The debug log is off. Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Το log αποσφαλμάτωσης είναι απενεργοποιημένο. Ενεργοποιήστε το στις ρυθμίσεις (MENU): «Log αποσφαλμάτωσης»."
+
 msgid "The download failed:"
 msgstr "Η λήψη απέτυχε:"
+
+msgid "The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Το τέλος του log αποσφαλμάτωσης του πρόσθετου (λήψεις με ώρες, ρυθμίσεις, σφάλματα). Ενεργοποιήστε το στις ρυθμίσεις (MENU): «Log αποσφαλμάτωσης»."
 
 msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
 msgstr "Τα ονόματα αρχείων με τα οποία αποθηκεύονται τα picon των σετ κατά όνομα καναλιού. Η αναφορά υπηρεσίας λειτουργεί με κάθε image."
@@ -1948,6 +2082,9 @@ msgstr "Το image δείχνει τα picons %(shown)d από %(total)d καν�
 
 msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
 msgstr "Τα μεγαλύτερα γράμματα, ως προς το ύψος του picon: ένα σύντομο όνομα δεν εμφανίζεται ως τεράστιο μπλοκ."
+
+msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
+msgstr "Το τελευταίο αποτέλεσμα του Περισσότερα > Έλεγχος των picons: για κάθε κανάλι γιατί το image δεν δείχνει picon."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2053,6 +2190,9 @@ msgstr "Οι μυτερές γωνίες του μαξιλαριού και το
 msgid "The radio bouquets get no picons."
 msgstr "Τα ραδιοφωνικά μπουκέτα δεν παίρνουν picon."
 
+msgid "The receiver gave no TV picture (radio, no signal or an image without video grab)."
+msgstr "Ο δέκτης δεν έδωσε εικόνα TV (ραδιόφωνο, χωρίς σήμα ή image χωρίς λήψη βίντεο)."
+
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "Ο χώρος γύρω από το λογότυπο, ως προς το μέγεθος του picon· το \"όπως το φόντο\" χρησιμοποιεί τον χώρο του προτύπου. Το λογότυπο τοποθετείται χωρίς τις διάφανες άκρες του: κάθε λογότυπο του σετ γεμίζει τον ίδιο χώρο."
 
@@ -2061,6 +2201,9 @@ msgstr "Το δεύτερο χρώμα μιας διαβάθμισης ή του
 
 msgid "The server the list of the picon sets comes from."
 msgstr "Ο διακομιστής από τον οποίο προέρχεται η λίστα των σετ picon."
+
+msgid "The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons."
+msgstr "Τα σετ του φακέλου picon με τα μπουκέτα και το στυλ τους, και οι δικές σας πηγές του Φόρτωση / επαναφορά picon."
 
 msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
 msgstr "Το σχήμα του picon: στρογγυλεμένες, λοξοτμημένες γωνίες ή γωνίες με εγκοπές, μαξιλάρι (πλευρές προς τα μέσα), βαρέλι (πλευρές προς τα έξω), squircle, δύο γωνίες, εξάγωνο, κεκλιμένο. Για picon σε φόντο και για picon με δικό τους φόντο· έξω από το σχήμα το picon είναι διάφανο (εκεί φαίνεται το skin)."
@@ -2185,6 +2328,9 @@ msgstr "Όνομα VTi"
 
 msgid "VTi name format"
 msgstr "Μορφή ονομάτων VTi"
+
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Έκδοση, άδεια και πηγή του πρόσθετου· ο δέκτης, οι φάκελοι picon με τα picons και τον ελεύθερο χώρο τους και οι ρυθμίσεις· οι αναφορές: log αποσφαλμάτωσης, τελευταίος έλεγχος picon, κανάλια χωρίς picon, αλλαγές και τακτοποιήσεις, σετ και δικές σας πηγές. ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: οι σελίδες, ΚΙΤΡΙΝΟ: άλλη αναφορά, ΠΡΑΣΙΝΟ: όλα σε ένα αρχείο κειμένου (για ανάρτηση σε φόρουμ), δίπλα στο αρχείο log, αλλιώς /tmp."
 
 msgid "Vignette"
 msgstr "Βινιέτα"
@@ -2337,6 +2483,9 @@ msgstr "κανένα picon"
 msgid "no picons to load"
 msgstr "δεν υπάρχουν picon για λήψη"
 
+msgid "none"
+msgstr "κανένα"
+
 msgid "none found"
 msgstr "δεν βρέθηκε κανένα"
 
@@ -2348,6 +2497,12 @@ msgstr "δεν υπάρχει αρκετός χώρος"
 
 msgid "not for this set (background of its own)"
 msgstr "όχι για αυτό το σετ (δικό του φόντο)"
+
+msgid "not found"
+msgstr "δεν βρέθηκε"
+
+msgid "not installed"
+msgstr "δεν είναι εγκατεστημένο"
 
 msgid "not transparent"
 msgstr "μη διάφανο"
