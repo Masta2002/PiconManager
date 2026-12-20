@@ -5,6 +5,25 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.8.1 - 2026-12-20
+
+- Load / restore picons: free space and the flash limits are checked before the picons are written, as for a
+  download (an archive with all its picons went into the internal flash without the warning).
+- More: "Picon from the TV picture (experimental)" looks for the station logo in about a minute of video grabs of
+  the channel playing now (the logo stands still while the picture moves, top corners only) and offers it in the
+  bouquet picon editor like a picture of your own (picon style, save, undo). Several finds (the other top corner, a
+  show overlay beside the logo and its parts): LEFT / RIGHT goes from one to the other. Solid logos in colour work
+  best; a white see-through logo gives its shape only, a score board that stands still can be found instead. Only
+  shown when the image has the video grab tool.
+- Key bar: LEFT / RIGHT shown where it does something (the finds of the TV picture, "Keep" in "Same name, other
+  picture"), MENU ("Styles") in the picon style window; before, only the help text named them.
+- More: "Info: plugin, system, reports" - pages (LEFT / RIGHT) with the version, license (GPLv3) and source of the
+  plugin; the image, the picon folders with their picons and free space, the free flash, Python / Pillow, the
+  programs for 7z / RAR imports and the TV picture, the main settings; the reports (YELLOW): debug log (its end,
+  BLUE clears it), last picon check, channels without picon of the last download, changes of the bouquet picon
+  editor and the merges / moves, sets of the picon folder and own sources. GREEN writes all of it into
+  piconmanager-info.txt next to the log file (else /tmp) for a forum post.
+
 ## 2.8.0 - 2026-12-20
 
 - Picon folder: without a folder chosen by the user the plugin takes the folder the image shows its picons from,

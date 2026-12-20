@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:19+0100\n"
+"POT-Creation-Date: 2026-12-20 21:49+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Slovak\n"
@@ -141,6 +141,9 @@ msgstr "Textúra alebo vzor na farbe: brúsený, ľan, koža, tepaný, mozaika, 
 
 msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
 msgstr "Tenký obrys okolo písmen (tmavý okolo svetlého textu, svetlý okolo tmavého): čitateľné na každej časti pozadia."
+
+msgid "About"
+msgstr "O plugine"
 
 #, python-format
 msgid "About %(count)d picon files, the image allows %(max)d in the flash."
@@ -317,6 +320,9 @@ msgstr "Chameleón"
 msgid "Chamfered"
 msgstr "Skosený"
 
+msgid "Changes"
+msgstr "Zmeny"
+
 msgid "Channel list menu"
 msgstr "Menu zoznamu kanálov"
 
@@ -331,6 +337,9 @@ msgstr "Kanály s rovnakým piconom dostanú odkaz na jeden súbor namiesto vlas
 
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Kanály, ktoré rodičovská kontrola skrýva v zozname kanálov, dostanú tiež picony."
+
+msgid "Channels without picon"
+msgstr "Kanály bez piconu"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -373,6 +382,12 @@ msgstr "Vyberte bukety"
 
 msgid "Chrome"
 msgstr "Chróm"
+
+msgid "Clear log"
+msgstr "Vymazať log"
+
+msgid "Clear the debug log?"
+msgstr "Vymazať debug log?"
 
 msgid "Close"
 msgstr "Zavrieť"
@@ -420,6 +435,10 @@ msgstr "Nedá sa vymazať:"
 msgid "Could not rename:"
 msgstr "Nepodarilo sa premenovať:"
 
+#, python-format
+msgid "Could not write %s"
+msgstr "Nedá sa zapísať %s"
+
 msgid "Cream"
 msgstr "Krémová"
 
@@ -449,6 +468,9 @@ msgstr "Tmavé časti svetlé: čierny a tmavosivý text a obrysy loga sa na tma
 
 msgid "Dark red"
 msgstr "Tmavočervená"
+
+msgid "Debug log"
+msgstr "Debug log"
 
 msgid "Debug log:"
 msgstr "Debug log:"
@@ -639,6 +661,10 @@ msgstr "Názov súboru, ktorý image nenájde"
 msgid "File names:"
 msgstr "Názvy súborov:"
 
+#, python-format
+msgid "Files: %d"
+msgstr "Súbory: %d"
+
 msgid "Filter of the picon list"
 msgstr "Filter zoznamu piconov"
 
@@ -723,6 +749,10 @@ msgstr "Prejsť na buket"
 
 msgid "Gold"
 msgstr "Zlatá"
+
+#, python-format
+msgid "Grabbing the TV picture: %s"
+msgstr "Zachytávanie TV obrazu: %s"
 
 msgid "Gradients can show slight steps then."
 msgstr "Na prechodoch potom môžu byť viditeľné mierne stupne."
@@ -811,6 +841,9 @@ msgstr "IPTV logá: %d z %d"
 msgid "Ice blue"
 msgstr "Ľadovomodrá"
 
+msgid "Image"
+msgstr "Image"
+
 msgid "Import styles"
 msgstr "Importovať štýly"
 
@@ -826,8 +859,14 @@ msgstr "V podpriečinku \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Zahrnúť kanály skryté rodičovskou kontrolou:"
 
+msgid "Info: plugin, system, reports"
+msgstr "Info: plugin, systém, hlásenia"
+
 msgid "Insert picon"
 msgstr "Vložiť picon"
+
+msgid "Internal flash"
+msgstr "Interný flash"
 
 msgid "Invalid folder name!"
 msgstr "Neplatný názov priečinka!"
@@ -844,6 +883,9 @@ msgstr "Je to vlastný picon."
 #, python-format
 msgid "It shows the picons from %s."
 msgstr "Zobrazuje picony z %s."
+
+msgid "Keep"
+msgstr "Ponechať"
 
 msgid "Keep the newer picon"
 msgstr "Ponechať novší picon"
@@ -878,6 +920,9 @@ msgstr "Vo flash by zostalo voľných menej ako %s."
 
 msgid "Letters:"
 msgstr "Písmená:"
+
+msgid "License"
+msgstr "Licencia"
 
 msgid "Light grey"
 msgstr "Svetlosivá"
@@ -964,8 +1009,14 @@ msgstr "Logo hore / dole:"
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Logá na bielom pozadí (často logá IPTV poskytovateľov) dostanú priehľadné pozadie: potom dostanú pozadie, zrkadlenie a sklo štýlu ako priehľadné logá."
 
+msgid "Looks for the station logo in the picture of the channel playing now: about a minute of grabs of the top corners (the logo stands still while the picture moves). The bouquet picon editor then shows it as the picon of the channel, before / after like a picture of your own (BLUE: picon style, GREEN: save); LEFT / RIGHT: the other finds. Works best with solid logos in colour. Many channels show a white see-through logo: the picon gets its shape, not its colours. A score board or show logo that stands still can be taken for the logo."
+msgstr "Hľadá logo stanice v obraze prehrávaného kanála: asi minútu snímok horných rohov (logo stojí, zatiaľ čo sa obraz hýbe). Editor piconov buketov ho potom ukáže ako picon kanála, pred / po ako vlastný obrázok (MODRÉ: štýl piconov, ZELENÉ: uložiť); VĽAVO / VPRAVO: ostatné nálezy. Najlepšie funguje s plnými farebnými logami. Mnoho staníc ukazuje biele priesvitné logo: picon potom dostane jeho tvar, nie farby. Nehybná tabuľa skóre alebo logo relácie môže byť považované za logo."
+
 msgid "MENU: save, load, export and import styles."
 msgstr "MENU: uložiť, načítať, exportovať a importovať štýly."
+
+msgid "Made by"
+msgstr "Vytvorili"
 
 msgid "Magenta"
 msgstr "Purpurová"
@@ -991,6 +1042,9 @@ msgstr "Zlúčiť priečinky s piconmi kanálov do:"
 
 msgid "Merge the picon folders ..."
 msgstr "Zlúčiť priečinky piconov ..."
+
+msgid "Merged"
+msgstr "Zlúčené"
 
 #, python-format
 msgid "Merged into %s:"
@@ -1056,6 +1110,9 @@ msgstr "Presunúť priečinok piconov"
 
 msgid "Move the picon folder to another drive"
 msgstr "Presunúť priečinok piconov na iný disk"
+
+msgid "Moved"
+msgstr "Presunuté"
 
 #, python-format
 msgid "Moved to %s: %d"
@@ -1125,6 +1182,9 @@ msgstr "Pozadie sa nenašlo: %s"
 msgid "No channel found: %s"
 msgstr "Kanál sa nenašiel: %s"
 
+msgid "No channel is playing."
+msgstr "Nehrá žiadny kanál."
+
 msgid "No channel of this bouquet is shown (filter)."
 msgstr "Žiadny kanál tohto buketu sa nezobrazuje (filter)."
 
@@ -1134,6 +1194,9 @@ msgid ""
 msgstr ""
 "V buketoch sa nenašli žiadne kanály.\n"
 "Vytvorte buket s vašimi kanálmi alebo skontrolujte bukety, IPTV a rádio v nastaveniach (MENU)."
+
+msgid "No list: the last complete download found a picon for every channel (or there was none yet)."
+msgstr "Žiadny zoznam: posledné úplné sťahovanie našlo picon pre každý kanál (alebo ešte žiadne nebolo)."
 
 msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
 msgstr "Žiadne neštandardné picony: každý picon má obvyklú veľkosť a priehľadnosť, žiadny nie je poškodený ani veľmi malý."
@@ -1173,8 +1236,14 @@ msgstr "Žiadne picony na zmazanie"
 msgid "No preview picon of this set."
 msgstr "Žiadny ukážkový picon tejto sady."
 
+msgid "No report yet: More > Check the picons writes it."
+msgstr "Zatiaľ žiadne hlásenie: zapisuje ho Viac > Skontrolovať picony."
+
 msgid "No search results, please change filter options..."
 msgstr "Žiadne výsledky, zmeňte prosím filtre..."
+
+msgid "No station logo found in the TV picture. Try again later: a still picture or a logo that is hidden for a while gives none."
+msgstr "V TV obraze sa nenašlo logo stanice. Skúste to neskôr: statický obraz alebo logo na chvíľu skryté nedá žiadne."
 
 #, python-format
 msgid "No style files (%s...json) in %s."
@@ -1258,6 +1327,9 @@ msgstr "Oranžová"
 msgid "Other"
 msgstr "Ostatné"
 
+msgid "Other finds"
+msgstr "Ďalšie nálezy"
+
 msgid "Other folder ..."
 msgstr "Iný priečinok ..."
 
@@ -1287,6 +1359,9 @@ msgstr "Vlastný picon: zrušiť označenie"
 msgid "Own picons kept: %d"
 msgstr "Zachované vlastné picony: %d"
 
+msgid "Own sources"
+msgstr "Vlastné zdroje"
+
 msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
 msgstr "PNG súbory v /etc/enigma2/PiconManager/backgrounds a /etc/enigma2/PiconManager/glass (alebo tie z E2Piconizer), prispôsobené veľkosti piconu."
 
@@ -1312,8 +1387,17 @@ msgstr "Priečinok piconov"
 msgid "Picon folder: "
 msgstr "Priečinok piconov: "
 
+msgid "Picon folders"
+msgstr "Priečinky piconov"
+
 msgid "Picon folders updated"
 msgstr "Priečinky piconov aktualizované"
+
+msgid "Picon from the TV picture"
+msgstr "Picon z TV obrazu"
+
+msgid "Picon from the TV picture (experimental)"
+msgstr "Picon z TV obrazu (experimentálne)"
 
 msgid "Picon of all sources"
 msgstr "Picon zo všetkých zdrojov"
@@ -1328,6 +1412,9 @@ msgid ""
 msgstr ""
 "Cesta piconov %(index)d v nastaveniach image je %(old)s (zlúčená, premenovaná).\n"
 "Zmeniť na %(new)s?"
+
+msgid "Picon sets"
+msgstr "Sady piconov"
 
 msgid "Picon size:"
 msgstr "Veľkosť piconov:"
@@ -1435,6 +1522,10 @@ msgstr "Picony s vlastným pozadím dostanú tiež efekt zrkadlenia: celý picon
 
 msgid "Picons:"
 msgstr "Picony:"
+
+#, python-format
+msgid "Picons: %d"
+msgstr "Picony: %d"
 
 msgid "Picture of your own"
 msgstr "Vlastný obrázok"
@@ -1572,6 +1663,9 @@ msgstr "Nahradiť picon %s logom IPTV kanála?"
 msgid "Replace the style \"%s\"?"
 msgstr "Nahradiť štýl \"%s\"?"
 
+msgid "Reports"
+msgstr "Hlásenia"
+
 msgid "Rest: the newer one"
 msgstr "Zvyšok: novší"
 
@@ -1634,6 +1728,10 @@ msgid "Save the picons in the flash anyway?"
 msgstr "Napriek tomu uložiť picony do flash?"
 
 #, python-format
+msgid "Saved: %s"
+msgstr "Uložené: %s"
+
+#, python-format
 msgid "Scaled from %s to the picon size of the folder"
 msgstr "Preškálované z %s na veľkosť piconov priečinka"
 
@@ -1686,6 +1784,9 @@ msgstr "Najprv nastaviť štýl piconov"
 
 msgid "Set:"
 msgstr "Sada:"
+
+msgid "Sets and sources"
+msgstr "Sady a zdroje"
 
 msgid "Sets of the picon folder"
 msgstr "Sady priečinka piconov"
@@ -1770,6 +1871,9 @@ msgstr "Šikmý"
 msgid "Sorry, service is temporarily unavailable"
 msgstr "Služba je dočasne nedostupná"
 
+msgid "Source code"
+msgstr "Zdrojový kód"
+
 msgid "Source:"
 msgstr "Zdroj:"
 
@@ -1801,9 +1905,15 @@ msgstr "Pruhy"
 msgid "Style \"%s\" saved."
 msgstr "Štýl \"%s\" uložený."
 
+msgid "Styles"
+msgstr "Štýly"
+
 #, python-format
 msgid "Symlinks: %d"
 msgstr "Symlinky: %d"
+
+msgid "System"
+msgstr "Systém"
 
 msgid "Target folder"
 msgstr "Cieľový priečinok"
@@ -1869,6 +1979,9 @@ msgstr "Najviac veľkosť textu:"
 msgid "Texture:"
 msgstr "Textúra:"
 
+msgid "Thanks to vuplus-support.org for the webspace of the picon sets."
+msgstr "Vďaka vuplus-support.org za webový priestor pre sady piconov."
+
 msgid "The background darker to its edges (along the shape): the logo stands out."
 msgstr "Pozadie je smerom k okrajom tmavšie (pozdĺž tvaru): logo vynikne."
 
@@ -1887,14 +2000,23 @@ msgstr "Editor piconov buketov ukazuje každý buket s jeho kanálmi (kanál vo 
 msgid "The bouquets whose channels get picons: all or the ones you choose."
 msgstr "Bukety, ktorých kanály dostanú picony: všetky alebo vybrané."
 
+msgid "The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."
+msgstr "Zmeny editora piconov buketov, ktoré sa dajú vrátiť späť, a zlúčenia a presuny z Viac > Upratať priečinky piconov."
+
 msgid "The channel name as in the channel list or in upper case."
 msgstr "Názov kanála ako v zozname kanálov alebo veľkými písmenami."
+
+msgid "The channel playing now is not in the bouquets."
+msgstr "Prehrávaný kanál nie je v žiadnom bukete."
 
 msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
 msgstr "Kanál pod kurzorom sa prehrá (po sekunde); pri ukončení sa vráti kanál, ktorý bežal predtým."
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Kanály nájdené posledným vyhľadávaním nedostanú picony."
+
+msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
+msgstr "Kanály, pre ktoré posledné úplné sťahovanie nenašlo picon (priečinok piconov pluginu)."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -1906,8 +2028,20 @@ msgstr "Farba pozadia a jeho krytie."
 msgid "The colour of the glow around the logo."
 msgstr "Farba žiary okolo loga."
 
+msgid "The debug log goes into the enigma2 log."
+msgstr "Debug log sa zapisuje do logu enigma2."
+
+msgid "The debug log is empty."
+msgstr "Debug log je prázdny."
+
+msgid "The debug log is off. Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Debug log je vypnutý. Zapnite ho v nastaveniach (MENU): „Debug log“."
+
 msgid "The download failed:"
 msgstr "Sťahovanie zlyhalo:"
+
+msgid "The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Koniec debug logu pluginu (sťahovania s časmi, nastavenia, chyby). Zapnite ho v nastaveniach (MENU): „Debug log“."
 
 msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
 msgstr "Názvy súborov, pod ktorými sa ukladajú picony zo sád podľa názvu kanála. Referencia služby funguje s každým image."
@@ -1948,6 +2082,9 @@ msgstr "Image zobrazuje picony %(shown)d z %(total)d kanálov."
 
 msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
 msgstr "Najväčšie písmená, z výšky piconu: krátky názov sa nezobrazí ako obrovský blok."
+
+msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
+msgstr "Posledný výsledok Viac > Skontrolovať picony: pre každý kanál, prečo image neukazuje picon."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2053,6 +2190,9 @@ msgstr "Ostré rohy vankúša a súdkovitého tvaru zaoblené."
 msgid "The radio bouquets get no picons."
 msgstr "Rozhlasové bukety nedostanú picony."
 
+msgid "The receiver gave no TV picture (radio, no signal or an image without video grab)."
+msgstr "Prijímač nedodal žiadny TV obraz (rádio, žiadny signál alebo image bez zachytávania videa)."
+
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "Priestor okolo loga, z veľkosti piconu; \"ako pozadie\" použije priestor zo šablóny. Logo sa umiestni bez svojich priehľadných okrajov: každé logo sady vyplní rovnaký priestor."
 
@@ -2061,6 +2201,9 @@ msgstr "Druhá farba prechodu alebo chameleónu; automaticky: svetlejší odtie�
 
 msgid "The server the list of the picon sets comes from."
 msgstr "Server, z ktorého pochádza zoznam sád piconov."
+
+msgid "The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons."
+msgstr "Sady priečinka piconov s ich buketmi a štýlom piconov a vlastné zdroje z Načítať / obnoviť picony."
 
 msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
 msgstr "Tvar piconu: zaoblené, skosené, vrúbkované rohy, vankúš (strany vtlačené), súdkovitý (strany vypuklé), squircle, dva rohy, šesťuholník, šikmý. Pre picony na pozadí a pre picony s vlastným pozadím; mimo tvaru je picon priehľadný (je tam vidieť skin)."
@@ -2185,6 +2328,9 @@ msgstr "Názov VTi"
 
 msgid "VTi name format"
 msgstr "Formát názvov VTi"
+
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Verzia, licencia a zdroj pluginu; prijímač, priečinky piconov s ich piconmi a voľným miestom a nastavenia; hlásenia: debug log, posledná kontrola piconov, kanály bez piconu, zmeny a upratovania, sady a vlastné zdroje. VĽAVO / VPRAVO: stránky, ŽLTÉ: iné hlásenie, ZELENÉ: všetko do jedného textového súboru (pre príspevok do fóra), vedľa súboru logu, inak /tmp."
 
 msgid "Vignette"
 msgstr "Vineta"
@@ -2337,6 +2483,9 @@ msgstr "žiadne picony"
 msgid "no picons to load"
 msgstr "žiadne picony na stiahnutie"
 
+msgid "none"
+msgstr "žiadne"
+
 msgid "none found"
 msgstr "nič sa nenašlo"
 
@@ -2348,6 +2497,12 @@ msgstr "nedostatok miesta"
 
 msgid "not for this set (background of its own)"
 msgstr "nie pre túto sadu (vlastné pozadie)"
+
+msgid "not found"
+msgstr "nenájdené"
+
+msgid "not installed"
+msgstr "nenainštalované"
 
 msgid "not transparent"
 msgstr "nepriehľadný"

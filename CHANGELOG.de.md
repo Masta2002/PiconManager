@@ -5,6 +5,26 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.8.1 - 2026-12-20
+
+- Picons laden / wiederherstellen: Freier Platz und die Flash-Grenzen werden vor dem Schreiben geprüft, wie beim
+  Download (ein Archiv mit allen Picons landete ohne Warnung im internen Flash).
+- Mehr: „Picon aus dem TV-Bild (experimentell)“ sucht das Senderlogo in etwa einer Minute Videobilder des laufenden
+  Senders (das Logo steht still, das Bild dahinter bewegt sich; nur die oberen Ecken) und bietet es im
+  Bouquet-Picons-Editor wie ein eigenes Bild an (Picon-Stil, Speichern, Rückgängig). Mehrere Funde (die andere
+  obere Ecke, eine Einblendung neben dem Logo und ihre Teile): LINKS / RECHTS wechselt zwischen ihnen. Am besten
+  klappt es mit deckenden, farbigen Logos; ein weißes, durchscheinendes Logo liefert nur die Form, eine
+  still stehende Spielstand-Einblendung kann stattdessen gefunden werden. Nur sichtbar, wenn das Image das
+  Videobild abgreifen kann.
+- Tastenleiste: LINKS / RECHTS wird angezeigt, wo es etwas tut (die Funde aus dem TV-Bild, „Behalten“ bei „Gleicher
+  Name, anderes Bild“), MENU („Stile“) im Picon-Stil-Fenster; vorher nannte sie nur der Hilfetext.
+- Mehr: „Info: Plugin, System, Berichte“ - Seiten (LINKS / RECHTS) mit Version, Lizenz (GPLv3) und Quelle des
+  Plugins; Image, die Picon-Ordner mit ihren Picons und dem freien Platz, freier Flash, Python / Pillow, die
+  Programme für 7z- / RAR-Importe und das TV-Bild, die wichtigsten Einstellungen; die Berichte (GELB):
+  Debug-Protokoll (sein Ende, BLAU leert es), letzte Picon-Prüfung, Sender ohne Picon des letzten Downloads,
+  Änderungen des Bouquet-Picons-Editors und Zusammenführen / Verschieben, Sets des Picon-Ordners und eigene
+  Quellen. GRÜN schreibt alles in piconmanager-info.txt neben der Logdatei (sonst /tmp) für einen Forenbeitrag.
+
 ## 2.8.0 - 2026-12-20
 
 - Picon-Ordner: Ohne vom Nutzer gewählten Ordner nimmt das Plugin den Ordner, aus dem das Image seine Picons zeigt,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManagerMod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:19+0100\n"
+"POT-Creation-Date: 2026-12-20 21:49+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Masta2002\n"
 "Language-Team: NaseDC+shadowrider <plugins@fselbig.de>\n"
@@ -143,6 +143,9 @@ msgstr "Eine Struktur oder ein Muster auf der Farbe: gebürstet, Leinen, Leder, 
 
 msgid "A thin outline around the letters (dark around light text, light around dark text): readable on every part of the background."
 msgstr "Eine dünne Kontur um die Buchstaben (dunkel um helle Schrift, hell um dunkle): auf jedem Teil des Hintergrunds lesbar."
+
+msgid "About"
+msgstr "Über"
 
 #, python-format
 msgid "About %(count)d picon files, the image allows %(max)d in the flash."
@@ -319,6 +322,9 @@ msgstr "Chamäleon"
 msgid "Chamfered"
 msgstr "Abgeschrägt"
 
+msgid "Changes"
+msgstr "Änderungen"
+
 msgid "Channel list menu"
 msgstr "Menü der Senderliste"
 
@@ -333,6 +339,9 @@ msgstr "Sender mit demselben Picon bekommen einen Link auf eine Datei statt je e
 
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Sender, die der Jugendschutz in der Kanalliste ausblendet, bekommen auch Picons."
+
+msgid "Channels without picon"
+msgstr "Sender ohne Picon"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -375,6 +384,12 @@ msgstr "Bouquets auswählen"
 
 msgid "Chrome"
 msgstr "Chrom"
+
+msgid "Clear log"
+msgstr "Protokoll leeren"
+
+msgid "Clear the debug log?"
+msgstr "Das Debug-Protokoll leeren?"
 
 msgid "Close"
 msgstr "Schließen"
@@ -422,6 +437,10 @@ msgstr "Konnte nicht gelöscht werden:"
 msgid "Could not rename:"
 msgstr "Nicht umbenannt:"
 
+#, python-format
+msgid "Could not write %s"
+msgstr "%s konnte nicht geschrieben werden"
+
 msgid "Cream"
 msgstr "Creme"
 
@@ -451,6 +470,9 @@ msgstr "Dunkle Teile hell: schwarze und dunkelgraue Schrift und Umrisse eines Lo
 
 msgid "Dark red"
 msgstr "Dunkelrot"
+
+msgid "Debug log"
+msgstr "Debug-Protokoll"
 
 msgid "Debug log:"
 msgstr "Debug-Protokoll:"
@@ -641,6 +663,10 @@ msgstr "Dateiname, den das Image nicht findet"
 msgid "File names:"
 msgstr "Dateinamen:"
 
+#, python-format
+msgid "Files: %d"
+msgstr "Dateien: %d"
+
 msgid "Filter of the picon list"
 msgstr "Filter der Picon-Liste"
 
@@ -725,6 +751,10 @@ msgstr "Zum Bouquet springen"
 
 msgid "Gold"
 msgstr "Gold"
+
+#, python-format
+msgid "Grabbing the TV picture: %s"
+msgstr "TV-Bild wird abgegriffen: %s"
 
 msgid "Gradients can show slight steps then."
 msgstr "Verläufe können dann leichte Stufen zeigen."
@@ -813,6 +843,9 @@ msgstr "IPTV-Logos: %d von %d"
 msgid "Ice blue"
 msgstr "Eisblau"
 
+msgid "Image"
+msgstr "Image"
+
 msgid "Import styles"
 msgstr "Stile importieren"
 
@@ -828,8 +861,14 @@ msgstr "Im Unterordner \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Durch Jugendschutz ausgeblendete Sender einbeziehen:"
 
+msgid "Info: plugin, system, reports"
+msgstr "Info: Plugin, System, Berichte"
+
 msgid "Insert picon"
 msgstr "Picon einfügen"
+
+msgid "Internal flash"
+msgstr "Interner Flash"
 
 msgid "Invalid folder name!"
 msgstr "Ungültiger Ordnername!"
@@ -846,6 +885,9 @@ msgstr "Es ist ein eigenes Picon."
 #, python-format
 msgid "It shows the picons from %s."
 msgstr "Es zeigt die Picons aus %s."
+
+msgid "Keep"
+msgstr "Behalten"
 
 msgid "Keep the newer picon"
 msgstr "Das neuere Picon behalten"
@@ -880,6 +922,9 @@ msgstr "Im Flash blieben weniger als %s frei."
 
 msgid "Letters:"
 msgstr "Buchstaben:"
+
+msgid "License"
+msgstr "Lizenz"
 
 msgid "Light grey"
 msgstr "Hellgrau"
@@ -966,8 +1011,14 @@ msgstr "Logo hoch / runter:"
 msgid "Logos on a white background (often logos of IPTV providers) get a transparent background: then they get the background, mirror and glass of the style like transparent logos."
 msgstr "Logos auf weißem Hintergrund (oft Logos von IPTV-Anbietern) bekommen einen transparenten Hintergrund: dann bekommen sie Hintergrund, Spiegelung und Glas des Stils wie transparente Logos."
 
+msgid "Looks for the station logo in the picture of the channel playing now: about a minute of grabs of the top corners (the logo stands still while the picture moves). The bouquet picon editor then shows it as the picon of the channel, before / after like a picture of your own (BLUE: picon style, GREEN: save); LEFT / RIGHT: the other finds. Works best with solid logos in colour. Many channels show a white see-through logo: the picon gets its shape, not its colours. A score board or show logo that stands still can be taken for the logo."
+msgstr "Sucht das Senderlogo im Bild des laufenden Senders: etwa eine Minute lang Bilder der oberen Ecken (das Logo steht still, das Bild dahinter bewegt sich). Der Bouquet-Picons-Editor zeigt es dann als Picon des Senders, vorher / nachher wie ein eigenes Bild (BLAU: Picon-Stil, GRÜN: speichern); LINKS / RECHTS: die anderen Funde. Am besten klappt es mit deckenden, farbigen Logos. Viele Sender zeigen ein weißes, durchscheinendes Logo: Das Picon bekommt dann seine Form, nicht seine Farben. Eine still stehende Spielstand- oder Sendungs-Einblendung kann für das Logo gehalten werden."
+
 msgid "MENU: save, load, export and import styles."
 msgstr "MENU: Stile speichern, laden, exportieren und importieren."
+
+msgid "Made by"
+msgstr "Entwickelt von"
 
 msgid "Magenta"
 msgstr "Magenta"
@@ -993,6 +1044,9 @@ msgstr "Die Ordner mit Picons der Sender zusammenführen in:"
 
 msgid "Merge the picon folders ..."
 msgstr "Picon-Ordner zusammenführen ..."
+
+msgid "Merged"
+msgstr "Zusammengeführt"
 
 #, python-format
 msgid "Merged into %s:"
@@ -1058,6 +1112,9 @@ msgstr "Picon-Ordner verschieben"
 
 msgid "Move the picon folder to another drive"
 msgstr "Picon-Ordner auf ein anderes Laufwerk verschieben"
+
+msgid "Moved"
+msgstr "Verschoben"
 
 #, python-format
 msgid "Moved to %s: %d"
@@ -1127,6 +1184,9 @@ msgstr "Kein Hintergrund gefunden: %s"
 msgid "No channel found: %s"
 msgstr "Kein Sender gefunden: %s"
 
+msgid "No channel is playing."
+msgstr "Es läuft kein Sender."
+
 msgid "No channel of this bouquet is shown (filter)."
 msgstr "Kein Sender dieses Bouquets wird angezeigt (Filter)."
 
@@ -1136,6 +1196,9 @@ msgid ""
 msgstr ""
 "Keine Sender in den Bouquets gefunden.\n"
 "Legen Sie ein Bouquet mit Ihren Sendern an oder prüfen Sie Bouquets, IPTV und Radio in den Einstellungen (MENU)."
+
+msgid "No list: the last complete download found a picon for every channel (or there was none yet)."
+msgstr "Keine Liste: Der letzte vollständige Download hat für jeden Sender ein Picon gefunden (oder es gab noch keinen)."
 
 msgid "No odd picons: every picon has the usual size and transparency, none is broken or very small."
 msgstr "Keine auffälligen Picons: jedes Picon hat die übliche Größe und Transparenz, keines ist defekt oder sehr klein."
@@ -1175,8 +1238,14 @@ msgstr "Keine Picons zu löschen"
 msgid "No preview picon of this set."
 msgstr "Kein Vorschau-Picon dieses Sets."
 
+msgid "No report yet: More > Check the picons writes it."
+msgstr "Noch kein Bericht: Mehr > Picons prüfen schreibt ihn."
+
 msgid "No search results, please change filter options..."
 msgstr "Keine Suchergebnisse , ändere bitte die Filteroptionen..."
+
+msgid "No station logo found in the TV picture. Try again later: a still picture or a logo that is hidden for a while gives none."
+msgstr "Kein Senderlogo im TV-Bild gefunden. Später noch einmal versuchen: Ein Standbild oder ein zeitweise ausgeblendetes Logo ergibt keins."
 
 #, python-format
 msgid "No style files (%s...json) in %s."
@@ -1260,6 +1329,9 @@ msgstr "Orange"
 msgid "Other"
 msgstr "Sonstiges"
 
+msgid "Other finds"
+msgstr "Andere Funde"
+
 msgid "Other folder ..."
 msgstr "Anderer Ordner ..."
 
@@ -1289,6 +1361,9 @@ msgstr "Eigenes Picon: Markierung entfernen"
 msgid "Own picons kept: %d"
 msgstr "Eigene Picons behalten: %d"
 
+msgid "Own sources"
+msgstr "Eigene Quellen"
+
 msgid "PNG files in /etc/enigma2/PiconManager/backgrounds and /etc/enigma2/PiconManager/glass (or those of E2Piconizer), scaled to the picon size."
 msgstr "PNG-Dateien in /etc/enigma2/PiconManager/backgrounds und /etc/enigma2/PiconManager/glass (oder die von E2Piconizer), auf die Picon-Größe skaliert."
 
@@ -1314,8 +1389,17 @@ msgstr "Picon-Ordner"
 msgid "Picon folder: "
 msgstr "Piconordner: "
 
+msgid "Picon folders"
+msgstr "Picon-Ordner"
+
 msgid "Picon folders updated"
 msgstr "Picon-Ordner aktualisiert"
+
+msgid "Picon from the TV picture"
+msgstr "Picon aus dem TV-Bild"
+
+msgid "Picon from the TV picture (experimental)"
+msgstr "Picon aus dem TV-Bild (experimentell)"
 
 msgid "Picon of all sources"
 msgstr "Picon aus allen Quellen"
@@ -1330,6 +1414,9 @@ msgid ""
 msgstr ""
 "Picon-Pfad %(index)d der Image-Einstellungen ist %(old)s (zusammengeführt, umbenannt).\n"
 "Auf %(new)s ändern?"
+
+msgid "Picon sets"
+msgstr "Picon-Sets"
 
 msgid "Picon size:"
 msgstr "Picon-Größe:"
@@ -1437,6 +1524,10 @@ msgstr "Picons mit eigenem Hintergrund bekommen auch die Spiegelung: das ganze P
 
 msgid "Picons:"
 msgstr "Picons:"
+
+#, python-format
+msgid "Picons: %d"
+msgstr "Picons: %d"
 
 msgid "Picture of your own"
 msgstr "Eigenes Bild"
@@ -1574,6 +1665,9 @@ msgstr "Das Picon von %s durch das Logo des IPTV-Senders ersetzen?"
 msgid "Replace the style \"%s\"?"
 msgstr "Den Stil \"%s\" ersetzen?"
 
+msgid "Reports"
+msgstr "Berichte"
+
 msgid "Rest: the newer one"
 msgstr "Rest: das neuere"
 
@@ -1636,6 +1730,10 @@ msgid "Save the picons in the flash anyway?"
 msgstr "Die Picons trotzdem im Flash speichern?"
 
 #, python-format
+msgid "Saved: %s"
+msgstr "Gespeichert: %s"
+
+#, python-format
 msgid "Scaled from %s to the picon size of the folder"
 msgstr "Von %s auf die Picon-Größe des Ordners skaliert"
 
@@ -1688,6 +1786,9 @@ msgstr "Zuerst den Picon-Stil einstellen"
 
 msgid "Set:"
 msgstr "Set:"
+
+msgid "Sets and sources"
+msgstr "Sets und Quellen"
 
 msgid "Sets of the picon folder"
 msgstr "Sets des Picon-Ordners"
@@ -1772,6 +1873,9 @@ msgstr "Schräg"
 msgid "Sorry, service is temporarily unavailable"
 msgstr "Server momentan nicht erreichbar"
 
+msgid "Source code"
+msgstr "Quellcode"
+
 msgid "Source:"
 msgstr "Quelle:"
 
@@ -1803,9 +1907,15 @@ msgstr "Streifen"
 msgid "Style \"%s\" saved."
 msgstr "Stil \"%s\" gespeichert."
 
+msgid "Styles"
+msgstr "Stile"
+
 #, python-format
 msgid "Symlinks: %d"
 msgstr "Symlinks: %d"
+
+msgid "System"
+msgstr "System"
 
 msgid "Target folder"
 msgstr "Zielordner"
@@ -1871,6 +1981,9 @@ msgstr "Höchstens Schriftgröße:"
 msgid "Texture:"
 msgstr "Struktur:"
 
+msgid "Thanks to vuplus-support.org for the webspace of the picon sets."
+msgstr "Danke an vuplus-support.org für den Webspace der Picon-Sets."
+
 msgid "The background darker to its edges (along the shape): the logo stands out."
 msgstr "Der Hintergrund zu den Rändern hin dunkler (entlang der Form): das Logo tritt hervor."
 
@@ -1889,14 +2002,23 @@ msgstr "Der Bouquet-Picons-Editor zeigt jedes Bouquet mit seinen Sendern (ein Se
 msgid "The bouquets whose channels get picons: all or the ones you choose."
 msgstr "Die Bouquets, deren Sender Picons bekommen: alle oder die ausgewählten."
 
+msgid "The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."
+msgstr "Die Änderungen des Bouquet-Picons-Editors, die Rückgängig zurücknehmen kann, und das Zusammenführen und Verschieben aus Mehr > Picon-Ordner aufräumen."
+
 msgid "The channel name as in the channel list or in upper case."
 msgstr "Der Sendername wie in der Senderliste oder in Großbuchstaben."
+
+msgid "The channel playing now is not in the bouquets."
+msgstr "Der laufende Sender ist in keinem Bouquet."
 
 msgid "The channel under the cursor plays (after a second); on exit the channel that played before comes back."
 msgstr "Der Sender unter dem Cursor läuft (nach einer Sekunde); beim Beenden kommt der Sender von vorher zurück."
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Die beim letzten Suchlauf gefundenen Sender bekommen keine Picons."
+
+msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
+msgstr "Die Sender, für die der letzte vollständige Download kein Picon gefunden hat (Picon-Ordner des Plugins)."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -1908,8 +2030,20 @@ msgstr "Die Farbe des Hintergrunds und wie deckend sie ist."
 msgid "The colour of the glow around the logo."
 msgstr "Die Farbe des Leuchtens um das Logo."
 
+msgid "The debug log goes into the enigma2 log."
+msgstr "Das Debug-Protokoll geht in das enigma2-Log."
+
+msgid "The debug log is empty."
+msgstr "Das Debug-Protokoll ist leer."
+
+msgid "The debug log is off. Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Das Debug-Protokoll ist aus. Einschalten in den Einstellungen (MENU): „Debug-Protokoll“."
+
 msgid "The download failed:"
 msgstr "Der Download ist fehlgeschlagen:"
+
+msgid "The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."
+msgstr "Das Ende des Debug-Protokolls des Plugins (Downloads mit Zeiten, Einstellungen, Fehler). Einschalten in den Einstellungen (MENU): „Debug-Protokoll“."
 
 msgid "The file names picons of sets by channel name are saved under. The service reference works with every image."
 msgstr "Die Dateinamen, unter denen Picons von Sets nach Sendernamen gespeichert werden. Die Service-Referenz funktioniert mit jedem Image."
@@ -1950,6 +2084,9 @@ msgstr "Das Image zeigt die Picons von %(shown)d der %(total)d Sender."
 
 msgid "The largest letters, of the picon height: a short name is not shown as a huge block."
 msgstr "Die größten Buchstaben, von der Picon-Höhe: ein kurzer Name wird nicht als riesiger Block gezeigt."
+
+msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
+msgstr "Das letzte Ergebnis von Mehr > Picons prüfen: für jeden Sender, warum das Image kein Picon zeigt."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2055,6 +2192,9 @@ msgstr "Die spitzen Ecken von Kissen und bauchiger Form gerundet."
 msgid "The radio bouquets get no picons."
 msgstr "Die Radio-Bouquets bekommen keine Picons."
 
+msgid "The receiver gave no TV picture (radio, no signal or an image without video grab)."
+msgstr "Der Receiver lieferte kein TV-Bild (Radio, kein Signal oder ein Image ohne Videobild-Abgriff)."
+
 msgid "The room around the logo, of the picon size; \"as the background\" uses the room of the template. The logo is placed without its transparent edges: every logo of the set fills the same room."
 msgstr "Der Rand um das Logo, von der Picon-Größe; \"wie der Hintergrund\" nimmt den Rand der Vorlage. Das Logo wird ohne seine transparenten Ränder platziert: jedes Logo des Sets füllt denselben Platz."
 
@@ -2063,6 +2203,9 @@ msgstr "Die zweite Farbe eines Verlaufs oder des Chamäleons; automatisch: ein h
 
 msgid "The server the list of the picon sets comes from."
 msgstr "Der Server, von dem die Liste der Picon-Sets kommt."
+
+msgid "The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons."
+msgstr "Die Sets des Picon-Ordners mit ihren Bouquets und ihrem Picon-Stil und die eigenen Quellen von Picons laden / wiederherstellen."
 
 msgid "The shape of the picon: rounded, chamfered, notched corners, pillow (sides pressed in), barrel (sides bulging), squircle, two corners, hexagon, slanted. For picons on a background and for picons with a background of their own; outside the shape the picon is transparent (the skin shows there)."
 msgstr "Die Form des Picons: abgerundete, abgeschrägte, eingekerbte Ecken, Kissen (Seiten eingedrückt), bauchig (Seiten gewölbt), Squircle, zwei Ecken, Sechseck, schräg. Für Picons auf einem Hintergrund und für Picons mit eigenem Hintergrund; außerhalb der Form ist das Picon transparent (dort ist der Skin zu sehen)."
@@ -2187,6 +2330,9 @@ msgstr "VTi-Name"
 
 msgid "VTi name format"
 msgstr "VTi-Namensformat"
+
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Version, Lizenz und Quelle des Plugins; der Receiver, die Picon-Ordner mit ihren Picons und dem freien Platz und die Einstellungen; die Berichte: Debug-Protokoll, letzte Picon-Prüfung, Sender ohne Picon, Änderungen und Aufräumen, Sets und eigene Quellen. LINKS / RECHTS: die Seiten, GELB: ein anderer Bericht, GRÜN: alles in eine Textdatei (für einen Forenbeitrag), neben der Logdatei, sonst /tmp."
 
 msgid "Vignette"
 msgstr "Vignette"
@@ -2339,6 +2485,9 @@ msgstr "keine Picons"
 msgid "no picons to load"
 msgstr "keine Picons zu laden"
 
+msgid "none"
+msgstr "keine"
+
 msgid "none found"
 msgstr "keine gefunden"
 
@@ -2350,6 +2499,12 @@ msgstr "nicht genug Speicherplatz"
 
 msgid "not for this set (background of its own)"
 msgstr "nicht bei diesem Set (eigener Hintergrund)"
+
+msgid "not found"
+msgstr "nicht gefunden"
+
+msgid "not installed"
+msgstr "nicht installiert"
 
 msgid "not transparent"
 msgstr "nicht transparent"
