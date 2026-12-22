@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Slovak\n"
@@ -301,6 +301,9 @@ msgstr "Brúsený"
 
 msgid "Burgundy"
 msgstr "Bordová"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (tabuľkový procesor)"
 
 msgid "Cable"
 msgstr "Káblová"
@@ -695,6 +698,9 @@ msgstr "Písmo:"
 msgid "For the download:"
 msgstr "Pre sťahovanie:"
 
+msgid "Format of the lists:"
+msgstr "Formát zoznamov:"
+
 msgid "Frame"
 msgstr "Rámik"
 
@@ -957,6 +963,9 @@ msgstr "Zmazané odkazy: %d"
 
 msgid "List view"
 msgstr "Zoznam"
+
+msgid "Lists of the channels"
+msgstr "Zoznamy kanálov"
 
 msgid "Lists of the channels (CSV):"
 msgstr "Zoznamy kanálov (CSV):"
@@ -1305,6 +1314,9 @@ msgid ""
 msgstr ""
 "V priečinku piconov je voľných iba %s, picony potrebujú asi %s.\n"
 "Stiahnuť aj tak?"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Iba zoznamy kanálov: žiadne picony, len ktoré kanály picon majú a ktoré nie, s názvami súborov piconov."
 
 msgid "Only odd picons"
 msgstr "Iba neštandardné"
@@ -1924,6 +1936,9 @@ msgstr "Modrozelená"
 msgid "Terrestrial"
 msgstr "Pozemná"
 
+msgid "Text (aligned columns)"
+msgstr "Text (zarovnané stĺpce)"
+
 msgid "Text colour:"
 msgstr "Farba textu:"
 
@@ -1976,6 +1991,9 @@ msgstr "Textové picony: %d"
 msgid "Text size at most:"
 msgstr "Najviac veľkosť textu:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Text: stĺpce pod sebou, čitateľné v každom editore. CSV: pre tabuľkový procesor, oddelené bodkočiarkami alebo čiarkami, ako je v jazyku prijímača zvykom."
+
 msgid "Texture:"
 msgstr "Textúra:"
 
@@ -2014,6 +2032,9 @@ msgstr "Kanál pod kurzorom sa prehrá (po sekunde); pri ukončení sa vráti ka
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Kanály nájdené posledným vyhľadávaním nedostanú picony."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "Kanály buketov alebo všetky televízne a rozhlasové kanály, ktoré prijímač pozná, aj tie, ktoré nie sú v žiadnom bukete (po vyhľadaní kanálov ľahko tisíce)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "Kanály, pre ktoré posledné úplné sťahovanie nenašlo picon (priečinok piconov pluginu)."
@@ -2064,6 +2085,9 @@ msgstr "Priečinok, do ktorého sa záloha uloží (OK: vybrať). Záloha dostan
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "Priečinok, z ktorého image zobrazuje svoje picony (hľadá sa znova pri každom otvorení pluginu)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "Priečinok, do ktorého sa zoznamy uložia (OK: vybrať). Dostanú vlastný priečinok: channel-lists_<dátum a čas>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "Písmo textových piconov: automaticky vezme tučné písmo image. Vlastné písma (.ttf, .otf) patria do /etc/enigma2/PiconManager/fonts."
@@ -2151,6 +2175,9 @@ msgstr "Picon existuje ako %(file)s v %(folder)s, ale pod týmto názvom ho imag
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "Picon existuje ako %(file)s v %(folder)s, vo formáte názvov VTi, ktorý image nehľadá: Viac > Premenovať picony do iného formátu názvov."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "Názvy piconov v zoznamoch: ako v priečinku piconov (bez piconu: názov podľa servisnej referencie) alebo vo formáte názvov."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "Picon kanála sa hľadá v sade priečinka piconov, v sadách PiconBrowser, v PiconsUpdater a v logách OwnerPlugins."
@@ -2397,6 +2424,9 @@ msgstr "zostáva asi %s"
 msgid "all bouquets"
 msgstr "všetkých buketov"
 
+msgid "all channels of the channel list"
+msgstr "všetky kanály zoznamu kanálov"
+
 msgid "all picons of the folder"
 msgstr "všetky picony v priečinku"
 
@@ -2516,6 +2546,9 @@ msgstr "len %(count)d piconov veľkosti %(size)s, potrebných je %(need)d"
 
 msgid "only for missing picons"
 msgstr "len pre chýbajúce picony"
+
+msgid "only lists of the channels"
+msgstr "iba zoznamy kanálov"
 
 msgid "own"
 msgstr "vlastné"

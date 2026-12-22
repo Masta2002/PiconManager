@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManagerMod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Masta2002\n"
 "Language-Team: NaseDC+shadowrider <plugins@fselbig.de>\n"
@@ -303,6 +303,9 @@ msgstr "Gebürstet"
 
 msgid "Burgundy"
 msgstr "Bordeaux"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (Tabellenkalkulation)"
 
 msgid "Cable"
 msgstr "Kabel"
@@ -697,6 +700,9 @@ msgstr "Schriftart:"
 msgid "For the download:"
 msgstr "Für den Download:"
 
+msgid "Format of the lists:"
+msgstr "Format der Listen:"
+
 msgid "Frame"
 msgstr "Rahmen"
 
@@ -959,6 +965,9 @@ msgstr "Links gelöscht: %d"
 
 msgid "List view"
 msgstr "Listenansicht"
+
+msgid "Lists of the channels"
+msgstr "Listen der Sender"
 
 msgid "Lists of the channels (CSV):"
 msgstr "Listen der Sender (CSV):"
@@ -1307,6 +1316,9 @@ msgid ""
 msgstr ""
 "Nur %s frei im Picon-Ordner, die Picons brauchen etwa %s.\n"
 "Trotzdem laden?"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Nur Listen der Sender: keine Picons, nur welche Sender ein Picon haben und welche nicht, mit den Namen der Picon-Dateien."
 
 msgid "Only odd picons"
 msgstr "Nur auffällige"
@@ -1926,6 +1938,9 @@ msgstr "Petrol"
 msgid "Terrestrial"
 msgstr "Terrestrisch"
 
+msgid "Text (aligned columns)"
+msgstr "Text (ausgerichtete Spalten)"
+
 msgid "Text colour:"
 msgstr "Textfarbe:"
 
@@ -1978,6 +1993,9 @@ msgstr "Text-Picons: %d"
 msgid "Text size at most:"
 msgstr "Höchstens Schriftgröße:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Text: Spalten untereinander, in jedem Editor lesbar. CSV: für eine Tabellenkalkulation, mit Semikolons oder Kommas getrennt, wie in der Sprache des Receivers üblich."
+
 msgid "Texture:"
 msgstr "Struktur:"
 
@@ -2016,6 +2034,9 @@ msgstr "Der Sender unter dem Cursor läuft (nach einer Sekunde); beim Beenden ko
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Die beim letzten Suchlauf gefundenen Sender bekommen keine Picons."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "Die Sender der Bouquets oder alle TV- und Radiosender, die der Receiver kennt, auch die in keinem Bouquet (nach einem Sendersuchlauf leicht Tausende)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "Die Sender, für die der letzte vollständige Download kein Picon gefunden hat (Picon-Ordner des Plugins)."
@@ -2066,6 +2087,9 @@ msgstr "Der Ordner, in dem die Sicherung gespeichert wird (OK: auswählen). Die 
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "Der Ordner, aus dem das Image seine Picons zeigt (bei jedem Öffnen des Plugins neu gesucht)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "Der Ordner, in dem die Listen gespeichert werden (OK: auswählen). Sie bekommen einen eigenen Ordner: channel-lists_<Datum und Uhrzeit>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "Die Schrift der Text-Picons: automatisch nimmt eine fette Schrift des Images. Eigene Schriften (.ttf, .otf) gehören nach /etc/enigma2/PiconManager/fonts."
@@ -2153,6 +2177,9 @@ msgstr "Das Picon ist als %(file)s in %(folder)s da, aber unter diesem Namen fin
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "Das Picon ist als %(file)s in %(folder)s da, im VTi-Namensformat, nach dem das Image nicht sucht: Mehr > Picons in ein anderes Namensformat umbenennen."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "Die Picon-Namen in den Listen: wie im Piconordner (ohne Picon: der Name nach Service-Referenz) oder in einem Namensformat."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "Das Picon des Senders wird im Set des Picon-Ordners, in den Sets des PiconBrowsers, im PiconsUpdater und in den Logos der OwnerPlugins gesucht."
@@ -2399,6 +2426,9 @@ msgstr "noch etwa %s"
 msgid "all bouquets"
 msgstr "allen Bouquets"
 
+msgid "all channels of the channel list"
+msgstr "alle Sender der Senderliste"
+
 msgid "all picons of the folder"
 msgstr "alle Picons des Ordners"
 
@@ -2518,6 +2548,9 @@ msgstr "nur %(count)d Picons der Größe %(size)s, %(need)d werden benötigt"
 
 msgid "only for missing picons"
 msgstr "nur für fehlende Picons"
+
+msgid "only lists of the channels"
+msgstr "nur Listen der Sender"
 
 msgid "own"
 msgstr "eigene"

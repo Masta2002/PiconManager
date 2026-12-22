@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Turkish\n"
@@ -301,6 +301,9 @@ msgstr "Fırçalanmış"
 
 msgid "Burgundy"
 msgstr "Bordo"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (hesap tablosu)"
 
 msgid "Cable"
 msgstr "Kablo"
@@ -695,6 +698,9 @@ msgstr "Yazı tipi:"
 msgid "For the download:"
 msgstr "İndirme için:"
 
+msgid "Format of the lists:"
+msgstr "Listelerin biçimi:"
+
 msgid "Frame"
 msgstr "Çerçeve"
 
@@ -957,6 +963,9 @@ msgstr "Silinen bağlantılar: %d"
 
 msgid "List view"
 msgstr "Liste görünümü"
+
+msgid "Lists of the channels"
+msgstr "Kanal listeleri"
 
 msgid "Lists of the channels (CSV):"
 msgstr "Kanal listeleri (CSV):"
@@ -1305,6 +1314,9 @@ msgid ""
 msgstr ""
 "Picon klasöründe yalnızca %s boş, picon'lar yaklaşık %s gerektiriyor.\n"
 "Yine de indirilsin mi?"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Yalnızca kanal listeleri: picon yok, sadece hangi kanalların picon'u olduğu ve hangilerinin olmadığı, picon dosyalarının adlarıyla."
 
 msgid "Only odd picons"
 msgstr "Yalnızca farklı"
@@ -1924,6 +1936,9 @@ msgstr "Koyu camgöbeği"
 msgid "Terrestrial"
 msgstr "Karasal"
 
+msgid "Text (aligned columns)"
+msgstr "Metin (hizalı sütunlar)"
+
 msgid "Text colour:"
 msgstr "Yazı rengi:"
 
@@ -1976,6 +1991,9 @@ msgstr "Metin picon'ları: %d"
 msgid "Text size at most:"
 msgstr "En fazla yazı boyutu:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Metin: alt alta sütunlar, her düzenleyicide okunur. CSV: hesap tablosu için, alıcının dilinde alışıldığı gibi noktalı virgül veya virgülle ayrılmış."
+
 msgid "Texture:"
 msgstr "Doku:"
 
@@ -2014,6 +2032,9 @@ msgstr "İmlecin altındaki kanal oynar (bir saniye sonra); çıkışta önceki 
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Son taramada bulunan kanallar picon almaz."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "Buketlerin kanalları ya da alıcının bildiği tüm TV ve radyo kanalları, hiçbir bukette olmayanlar da (kanal aramasından sonra kolayca binlerce)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "Son tam indirmenin picon bulamadığı kanallar (eklentinin picon klasörü)."
@@ -2064,6 +2085,9 @@ msgstr "Yedeğin kaydedildiği klasör (OK: seç). Yedeğin adı picons_<klasör
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "İmajın piconlarını gösterdiği klasör (eklenti her açıldığında yeniden aranır)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "Listelerin kaydedildiği klasör (OK: seç). Kendi klasörlerini alırlar: channel-lists_<tarih ve saat>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "Metin picon'larının yazı tipi: otomatik, imajın kalın bir yazı tipini kullanır. Kendi yazı tipleriniz (.ttf, .otf) /etc/enigma2/PiconManager/fonts klasörüne konur."
@@ -2151,6 +2175,9 @@ msgstr "Picon %(folder)s içinde %(file)s olarak var, ancak imaj onu bu adla bul
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "Picon %(folder)s içinde %(file)s olarak var, imajın aramadığı VTi ad biçiminde: Daha fazla > Picon'ları başka bir ad biçimine yeniden adlandır."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "Listelerdeki picon adları: picon klasöründeki gibi (picon yoksa: servis referansı adı) ya da bir ad biçiminde."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "Kanalın picon'u picon klasörünün setinde, PiconBrowser setlerinde, PiconsUpdater'da ve OwnerPlugins logolarında aranır."
@@ -2397,6 +2424,9 @@ msgstr "yaklaşık %s kaldı"
 msgid "all bouquets"
 msgstr "tüm buketler"
 
+msgid "all channels of the channel list"
+msgstr "kanal listesinin tüm kanalları"
+
 msgid "all picons of the folder"
 msgstr "klasörün tüm picon'ları"
 
@@ -2516,6 +2546,9 @@ msgstr "%(size)s boyutunda yalnızca %(count)d picon var, %(need)d gerekli"
 
 msgid "only for missing picons"
 msgstr "yalnızca eksik picon'lar için"
+
+msgid "only lists of the channels"
+msgstr "yalnızca kanal listeleri"
 
 msgid "own"
 msgstr "özel"

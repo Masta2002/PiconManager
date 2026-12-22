@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Hungarian\n"
@@ -301,6 +301,9 @@ msgstr "Szálcsiszolt"
 
 msgid "Burgundy"
 msgstr "Bordó"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (táblázatkezelő)"
 
 msgid "Cable"
 msgstr "Kábel"
@@ -695,6 +698,9 @@ msgstr "Betűtípus:"
 msgid "For the download:"
 msgstr "A letöltéshez:"
 
+msgid "Format of the lists:"
+msgstr "A listák formátuma:"
+
 msgid "Frame"
 msgstr "Keret"
 
@@ -957,6 +963,9 @@ msgstr "Törölt hivatkozások: %d"
 
 msgid "List view"
 msgstr "Listanézet"
+
+msgid "Lists of the channels"
+msgstr "A csatornák listái"
 
 msgid "Lists of the channels (CSV):"
 msgstr "A csatornák listái (CSV):"
@@ -1305,6 +1314,9 @@ msgid ""
 msgstr ""
 "Csak %s szabad a picon mappában, a piconoknak kb. %s kell.\n"
 "Letölti mégis?"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Csak a csatornák listái: piconok nélkül, csak hogy mely csatornáknak van piconja és melyeknek nincs, a piconfájlok neveivel."
 
 msgid "Only odd picons"
 msgstr "Csak szokatlan"
@@ -1924,6 +1936,9 @@ msgstr "Kékeszöld"
 msgid "Terrestrial"
 msgstr "Földi"
 
+msgid "Text (aligned columns)"
+msgstr "Szöveg (igazított oszlopok)"
+
 msgid "Text colour:"
 msgstr "Szövegszín:"
 
@@ -1976,6 +1991,9 @@ msgstr "Szöveges piconok: %d"
 msgid "Text size at most:"
 msgstr "Legfeljebb szövegméret:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Szöveg: egymás alatti oszlopok, bármely szerkesztőben olvasható. CSV: táblázatkezelőhöz, pontosvesszővel vagy vesszővel elválasztva, ahogy a vevő nyelvén szokásos."
+
 msgid "Texture:"
 msgstr "Textúra:"
 
@@ -2014,6 +2032,9 @@ msgstr "A kurzor alatti csatorna fut (egy másodperc után); kilépéskor vissza
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Az utolsó kereséskor talált csatornák nem kapnak picont."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "A csomagok csatornái, vagy a vevő által ismert összes TV- és rádiócsatorna, azok is, amelyek egyik csomagban sincsenek (csatornakeresés után könnyen több ezer)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "A csatornák, amelyekhez az utolsó teljes letöltés nem talált picont (a bővítmény picon mappája)."
@@ -2064,6 +2085,9 @@ msgstr "A mappa, ahová a mentés kerül (OK: kiválasztás). A mentés neve pic
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "A mappa, amelyből az image a piconjait mutatja (a bővítmény minden megnyitásakor újra keresve)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "A mappa, ahová a listák kerülnek (OK: kiválasztás). Saját mappát kapnak: channel-lists_<dátum és idő>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "A szöveges piconok betűtípusa: az automatikus az image egy félkövér betűtípusát használja. A saját betűtípusok (.ttf, .otf) helye /etc/enigma2/PiconManager/fonts."
@@ -2151,6 +2175,9 @@ msgstr "A picon megvan %(file)s néven itt: %(folder)s, de ezen a néven az imag
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "A picon megvan %(file)s néven itt: %(folder)s, VTi névformátumban, amelyet az image nem keres: Több > Piconok átnevezése másik névformátumra."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "A piconok nevei a listákban: mint a piconmappában (picon nélkül: a szolgáltatásreferencia szerinti név) vagy egy névformátumban."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "A csatorna piconját a picon mappa készletében, a PiconBrowser készletekben, a PiconsUpdaterben és az OwnerPlugins logókban keresi."
@@ -2397,6 +2424,9 @@ msgstr "még kb. %s"
 msgid "all bouquets"
 msgstr "minden csomag"
 
+msgid "all channels of the channel list"
+msgstr "a csatornalista összes csatornája"
+
 msgid "all picons of the folder"
 msgstr "a mappa összes piconja"
 
@@ -2516,6 +2546,9 @@ msgstr "csak %(count)d picon %(size)s méretben, %(need)d szükséges"
 
 msgid "only for missing picons"
 msgstr "csak a hiányzó piconokhoz"
+
+msgid "only lists of the channels"
+msgstr "csak a csatornák listái"
 
 msgid "own"
 msgstr "saját"

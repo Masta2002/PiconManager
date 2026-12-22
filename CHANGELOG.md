@@ -5,6 +5,15 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.8.2 - 2026-12-22
+
+- Back up the picons: "Back up as" has a third choice, "only lists of the channels" - no picons, just which channels
+  have a picon and which have none, also when the picon folder is still empty. For the channels of the bouquets or
+  for every TV and radio channel of the channel list (also those in no bouquet), as text with aligned columns to read
+  in any editor or as CSV.
+- The lists name the file a missing picon needs and say TV or radio. CSV files are separated by semicolons when the
+  language of the receiver has a decimal comma: Excel opened them in one column there.
+
 ## 2.8.1 - 2026-12-20
 
 - Load / restore picons: free space and the flash limits are checked before the picons are written, as for a
