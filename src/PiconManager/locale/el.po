@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Greek\n"
@@ -301,6 +301,9 @@ msgstr "Βουρτσισμένο"
 
 msgid "Burgundy"
 msgstr "Βυσσινί"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (λογιστικό φύλλο)"
 
 msgid "Cable"
 msgstr "Καλωδιακή"
@@ -695,6 +698,9 @@ msgstr "Γραμματοσειρά:"
 msgid "For the download:"
 msgstr "Για τη λήψη:"
 
+msgid "Format of the lists:"
+msgstr "Μορφή των λιστών:"
+
 msgid "Frame"
 msgstr "Πλαίσιο"
 
@@ -957,6 +963,9 @@ msgstr "Διαγραμμένοι σύνδεσμοι: %d"
 
 msgid "List view"
 msgstr "Λίστα"
+
+msgid "Lists of the channels"
+msgstr "Λίστες των καναλιών"
 
 msgid "Lists of the channels (CSV):"
 msgstr "Λίστες των καναλιών (CSV):"
@@ -1305,6 +1314,9 @@ msgid ""
 msgstr ""
 "Μόνο %s ελεύθερα στον φάκελο picon, τα picon χρειάζονται περίπου %s.\n"
 "Λήψη παρ' όλα αυτά;"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Μόνο λίστες των καναλιών: χωρίς picon, μόνο ποια κανάλια έχουν picon και ποια όχι, με τα ονόματα των αρχείων picon."
 
 msgid "Only odd picons"
 msgstr "Μόνο ασυνήθιστα"
@@ -1924,6 +1936,9 @@ msgstr "Γαλαζοπράσινο"
 msgid "Terrestrial"
 msgstr "Επίγεια"
 
+msgid "Text (aligned columns)"
+msgstr "Κείμενο (στοιχισμένες στήλες)"
+
 msgid "Text colour:"
 msgstr "Χρώμα κειμένου:"
 
@@ -1976,6 +1991,9 @@ msgstr "Picon κειμένου: %d"
 msgid "Text size at most:"
 msgstr "Το πολύ μέγεθος κειμένου:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Κείμενο: στήλες η μία κάτω από την άλλη, διαβάζεται σε κάθε επεξεργαστή κειμένου. CSV: για λογιστικό φύλλο, με ερωτηματικά ή κόμματα ως διαχωριστικό, όπως συνηθίζεται στη γλώσσα του δέκτη."
+
 msgid "Texture:"
 msgstr "Υφή:"
 
@@ -2014,6 +2032,9 @@ msgstr "Το κανάλι κάτω από τον κέρσορα παίζει (μ
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Τα κανάλια της τελευταίας σάρωσης δεν παίρνουν picon."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "Τα κανάλια των μπουκέτων ή όλα τα κανάλια τηλεόρασης και ραδιοφώνου που γνωρίζει ο δέκτης, και όσα δεν είναι σε κανένα μπουκέτο (μετά από αναζήτηση καναλιών εύκολα χιλιάδες)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "Τα κανάλια για τα οποία η τελευταία πλήρης λήψη δεν βρήκε picon (φάκελος picon του πρόσθετου)."
@@ -2064,6 +2085,9 @@ msgstr "Ο φάκελος όπου αποθηκεύεται το αντίγρα�
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "Ο φάκελος από τον οποίο το image δείχνει τα picons του (αναζητείται ξανά σε κάθε άνοιγμα του πρόσθετου)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "Ο φάκελος όπου αποθηκεύονται οι λίστες (OK: επιλογή). Παίρνουν δικό τους φάκελο: channel-lists_<ημερομηνία και ώρα>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "Η γραμματοσειρά των picon κειμένου: το αυτόματο παίρνει μια έντονη γραμματοσειρά του image. Δικές σας γραμματοσειρές (.ttf, .otf) μπαίνουν στο /etc/enigma2/PiconManager/fonts."
@@ -2151,6 +2175,9 @@ msgstr "Το picon υπάρχει ως %(file)s στο %(folder)s, αλλά με
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "Το picon υπάρχει ως %(file)s στο %(folder)s, στη μορφή ονομάτων VTi που το image δεν ψάχνει: Περισσότερα > Μετονομασία των picon σε άλλη μορφή ονομάτων."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "Τα ονόματα των picon στις λίστες: όπως στον φάκελο picon (χωρίς picon: το όνομα της αναφοράς υπηρεσίας) ή σε μια μορφή ονομάτων."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "Το picon του καναλιού αναζητείται στο σετ του φακέλου picon, στα σετ του PiconBrowser, στο PiconsUpdater και στα λογότυπα του OwnerPlugins."
@@ -2397,6 +2424,9 @@ msgstr "απομένουν περίπου %s"
 msgid "all bouquets"
 msgstr "όλα τα μπουκέτα"
 
+msgid "all channels of the channel list"
+msgstr "όλα τα κανάλια της λίστας καναλιών"
+
 msgid "all picons of the folder"
 msgstr "όλα τα picon του φακέλου"
 
@@ -2516,6 +2546,9 @@ msgstr "μόνο %(count)d picon μεγέθους %(size)s, χρειάζοντα
 
 msgid "only for missing picons"
 msgstr "μόνο για picon που λείπουν"
+
+msgid "only lists of the channels"
+msgstr "μόνο λίστες των καναλιών"
 
 msgid "own"
 msgstr "δικό του"

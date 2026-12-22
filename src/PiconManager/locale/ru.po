@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Russian\n"
@@ -299,6 +299,9 @@ msgstr "Шлифованный"
 
 msgid "Burgundy"
 msgstr "Бордовый"
+
+msgid "CSV (spreadsheet)"
+msgstr "CSV (электронная таблица)"
 
 msgid "Cable"
 msgstr "Кабель"
@@ -693,6 +696,9 @@ msgstr "Шрифт:"
 msgid "For the download:"
 msgstr "Для загрузки:"
 
+msgid "Format of the lists:"
+msgstr "Формат списков:"
+
 msgid "Frame"
 msgstr "Рамка"
 
@@ -955,6 +961,9 @@ msgstr "Удалено ссылок: %d"
 
 msgid "List view"
 msgstr "Вид списком"
+
+msgid "Lists of the channels"
+msgstr "Списки каналов"
 
 msgid "Lists of the channels (CSV):"
 msgstr "Списки каналов (CSV):"
@@ -1303,6 +1312,9 @@ msgid ""
 msgstr ""
 "В папке пиконов свободно только %s, пиконам нужно около %s.\n"
 "Всё равно загрузить?"
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
+msgstr "Только списки каналов: без пиконов, только у каких каналов пикон есть, а у каких нет, с именами файлов пиконов."
 
 msgid "Only odd picons"
 msgstr "Нестандартные"
@@ -1922,6 +1934,9 @@ msgstr "Сине-зелёный"
 msgid "Terrestrial"
 msgstr "Эфирное"
 
+msgid "Text (aligned columns)"
+msgstr "Текст (выровненные столбцы)"
+
 msgid "Text colour:"
 msgstr "Цвет текста:"
 
@@ -1974,6 +1989,9 @@ msgstr "Текстовые пиконы: %d"
 msgid "Text size at most:"
 msgstr "Не более размера текста:"
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr "Текст: столбцы друг под другом, читается в любом редакторе. CSV: для электронной таблицы, с разделителем «точка с запятой» или «запятая», как принято в языке ресивера."
+
 msgid "Texture:"
 msgstr "Текстура:"
 
@@ -2012,6 +2030,9 @@ msgstr "Канал под курсором воспроизводится (че�
 
 msgid "The channels found by the last scan get no picons."
 msgstr "Каналы, найденные последним сканированием, не получают пиконов."
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
+msgstr "Каналы букетов или все ТВ- и радиоканалы, известные ресиверу, в том числе не входящие ни в один букет (после поиска каналов их легко могут быть тысячи)."
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
 msgstr "Каналы, для которых последняя полная загрузка не нашла пикон (папка пиконов плагина)."
@@ -2062,6 +2083,9 @@ msgstr "Папка, в которую сохраняется резервная 
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
 msgstr "Папка, из которой образ показывает свои пиконы (ищется заново при каждом открытии плагина)."
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
+msgstr "Папка, в которую сохраняются списки (OK: выбрать). Для них создаётся отдельная папка: channel-lists_<дата и время>."
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
 msgstr "Шрифт текстовых пиконов: автоматически берётся жирный шрифт образа. Свои шрифты (.ttf, .otf) кладите в /etc/enigma2/PiconManager/fonts."
@@ -2149,6 +2173,9 @@ msgstr "Пикон есть как %(file)s в %(folder)s, но под этим 
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
 msgstr "Пикон есть как %(file)s в %(folder)s, в формате имён VTi, который имидж не ищет: Ещё > Переименовать пиконы в другой формат имён."
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
+msgstr "Имена пиконов в списках: как в папке пиконов (без пикона: имя по сервисной ссылке) или в формате имён."
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
 msgstr "Пикон канала ищется в наборе папки пиконов, наборах PiconBrowser, PiconsUpdater и логотипах OwnerPlugins."
@@ -2395,6 +2422,9 @@ msgstr "осталось около %s"
 msgid "all bouquets"
 msgstr "всех букетов"
 
+msgid "all channels of the channel list"
+msgstr "все каналы списка каналов"
+
 msgid "all picons of the folder"
 msgstr "все пиконы папки"
 
@@ -2514,6 +2544,9 @@ msgstr "только %(count)d пиконов размера %(size)s, нужн�
 
 msgid "only for missing picons"
 msgstr "только для отсутствующих пиконов"
+
+msgid "only lists of the channels"
+msgstr "только списки каналов"
 
 msgid "own"
 msgstr "свой"

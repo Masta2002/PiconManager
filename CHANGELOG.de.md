@@ -5,6 +5,15 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.8.2 - 2026-12-22
+
+- Picons sichern: „Sichern als“ hat eine dritte Auswahl, „nur Listen der Sender“ - keine Picons, nur welche Sender ein
+  Picon haben und welche nicht, auch wenn der Picon-Ordner noch leer ist. Für die Sender der Bouquets oder für alle
+  TV- und Radiosender der Senderliste (auch die in keinem Bouquet), als Text mit ausgerichteten Spalten zum Lesen in
+  jedem Editor oder als CSV.
+- Die Listen nennen den Dateinamen, den ein fehlendes Picon braucht, und TV oder Radio. CSV-Dateien sind mit
+  Semikolons getrennt, wenn die Sprache des Receivers ein Dezimalkomma hat: Excel öffnete sie dort in einer Spalte.
+
 ## 2.8.1 - 2026-12-20
 
 - Picons laden / wiederherstellen: Freier Platz und die Flash-Grenzen werden vor dem Schreiben geprüft, wie beim

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:49+0100\n"
+"POT-Creation-Date: 2026-12-22 17:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -298,6 +298,9 @@ msgid "Brushed"
 msgstr ""
 
 msgid "Burgundy"
+msgstr ""
+
+msgid "CSV (spreadsheet)"
 msgstr ""
 
 msgid "Cable"
@@ -693,6 +696,9 @@ msgstr ""
 msgid "For the download:"
 msgstr ""
 
+msgid "Format of the lists:"
+msgstr ""
+
 msgid "Frame"
 msgstr ""
 
@@ -951,6 +957,9 @@ msgid "Links deleted: %d"
 msgstr ""
 
 msgid "List view"
+msgstr ""
+
+msgid "Lists of the channels"
 msgstr ""
 
 msgid "Lists of the channels (CSV):"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid ""
 "Only %s free in the picon folder, the picons need about %s.\n"
 "Download anyway?"
+msgstr ""
+
+msgid "Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files."
 msgstr ""
 
 msgid "Only odd picons"
@@ -1899,6 +1911,9 @@ msgstr ""
 msgid "Terrestrial"
 msgstr ""
 
+msgid "Text (aligned columns)"
+msgstr ""
+
 msgid "Text colour:"
 msgstr ""
 
@@ -1945,6 +1960,9 @@ msgstr ""
 msgid "Text size at most:"
 msgstr ""
 
+msgid "Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."
+msgstr ""
+
 msgid "Texture:"
 msgstr ""
 
@@ -1982,6 +2000,9 @@ msgid "The channel under the cursor plays (after a second); on exit the channel 
 msgstr ""
 
 msgid "The channels found by the last scan get no picons."
+msgstr ""
+
+msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr ""
 
 msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
@@ -2029,6 +2050,9 @@ msgid "The folder the backup is saved in (OK: choose it). The backup gets the na
 msgstr ""
 
 msgid "The folder the image shows its picons from (found again every time the plugin opens)."
+msgstr ""
+
+msgid "The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>."
 msgstr ""
 
 msgid "The font of the text picons: automatic takes a bold font of the image. Fonts of your own (.ttf, .otf) go into /etc/enigma2/PiconManager/fonts."
@@ -2110,6 +2134,9 @@ msgstr ""
 
 #, python-format
 msgid "The picon is there as %(file)s in %(folder)s, in the VTi name format the image does not look for: More > Rename the picons into another name format."
+msgstr ""
+
+msgid "The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."
 msgstr ""
 
 msgid "The picon of the channel is looked up in the set of the picon folder, the PiconBrowser sets, the PiconsUpdater and the OwnerPlugins logos."
@@ -2353,6 +2380,9 @@ msgstr ""
 msgid "all bouquets"
 msgstr ""
 
+msgid "all channels of the channel list"
+msgstr ""
+
 msgid "all picons of the folder"
 msgstr ""
 
@@ -2471,6 +2501,9 @@ msgid "only %(count)d picons of the size %(size)s, %(need)d are needed"
 msgstr ""
 
 msgid "only for missing picons"
+msgstr ""
+
+msgid "only lists of the channels"
 msgstr ""
 
 msgid "own"

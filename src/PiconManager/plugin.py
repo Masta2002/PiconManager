@@ -66,6 +66,7 @@ from Components.config import (
 )
 from Components.FileList import FileList
 from Components.Label import Label
+from Components.Language import language
 from Components.MenuList import MenuList
 from Components.Pixmap import Pixmap
 from Components.ProgressBar import ProgressBar
@@ -292,11 +293,14 @@ config.plugins.piconmanager.menu_entry = ConfigSelection(default="", choices=[("
 	("both", _("Channel list menu and extensions menu"))])
 config.plugins.piconmanager.overview_zap = ConfigYesNo(default=False)  # bouquet picon editor: the channel under the cursor plays
 # back up the picons (More): a ZIP file or a folder, the file names ("": as in the picon folder, else a name format:
-# the picons of the channels of the bouquets), which picons, CSV lists of the channels, where
-config.plugins.piconmanager.backup_kind = ConfigSelection(default="zip", choices=[("zip", _("ZIP file")), ("folder", _("Folder"))])
+# the picons of the channels of the bouquets), which picons, CSV lists of the channels, where; only the lists: of which
+# channels and in which format
+config.plugins.piconmanager.backup_kind = ConfigSelection(default="zip", choices=[("zip", _("ZIP file")), ("folder", _("Folder")), ("lists", _("only lists of the channels"))])
 config.plugins.piconmanager.backup_names = ConfigSelection(default="", choices=[("", _("as in the picon folder"))] + list(config.plugins.piconmanager.snpsave.choices.choices))
 config.plugins.piconmanager.backup_scope = ConfigSelection(default="all", choices=[("all", _("all picons of the folder")), ("channels", _("the picons of the channels of the bouquets"))])
 config.plugins.piconmanager.backup_lists = ConfigYesNo(default=False)
+config.plugins.piconmanager.backup_channels = ConfigSelection(default="bouquets", choices=[("bouquets", _("Channels of the bouquets")), ("all", _("all channels of the channel list"))])
+config.plugins.piconmanager.backup_listformat = ConfigSelection(default="text", choices=[("text", _("Text (aligned columns)")), ("csv", _("CSV (spreadsheet)"))])
 config.plugins.piconmanager.backup_path = ConfigText(default="/media/hdd/backup/", fixed_size=False)
 config.plugins.piconmanager.lastdownload = ConfigText(default="", fixed_size=False)  # date of the last complete download
 config.plugins.piconmanager.lastdownloadset = ConfigText(default="", fixed_size=False)  # and the picon set it loaded
@@ -1456,7 +1460,7 @@ def protectedServices(extensions, skipped=(), only=None):
 
 LOGGED_SETTINGS = ("savetopath", "server", "selected", "creator", "size", "bit", "alter", "saving", "skipped_bouquets",
 	"exclude_iptv", "iptv_loose", "exclude_radio", "skip_lastscanned", "protected", "whole_set", "only_changed", "snpsave", "symlinks", "notify_missing", *TEXT_SETTINGS, "unused_scope", "move_unused",
-	"menu_entry", "overview_zap", "backup_kind", "backup_names", "backup_scope", "backup_lists", "backup_path", "style_enabled", "background", "bg_color", "bg_opacity", "mirror", "mirror_strength", "mirror_size", "glass", "padding", "offset", "corners",
+	"menu_entry", "overview_zap", "backup_kind", "backup_names", "backup_scope", "backup_lists", "backup_channels", "backup_listformat", "backup_path", "style_enabled", "background", "bg_color", "bg_opacity", "mirror", "mirror_strength", "mirror_size", "glass", "padding", "offset", "corners",
 	"nowhite", "brighten", "reduce_colors", "style_size", "spicon", "lastdownload", "logsize")
 
 
@@ -2479,7 +2483,7 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		choices += [
 			None,
 			(_("Back up the picons"), self.showBackup,
-				_("The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet).")),
+				_("The picons of the picon folder into a ZIP file or a folder (e.g. on USB or the hard disk): as they are or under the names of another name format (for another image), optionally with lists of the channels with and without picon (CSV for a spreadsheet).") + " " + listsHelp()),
 			(_("Load / restore picons ..."), self.showLoad,
 				_("Picons out of a backup of the plugin (ZIP file or folder), an archive of another tool, a picon package or a source of your own (address or path): zip, tar.gz / .xz / .bz2 / .zst, ipk, 7z, rar. All picons or only those of the channels of the bouquets (saved as the setting \"Save as\" says); picons with the same name are replaced, own picons stay as they are. The bouquet picon editor can undo it. Own sources can also be written on the PC into /etc/enigma2/PiconManager/sources.txt, one per line (with a name for the list: Name | address).")),
 			None,
@@ -2624,12 +2628,15 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		pm = config.plugins.piconmanager
 		folder = self.piconfolder
 		target = pm.backup_path.value.rstrip("/") or "/"
+		if pm.backup_kind.value == "lists":
+			self.startLists(folder, target)
+			return
 		channels = overviewChannels()  # the bouquets are read here, the picon folder in the thread
 		kind, names, scope, withLists = pm.backup_kind.value, pm.backup_names.value, pm.backup_scope.value, pm.backup_lists.value
 
 		def job(progress, cancelled):
 			rows, files = folderChannelPicons(folder, channels)
-			plan, lists = backupPlan(rows, files, names, scope, withLists)
+			plan, lists = backupPlan(rows, files, names, scope, "csv" if withLists else "")
 			if not plan:
 				return {"problem": _("No picons to back up.")}
 			free = freeBytes(target)
@@ -2646,6 +2653,21 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 				return _("Back up the picons") + ": " + _("cancelled")
 			return _("Picons backed up: %(saved)d\nErrors: %(failed)d") % result + "\n" + result["path"]
 		self.runFolderJob(_("Back up the picons"), 0, job, finished, tag="backup")
+
+	def startLists(self, folder, target):
+		"""Only the lists of the channels with and without picon, no picons."""
+		pm = config.plugins.piconmanager
+		channels = allChannels() if pm.backup_channels.value == "all" else overviewChannels()
+		names, listFormat = pm.backup_names.value, pm.backup_listformat.value
+
+		def job(progress, cancelled):
+			rows, files = folderChannelPicons(folder, channels)
+			lists = backupPlan(rows, files, names, "channels", listFormat)[1]
+			return {"path": writeLists(lists, target), "channels": len(rows), "missing": sum(1 for x in rows if not x[3])}
+
+		def finished(result):
+			return _("Channels: %d, without picon: %d") % (result["channels"], result["missing"]) + "\n" + result["path"]
+		self.runFolderJob(_("Lists of the channels"), 0, job, finished, tag="channel lists")
 
 	def showLoad(self):
 		"""Load / restore: the backups and archives of the backup folder, the own sources, another folder, add or
@@ -5138,6 +5160,20 @@ def overviewChannels(bouquets=None):
 			if key not in seen:
 				seen.add(key)
 				channels.append((serviceref, servicename, name))
+	return channels
+
+
+def allChannels():
+	"""overviewChannels() and after them every other TV and radio channel of the channel list (lamedb), those without a
+	bouquet name."""
+	channels = overviewChannels()
+	seen = {refKey(x[0]) for x in channels}
+	for types in (service_types_tv, service_types_radio):
+		for serviceref, servicename in getServiceList(types + " ORDER BY name"):
+			key = refKey(serviceref)
+			if key not in seen:
+				seen.add(key)
+				channels.append((serviceref, cleanServiceName(servicename), ""))
 	return channels
 
 
@@ -8024,6 +8060,10 @@ class PiconInfoScreen(Screen):
 		self.session.open(MessageBox, _("Saved: %s") % path, MessageBox.TYPE_INFO, timeout=10)
 
 
+def listsHelp():
+	return _("Only lists of the channels: no picons, just which channels have a picon and which have none, with the names of the picon files.")
+
+
 class PiconBackupScreen(ConfigListScreen, Screen):
 	"""The options of a backup of the picon folder (kept for the next one); GREEN closes with True: back up."""
 	skin = ScaledSkin(screenHeader("PiconManagerBackup", "Back up the picons") + """
@@ -8051,7 +8091,7 @@ class PiconBackupScreen(ConfigListScreen, Screen):
 			"red": self.cancel,
 		}, -1)
 		pm = config.plugins.piconmanager
-		self.elements = (pm.backup_kind, pm.backup_names, pm.backup_scope, pm.backup_lists, pm.backup_path)
+		self.elements = (pm.backup_kind, pm.backup_names, pm.backup_scope, pm.backup_lists, pm.backup_channels, pm.backup_listformat, pm.backup_path)
 		self.initialValues = [(x, x.value) for x in self.elements]
 		self["config"].onSelectionChanged.append(self.showDescription)
 		self.onLayoutFinish.append(self.loadList)
@@ -8064,15 +8104,26 @@ class PiconBackupScreen(ConfigListScreen, Screen):
 		def entry(text, element, description):
 			self.liste.append(getConfigListEntry(text, element))
 			self.helps.append(description)
-		entry(_("Back up as:"), pm.backup_kind, _("A ZIP file (one file, also for a PC) or a folder with the picons."))
+		entry(_("Back up as:"), pm.backup_kind, _("A ZIP file (one file, also for a PC) or a folder with the picons.") + " " + listsHelp())
+		if pm.backup_kind.value == "lists":
+			entry(_("Channels:"), pm.backup_channels, _("The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."))
+			entry(_("Format of the lists:"), pm.backup_listformat, _("Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver."))
+			entry(_("File names:"), pm.backup_names, _("The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."))
+		else:
+			self.picturesEntries(entry)
+		entry(_("Back up to:"), pm.backup_path, _("The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>.")
+			if pm.backup_kind.value == "lists" else _("The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."))
+		self["config"].setList(self.liste)
+		self["info"].setText(_("Picon folder: ") + self.folder)
+		self.showDescription()
+
+	def picturesEntries(self, entry):
+		"""The options of a backup with picons."""
+		pm = config.plugins.piconmanager
 		entry(_("File names:"), pm.backup_names, _("As in the picon folder, or the picon of every channel of the bouquets under its name in a name format: e.g. for another image or a set by channel name. Several channels with the same name: the picon of the first one."))
 		if not pm.backup_names.value:
 			entry(_("Picons:"), pm.backup_scope, _("Every picon of the picon folder, or only the picons the channels of the bouquets show."))
 		entry(_("Lists of the channels (CSV):"), pm.backup_lists, _("picons-found.csv, picons-missing.csv and picons-no-name.csv with channel, picon, orbital position, bouquet and service reference: the channels with picon, without picon and without a file name in the name format."))
-		entry(_("Back up to:"), pm.backup_path, _("The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."))
-		self["config"].setList(self.liste)
-		self["info"].setText(_("Picon folder: ") + self.folder)
-		self.showDescription()
 
 	def showDescription(self):
 		index = self["config"].getCurrentIndex()
@@ -9415,38 +9466,73 @@ def folderChannelPicons(folder, channels):
 	return [(serviceref, servicename, bouquet, find(serviceref, servicename)) for serviceref, servicename, bouquet in channels], files
 
 
-def backupPlan(rows, files, fmt, scope, withLists=True):
-	"""What a backup copies: ({file name in the backup: picon file of the folder}, CSV lists {file name: text}, {}
-	without withLists). fmt "": the file names of the folder (scope "all": every picon of the folder, else the
-	picons of the channels); a name format ("ref", "snp", "utf8", "vti"): the picon of every channel under its
-	name in that format. The lists are in English as a whole (the position too)."""
+def listDelimiter():
+	"""The separator of a CSV file a spreadsheet in the language of the receiver opens by a double click: a semicolon
+	where the comma is the decimal point."""
+	return "," if (language.getLanguage() or "en")[:2] in ("en", "ar", "fa", "he", "ja", "ko", "th", "zh") else ";"
+
+
+def listTable(header, lines, listFormat):
+	"""The text of a list of channels sorted by name: "csv", or "text" with aligned columns (a longer value moves only
+	its own line: IPTV names can have more than 100 letters)."""
+	lines = [header] + sorted(lines, key=lambda x: x[0].lower())
+	if listFormat == "text":
+		widths = [min(45, max(len(x) for x in column)) for column in zip(*lines)]
+		return "".join("  ".join(x.ljust(y) for x, y in zip(line, widths)).rstrip() + "\n" for line in lines)
+	text = StringIO()
+	csvWriter(text, delimiter=listDelimiter()).writerows(lines)
+	return "\ufeff" + text.getvalue()  # with a BOM: spreadsheets read the umlauts right
+
+
+def backupPlan(rows, files, fmt, scope, listFormat="csv"):
+	"""What a backup copies: ({file name in the backup: picon file of the folder}, lists of the channels {file name:
+	text}, {} without listFormat). fmt "": the file names of the folder (scope "all": every picon of the folder, else
+	the picons of the channels); a name format ("ref", "snp", "utf8", "vti"): the picon of every channel under its
+	name in that format. listFormat: "csv" or "text". The lists are in English as a whole (the position too)."""
 	plan = {}
 	if not fmt and scope == "all":
 		plan.update((x, x) for x in sorted(files) if x.endswith(".png"))
 	found, missing, noName = [], [], []
 	for serviceref, servicename, bouquet, picon in rows:
-		line = [servicename or "", "", positionText(serviceref, False), bouquet, ":".join(str(serviceref).split(":")[:10])]
+		fields = str(serviceref).split(":")[:10]
+		kind = "Radio" if len(fields) > 2 and fields[2].upper() in ("2", "A") else "TV"
+
+		def line(name):
+			return [servicename or "", name, positionText(serviceref, False), kind, bouquet, ":".join(fields)]
 		if not picon:
-			missing.append(line)
+			missing.append(line(piconTargetName(fmt or "ref", serviceref, servicename)))
 			continue
 		target = piconTargetName(fmt, serviceref, servicename) if fmt else picon
 		if not target:
-			noName.append(line[:1] + [picon] + line[2:] + ["no file name in this name format"])
-			continue
-		if plan.setdefault(target, picon) != picon:  # SNP names of two channels can be the same
-			noName.append(line[:1] + [picon] + line[2:] + [f"{target} is the picon of another channel"])
-			continue
-		found.append(line[:1] + [target] + line[2:])
-
-	def table(lines, note=False):
-		text = StringIO()
-		out = csvWriter(text)
-		out.writerow(["channel", "picon", "position", "bouquet", "service reference"] + (["note"] if note else []))
-		out.writerows(sorted(lines, key=lambda x: x[0].lower()))
-		return "﻿" + text.getvalue()  # with a BOM: spreadsheets read the umlauts right
-	if not withLists:
+			noName.append(line(picon) + ["no file name in this name format"])
+		elif plan.setdefault(target, picon) != picon:  # SNP names of two channels can be the same
+			noName.append(line(picon) + [f"{target} is the picon of another channel"])
+		else:
+			found.append(line(target))
+	if not listFormat:
 		return plan, {}
-	return plan, {CSV_FOUND: table(found), CSV_MISSING: table(missing), CSV_NONAME: table(noName, True)}
+	columns = ["position", "type", "bouquet", "service reference"]
+	lists = {CSV_FOUND: listTable(["channel", "picon"] + columns, found, listFormat),
+		CSV_MISSING: listTable(["channel", "expected picon"] + columns, missing, listFormat),
+		CSV_NONAME: listTable(["channel", "picon"] + columns + ["note"], noName, listFormat)}
+	if listFormat == "text":
+		lists = {x.replace(".csv", ".txt"): y for x, y in lists.items()}
+	return plan, lists
+
+
+def writeLists(lists, target):
+	"""Write lists ({file name: text}) into a new folder in target, returns its path (runs in a thread). Its name does
+	not start with BACKUP_PREFIX: there are no picons to restore in it."""
+	base = path = join(target, strftime("channel-lists_%Y-%m-%d_%H%M", localtime()))
+	count = 1
+	while lexists(path):
+		count += 1
+		path = f"{base}_{count}"
+	makedirs(path)
+	for name, text in lists.items():
+		with open(join(path, name), "w", encoding="utf-8", newline="") as f:
+			f.write(text)
+	return path
 
 
 def backupName(folder):
